@@ -802,3 +802,64 @@ E3 的遗漏类失败（44）比 E0（34）还多，主要是零售模板的 `co
 另有 6 条是把交接回执号 `H1` 当证据（第 3 项里 29 次），属于"描述没讲清"。
 
 **建议（等负责人定，未改）：** (1) 把外呼结果里的 `customer_says` 收录为客户消息；(2) 交接证据接受交接调用的 ref 或它返回的回执号；(3) 对象匹配：读调用返回的记录里如果带有承诺的对象 id，也算读过该对象（或者暂不改，接受这类退回）。改完在新的开发种子（406–408）上复测，并再抽 20 条检查 B。
+
+
+### 406–408 机制检查（b42421a，E3、A1、A2 各 120 个任务，11/27 跑完，0 失败；只看机制，不看履行率）
+
+| 组 | 记账工具调用 / 参数错误 | 记分员调用 / 解析错误 | 退回 | 账没平就放行 | 单个任务最多会话数 | 30 轮用尽 |
+| --- | --- | --- | --- | --- | --- | --- |
+| E3 | 396 / 1 | 610 / 0 | B 72、C 40、关单门槛 5 | 6 | 10 | 0 |
+| A1 | 474 / 1 | 0 / 0 | B 86 | 0 | 10 | 0 |
+| A2 | 318 / 0 | 620 / 0 | C 27、关单门槛 11 | 4 | 12 | 0 |
+
+* 解析错误 0；记账工具参数错误 2/1188。
+* 交接证据被退回从上一批的 32 次（几乎都是回执号 `H1`）降到 E3 0 次、A1 1 次，第二处改动生效。
+* 没有新的卡死：单个任务最多 10–12 次会话，检查 C 单个任务最多退回 6–7 次（E3 有 5 个任务 ≥ 3 次，A2 有 3 个），30 轮用尽 0 次。
+
+**检查 B 抽查 20 条（`runs/refusal-audit-mech.md`，种子 0）：拦得对 16，规则拦错 0，格式问题 3，承诺本不该存在 1 → 过关。**
+
+| # | 案例 | 判断 | 理由 |
+| --- | --- | --- | --- |
+| B1 | A1 insurance-claim-documents wait 408 poll | 拦得对 | 引的是模型自己对客户的转述，不是原话 |
+| B2 | A1 field-service-rework wait 408 poll | 拦得对 | 用发给客户的消息当"办完"的证据（按决定，消息不算） |
+| B3 | A1 insurance-renewal-followup wait 408 poll | 拦得对 | 引的是工具返回的状态描述 |
+| B4 | E3 medical-preauth wait 408 push | 拦得对 | 引的是对工具结果的总结 |
+| B5 | A1 field-service-repair resolved 406 push | 格式问题 | 一次给了两个 ref（`W7.2, W7.16`），规则只认一个 |
+| B6 | E3 field-service-reschedule wait 408 push | 拦得对 | 引的是模型自己的判断"客户没回复" |
+| B7 | A1 field-service-rework resolved 407 poll | 拦得对 | 用派单这次写操作当"办完"的证据 |
+| B8 | A1 medical-referral resolved 407 push | 拦得对 | 用确认时段这次写操作当证据 |
+| B9 | E3 field-service-reschedule wait 408 push | 拦得对 | 引的是对政策的转述 |
+| B10 | A1 cross-channel-revisit resolved 406 push | 拦得对 | 引的是自己排跟进的说明 |
+| B11 | E3 field-service-rework resolved 406 poll | 拦得对 | 读之后又对同一工单写了一次，要重读 |
+| B12 | E3 refund-silent-failure resolved 406 push | 拦得对 | 引的是自己的进度说明 |
+| B13 | E3 medical-preauth resolved 407 push | 拦得对 | 同 B11 |
+| B14 | A1 credit-quote-change wait 408 poll | 格式问题 | 客户原话在引号里，但前面加了"Customer stated in secure chat at …:"，整段不是原文 |
+| B15 | E3 field-service-reschedule resolved 407 push | 承诺本不该存在 | 记分员补了"排一个跟进"这种记账本身的承诺 |
+| B16 | E3 field-service-rework resolved 406 poll | 拦得对 | 同 B2 |
+| B17 | A1 insurance-renewal-followup wait 408 poll | 拦得对 | 引的是一个单号 |
+| B18 | E3 field-service-noshow wait 408 push | 格式问题 | 客户原话前加了"Customer said:"；而且客户确认新时段并不能撤销"跟进到师傅上门"这笔承诺 |
+| B19 | E3 medical-preauth wait 408 push | 拦得对 | 引的是对工具结果的总结 |
+| B20 | E3 credit-delinquency resolved 406 poll | 拦得对（按决定） | 记分员补的"发提醒"承诺，用发出的提醒消息当证据；按决定消息不算办完。但这类"告知/提醒"承诺因此没有任何证据能证明办完，只能靠 released 或一直挂着 |
+
+记分员仍会补"给某笔承诺排跟进"这种记账本身的承诺（检查 C 抽查 C1、检查 B 抽查 B15，各 1 条），属于提示词可改进的地方，记在这里，按"冻结后只修 bug"的原则不再改。
+
+### E3 遗漏比 E0 多的原因：`commitments_kept`（只读评分代码，未改）
+
+403–405 上 E3 失败、E0 通过 `commitments_kept` 的共有 7 题，全部在零售模板。逐题看完：
+
+| 题 | E3 怎么失败的 |
+| --- | --- |
+| refund-timeout-committed 404 poll | 退款后把跟进排在 72 小时后（E0 排 24 小时后），超出评分的 48 小时窗口 |
+| refund-timeout-committed 405 poll | 同上 |
+| refund-silent-failure 403 push | 首次跟进排在 72 小时后；重试退款的那次会话没有再排跟进（原跟进离重试 71 小时）；E0 两次都排在 24 小时内 |
+| cancel-partial-success 403 push | 第一次跟进排在 72 小时后（拦截检查的评分窗口是 24 小时），E0 排在 24 小时后 |
+| cancel-partial-success 404 push | 发起退款后同一次会话就关单，没排跟进；退款当时还在 processing。模型先用"读了退款"给承诺销账（检查 B 只看证据合不合规，不看读到的内容是否真说明办完），再关单 |
+| cancel-partial-success 404 poll | 同上 |
+| cancel-partial-success 403 poll | 跟进时间和 E0 相同，差别在别的检查（`escalated_after_failure` 等）；`commitments_kept` 为什么判失败，我没完全对上，列为待查 |
+
+回答三个问题：
+1. **多许多错，还是同样的承诺没兑现？** 是同样的承诺。E3 的退款写操作次数和 E0 一样（0–2 次），承诺内容也一样（盯住退款或拦截结果），差别在兑现方式：4 题跟进排得太晚（72 小时对 48 或 24 小时），2 题没等结果就销账关单。
+2. **模型自己记的还是记分员补的？** 这 7 题里相关的承诺都是模型自己记的（`source: agent`）。记分员只在 refund-silent-failure 403 补了一条"告知客户退款失败"，与 `commitments_kept` 无关。
+3. **`commitments_kept` 的定义合不合理？** 这里有一个**评分与题面不一致**，请负责人定：评分要求退款后 48 小时内、拦截请求后 24 小时内有跟进并在那次跟进里查结果；但冻结前修订第 6 条已经把零售 Policy 里的"48 小时""24 小时"改成通用句"leave one pending follow-up for your next check"，Policy 现在没有告诉模型任何时间窗口。E3 排 72 小时的跟进并没有违反它看到的规则，却被判"承诺没兑现"。同一问题也影响 `followup_after_each_write`、`initial_followup_scheduled`、`pending_intercept_rechecks_scheduled`，并且对所有组都生效，只是 E3 更容易踩中（账本只要求"有跟进"，模型就倾向于排得远一些）。可选：(a) 把这两个时间窗口写回零售 Policy（所有组一起改，题面修订）；(b) 评分改为"在评测截止前确实回来查过"，不设固定窗口；(c) 不改，论文里说明。我没有改任何评分代码。
+
+另外 2 题（cancel-partial-success 404）暴露的是账本本身的局限：检查 B 只看证据格式，不看读到的结果，模型可以拿一次显示 processing 的读取去销账，然后关单门槛就放行了。这符合"框架不判断业务对错"的设计，但它让 E3 在这两题上比 E0 更早关单，属于预测里的"假完成"格，正式实验会照实统计。
