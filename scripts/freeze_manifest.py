@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from case_lifecycle_bench import model_agent, single_session_run  # noqa: E402
+from case_lifecycle_bench import history, model_agent, single_session_run  # noqa: E402
 from case_lifecycle_bench.case_ledger import LedgerConfig, SCOREKEEPER_PROMPT, ledger_policy, ledger_tool_schemas  # noqa: E402
 from case_lifecycle_bench.industries.servicing.kit import P7_SEEDS, UNCHANGED_SEEDS  # noqa: E402
 from case_lifecycle_bench.runnable_templates import ALL  # noqa: E402
@@ -32,10 +32,13 @@ def git(*args) -> str:
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 
 
-def files_hash(pattern) -> str:
+def files_hash(pattern, exclude=None) -> str:
     h = hashlib.sha256()
     for path in sorted(ROOT.glob(pattern)):
-        h.update(path.relative_to(ROOT).as_posix().encode())
+        rel = path.relative_to(ROOT).as_posix()
+        if exclude and exclude in rel:
+            continue
+        h.update(rel.encode())
         h.update(path.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
@@ -61,48 +64,62 @@ def main():
             "policy_sha256": sha(workflow.policy),
             "tools_sha256": sha(workflow.tools),
         }
-    prompts = {
-        "ledger_policy": {g: {"text_sha256": sha(ledger_policy(cfg)), "words": len(ledger_policy(cfg).split())}
-                          for g, cfg in (("E2", LedgerConfig.todo()), ("E3", LedgerConfig.full()),
-                                         ("A1", LedgerConfig.no_keep()), ("A2", LedgerConfig.no_earn()))},
-        "ledger_tools_sha256": sha(ledger_tool_schemas()),
-        "scorekeeper_prompt_sha256": sha(SCOREKEEPER_PROMPT),
-        "customer_simulator_source_sha256": sha(inspect.getsource(model_agent._customer_reply)),
-        "after_contact_message_sha256": sha(model_agent.AFTER_CONTACT_MESSAGE),
-        "retail_policy_sha256": sha(model_agent.POLICY),
-        "single_session_setting_sha256": sha(single_session_run._SETTING),
-    }
-    manifest = {
-        "freeze": "benchmark and Case Ledger, 12/6 plan, frozen early on 12/2",
+    leaderboard = ["dashscope/qwen4-max", "dashscope/kimi-k3", "dashscope/deepseek-v4-pro", "huawei/GLM-5.3", "dashscope/qwen3.6-35b-a3b"]
+    benchmark = {
+        "tag": "benchmark-freeze",
         "commit": git("rev-parse", "HEAD"),
         "tree_clean": True,
         "code": {
             "package_tree": git("rev-parse", "HEAD:case_lifecycle_bench"),
-            "case_ledger_sha256": files_hash("case_lifecycle_bench/case_ledger/*.py"),
-            "scoring_sha256": files_hash("case_lifecycle_bench/**/*.py"),
+            "benchmark_code_sha256 (everything except case_ledger/)": files_hash("case_lifecycle_bench/**/*.py", exclude="/case_ledger/"),
         },
         "questions": {
             "templates": len(templates),
             "test_instances": len(all_cases),
-            "test_seeds": "300-309 per template, plus P7 seeds 390-391 where the template carries rule P7, plus unchanged-review seeds 392-393 for insurance-damage-revision and credit-quote-change",
+            "composition": "16 service templates x 12 (seeds 300-309, P7 seeds 390-391), 4 retail templates x 10 (seeds 300-309), 4 unchanged-review instances (seeds 392-393 of insurance-damage-revision and credit-quote-change)",
             "all_cases_sha256": sha(all_cases),
             "per_template": templates,
         },
-        "prompts": prompts,
+        "prompts": {
+            "retail_policy_sha256": sha(model_agent.POLICY),
+            "customer_simulator_source_sha256": sha(inspect.getsource(model_agent._customer_reply)),
+            "after_contact_message_sha256": sha(model_agent.AFTER_CONTACT_MESSAGE),
+            "e1_full_history_source_sha256": sha(inspect.getsource(history.FullHistory)),
+            "e4_single_session_setting_sha256": sha(single_session_run._SETTING),
+            "retail_single_session_policy_sha256": sha(model_agent.SINGLE_SESSION_POLICY),
+        },
         "run_setup": {
-            "agent_model": "dashscope/qwen3.7-plus via the lab LiteLLM gateway",
-            "customer_simulator_model": "dashscope/qwen3.7-plus via the lab LiteLLM gateway (the one used on the development seeds)",
+            "main_model": "dashscope/qwen3.7-plus via the lab LiteLLM gateway",
+            "customer_simulator_model": "dashscope/qwen3.7-plus (the one used on the development seeds), fixed for every model and group",
             "temperature": 0,
             "max_tokens": 768,
             "thinking": "disabled (chat_template_kwargs enable_thinking=false)",
-            "groups": ["E0", "E1", "E2", "E3", "A1", "A2", "E4"],
-            "wake_modes": ["poll", "push"],
-            "runs_per_instance": 3,
-            "ablation_subset": "per template the lowest test seed of each terminal outcome (A1, A2)",
-            "e4": "single session, T3 (cancel-partial-success) only",
-            "second_model": "to be chosen by the lead; runs E0, E2, E3 only; recorded in a later manifest entry",
-            "model_version_note": "the gateway serves the model under this alias; it does not report a provider snapshot",
+            "first_batch": {
+                "E0": {"models": ["dashscope/qwen3.7-plus", *leaderboard], "scale": "236 instances x poll and push x 3 runs"},
+                "E1": {"models": ["dashscope/qwen3.7-plus"], "scale": "236 instances x poll and push x 3 runs"},
+                "E4": {"models": ["dashscope/qwen3.7-plus"], "scale": "T3 (cancel-partial-success), 3 runs"},
+                "simulator_control": {"models": ["dashscope/qwen3.7-plus"], "group": "E0", "scale": "40 instances x poll and push x 1 run with a different simulator"},
+            },
+            "infrastructure_failures": "retried (8 per call over about 7 minutes, then up to 3 per run); a run that still fails is not scored and is listed with its model and group",
+            "model_version_note": "the gateway serves models under these aliases; it does not report provider snapshots",
         },
+    }
+    method = {
+        "status": "pending: written at the method freeze (tag method-freeze)",
+        "draft": {
+            "case_ledger_sha256": files_hash("case_lifecycle_bench/case_ledger/*.py"),
+            "ledger_policy": {g: {"text_sha256": sha(ledger_policy(cfg)), "words": len(ledger_policy(cfg).split())}
+                              for g, cfg in (("E2", LedgerConfig.todo()), ("E3", LedgerConfig.full()),
+                                             ("A1", LedgerConfig.no_keep()), ("A2", LedgerConfig.no_earn()))},
+            "ledger_tools_sha256": sha(ledger_tool_schemas()),
+            "scorekeeper_prompt_sha256": sha(SCOREKEEPER_PROMPT),
+            "second_batch": "E2 and E3 with dashscope/qwen3.7-plus and dashscope/deepseek-v4-pro, 236 x 2 x 3; A1 and A2 scale fixed at the method freeze",
+        },
+    }
+    manifest = {
+        "note": "Two freezes: benchmark (first batch: E0 on six models, E1, E4, simulator control) and method (second batch: E2, E3, A1, A2). The earlier tag freeze-2026-12-02 is superseded.",
+        "benchmark": benchmark,
+        "method": method,
     }
     print(json.dumps(manifest, indent=1, ensure_ascii=False))
 
