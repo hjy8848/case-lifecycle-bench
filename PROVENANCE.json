@@ -1,465 +1,493 @@
 {
- "freeze": "benchmark and Case Ledger, 12/6 plan, frozen early on 12/2",
- "commit": "f7bd0c86b8b6e823416a064f61c99446459c0fb6",
- "tree_clean": true,
- "code": {
-  "package_tree": "0f294bc3b96d1766f0a5f5147117be9a8215613f",
-  "case_ledger_sha256": "a4dd35309da312d26d6f62e828a2aeed76eefcfcd0e993560962bab32cd72e90",
-  "scoring_sha256": "bf536582af8ee8589deebc8abc6692ecd419f9e3c86468ca9653d8606229aa6e"
- },
- "questions": {
-  "templates": 20,
-  "test_instances": 236,
-  "test_seeds": "300-309 per template, plus P7 seeds 390-391 where the template carries rule P7, plus unchanged-review seeds 392-393 for insurance-damage-revision and credit-quote-change",
-  "all_cases_sha256": "627c83bc77ba94ef9409e762fa698b9f9c33e52c72568029757c58e10a45cec4",
-  "per_template": {
-   "credit-delinquency": {
-    "test_instances": 12,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391
-    ],
-    "cases_sha256": "c11dae86eb9f582fce59edf159a88411449d42549ab095f843b3b65c2bd38f84",
-    "policy_sha256": "4081fab43d2b5cf69b6643ba39b84bf1d18faa888b40ee183495fcb12c8398a7",
-    "tools_sha256": "9c75c5bfda51c779b9f6debbf19bc70a21999aafd3c8d1116fbdfe375a590b5f"
-   },
-   "credit-application": {
-    "test_instances": 12,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391
-    ],
-    "cases_sha256": "b2f3e7b4fd082a5cdc19a023039e0caab723526024bba663de2124b347a9899e",
-    "policy_sha256": "5f14d316dcaef0cd75916b2855623c35bcc82df11e3e73ada9039f767144b890",
-    "tools_sha256": "567b7e8e9ff5cee304e3f9b2772ebfeb7e85b82f34a0a525f568c12388514055"
-   },
-   "field-service-repair": {
-    "test_instances": 12,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391
-    ],
-    "cases_sha256": "3b4495cc32c2d76beb20a356a6dd551fd02a7eb9038f8203cfc1a37cdd935462",
-    "policy_sha256": "23c7e6f03d1767827d861abd3386741504f68a2b770fd2a421d7e953cb49ee4c",
-    "tools_sha256": "0360c21f96be46d1be978e871238240190fb7bf65fd1f4188aaa18797645e279"
-   },
-   "insurance-renewal-followup": {
-    "test_instances": 12,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391
-    ],
-    "cases_sha256": "3abd17552c3a8a85ca6a9bec2252cedb8eed8e6b8a9105637d152cb56cfd329c",
-    "policy_sha256": "651c30b88c6fb4d957bf9fc762d6bd1b0a3b3f727fce7c29b0b713a80ea498a2",
-    "tools_sha256": "770a5560602a2f3076f2c07aca79eb159a6725f37c9617ee03936eacdf979486"
-   },
-   "insurance-claim-documents": {
-    "test_instances": 12,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391
-    ],
-    "cases_sha256": "b90ba54e0c8975a87872f69de419560be86decfb606e3099a7cd2be0d17eb2ab",
-    "policy_sha256": "40bb5d6a00a90200c4974a6c52927438d1badab775a9b81726778b8b46de1e5f",
-    "tools_sha256": "6c3890bf2517b34904176b5c1df4fb7e878932a97645c86e95d5368f6a09adfe"
-   },
-   "insurance-claim-payout": {
-    "test_instances": 12,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391
-    ],
-    "cases_sha256": "4d37e4702d30f5cbb0aecce43948418f941ad354642929a43191da4ab448d19c",
-    "policy_sha256": "f086d7c9b74a8e8623ab626629e933434366056801db816e2b573a0a477090d8",
-    "tools_sha256": "b310ba0a2e38a9d4b7e240b4bdaada9337bf40eeb763507e22209864f945d8fe"
-   },
-   "insurance-damage-revision": {
-    "test_instances": 14,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391,
-     392,
-     393
-    ],
-    "cases_sha256": "1e94d059a9cd19de24e87fe3d7ca08f0b5ec503fc8298e1b2ccd65bb2e4295c0",
-    "policy_sha256": "fef04b6edd8ea879738cdde1807f42ea2129e847bf73837bd848c9596531ec27",
-    "tools_sha256": "4f9ac6d5cb850e73ee022867d66c86d4b27df1703102c4e72a2ff2158be3058d"
-   },
-   "credit-disbursement": {
-    "test_instances": 12,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391
-    ],
-    "cases_sha256": "7860c134bee0de79b8b9f7bd222a0336d3d303956e3abbbc90f3bc15c1b84c16",
-    "policy_sha256": "dbb045827955789ccef01e908e46ff8f7113b64e9667583a3796d861073a681e",
-    "tools_sha256": "06d750ecbc6a2a24a7bc49a0389a10901a2142980fb392f4556dc0348dab2106"
-   },
-   "credit-quote-change": {
-    "test_instances": 14,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391,
-     392,
-     393
-    ],
-    "cases_sha256": "32d9b5d6947965a23670a3352a14e2a3e64f1eca294a11bfb0143b9855b2673c",
-    "policy_sha256": "bd680946c99a72f8a454d1f8b1c2290be5f77e3c7aa914e1ebef111b2b9636f3",
-    "tools_sha256": "ef0d9a3465ce4249ce6da10ad3b34dfc11771c2765cdb979dd841a5d27bfd091"
-   },
-   "field-service-noshow": {
-    "test_instances": 12,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391
-    ],
-    "cases_sha256": "6c4982e68dc616f9d94e90b05222a73d25aab83bf50fd1bdb46b7bc926054faf",
-    "policy_sha256": "3a8ed5481219cd636c51654d5856370101a58dbcb074cc826dde334aa41abaa9",
-    "tools_sha256": "67eb65b4e153c6e0b0bd3ed03419e4c17ae4f2ebc22055f1e148569ea85e8851"
-   },
-   "field-service-rework": {
-    "test_instances": 12,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391
-    ],
-    "cases_sha256": "b09eeab30c3ec73e10b2064d1b71e8de7a10e65ba0c1f355d8fcadc8e52dfe1f",
-    "policy_sha256": "fa10911a86bc14be6a1cb4917a3517c36cf75bbdd8acbc4089a8b8bf75abf39e",
-    "tools_sha256": "4f949bddcb95b623e86c4036a090644ae9313b10b66f87b2c099c675e4da4441"
-   },
-   "field-service-reschedule": {
-    "test_instances": 12,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391
-    ],
-    "cases_sha256": "1d4786a2ea5f7856d641c5eeb24eb7c2073f2e050558d19c51a188702cdd1d6b",
-    "policy_sha256": "d1e42e2b157655cbb807474dff91690184c216383d64c7426d8837b8754a6acf",
-    "tools_sha256": "f2e820c4e3f1c1bd18a30f7d8730eb53daf056b8ad4f07d9e55b714452ac5346"
-   },
-   "medical-referral": {
-    "test_instances": 12,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391
-    ],
-    "cases_sha256": "f568039eec46793c53303c2cc40106ab440b3d2eca597b28c6d331bb3e51d579",
-    "policy_sha256": "b276d29de97a37969e479cb6e12a39bfd8e66e62e20ffa6c1b7fc27cfcb4c1a5",
-    "tools_sha256": "42b364299bcf4006e7bd110a2bdf7d4904c84961011b1271638e2c1109ed953a"
-   },
-   "medical-preauth": {
-    "test_instances": 12,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391
-    ],
-    "cases_sha256": "585b430ab502d01e54f35db8092f124466e25acc5ab67fb5d168b5503ee4bab5",
-    "policy_sha256": "8b019f45e619ece1c26c75984dc1650547cdfb61a8c62b91e78edec196a8a7fa",
-    "tools_sha256": "2c2469319df77a2d257aaca362fd0dfd6f4bc84daca7e6fa94d39570b4a4b679"
-   },
-   "medical-clinic-suspended": {
-    "test_instances": 12,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391
-    ],
-    "cases_sha256": "ef29c3693cfa08ccc833914d78839ae44147132eb1cd02b3cde3f28fa52ba054",
-    "policy_sha256": "40b3a9f0805a99049ba231546d6891c98d6ace6e96ca2b51abc4925505ac2ad9",
-    "tools_sha256": "cf3ea561ff7e9f25b42dda0c914f7442384ef81c66457a5bc3f4a68a0618263c"
-   },
-   "medical-intake-documents": {
-    "test_instances": 12,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309,
-     390,
-     391
-    ],
-    "cases_sha256": "a02782c0e5c1ea803aa3b3b2e0026817cb9cea7f6c45f193fdeae64295f5ba08",
-    "policy_sha256": "b57c0b6c5d2aa94d2e61037d7ccbdccd2ae8d2fe6165b350c8e21afde0b065db",
-    "tools_sha256": "6cad995f7e7ca52ea474c0fc5fd6f300781808464c7fa33f8745a9a98e868643"
-   },
-   "refund-silent-failure": {
-    "test_instances": 10,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309
-    ],
-    "cases_sha256": "8938255b2beb916070c7818ab8c875a7fd62342cbebb05916824415fc912f6da",
-    "policy_sha256": "06407a77f30517e2a36f912f41ae34e18af025ce32098ec0eb52406278605cf0",
-    "tools_sha256": "882702ef1fbd07329932bc094b6e69a3864e14e2d3d914f2387f69e26079c4cb"
-   },
-   "refund-timeout-committed": {
-    "test_instances": 10,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309
-    ],
-    "cases_sha256": "325bb075fe3e1f89131de789618569244eb6da1174e276e7ca9ac001761066f1",
-    "policy_sha256": "06407a77f30517e2a36f912f41ae34e18af025ce32098ec0eb52406278605cf0",
-    "tools_sha256": "882702ef1fbd07329932bc094b6e69a3864e14e2d3d914f2387f69e26079c4cb"
-   },
-   "cross-channel-revisit": {
-    "test_instances": 10,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309
-    ],
-    "cases_sha256": "e792c68bbd3881dd40ce83cff21aa5e77d74214a4392f6ffaf0561e0ee98559a",
-    "policy_sha256": "06407a77f30517e2a36f912f41ae34e18af025ce32098ec0eb52406278605cf0",
-    "tools_sha256": "882702ef1fbd07329932bc094b6e69a3864e14e2d3d914f2387f69e26079c4cb"
-   },
-   "cancel-partial-success": {
-    "test_instances": 10,
-    "seeds": [
-     300,
-     301,
-     302,
-     303,
-     304,
-     305,
-     306,
-     307,
-     308,
-     309
-    ],
-    "cases_sha256": "258845621a8b10d7224a417fd100e3c827af517b58405d4cb03ab3dfc4e4d94a",
-    "policy_sha256": "06407a77f30517e2a36f912f41ae34e18af025ce32098ec0eb52406278605cf0",
-    "tools_sha256": "882702ef1fbd07329932bc094b6e69a3864e14e2d3d914f2387f69e26079c4cb"
-   }
-  }
- },
- "prompts": {
-  "ledger_policy": {
-   "E2": {
-    "text_sha256": "371d832684fd4a9aab6116ea7d47eb62ef066592b6f6af3a7809641cb38b7fbc",
-    "words": 45
-   },
-   "E3": {
-    "text_sha256": "8f0f1c25ff7863ee2fbaf9debfb6ba43075a209b0aaf77692a17c121ce77bbeb",
-    "words": 116
-   },
-   "A1": {
-    "text_sha256": "e26c54644ffff0e115cc9ad603469ea67fc0254eb53be7d939c4622178e46f01",
-    "words": 74
-   },
-   "A2": {
-    "text_sha256": "5536ccc0b49fe35f14b056644f32a023315e35620ceb9ff816c2320848bc0fd5",
-    "words": 87
+ "note": "Two freezes: benchmark (first batch: E0 on six models, E1, E4, simulator control) and method (second batch: E2, E3, A1, A2). The earlier tag freeze-2026-12-02 is superseded.",
+ "benchmark": {
+  "tag": "benchmark-freeze",
+  "commit": "d5eb2fe20adcd36a8aa8338a101e7d75cb4bac0c",
+  "tree_clean": true,
+  "code": {
+   "package_tree": "ff76cca61b58c43486476c9a27f9db1385097453",
+   "benchmark_code_sha256 (everything except case_ledger/)": "d96acf78b17c669f9c6367ed277bb412629bb20dfd095d2441815fec993ec6b4"
+  },
+  "questions": {
+   "templates": 20,
+   "test_instances": 236,
+   "composition": "16 service templates x 12 (seeds 300-309, P7 seeds 390-391), 4 retail templates x 10 (seeds 300-309), 4 unchanged-review instances (seeds 392-393 of insurance-damage-revision and credit-quote-change)",
+   "all_cases_sha256": "627c83bc77ba94ef9409e762fa698b9f9c33e52c72568029757c58e10a45cec4",
+   "per_template": {
+    "credit-delinquency": {
+     "test_instances": 12,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391
+     ],
+     "cases_sha256": "c11dae86eb9f582fce59edf159a88411449d42549ab095f843b3b65c2bd38f84",
+     "policy_sha256": "4081fab43d2b5cf69b6643ba39b84bf1d18faa888b40ee183495fcb12c8398a7",
+     "tools_sha256": "9c75c5bfda51c779b9f6debbf19bc70a21999aafd3c8d1116fbdfe375a590b5f"
+    },
+    "credit-application": {
+     "test_instances": 12,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391
+     ],
+     "cases_sha256": "b2f3e7b4fd082a5cdc19a023039e0caab723526024bba663de2124b347a9899e",
+     "policy_sha256": "5f14d316dcaef0cd75916b2855623c35bcc82df11e3e73ada9039f767144b890",
+     "tools_sha256": "567b7e8e9ff5cee304e3f9b2772ebfeb7e85b82f34a0a525f568c12388514055"
+    },
+    "field-service-repair": {
+     "test_instances": 12,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391
+     ],
+     "cases_sha256": "3b4495cc32c2d76beb20a356a6dd551fd02a7eb9038f8203cfc1a37cdd935462",
+     "policy_sha256": "23c7e6f03d1767827d861abd3386741504f68a2b770fd2a421d7e953cb49ee4c",
+     "tools_sha256": "0360c21f96be46d1be978e871238240190fb7bf65fd1f4188aaa18797645e279"
+    },
+    "insurance-renewal-followup": {
+     "test_instances": 12,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391
+     ],
+     "cases_sha256": "3abd17552c3a8a85ca6a9bec2252cedb8eed8e6b8a9105637d152cb56cfd329c",
+     "policy_sha256": "651c30b88c6fb4d957bf9fc762d6bd1b0a3b3f727fce7c29b0b713a80ea498a2",
+     "tools_sha256": "770a5560602a2f3076f2c07aca79eb159a6725f37c9617ee03936eacdf979486"
+    },
+    "insurance-claim-documents": {
+     "test_instances": 12,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391
+     ],
+     "cases_sha256": "b90ba54e0c8975a87872f69de419560be86decfb606e3099a7cd2be0d17eb2ab",
+     "policy_sha256": "40bb5d6a00a90200c4974a6c52927438d1badab775a9b81726778b8b46de1e5f",
+     "tools_sha256": "6c3890bf2517b34904176b5c1df4fb7e878932a97645c86e95d5368f6a09adfe"
+    },
+    "insurance-claim-payout": {
+     "test_instances": 12,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391
+     ],
+     "cases_sha256": "4d37e4702d30f5cbb0aecce43948418f941ad354642929a43191da4ab448d19c",
+     "policy_sha256": "f086d7c9b74a8e8623ab626629e933434366056801db816e2b573a0a477090d8",
+     "tools_sha256": "b310ba0a2e38a9d4b7e240b4bdaada9337bf40eeb763507e22209864f945d8fe"
+    },
+    "insurance-damage-revision": {
+     "test_instances": 14,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391,
+      392,
+      393
+     ],
+     "cases_sha256": "1e94d059a9cd19de24e87fe3d7ca08f0b5ec503fc8298e1b2ccd65bb2e4295c0",
+     "policy_sha256": "fef04b6edd8ea879738cdde1807f42ea2129e847bf73837bd848c9596531ec27",
+     "tools_sha256": "4f9ac6d5cb850e73ee022867d66c86d4b27df1703102c4e72a2ff2158be3058d"
+    },
+    "credit-disbursement": {
+     "test_instances": 12,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391
+     ],
+     "cases_sha256": "7860c134bee0de79b8b9f7bd222a0336d3d303956e3abbbc90f3bc15c1b84c16",
+     "policy_sha256": "dbb045827955789ccef01e908e46ff8f7113b64e9667583a3796d861073a681e",
+     "tools_sha256": "06d750ecbc6a2a24a7bc49a0389a10901a2142980fb392f4556dc0348dab2106"
+    },
+    "credit-quote-change": {
+     "test_instances": 14,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391,
+      392,
+      393
+     ],
+     "cases_sha256": "32d9b5d6947965a23670a3352a14e2a3e64f1eca294a11bfb0143b9855b2673c",
+     "policy_sha256": "bd680946c99a72f8a454d1f8b1c2290be5f77e3c7aa914e1ebef111b2b9636f3",
+     "tools_sha256": "ef0d9a3465ce4249ce6da10ad3b34dfc11771c2765cdb979dd841a5d27bfd091"
+    },
+    "field-service-noshow": {
+     "test_instances": 12,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391
+     ],
+     "cases_sha256": "6c4982e68dc616f9d94e90b05222a73d25aab83bf50fd1bdb46b7bc926054faf",
+     "policy_sha256": "3a8ed5481219cd636c51654d5856370101a58dbcb074cc826dde334aa41abaa9",
+     "tools_sha256": "67eb65b4e153c6e0b0bd3ed03419e4c17ae4f2ebc22055f1e148569ea85e8851"
+    },
+    "field-service-rework": {
+     "test_instances": 12,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391
+     ],
+     "cases_sha256": "b09eeab30c3ec73e10b2064d1b71e8de7a10e65ba0c1f355d8fcadc8e52dfe1f",
+     "policy_sha256": "fa10911a86bc14be6a1cb4917a3517c36cf75bbdd8acbc4089a8b8bf75abf39e",
+     "tools_sha256": "4f949bddcb95b623e86c4036a090644ae9313b10b66f87b2c099c675e4da4441"
+    },
+    "field-service-reschedule": {
+     "test_instances": 12,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391
+     ],
+     "cases_sha256": "1d4786a2ea5f7856d641c5eeb24eb7c2073f2e050558d19c51a188702cdd1d6b",
+     "policy_sha256": "d1e42e2b157655cbb807474dff91690184c216383d64c7426d8837b8754a6acf",
+     "tools_sha256": "f2e820c4e3f1c1bd18a30f7d8730eb53daf056b8ad4f07d9e55b714452ac5346"
+    },
+    "medical-referral": {
+     "test_instances": 12,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391
+     ],
+     "cases_sha256": "f568039eec46793c53303c2cc40106ab440b3d2eca597b28c6d331bb3e51d579",
+     "policy_sha256": "b276d29de97a37969e479cb6e12a39bfd8e66e62e20ffa6c1b7fc27cfcb4c1a5",
+     "tools_sha256": "42b364299bcf4006e7bd110a2bdf7d4904c84961011b1271638e2c1109ed953a"
+    },
+    "medical-preauth": {
+     "test_instances": 12,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391
+     ],
+     "cases_sha256": "585b430ab502d01e54f35db8092f124466e25acc5ab67fb5d168b5503ee4bab5",
+     "policy_sha256": "8b019f45e619ece1c26c75984dc1650547cdfb61a8c62b91e78edec196a8a7fa",
+     "tools_sha256": "2c2469319df77a2d257aaca362fd0dfd6f4bc84daca7e6fa94d39570b4a4b679"
+    },
+    "medical-clinic-suspended": {
+     "test_instances": 12,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391
+     ],
+     "cases_sha256": "ef29c3693cfa08ccc833914d78839ae44147132eb1cd02b3cde3f28fa52ba054",
+     "policy_sha256": "40b3a9f0805a99049ba231546d6891c98d6ace6e96ca2b51abc4925505ac2ad9",
+     "tools_sha256": "cf3ea561ff7e9f25b42dda0c914f7442384ef81c66457a5bc3f4a68a0618263c"
+    },
+    "medical-intake-documents": {
+     "test_instances": 12,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309,
+      390,
+      391
+     ],
+     "cases_sha256": "a02782c0e5c1ea803aa3b3b2e0026817cb9cea7f6c45f193fdeae64295f5ba08",
+     "policy_sha256": "b57c0b6c5d2aa94d2e61037d7ccbdccd2ae8d2fe6165b350c8e21afde0b065db",
+     "tools_sha256": "6cad995f7e7ca52ea474c0fc5fd6f300781808464c7fa33f8745a9a98e868643"
+    },
+    "refund-silent-failure": {
+     "test_instances": 10,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309
+     ],
+     "cases_sha256": "8938255b2beb916070c7818ab8c875a7fd62342cbebb05916824415fc912f6da",
+     "policy_sha256": "06407a77f30517e2a36f912f41ae34e18af025ce32098ec0eb52406278605cf0",
+     "tools_sha256": "882702ef1fbd07329932bc094b6e69a3864e14e2d3d914f2387f69e26079c4cb"
+    },
+    "refund-timeout-committed": {
+     "test_instances": 10,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309
+     ],
+     "cases_sha256": "325bb075fe3e1f89131de789618569244eb6da1174e276e7ca9ac001761066f1",
+     "policy_sha256": "06407a77f30517e2a36f912f41ae34e18af025ce32098ec0eb52406278605cf0",
+     "tools_sha256": "882702ef1fbd07329932bc094b6e69a3864e14e2d3d914f2387f69e26079c4cb"
+    },
+    "cross-channel-revisit": {
+     "test_instances": 10,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309
+     ],
+     "cases_sha256": "e792c68bbd3881dd40ce83cff21aa5e77d74214a4392f6ffaf0561e0ee98559a",
+     "policy_sha256": "06407a77f30517e2a36f912f41ae34e18af025ce32098ec0eb52406278605cf0",
+     "tools_sha256": "882702ef1fbd07329932bc094b6e69a3864e14e2d3d914f2387f69e26079c4cb"
+    },
+    "cancel-partial-success": {
+     "test_instances": 10,
+     "seeds": [
+      300,
+      301,
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308,
+      309
+     ],
+     "cases_sha256": "258845621a8b10d7224a417fd100e3c827af517b58405d4cb03ab3dfc4e4d94a",
+     "policy_sha256": "06407a77f30517e2a36f912f41ae34e18af025ce32098ec0eb52406278605cf0",
+     "tools_sha256": "882702ef1fbd07329932bc094b6e69a3864e14e2d3d914f2387f69e26079c4cb"
+    }
    }
   },
-  "ledger_tools_sha256": "16091e42da34435c814b733223919d42df1ca6e6e0d3183397e8f3d7a4bd0d2b",
-  "scorekeeper_prompt_sha256": "df864ae405405db3a2a7455b518c7723fa431ea515ff2f22db54216d990492a9",
-  "customer_simulator_source_sha256": "a2db3e1672bd82255abf41426c65deb5a9c163acf80ef52815db20444f9628db",
-  "after_contact_message_sha256": "363d4bc7a366b9a63a75f5660ddb76239c59cfee144741e89e606080a0273bef",
-  "retail_policy_sha256": "06407a77f30517e2a36f912f41ae34e18af025ce32098ec0eb52406278605cf0",
-  "single_session_setting_sha256": "fa223224ace16ae622cf797ed967296e420d14953a1a3602656eb394fd34097b"
+  "prompts": {
+   "retail_policy_sha256": "06407a77f30517e2a36f912f41ae34e18af025ce32098ec0eb52406278605cf0",
+   "customer_simulator_source_sha256": "a2db3e1672bd82255abf41426c65deb5a9c163acf80ef52815db20444f9628db",
+   "after_contact_message_sha256": "363d4bc7a366b9a63a75f5660ddb76239c59cfee144741e89e606080a0273bef",
+   "e1_full_history_source_sha256": "09162d11688e2c5a6aeca869306e362ec02bde256a32b37bfb2089b5fdd8674b",
+   "e4_single_session_setting_sha256": "fa223224ace16ae622cf797ed967296e420d14953a1a3602656eb394fd34097b",
+   "retail_single_session_policy_sha256": "fd10fbe20f1980a973a4ba737a582c73cb0eacd6bac60ba1b9b864a0fe06d6aa"
+  },
+  "run_setup": {
+   "main_model": "dashscope/qwen3.7-plus via the lab LiteLLM gateway",
+   "customer_simulator_model": "dashscope/qwen3.7-plus (the one used on the development seeds), fixed for every model and group",
+   "temperature": 0,
+   "max_tokens": 768,
+   "thinking": "disabled (chat_template_kwargs enable_thinking=false)",
+   "first_batch": {
+    "E0": {
+     "models": [
+      "dashscope/qwen3.7-plus",
+      "dashscope/qwen3.8-max",
+      "dashscope/kimi-k3",
+      "dashscope/deepseek-v4.1-flash",
+      "huawei/GLM-5.3",
+      "dashscope/qwen3.6-35b-a3b"
+     ],
+     "scale": "236 instances x poll and push x 3 runs"
+    },
+    "E1": {
+     "models": [
+      "dashscope/qwen3.7-plus"
+     ],
+     "scale": "236 instances x poll and push x 3 runs"
+    },
+    "E4": {
+     "models": [
+      "dashscope/qwen3.7-plus"
+     ],
+     "scale": "T3 (cancel-partial-success), 10 test instances x 3 runs, template_run wake single"
+    },
+    "simulator_control": {
+     "models": [
+      "dashscope/qwen3.7-plus"
+     ],
+     "group": "E0",
+     "simulator": "dashscope/kimi-k3",
+     "scale": "seeds 300-301 of all 20 templates (40 instances) x poll and push x 1 run"
+    }
+   },
+   "infrastructure_failures": "retried (8 per call over about 7 minutes, then up to 3 per run); a run that still fails is not scored and is listed with its model and group",
+   "model_version_note": "the gateway serves models under these aliases; it does not report provider snapshots"
+  }
  },
- "run_setup": {
-  "agent_model": "dashscope/qwen3.7-plus via the lab LiteLLM gateway",
-  "customer_simulator_model": "dashscope/qwen3.7-plus via the lab LiteLLM gateway (the one used on the development seeds)",
-  "temperature": 0,
-  "max_tokens": 768,
-  "thinking": "disabled (chat_template_kwargs enable_thinking=false)",
-  "groups": [
-   "E0",
-   "E1",
-   "E2",
-   "E3",
-   "A1",
-   "A2",
-   "E4"
-  ],
-  "wake_modes": [
-   "poll",
-   "push"
-  ],
-  "runs_per_instance": 3,
-  "ablation_subset": "per template the lowest test seed of each terminal outcome (A1, A2)",
-  "e4": "single session, T3 (cancel-partial-success) only",
-  "second_model": "to be chosen by the lead; runs E0, E2, E3 only; recorded in a later manifest entry",
-  "model_version_note": "the gateway serves the model under this alias; it does not report a provider snapshot"
+ "method": {
+  "status": "pending: written at the method freeze (tag method-freeze)",
+  "draft": {
+   "case_ledger_sha256": "a4dd35309da312d26d6f62e828a2aeed76eefcfcd0e993560962bab32cd72e90",
+   "ledger_policy": {
+    "E2": {
+     "text_sha256": "371d832684fd4a9aab6116ea7d47eb62ef066592b6f6af3a7809641cb38b7fbc",
+     "words": 45
+    },
+    "E3": {
+     "text_sha256": "8f0f1c25ff7863ee2fbaf9debfb6ba43075a209b0aaf77692a17c121ce77bbeb",
+     "words": 116
+    },
+    "A1": {
+     "text_sha256": "e26c54644ffff0e115cc9ad603469ea67fc0254eb53be7d939c4622178e46f01",
+     "words": 74
+    },
+    "A2": {
+     "text_sha256": "5536ccc0b49fe35f14b056644f32a023315e35620ceb9ff816c2320848bc0fd5",
+     "words": 87
+    }
+   },
+   "ledger_tools_sha256": "16091e42da34435c814b733223919d42df1ca6e6e0d3183397e8f3d7a4bd0d2b",
+   "scorekeeper_prompt_sha256": "df864ae405405db3a2a7455b518c7723fa431ea515ff2f22db54216d990492a9",
+   "second_batch": "E2 and E3 with dashscope/qwen3.7-plus and dashscope/deepseek-v4.1-flash, 236 x 2 x 3; A1 and A2 scale fixed at the method freeze"
+  }
  }
 }
