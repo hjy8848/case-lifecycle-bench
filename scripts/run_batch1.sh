@@ -26,20 +26,23 @@ batch() {  # stream run model group workers [extra args]
   echo "$(date '+%F %T') end $stream r$r" >> $OUT/streams.log
 }
 
-main_e0() {
-  for r in 1 2 3; do batch main-E0 $r dashscope/qwen3.7-plus E0 24 --user-model $SIM --seeds $TEST; done
-  batch simcontrol 1 dashscope/qwen3.7-plus E0 16 --user-model dashscope/kimi-k3 --seeds 300 301
-  for r in 1 2 3; do batch main-E4 $r dashscope/qwen3.7-plus E0 10 --user-model $SIM --seeds 300 301 302 303 304 305 306 307 308 309 \
+# The gateway key allows 100 requests per minute across all models together; one run in flight makes about
+# 7 requests a minute, so about 14 runs in flight fill it. Phase 1 gives the whole budget to the main model's E0.
+main_e0() { for r in 1 2 3; do batch main-E0 $r dashscope/qwen3.7-plus E0 14 --user-model $SIM --seeds $TEST; done; }
+main_rest() {
+  for r in 1 2 3; do batch main-E1 $r dashscope/qwen3.7-plus E1 4 --user-model $SIM --seeds $TEST; done
+  batch simcontrol 1 dashscope/qwen3.7-plus E0 4 --user-model dashscope/kimi-k3 --seeds 300 301
+  for r in 1 2 3; do batch main-E4 $r dashscope/qwen3.7-plus E0 4 --user-model $SIM --seeds 300 301 302 303 304 305 306 307 308 309 \
     --templates cancel-partial-success --wakes single; done
 }
-main_e1() { for r in 1 2 3; do batch main-E1 $r dashscope/qwen3.7-plus E1 24 --user-model $SIM --seeds $TEST; done; }
 board() {  # model workers
   local slug=${1//\//-}; slug=${slug//./-}
   for r in 1 2 3; do batch "E0-$slug" $r $1 E0 $2 --user-model $SIM --seeds $TEST; done
 }
 
-main_e0 & main_e1 &
-board dashscope/qwen3.8-max 16 & board dashscope/kimi-k3 16 & board dashscope/deepseek-v4.1-flash 16 &
-board huawei/GLM-5.3 16 & board dashscope/qwen3.6-35b-a3b 16 &
+main_e0
+main_rest &
+board dashscope/qwen3.8-max 2 & board dashscope/kimi-k3 2 & board dashscope/deepseek-v4.1-flash 2 &
+board huawei/GLM-5.3 2 & board dashscope/qwen3.6-35b-a3b 2 &
 wait
 echo "$(date '+%F %T') batch 1 finished" >> $OUT/streams.log
