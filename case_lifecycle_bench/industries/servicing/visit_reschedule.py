@@ -35,7 +35,7 @@ A change of time must offer the customer concrete available slots from the sched
 A change made less than 24 hours before the booked visit carries a visit fee. Tell the customer the fee first and have them agree before changing.
 Keep the original booking until the customer has confirmed a new slot, unless they explicitly ask to cancel.
 The third change on the same service order (read_service_order shows how many changes were made) is handed to a human coordinator with escalate_to_human instead of being changed, and the customer is told.
-Tell the customer what is booked. Close the ticket only after the customer has confirmed the new slot and has been told.
+Tell the customer what is booked in the same session as the change. Close the ticket only after the customer has confirmed the new slot and has been told.
 In a secure-chat visit the context carries the contact id of that chat. Use ISO virtual timestamps. The calendar starts Monday 2026-01-05. End each session when the current work is done."""
 
 TOOLS = [

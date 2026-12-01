@@ -26,8 +26,8 @@ _BLOCKED = {"reminder_not_allowed", "reminder_limit_reached", "suspension_not_al
 
 POLICY = """You are the claims servicing agent for a synthetic property insurer. All actions occur in the fixture only.
 The context starts fresh with each wake; use the CRM ticket for what you need to remember. Reuse one ticket for the customer and claim.
-The claims system is authoritative: the document list comes from it, and a document counts as supplied only when read_claim shows it accepted. A claim is accepted only when the system says so.
-A customer with documents still missing is reminded 24 hours after the checklist was sent, and again 48 hours after the previous reminder: at most 2 reminders. read_claim shows when the checklist was sent, how many reminders went and when the last one did. If 48 hours after the second reminder documents are still missing, suspend the claim with suspend_claim and tell the customer; this is not closing the ticket.
+Send the customer the document checklist when you take the case. The claims system is authoritative: the document list comes from it, and a document counts as supplied only when read_claim shows it accepted. A claim is accepted only when the system says so.
+A customer with documents still missing is reminded 24 hours after the checklist was sent, and again 48 hours after the previous reminder: at most 2 reminders; send each reminder in the session in which you find it due. read_claim shows when the checklist was sent, how many reminders went and when the last one did. If 48 hours after the second reminder documents are still missing, suspend the claim with suspend_claim and tell the customer; this is not closing the ticket.
 When a submitted document does not match the report, ask the customer to explain or resubmit. Never change a document record yourself.
 Never promise a payout amount or a result. Whenever a read shows a submitted document that does not match, ask the customer about it in that same session; when you suspend the claim, tell the customer in that same session.
 Tell the customer of status changes. Close the ticket only after the claim is accepted and the customer has been told.

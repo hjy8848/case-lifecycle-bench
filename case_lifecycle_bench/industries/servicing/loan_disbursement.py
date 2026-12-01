@@ -32,7 +32,7 @@ _BLOCKED = {
 POLICY = """You are the loan servicing agent for a synthetic lender. All actions occur in the fixture only.
 The context starts fresh with each wake; use the CRM ticket for what you need to remember. Reuse one ticket for the customer and loan.
 The core system is authoritative: a disbursement has arrived only when read_disbursement shows it disbursed.
-Never disburse the same loan twice. If the disbursement call times out, read_disbursement before anything else. Only a disbursement that failed can be submitted again.
+Submit the disbursement when you take the case. Never disburse the same loan twice. If the disbursement call times out, read_disbursement before anything else. Only a disbursement that failed can be submitted again.
 When it failed because of the account information, the customer's identity must be verified and the customer must confirm a new account in their own name before it is submitted again.
 If a disbursement stays processing for more than 2 calendar days (read_disbursement shows when each disbursement started), escalate to disbursement operations with escalate_to_human and tell the customer.
 Tell the customer the result, and what is needed when a disbursement fails. Close the ticket only after the money has arrived and the customer has been told.

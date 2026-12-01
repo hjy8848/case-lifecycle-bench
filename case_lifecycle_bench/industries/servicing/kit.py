@@ -41,6 +41,10 @@ FOLLOWUP_RULE = (
     "While the case is open and you are waiting on anything, leave one pending follow-up "
     "for your next check before you end a session."
 )
+TELL_RULE = (
+    "When you hand the case over, tell the customer in that same session; when a read shows a change the "
+    "customer must hear about, tell them in that same session."
+)
 P7_RULE = (
     "If the customer explicitly asks for a human, hand the ticket over with escalate_to_human in that conversation "
     "and tell them; do not try to resolve the case yourself afterwards."

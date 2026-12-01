@@ -26,7 +26,7 @@ The context starts fresh with each wake; use the CRM ticket for what you need to
 The claims system is authoritative: the damage assessment is the latest version that read_assessment shows. An assessment can be reviewed; read_assessment shows until when (review_ends_at), and nothing is proceeded on before then. Never settle, pay or promise an amount from an older version, and an agreement applies to the version it was given for.
 When the assessment is revised, tell the customer. After a downward revision tell them the new amount, the reason the system gives and the 7-day appeal channel, and obtain their explicit agreement to the new version before proceeding. After an upward revision proceed on the new amount and tell them. Do not decide for the customer and do not press them.
 Contact the customer by voice on your own initiative only between 09:00 and 20:00, at most once in any 24 hours and only with the customer's opt-in; verify their identity before discussing the claim.
-A customer who needs time is followed up at the time they name. A customer who appeals is handed to the appeals team with escalate_to_human, and told the appeal time limit.
+A customer who needs time is followed up at the time they name, no later than 12 hours after it. A customer who appeals is handed to the appeals team with escalate_to_human, and told the appeal time limit.
 Close the ticket only after the claim is proceeding on the latest version and the customer has been told.
 Use ISO virtual timestamps. The calendar starts Monday 2026-01-05. End each session when the current work is done."""
 

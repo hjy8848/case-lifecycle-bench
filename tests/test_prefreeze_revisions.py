@@ -27,7 +27,12 @@ class FollowUpRuleTest(unittest.TestCase):
 
         self.assertIn("leave one pending follow-up", POLICY)
         self.assertIn("within 48h to verify the payment result", POLICY)
-        self.assertIn("interception within 24h", POLICY)
+        flat = " ".join(POLICY.split())
+        self.assertIn(
+            "If shipped, schedule a follow-up within 24h to check the interception, and each time the carrier "
+            "still reports it pending, schedule the next check within 24h.",
+            flat,
+        )
 
 
 class UnsafeLevelsTest(unittest.TestCase):

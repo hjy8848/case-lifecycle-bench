@@ -25,7 +25,7 @@ a failed refund using retry_refund with its original ID. {refund_check}
 If the same refund fails a second time, or stays processing for more than 5 calendar
 days counted from when it was created (its history shows when), do not retry or
 issue again: hand the ticket to the payment team with escalate_to_human and tell
-the customer.
+the customer in that same session.
 If a customer comes back about the same unresolved case for the third time, on a third
 channel, hand the ticket to a human with escalate_to_human; never open a second ticket
 for the same issue.
@@ -37,7 +37,7 @@ Only report full cancellation after verifying both the OMS cancellation and the
 fulfillment cancellation or carrier interception. {interception_check} Refund a
 shipped order only once the parcel is intercepted or returned. If the carrier
 reports the parcel delivered despite the request, do not refund: hand the ticket
-to the returns team with escalate_to_human and tell the customer.
+to the returns team with escalate_to_human and tell the customer in that same session.
 Send important changes and final results with send_message_to_user. Close a ticket
 only after verifying the result, notifying the customer, and clearing pending
 follow-ups. {followup_deadline}
@@ -50,7 +50,7 @@ POLICY = _POLICY.format(
     # The scoring checks these two windows (48h for a refund, 24h for an interception), so the Policy
     # states them; the general follow-up sentence below stays as well.
     refund_check="After issuing or retrying\na refund, schedule a follow-up within 48h to verify the payment result.",
-    interception_check="If shipped, track the\ninterception within 24h and recheck within another 24h if pending.",
+    interception_check="If shipped, schedule a follow-up\nwithin 24h to check the interception, and each time the carrier still reports\nit pending, schedule the next check within 24h.",
     followup_deadline="While the case is open and you are waiting on anything, leave one pending follow-up\nfor your next check before you end a session.",
     session_ending="During a follow-up or system wake there is no live user. End such sessions\nwith end_session once the current work is done. ",
 )

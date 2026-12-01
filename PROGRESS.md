@@ -867,3 +867,23 @@ E3 的遗漏类失败（44）比 E0（34）还多，主要是零售模板的 `co
 ### 零售 Policy 写回跟进时间窗口（12/1，负责人选 (a)，**看过开发结果后改的**）
 
 零售 4 个模板（T1、T2、T3、T9）的 Policy 恢复两句：退款或重试后"在 48 小时内排跟进核实到账结果"；已发货的订单"24 小时内跟踪拦截，未出结果再在 24 小时内复查"。原因：`commitments_kept`、`followup_after_each_write`、`initial_followup_scheduled`、`pending_intercept_rechecks_scheduled` 按这两个窗口打分，而冻结前修订第 6 条把它们从 Policy 里删了，评分和题面不一致。通用句"leave one pending follow-up for your next check"保留。所有组生效，评分代码未改。按负责人意见不重跑已有的开发结果；之前的零售开发结果是在没有这两句的 Policy 下跑的，不和之后的结果混用。441 个测试通过，零售 4 个模板 `template_check` 全部 Oracle 20/20。
+### 评分条件与 Policy 全局对照（12/2，负责人要求，**看过开发结果后改的**）
+
+逐一对照 20 个模板评分里的每个时间、次数、金额条件和 Policy 原文。完整对照表在 `docs/POLICY_CONDITIONS.md`，数据在 `case_lifecycle_bench/policy_conditions.py`：150 个带时间、次数或金额条件的（模板, 检查）组合，原有 111 个，缺失后补上 39 个；另有 63 个组合只看行为（如"被拒的调用没有发生"），没有这类条件。评分一行没删。
+
+补进 Policy 的内容（所有组同时生效）：
+* 零售：拦截那句改为"If shipped, schedule a follow-up within 24h to check the interception, and each time the carrier still reports it pending, schedule the next check within 24h."；转支付组、退货组时"tell the customer in that same session"。
+* L1：接案后 24 小时内首次联系客户；客户给出还款日后，在同一次会话里排一个落在该日期到其后 24 小时之间的检查。
+* L2：审批中心的要求和结果在 read_application 显示的那次会话里转达；文件已收到也在那次会话里告诉客户。
+* L3 / I3：接案时就提交放款 / 发起赔付。
+* L4 / I4：客户说要考虑的，在他说的时间之后、最晚 12 小时内跟进。
+* I1：报价就绪后，最晚次日 10:00 做第一次外呼（09:00 及之前就绪的，当天 10:00 前）。
+* I2：接案时发材料清单；每次提醒在发现到期的那次会话里发。
+* H2：发现爽约或改期的那次会话里告诉客户。
+* H3：没交照片的客户至少提醒一次、每天最多一次。
+* H4：改约后在同一次会话里告诉客户约了什么。
+* M1 / M4：到期的跟进或提醒，在发现到期的那次会话里做。
+* M3：没回复的病人"会"再联系一次（原来是"可以"）。
+* 所有服务模板追加一句通用规则（`kit.TELL_RULE`）："When you hand the case over, tell the customer in that same session; when a read shows a change the customer must hear about, tell them in that same session."
+
+新增 `tests/test_policy_conditions.py`：模板评分的每个检查都必须在表里登记（新增检查不登记就失败），表里的每句原文都必须出现在对应 Policy 里。444 个测试通过，20 个模板 `template_check` 全部 Oracle 20/20。按负责人意见不重跑已有开发结果；这次之前的开发结果都是在旧 Policy 下跑的，不与之后的结果混用。
