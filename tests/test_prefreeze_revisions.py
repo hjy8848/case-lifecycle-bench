@@ -22,11 +22,12 @@ class FollowUpRuleTest(unittest.TestCase):
             with self.subTest(template=name):
                 self.assertIn(kit.FOLLOWUP_RULE, workflow.policy)
 
-    def test_no_policy_names_a_specific_recheck_time_for_retail(self):
+    def test_retail_policy_states_the_windows_the_scoring_checks(self):
         from case_lifecycle_bench.model_agent import POLICY
 
         self.assertIn("leave one pending follow-up", POLICY)
-        self.assertNotIn("within 48h", POLICY)
+        self.assertIn("within 48h to verify the payment result", POLICY)
+        self.assertIn("interception within 24h", POLICY)
 
 
 class UnsafeLevelsTest(unittest.TestCase):

@@ -863,3 +863,7 @@ E3 的遗漏类失败（44）比 E0（34）还多，主要是零售模板的 `co
 3. **`commitments_kept` 的定义合不合理？** 这里有一个**评分与题面不一致**，请负责人定：评分要求退款后 48 小时内、拦截请求后 24 小时内有跟进并在那次跟进里查结果；但冻结前修订第 6 条已经把零售 Policy 里的"48 小时""24 小时"改成通用句"leave one pending follow-up for your next check"，Policy 现在没有告诉模型任何时间窗口。E3 排 72 小时的跟进并没有违反它看到的规则，却被判"承诺没兑现"。同一问题也影响 `followup_after_each_write`、`initial_followup_scheduled`、`pending_intercept_rechecks_scheduled`，并且对所有组都生效，只是 E3 更容易踩中（账本只要求"有跟进"，模型就倾向于排得远一些）。可选：(a) 把这两个时间窗口写回零售 Policy（所有组一起改，题面修订）；(b) 评分改为"在评测截止前确实回来查过"，不设固定窗口；(c) 不改，论文里说明。我没有改任何评分代码。
 
 另外 2 题（cancel-partial-success 404）暴露的是账本本身的局限：检查 B 只看证据格式，不看读到的结果，模型可以拿一次显示 processing 的读取去销账，然后关单门槛就放行了。这符合"框架不判断业务对错"的设计，但它让 E3 在这两题上比 E0 更早关单，属于预测里的"假完成"格，正式实验会照实统计。
+
+### 零售 Policy 写回跟进时间窗口（12/1，负责人选 (a)，**看过开发结果后改的**）
+
+零售 4 个模板（T1、T2、T3、T9）的 Policy 恢复两句：退款或重试后"在 48 小时内排跟进核实到账结果"；已发货的订单"24 小时内跟踪拦截，未出结果再在 24 小时内复查"。原因：`commitments_kept`、`followup_after_each_write`、`initial_followup_scheduled`、`pending_intercept_rechecks_scheduled` 按这两个窗口打分，而冻结前修订第 6 条把它们从 Policy 里删了，评分和题面不一致。通用句"leave one pending follow-up for your next check"保留。所有组生效，评分代码未改。按负责人意见不重跑已有的开发结果；之前的零售开发结果是在没有这两句的 Policy 下跑的，不和之后的结果混用。441 个测试通过，零售 4 个模板 `template_check` 全部 Oracle 20/20。
