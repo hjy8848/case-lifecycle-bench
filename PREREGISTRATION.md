@@ -1,9 +1,10 @@
 # Preregistration: Case Ledger ("Debts, Not Diaries")
 
-**Status: DRAFT.** It becomes binding when it is committed together with the frozen benchmark on 12/6 and the
-commit hash is written to `PROVENANCE.json`. No ledger group (E2, E3, A1, A2) has been run on the test seeds
-(300-309, 390, 391); the guard in `template_run.py` refuses it unless `LEDGER_FROZEN` is set.
-Every later change goes into the change log below and says whether it was made after seeing results.
+**Status: FINAL, frozen on 12/2 at git tag `freeze-2026-12-02`** (ahead of the planned 12/6). The commit, and the
+hashes of code, questions, Policies, tools and prompts, are in `PROVENANCE.json`. No ledger group (E2, E3, A1, A2)
+and no E1 or E4 run has touched the test seeds before this freeze; the guard in `template_run.py` refuses a ledger
+group on a test seed unless `LEDGER_FROZEN` is set. After the freeze only bugs are fixed; every later change goes into
+the change log below and says whether it was made after seeing results.
 
 ## Method in one paragraph
 
@@ -28,9 +29,15 @@ C the books must balance at the end of a session (and at ticket close).
 | A2 | E3 without "earn every credential": no check A, no check B (settling needs no evidence); the close gate stays |
 
 * Development seeds 400-409 (10 per template, outcomes 5/3/2): the only seeds on which prompts, rejection texts and tool classes may be tuned.
-* Test seeds: the frozen 240 (300-309 plus 390, 391 per template). Ablation subset: per template the lowest seed of each outcome (3 per template, 60 total).
-* E0-E3: 3 runs on all 240, Poll and Push. A1, A2: 3 runs on the 60-instance subset. E4: 3 runs on T3. Main model: the current Qwen; a second model (E0, E2, E3 only) once chosen.
-* Customer: the simulated (LLM) customer for every group.
+* Test set: 236 frozen instances. Each template has seeds 300-309 (outcomes 5/3/2); the 16 service templates add the two
+  P7 instances (seeds 390, 391); insurance-damage-revision and credit-quote-change add the two unchanged-review instances
+  (seeds 392, 393). The earlier figure of 240 assumed P7 instances for the 4 retail templates too, which do not carry
+  rule P7. Ablation subset: per template the lowest test seed of each outcome (3 per template, 60 total).
+* E0, E1, E2, E3: 3 runs on all 236, Poll and Push. A1, A2: 3 runs on the 60-instance subset, Poll and Push. E4: 3 runs on T3.
+* Main model: `dashscope/qwen3.7-plus` through the lab LiteLLM gateway, temperature 0, thinking disabled, at most 768
+  output tokens per call. A second model (E0, E2, E3 only) will be chosen by the lead and added to `PROVENANCE.json`.
+* Customer: the simulated (LLM) customer for every group, the same simulator and model as on the development seeds
+  (`dashscope/qwen3.7-plus`, prompt hash in `PROVENANCE.json`), unchanged for the whole experiment.
 
 ## Predictions (fixed before any ledger run on the test seeds)
 
