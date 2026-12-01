@@ -46,10 +46,14 @@ def job(output, name, group, seed, wake, args, base):
             log(output, f"ok {group} {name} {seed} {wake}")
             return None
         except Exception as error:  # noqa: BLE001 - a failed job must not stop the batch
-            last = f"{type(error).__name__}: {error}"
+            # Gateway failures are infrastructure: the run is not scored and is reported apart. Anything else
+            # is a code error and must be looked at.
+            kind = "infrastructure" if type(error).__name__ == "InfrastructureError" else "error"
+            last = f"{kind}: {type(error).__name__}: {error}"
             log(output, f"retry {attempt} {group} {name} {seed} {wake}: {last}")
             time.sleep(60 * (attempt + 1))
-    return {"group": group, "template": name, "seed": seed, "wake": wake, "error": last}
+    return {"group": group, "template": name, "seed": seed, "wake": wake, "model": args.model,
+            "kind": last.split(":", 1)[0], "error": last}
 
 
 def main():

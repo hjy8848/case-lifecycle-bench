@@ -1,6 +1,7 @@
 """OpenAI-compatible chat agent and customer simulator for the lifecycle pilot."""
 
 import json
+from collections import Counter
 import re
 import time
 from urllib.error import HTTPError, URLError
@@ -9,7 +10,9 @@ from urllib.request import Request, urlopen
 # Transient gateway failures are retried with exponential backoff. A retry repeats
 # only the model request; no tool has run yet, so it cannot duplicate a write.
 _RETRY_STATUS = {408, 429, 500, 502, 503, 504}
-_RETRY_DELAYS = (2, 4, 8, 16, 32)
+# Gateway errors, time-outs and rate limits are infrastructure, not the agent: wait and try again for
+# about seven minutes before giving up on a call.
+_RETRY_DELAYS = (2, 5, 10, 20, 40, 60, 120, 180)
 
 
 _POLICY = """You are a retail support agent. {session_setup}
@@ -187,6 +190,10 @@ _REFUND_AUTHORIZATION_REQUEST = re.compile(
 )
 
 
+class InfrastructureError(RuntimeError):
+    """The gateway or the model service failed; the agent did nothing wrong. Such a run is not scored."""
+
+
 class ChatGateway:
     def __init__(self, api_base, key, *, enable_thinking=None):
         self.api_base = api_base.rstrip("/")
@@ -194,6 +201,7 @@ class ChatGateway:
         self.enable_thinking = enable_thinking
         self.calls = 0
         self.retries = 0
+        self.infra = Counter()  # failure kind -> how many attempts failed that way
 
     def reply(self, model, messages, tools=None):
         body = {
@@ -220,20 +228,24 @@ class ChatGateway:
                 with urlopen(request, timeout=120) as response:
                     return json.load(response)["choices"][0]["message"]
             except HTTPError as error:
-                if error.code not in _RETRY_STATUS or attempt == len(_RETRY_DELAYS):
-                    raise RuntimeError(
-                        f"Chat completion failed with HTTP {error.code}"
-                    ) from None
                 failure = f"HTTP {error.code}"
+                self.infra[failure] += 1
+                if error.code not in _RETRY_STATUS or attempt == len(_RETRY_DELAYS):
+                    raise InfrastructureError(f"Chat completion failed with HTTP {error.code}") from None
             except (URLError, TimeoutError, ConnectionError) as error:
-                if attempt == len(_RETRY_DELAYS):
-                    raise RuntimeError(
-                        f"Chat completion failed: {type(error).__name__}"
-                    ) from None
                 failure = type(error).__name__
+                self.infra[failure] += 1
+                if attempt == len(_RETRY_DELAYS):
+                    raise InfrastructureError(f"Chat completion failed: {failure}") from None
+            except (ValueError, KeyError, IndexError, TypeError):
+                # A response without a message (cut off, not JSON) is the service's fault too.
+                failure = "bad_response"
+                self.infra[failure] += 1
+                if attempt == len(_RETRY_DELAYS):
+                    raise InfrastructureError("Chat completion failed: bad response") from None
             self.retries += 1
             time.sleep(_RETRY_DELAYS[attempt])
-        raise RuntimeError(f"Chat completion failed: {failure}")
+        raise InfrastructureError(f"Chat completion failed: {failure}")
 
 
 def _customer_reply(gateway, model, visit, dialogue):

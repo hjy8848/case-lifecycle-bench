@@ -47,7 +47,8 @@ class ModelGatewayRetryTest(unittest.TestCase):
 
         self.assertEqual(gateway.calls, 1)
         self.assertEqual(gateway.retries, 2)
-        self.assertEqual([c.args[0] for c in sleep.call_args_list], [2, 4])
+        self.assertEqual([c.args[0] for c in sleep.call_args_list], [2, 5])
+        self.assertEqual(dict(gateway.infra), {"HTTP 502": 1, "ConnectionResetError": 1})
 
     def test_client_errors_are_not_retried(self):
         gateway = ChatGateway("http://gateway/v1", "key")
@@ -60,7 +61,7 @@ class ModelGatewayRetryTest(unittest.TestCase):
         self.assertEqual(gateway.retries, 0)
         sleep.assert_not_called()
 
-    def test_gives_up_after_five_retries(self):
+    def test_gives_up_after_eight_retries_as_an_infrastructure_failure(self):
         gateway = ChatGateway("http://gateway/v1", "key")
         with patch(
             "case_lifecycle_bench.model_agent.urlopen",
@@ -68,4 +69,4 @@ class ModelGatewayRetryTest(unittest.TestCase):
         ), patch("case_lifecycle_bench.model_agent.time.sleep"):
             with self.assertRaises(RuntimeError):
                 gateway.reply("agent", [])
-        self.assertEqual(gateway.retries, 5)
+        self.assertEqual(gateway.retries, 8)

@@ -1,10 +1,44 @@
 # Preregistration: Case Ledger ("Debts, Not Diaries")
 
-**Status: FINAL, frozen on 12/2 at git tag `freeze-2026-12-02`** (ahead of the planned 12/6). The commit, and the
-hashes of code, questions, Policies, tools and prompts, are in `PROVENANCE.json`. No ledger group (E2, E3, A1, A2)
-and no E1 or E4 run has touched the test seeds before this freeze; the guard in `template_run.py` refuses a ledger
-group on a test seed unless `LEDGER_FROZEN` is set. After the freeze only bugs are fixed; every later change goes into
-the change log below and says whether it was made after seeing results.
+**Status: two freezes.** Benchmark freeze (Part A) before the first batch; method freeze (Part B, planned around
+12/13) before the second. The tag `freeze-2026-12-02` froze both at once; it is superseded by this two-step plan
+(see the change log) and kept only as a record. After each freeze only bugs are fixed; every later change goes into
+the change log below, says whether it was made after seeing results, and names the finished results it affects and
+whether they must be rerun.
+
+## Part A: benchmark freeze (tag `benchmark-freeze`)
+
+Frozen at Part A: the questions, the scoring, the Policies and tools, the customer simulator, the prompts of E0, E1
+and E4, the model list and the scale below. Hashes are in `PROVENANCE.json` under `benchmark`.
+
+* **Test set: 236 instances.** 16 service templates x 12 (seeds 300-309 plus the P7 seeds 390, 391), 4 retail
+  templates x 10 (seeds 300-309; they do not carry rule P7), plus 4 unchanged-review instances (seeds 392, 393 of
+  insurance-damage-revision and credit-quote-change). An earlier figure of 240 assumed P7 instances for the retail
+  templates; the paper uses 236.
+* **Main model:** `dashscope/qwen3.7-plus` through the lab LiteLLM gateway, temperature 0, thinking disabled, at most 768
+  output tokens per call.
+* **Customer simulator:** the one used on the development seeds, `dashscope/qwen3.7-plus` with the frozen simulator
+  prompt, for every model and group, unchanged for the whole experiment.
+* **First batch (after Part A):**
+  * E0 with the main model and the five leaderboard models `dashscope/qwen4-max`, `dashscope/kimi-k3`,
+    `dashscope/deepseek-v4-pro`, `huawei/GLM-5.3`, `dashscope/qwen3.6-35b-a3b`: all 236 instances x Poll and Push x 3 runs
+    (1,416 runs per model).
+  * E1 (full history) with the main model, same scale. E4 (single session) with the main model on T3, 3 runs.
+  * Simulator control: the main model's E0 on 40 instances x Poll and Push x 1 run with a different simulator, to show
+    how much the results depend on the simulator.
+* **Infrastructure failures are not agent failures.** Gateway errors, time-outs, rate limits and malformed responses are
+  retried automatically (8 times over about 7 minutes per call, then up to 3 more times per run). A run that still fails
+  is not scored, is left out of every denominator, and is listed with its model and group; the infrastructure failure
+  rate of every model is reported in the appendix.
+
+## Part B: method freeze (tag `method-freeze`, planned around 12/13)
+
+Frozen at Part B: the Case Ledger code and prompts, the scale of A1 and A2, and the predictions about the method below.
+Until then the method is changed only on the development seeds 400-409.
+
+* **Second batch (after Part B):** E2 and E3 with the main model and with `dashscope/deepseek-v4-pro` (a different model
+  family, 100% call success in the gateway logs), all 236 instances x Poll and Push x 3 runs. A1 and A2 with the main
+  model; their scale is fixed at Part B (the lead leans towards all 236 instances).
 
 ## Method in one paragraph
 
@@ -16,7 +50,7 @@ message sent to the customer, or a push notification), handed_over (a successful
 (the customer's words or the policy). Three deterministic checks: A reconcile first, B settle with evidence,
 C the books must balance at the end of a session (and at ticket close).
 
-## Groups, seeds, repetitions
+## Groups, seeds, repetitions (details; the batch plan above governs)
 
 | Group | What it is |
 | --- | --- |
@@ -96,3 +130,4 @@ Prediction 3 uses omission versus premature plus false completion only.
 | 11/27 | Check B: words the customer said on a call (customer_says in a tool result) count as customer messages; a handoff receipt (for example H1) is accepted in place of the handoff's ref; a read whose returned record carries the promise's object id counts as a read of that object; a message to the customer is still not evidence of done | yes, after development-seed results (403-405 audit); checked on 406-408 for mechanics only |
 | 12/1 | Retail Policy states again the follow-up windows the scoring uses (48h after a refund write, 24h for an interception and its rechecks); all groups; scoring unchanged; development results not rerun | yes, after development-seed results (commitments_kept investigation) |
 | 12/2 | Every scored time, count or amount condition is now stated in the Policy (39 template-check pairs added, see docs/POLICY_CONDITIONS.md); retail interception sentence rewritten; a shared same-session telling rule for all service templates; a test keeps scoring and Policy in step; scoring unchanged; development results not rerun | yes, after development-seed results |
+| 12/2 | Two freezes instead of one: Part A (benchmark: questions, scoring, Policies, simulator, E0/E1/E4 prompts, models, scale) and Part B (method: ledger code and prompts, A1/A2 scale, method predictions); first batch E0 on six models plus E1, E4 and a simulator control; second batch E2/E3 on the main model and deepseek-v4-pro plus A1/A2; test set stated as 236; infrastructure failures retried and not scored | no ledger-group results on test seeds exist; decided by the lead |

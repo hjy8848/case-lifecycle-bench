@@ -117,6 +117,7 @@ def run_one(
     meta.update(
         model_calls=gateway.calls,
         model_retries=gateway.retries,
+        infra_errors=dict(gateway.infra),
         api_base=base,
         invalid_arguments=counter.invalid_arguments,
         invalid_calls=counter.invalid_log,
