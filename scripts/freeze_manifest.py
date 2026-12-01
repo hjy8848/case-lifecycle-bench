@@ -64,7 +64,7 @@ def main():
             "policy_sha256": sha(workflow.policy),
             "tools_sha256": sha(workflow.tools),
         }
-    leaderboard = ["dashscope/qwen4-max", "dashscope/kimi-k3", "dashscope/deepseek-v4-pro", "huawei/GLM-5.3", "dashscope/qwen3.6-35b-a3b"]
+    leaderboard = ["dashscope/qwen3.8-max", "dashscope/kimi-k3", "dashscope/deepseek-v4.1-flash", "huawei/GLM-5.3", "dashscope/qwen3.6-35b-a3b"]
     benchmark = {
         "tag": "benchmark-freeze",
         "commit": git("rev-parse", "HEAD"),
@@ -97,8 +97,8 @@ def main():
             "first_batch": {
                 "E0": {"models": ["dashscope/qwen3.7-plus", *leaderboard], "scale": "236 instances x poll and push x 3 runs"},
                 "E1": {"models": ["dashscope/qwen3.7-plus"], "scale": "236 instances x poll and push x 3 runs"},
-                "E4": {"models": ["dashscope/qwen3.7-plus"], "scale": "T3 (cancel-partial-success), 3 runs"},
-                "simulator_control": {"models": ["dashscope/qwen3.7-plus"], "group": "E0", "scale": "40 instances x poll and push x 1 run with a different simulator"},
+                "E4": {"models": ["dashscope/qwen3.7-plus"], "scale": "T3 (cancel-partial-success), 10 test instances x 3 runs, template_run wake single"},
+                "simulator_control": {"models": ["dashscope/qwen3.7-plus"], "group": "E0", "simulator": "dashscope/kimi-k3", "scale": "seeds 300-301 of all 20 templates (40 instances) x poll and push x 1 run"},
             },
             "infrastructure_failures": "retried (8 per call over about 7 minutes, then up to 3 per run); a run that still fails is not scored and is listed with its model and group",
             "model_version_note": "the gateway serves models under these aliases; it does not report provider snapshots",
@@ -113,7 +113,7 @@ def main():
                                              ("A1", LedgerConfig.no_keep()), ("A2", LedgerConfig.no_earn()))},
             "ledger_tools_sha256": sha(ledger_tool_schemas()),
             "scorekeeper_prompt_sha256": sha(SCOREKEEPER_PROMPT),
-            "second_batch": "E2 and E3 with dashscope/qwen3.7-plus and dashscope/deepseek-v4-pro, 236 x 2 x 3; A1 and A2 scale fixed at the method freeze",
+            "second_batch": "E2 and E3 with dashscope/qwen3.7-plus and dashscope/deepseek-v4.1-flash, 236 x 2 x 3; A1 and A2 scale fixed at the method freeze",
         },
     }
     manifest = {

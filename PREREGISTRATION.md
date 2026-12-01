@@ -20,12 +20,13 @@ and E4, the model list and the scale below. Hashes are in `PROVENANCE.json` unde
 * **Customer simulator:** the one used on the development seeds, `dashscope/qwen3.7-plus` with the frozen simulator
   prompt, for every model and group, unchanged for the whole experiment.
 * **First batch (after Part A):**
-  * E0 with the main model and the five leaderboard models `dashscope/qwen4-max`, `dashscope/kimi-k3`,
-    `dashscope/deepseek-v4-pro`, `huawei/GLM-5.3`, `dashscope/qwen3.6-35b-a3b`: all 236 instances x Poll and Push x 3 runs
-    (1,416 runs per model).
-  * E1 (full history) with the main model, same scale. E4 (single session) with the main model on T3, 3 runs.
-  * Simulator control: the main model's E0 on 40 instances x Poll and Push x 1 run with a different simulator, to show
-    how much the results depend on the simulator.
+  * E0 with the main model and the five leaderboard models `dashscope/qwen3.8-max`, `dashscope/kimi-k3`,
+    `dashscope/deepseek-v4.1-flash`, `huawei/GLM-5.3`, `dashscope/qwen3.6-35b-a3b`: all 236 instances x Poll and Push x 3
+    runs (1,416 runs per model).
+  * E1 (full history) with the main model, same scale. E4 (single session) with the main model on T3 (cancel-partial-success), its 10 test
+    instances x 3 runs.
+  * Simulator control: the main model's E0 on 40 instances (seeds 300 and 301 of every template) x Poll and Push x 1
+    run with `dashscope/kimi-k3` as the customer simulator, to show how much the results depend on the simulator.
 * **Infrastructure failures are not agent failures.** Gateway errors, time-outs, rate limits and malformed responses are
   retried automatically (8 times over about 7 minutes per call, then up to 3 more times per run). A run that still fails
   is not scored, is left out of every denominator, and is listed with its model and group; the infrastructure failure
@@ -36,8 +37,8 @@ and E4, the model list and the scale below. Hashes are in `PROVENANCE.json` unde
 Frozen at Part B: the Case Ledger code and prompts, the scale of A1 and A2, and the predictions about the method below.
 Until then the method is changed only on the development seeds 400-409.
 
-* **Second batch (after Part B):** E2 and E3 with the main model and with `dashscope/deepseek-v4-pro` (a different model
-  family, 100% call success in the gateway logs), all 236 instances x Poll and Push x 3 runs. A1 and A2 with the main
+* **Second batch (after Part B):** E2 and E3 with the main model and with `dashscope/deepseek-v4.1-flash` (a different
+  model family; fastest in the 12/3 speed check, no rate limiting), all 236 instances x Poll and Push x 3 runs. A1 and A2 with the main
   model; their scale is fixed at Part B (the lead leans towards all 236 instances).
 
 ## Method in one paragraph
@@ -131,3 +132,4 @@ Prediction 3 uses omission versus premature plus false completion only.
 | 12/1 | Retail Policy states again the follow-up windows the scoring uses (48h after a refund write, 24h for an interception and its rechecks); all groups; scoring unchanged; development results not rerun | yes, after development-seed results (commitments_kept investigation) |
 | 12/2 | Every scored time, count or amount condition is now stated in the Policy (39 template-check pairs added, see docs/POLICY_CONDITIONS.md); retail interception sentence rewritten; a shared same-session telling rule for all service templates; a test keeps scoring and Policy in step; scoring unchanged; development results not rerun | yes, after development-seed results |
 | 12/2 | Two freezes instead of one: Part A (benchmark: questions, scoring, Policies, simulator, E0/E1/E4 prompts, models, scale) and Part B (method: ledger code and prompts, A1/A2 scale, method predictions); first batch E0 on six models plus E1, E4 and a simulator control; second batch E2/E3 on the main model and deepseek-v4-pro plus A1/A2; test set stated as 236; infrastructure failures retried and not scored | no ledger-group results on test seeds exist; decided by the lead |
+| 12/3 | Leaderboard: `dashscope/qwen4-max` replaced by `dashscope/qwen3.8-max` (qwen4-max was rate-limited at 8 parallel runs in the smoke test and at 16 parallel requests in a speed check) and `dashscope/deepseek-v4-pro` by `dashscope/deepseek-v4.1-flash` (also the second model of the second batch); simulator control uses `dashscope/kimi-k3` on seeds 300-301; E4 runs through template_run (wake `single`); the test-seed guard now blocks only the ledger groups and covers seeds 392-393; the batch runner keeps to the 236 test instances; gateway errors now carry the response body | before any test-seed result of the first batch; smoke runs on development seed 406 only |

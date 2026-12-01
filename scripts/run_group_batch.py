@@ -23,7 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from case_lifecycle_bench.runnable_templates import ALL  # noqa: E402
-from case_lifecycle_bench.template_run import GROUPS, run_one  # noqa: E402
+from case_lifecycle_bench.industries.servicing.kit import P7_SEEDS, UNCHANGED_SEEDS  # noqa: E402
+from case_lifecycle_bench.template_run import GROUPS, is_test_instance, run_one  # noqa: E402
 
 LOCK = threading.Lock()
 
@@ -83,6 +84,8 @@ def main():
     jobs = [
         (name, group, seed, wake)
         for seed in args.seeds for name in args.templates for wake in args.wakes for group in args.groups
+        # P7 and unchanged-review seeds exist only for the templates that carry them.
+        if seed not in (*P7_SEEDS, *UNCHANGED_SEEDS) or is_test_instance(name, seed)
     ]
     done = {
         (g, f.name) for g in args.groups for f in (args.output / g).glob("*--*--*--*.json")

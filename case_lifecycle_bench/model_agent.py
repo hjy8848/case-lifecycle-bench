@@ -231,7 +231,11 @@ class ChatGateway:
                 failure = f"HTTP {error.code}"
                 self.infra[failure] += 1
                 if error.code not in _RETRY_STATUS or attempt == len(_RETRY_DELAYS):
-                    raise InfrastructureError(f"Chat completion failed with HTTP {error.code}") from None
+                    try:
+                        detail = error.read()[:300].decode("utf-8", "replace").replace("\n", " ")
+                    except Exception:  # noqa: BLE001
+                        detail = ""
+                    raise InfrastructureError(f"Chat completion failed with HTTP {error.code}: {detail}") from None
             except (URLError, TimeoutError, ConnectionError) as error:
                 failure = type(error).__name__
                 self.infra[failure] += 1

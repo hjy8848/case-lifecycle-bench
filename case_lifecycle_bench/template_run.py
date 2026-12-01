@@ -27,7 +27,17 @@ from .outcomes import summarize_by_variant
 
 
 GROUPS = ("E0", "E1", "E2", "E3", "A1", "A2")  # E4 (single session) has its own runner
-TEST_SEEDS = {*range(300, 310), 390, 391}
+TEST_SEEDS = {*range(300, 310), *P7_SEEDS, *UNCHANGED_SEEDS}
+LEDGER_GROUPS = ("E2", "E3", "A1", "A2")  # frozen at the method freeze; E0 and E1 belong to the benchmark freeze
+
+
+def is_test_instance(name, seed):
+    """Seeds 300-309 for every template; P7 and unchanged-review seeds only where the template carries them."""
+    if seed in P7_SEEDS:
+        return bool(ALL[name].generate(seed).get("p7_visit"))
+    if seed in UNCHANGED_SEEDS:
+        return bool(ALL[name].generate(seed).get("review_unchanged"))
+    return 300 <= seed < 310
 
 
 def _ledger_config(group):
@@ -39,7 +49,7 @@ def _ledger_config(group):
 def run_one(
     name, seed, wake, model, user_model, base, output, *, enable_thinking, llm_customer=False, group="E0"
 ):
-    if group != "E0" and seed in TEST_SEEDS and not os.environ.get("LEDGER_FROZEN"):
+    if group in LEDGER_GROUPS and seed in TEST_SEEDS and not os.environ.get("LEDGER_FROZEN"):
         raise ValueError(f"Ledger group {group} may not run on test seed {seed} before the freeze")
     workflow = ALL[name]
     case = workflow.generate(seed)
@@ -111,7 +121,11 @@ def run_one(
         def customer(visit, dialogue):
             return _customer_reply(gateway, user_model, visit, dialogue)
 
-    run = run_case(case, agent, wake=wake, customer=customer)
+    # E4: wake "single" runs T3 as one continuous conversation (E0 memory, single-session Policy).
+    single = wake == "single"
+    if single and group != "E0":
+        raise ValueError("The single-session reference (E4) runs with E0 memory only")
+    run = run_case(case, agent, wake="poll" if single else wake, customer=customer, single_session=single)
     evaluation = evaluate_case(case, run)
     counter = inner if (book is not None or group == "E1") else agent
     meta.update(
