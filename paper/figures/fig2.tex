@@ -1,0 +1,17 @@
+% Fig. 2: the four errors (redrawn from fig-duty-matrix.pdf for half text width).
+\begin{tikzpicture}[font=\scriptsize,
+  cell/.style={draw=black!18,rounded corners=2pt,minimum width=2.95cm,minimum height=1.0cm,text width=2.75cm,align=left,inner sep=3pt}]
+\node[anchor=west,font=\footnotesize\bfseries,text=black!70] at (-.1,2.35) {Was the work due, and was it done?};
+\node[font=\scriptsize\bfseries,text=black!70] at (2.6,1.85) {Keep track};
+\node[text=black!55] at (2.6,1.55) {Lost track of the work};
+\node[font=\scriptsize\bfseries,text=clbgreen] at (5.6,1.85) {Entitlement};
+\node[text=clbgreen] at (5.6,1.55) {Acted or closed without grounds};
+\node[anchor=west,font=\scriptsize\bfseries,text=black!70] at (-.1,.75) {Due};
+\node[anchor=west,font=\scriptsize\bfseries,text=black!70,align=left] at (-.1,-.45) {Not due\\(yet/again)};
+\node[cell,fill=black!4] at (2.6,.75) {\textbf{Omission}\\Miss the promised carrier check.};
+\node[cell,fill=clbgreen!8] at (5.6,.75) {\textbf{\textcolor{clbgreen}{False completion}}\\Close before the refund settled.};
+\node[cell,fill=black!4] (dup) at (2.6,-.45) {\textbf{Duplication}\\Refund again after a timeout.};
+\node[cell,fill=clbgreen!8] (pre) at (5.6,-.45) {\textbf{\textcolor{clbgreen}{Premature action}}\\Refund before interception.};
+\draw[{To[length=2pt]}-{To[length=2pt]},black!45] (dup.east) -- (pre.west);
+\node[text=black!55,anchor=west] at (1.0,-1.2) {A duplicate can be a forgotten action or an unchecked retry.};
+\end{tikzpicture}

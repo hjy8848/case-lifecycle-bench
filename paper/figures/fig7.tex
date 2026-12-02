@@ -1,0 +1,18 @@
+% Fig. 7: how a promise leaves the ledger (redrawn from fig5-ledger.pdf for one column, 7.7 cm).
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw=black!20,rounded corners=2pt,align=center,inner sep=2.5pt},
+  door/.style={box,fill=black!4,minimum width=1.4cm,minimum height=.4cm},
+  arr/.style={-{To[length=2pt]},black!45}]
+\node[anchor=west,font=\footnotesize\bfseries,text=black!70] at (-.1,1.45) {One promise stays until it is accounted for.};
+\node[box,fill=black!4,text width=1.45cm] (owed) at (.75,.2) {Customer is owed a refund after interception};
+\node[box,draw=clbgreen,fill=clbgreen!8,text=clbgreen,text width=1.25cm,minimum height=.85cm] (open) at (2.75,.2) {Open promise: refund this order};
+\draw[arr] (owed) -- (open);
+\foreach \y/\d/\t/\c in {.95/Done/Read the settlement/black,.45/Carried/Set a way back/clbgreen,-.05/Handed over/Keep the receipt/black,-.55/Released/Cite policy or consent/black}{
+  \node[door] (d) at (4.6,\y) {\d};
+  \draw[arr] (open.east) -- (d.west);
+  \node[anchor=west,text=\c!80,inner sep=1pt] at (5.32,\y) {\t};
+}
+\draw[arr,clbgreen] (2.3,-.6) to[bend left=25] (2.6,-.27);
+\node[anchor=north west,text=black!60,inner sep=1pt] at (-.1,-.62) {Write timed out? Read before retrying.};
+\node[anchor=north east,text=black!60,align=right,inner sep=1pt] at (7.55,-.82) {Every promise leaves\\by one door at session end.};
+\end{tikzpicture}

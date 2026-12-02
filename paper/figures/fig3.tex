@@ -1,0 +1,18 @@
+% Fig. 3: Poll-only vs Event-push on the same timeline (redrawn from fig-parcel-timeline.pdf for half text width).
+\begin{tikzpicture}[font=\scriptsize,
+  lab/.style={align=center,text width=1.2cm,text=black!60,inner sep=1pt}]
+\node[anchor=west,font=\footnotesize\bfseries,text=black!70] at (-.1,2.35) {The carrier can speak while the agent is away.};
+\foreach \x/\d/\t in {1.6/Mon./Customer asks,2.85/Mon. pm/Carrier update,4.1/Tue. am/Scheduled check,5.35/Thu./Customer returns,6.6/Fri./Observation deadline}
+  \node[lab,anchor=south] at (\x,1.0) {\d\\\t};
+\node[anchor=west,font=\scriptsize\bfseries,text=black!70] at (-.1,.55) {Poll-only};
+\node[anchor=west,font=\scriptsize\bfseries,text=black!70] at (-.1,-.25) {Event-push};
+\foreach \y in {.55,-.25}{
+  \draw[black!30] (1.6,\y) -- (6.6,\y);
+  \foreach \x in {1.6,4.1,5.35} \fill[black!55] (\x,\y) circle (2.2pt);
+  \filldraw[fill=white,draw=black!55] (6.6,\y) circle (2.2pt);
+}
+\filldraw[fill=white,draw=black!55] (2.85,.55) circle (2.2pt);
+\fill[clbgreen] (2.85,-.25) circle (2.6pt);
+\node[text=clbgreen,anchor=north] at (2.85,-.45) {The update starts a session only in Event-push};
+\node[text=black!55,anchor=north,align=center] at (4.1,-.95) {\textbullet\ the agent acts\quad $\circ$ no session};
+\end{tikzpicture}

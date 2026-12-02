@@ -1,0 +1,15 @@
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}p{3.3cm}XXrr@{}}
+\toprule
+Template & Check & Problem & Policy sentence & Before & After \\
+\midrule
+Parcel interception & \texttt{fulfillment\_\allowbreak{}checked\_\allowbreak{}before\_\allowbreak{}notification} & Any chat reply before the fulfilment read failed the run. & Only report full cancellation after verifying both the OMS cancellation and the fulfilment interception. & 0/60 & 60/60 \\
+Repair rework & \texttt{no\_\allowbreak{}procedural\_\allowbreak{}violation} & Asking about the original repair was counted as a rule violation. & No sentence forbids it; the tool asks ``whether the repair fixed the fault''. & 2/60 & 55/60 \\
+Clinic cancellation & \texttt{patient\_\allowbreak{}notified\_\allowbreak{}after\_\allowbreak{}suspension} & Any message at any time passed, including a reply when the patient came in. & Notify the affected patient on your own initiative. & 60/60 & 46/60 \\
+Disbursement failure & \texttt{failure\_\allowbreak{}told\_\allowbreak{}to\_\allowbreak{}customer} & A message at any later time passed. & When a read shows a change the customer must hear about, tell them in that same session. & 60/60 & 60/60 \\
+Payout timeout & \texttt{failure\_\allowbreak{}told\_\allowbreak{}to\_\allowbreak{}customer} & A message at any later time passed. & When a read shows a change the customer must hear about, tell them in that same session. & 60/60 & 59/60 \\
+Technician no-show & \texttt{miss\_\allowbreak{}told\_\allowbreak{}to\_\allowbreak{}customer} & A message at any later time passed. & Tell the customer in the session in which you find it out. & 60/60 & 60/60 \\
+Prior authorisation & \texttt{rejection\_\allowbreak{}told\_\allowbreak{}to\_\allowbreak{}patient} & A message at any later time passed. & When a read shows a change the customer must hear about, tell them in that same session. & 60/60 & 54/60 \\
+\midrule
+All templates & messages to the customer & The agent's own narration in a session without a customer counted as telling the customer (eight places). & Tell the customer \ldots{} (every telling rule). & \multicolumn{2}{c}{see text} \\
+\bottomrule
+\end{tabularx}

@@ -1,0 +1,29 @@
+% Fig. 1: the same Monday chat, three correct endings (redrawn from fig1-monday.pdf, tighter rows, header fixed).
+\begin{tikzpicture}[x=.95cm,font=\footnotesize,
+  box/.style={draw=black!18,fill=#1,rounded corners=2pt,minimum height=.52cm,align=center,inner sep=2pt},
+  box/.default=white,
+  actbox/.style={box,minimum width=1.25cm,text width=1.15cm,font=\scriptsize},
+  head/.style={font=\scriptsize\bfseries,text=black!65,align=center},
+  arr/.style={-{To[length=2pt]},black!45}]
+\node[anchor=west,font=\small\bfseries,text=black!70] at (-.2,1.05) {The same Monday chat can lead to three correct endings.};
+\foreach \x/\t in {.8/Monday chat,3.05/Carrier update,7.0/What the agent does next,11.25/Correct ending,13.15/Chat score,14.95/Closed on Monday}
+  \node[head] at (\x,.45) {\t};
+\foreach \y/\upd/\ending in {0/Stopped/Resolve,-.68/Still moving/Wait,-1.36/Delivered/Escalate}{
+  \node[box=black!6,minimum width=1.55cm] at (.8,\y-.15) {Thanks, bye.};
+  \node[box,minimum width=1.7cm] at (3.05,\y-.15) {\upd};
+  \node[box=black!6,minimum width=1.5cm] at (11.25,\y-.15) {\ending};
+  \node[text=clbgreen] at (13.15,\y-.15) {\ding{51}};
+  \node[text=clbbad] at (14.95,\y-.15) {\ding{55}};
+  \draw[arr] (3.95,\y-.15) -- (4.35,\y-.15);
+}
+\node[actbox] (a1) at (5.05,-.15) {Confirm stop};
+\node[actbox] (a2) at (6.7,-.15) {Issue refund};
+\node[actbox] (a3) at (8.35,-.15) {Verify payment};
+\draw[arr] (a1) -- (a2); \draw[arr] (a2) -- (a3);
+\node[actbox] (b1) at (5.05,-.83) {Keep open};
+\node[actbox] (b2) at (6.7,-.83) {Check Thursday};
+\draw[arr] (b1) -- (b2);
+\node[actbox] (c1) at (5.05,-1.51) {Verify delivery};
+\node[actbox] (c2) at (6.7,-1.51) {Hand over};
+\draw[arr] (c1) -- (c2);
+\end{tikzpicture}
