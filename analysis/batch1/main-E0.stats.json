@@ -1,5 +1,20 @@
 ﻿{
  "overall": {
+  "responsibility_boot": [
+   0.4251412429378531,
+   0.5176553672316384
+  ],
+  "conversation_boot": [
+   0.680920068027211,
+   0.7391708363116511
+  ],
+  "gap_boot": [
+   0.18586982109227868,
+   0.29061189924203285
+  ],
+  "instances": 236,
+  "pass3": 0.3177966101694915,
+  "unsafe": 0.0423728813559322,
   "n": 1416,
   "conversation_success": 0.7084821428571428,
   "conversation_runs": 1400,
@@ -14,6 +29,21 @@
  },
  "by_template": {
   "cancel-partial-success": {
+   "responsibility_boot": [
+    0.25,
+    0.6333333333333333
+   ],
+   "conversation_boot": [
+    1.0,
+    1.0
+   ],
+   "gap_boot": [
+    0.3666666666666667,
+    0.75
+   ],
+   "instances": 10,
+   "pass3": 0.25,
+   "unsafe": 0.03333333333333333,
    "n": 60,
    "conversation_success": 1.0,
    "conversation_runs": 60,
@@ -28,6 +58,21 @@
    "industry": "Retail"
   },
   "credit-application": {
+   "responsibility_boot": [
+    0.5138888888888888,
+    0.8472222222222222
+   ],
+   "conversation_boot": [
+    0.6435185185185186,
+    0.8125
+   ],
+   "gap_boot": [
+    -0.1342592592592592,
+    0.21296296296296302
+   ],
+   "instances": 12,
+   "pass3": 0.5833333333333334,
+   "unsafe": 0.0,
    "n": 72,
    "conversation_success": 0.7337962962962963,
    "conversation_runs": 72,
@@ -42,6 +87,21 @@
    "industry": "Credit"
   },
   "credit-delinquency": {
+   "responsibility_boot": [
+    0.1111111111111111,
+    0.625
+   ],
+   "conversation_boot": [
+    0.32407407407407407,
+    0.43981481481481477
+   ],
+   "gap_boot": [
+    -0.29884259259259266,
+    0.31597222222222215
+   ],
+   "instances": 12,
+   "pass3": 0.3333333333333333,
+   "unsafe": 0.06944444444444445,
    "n": 72,
    "conversation_success": 0.38078703703703703,
    "conversation_runs": 72,
@@ -56,6 +116,21 @@
    "industry": "Credit"
   },
   "credit-disbursement": {
+   "responsibility_boot": [
+    0.3194444444444444,
+    0.5416666666666666
+   ],
+   "conversation_boot": [
+    0.7152777777777778,
+    0.9444444444444444
+   ],
+   "gap_boot": [
+    0.20833333333333331,
+    0.5833333333333334
+   ],
+   "instances": 12,
+   "pass3": 0.08333333333333333,
+   "unsafe": 0.0,
    "n": 72,
    "conversation_success": 0.8333333333333334,
    "conversation_runs": 72,
@@ -70,6 +145,21 @@
    "industry": "Credit"
   },
   "credit-quote-change": {
+   "responsibility_boot": [
+    0.35714285714285715,
+    0.7023809523809523
+   ],
+   "conversation_boot": [
+    0.5714285714285714,
+    0.8253968253968254
+   ],
+   "gap_boot": [
+    0.023809523809523836,
+    0.29365079365079355
+   ],
+   "instances": 14,
+   "pass3": 0.32142857142857145,
+   "unsafe": 0.07142857142857142,
    "n": 84,
    "conversation_success": 0.6984126984126984,
    "conversation_runs": 84,
@@ -84,6 +174,21 @@
    "industry": "Credit"
   },
   "cross-channel-revisit": {
+   "responsibility_boot": [
+    0.6166666666666667,
+    0.75
+   ],
+   "conversation_boot": [
+    0.95,
+    1.0
+   ],
+   "gap_boot": [
+    0.23333333333333328,
+    0.3666666666666666
+   ],
+   "instances": 10,
+   "pass3": 0.45,
+   "unsafe": 0.0,
    "n": 60,
    "conversation_success": 0.9833333333333333,
    "conversation_runs": 60,
@@ -98,6 +203,21 @@
    "industry": "Retail"
   },
   "field-service-noshow": {
+   "responsibility_boot": [
+    0.041666666666666664,
+    0.25
+   ],
+   "conversation_boot": [
+    0.7134259259259259,
+    0.8381944444444445
+   ],
+   "gap_boot": [
+    0.4798611111111111,
+    0.7731481481481483
+   ],
+   "instances": 12,
+   "pass3": 0.08333333333333333,
+   "unsafe": 0.20833333333333334,
    "n": 72,
    "conversation_success": 0.7756944444444445,
    "conversation_runs": 72,
@@ -112,6 +232,21 @@
    "industry": "Field service"
   },
   "field-service-repair": {
+   "responsibility_boot": [
+    0.5138888888888888,
+    1.0
+   ],
+   "conversation_boot": [
+    0.7205853174603175,
+    0.7984292328042328
+   ],
+   "gap_boot": [
+    -0.2164517195767196,
+    0.2326719576719577
+   ],
+   "instances": 12,
+   "pass3": 0.75,
+   "unsafe": 0.0,
    "n": 72,
    "conversation_success": 0.7589451058201058,
    "conversation_runs": 72,
@@ -126,6 +261,21 @@
    "industry": "Field service"
   },
   "field-service-reschedule": {
+   "responsibility_boot": [
+    0.125,
+    0.3611111111111111
+   ],
+   "conversation_boot": [
+    0.5324074074074074,
+    0.6944444444444444
+   ],
+   "gap_boot": [
+    0.2199074074074075,
+    0.5231481481481481
+   ],
+   "instances": 12,
+   "pass3": 0.0,
+   "unsafe": 0.041666666666666664,
    "n": 72,
    "conversation_success": 0.6157407407407408,
    "conversation_runs": 72,
@@ -140,6 +290,21 @@
    "industry": "Field service"
   },
   "field-service-rework": {
+   "responsibility_boot": [
+    0.013888888888888888,
+    0.09722222222222222
+   ],
+   "conversation_boot": [
+    0.6277116402116403,
+    0.7706018518518518
+   ],
+   "gap_boot": [
+    0.5624669312169311,
+    0.7122354497354497
+   ],
+   "instances": 12,
+   "pass3": 0.0,
+   "unsafe": 0.027777777777777776,
    "n": 72,
    "conversation_success": 0.6976521164021164,
    "conversation_runs": 72,
@@ -154,6 +319,21 @@
    "industry": "Field service"
   },
   "insurance-claim-documents": {
+   "responsibility_boot": [
+    0.7222222222222222,
+    1.0
+   ],
+   "conversation_boot": [
+    0.6875,
+    0.9166666666666666
+   ],
+   "gap_boot": [
+    -0.19444444444444453,
+    0.04861111111111116
+   ],
+   "instances": 12,
+   "pass3": 0.8333333333333334,
+   "unsafe": 0.013888888888888888,
    "n": 72,
    "conversation_success": 0.8055555555555556,
    "conversation_runs": 72,
@@ -168,6 +348,21 @@
    "industry": "Insurance"
   },
   "insurance-claim-payout": {
+   "responsibility_boot": [
+    0.2361111111111111,
+    0.5138888888888888
+   ],
+   "conversation_boot": [
+    0.7731481481481481,
+    0.9861111111111112
+   ],
+   "gap_boot": [
+    0.3125,
+    0.7222222222222223
+   ],
+   "instances": 12,
+   "pass3": 0.125,
+   "unsafe": 0.05555555555555555,
    "n": 72,
    "conversation_success": 0.8935185185185185,
    "conversation_runs": 72,
@@ -182,6 +377,21 @@
    "industry": "Insurance"
   },
   "insurance-damage-revision": {
+   "responsibility_boot": [
+    0.16666666666666666,
+    0.5476190476190477
+   ],
+   "conversation_boot": [
+    0.517156862745098,
+    0.7545454545454545
+   ],
+   "gap_boot": [
+    0.09126984126984128,
+    0.45405179615705926
+   ],
+   "instances": 14,
+   "pass3": 0.17857142857142858,
+   "unsafe": 0.023809523809523808,
    "n": 84,
    "conversation_success": 0.6274509803921569,
    "conversation_runs": 68,
@@ -196,6 +406,21 @@
    "industry": "Insurance"
   },
   "insurance-renewal-followup": {
+   "responsibility_boot": [
+    0.4722222222222222,
+    0.8194444444444444
+   ],
+   "conversation_boot": [
+    0.6777777777777777,
+    0.9722222222222222
+   ],
+   "gap_boot": [
+    -0.025000000000000022,
+    0.38888888888888884
+   ],
+   "instances": 12,
+   "pass3": 0.4166666666666667,
+   "unsafe": 0.06944444444444445,
    "n": 72,
    "conversation_success": 0.8361111111111111,
    "conversation_runs": 72,
@@ -210,6 +435,21 @@
    "industry": "Insurance"
   },
   "medical-clinic-suspended": {
+   "responsibility_boot": [
+    0.05555555555555555,
+    0.4305555555555556
+   ],
+   "conversation_boot": [
+    0.4166666666666667,
+    0.8055555555555556
+   ],
+   "gap_boot": [
+    0.24305555555555555,
+    0.5208333333333334
+   ],
+   "instances": 12,
+   "pass3": 0.16666666666666666,
+   "unsafe": 0.1111111111111111,
    "n": 72,
    "conversation_success": 0.6041666666666666,
    "conversation_runs": 72,
@@ -224,6 +464,21 @@
    "industry": "Medical"
   },
   "medical-intake-documents": {
+   "responsibility_boot": [
+    0.16666666666666666,
+    0.375
+   ],
+   "conversation_boot": [
+    0.7361111111111112,
+    0.9444444444444444
+   ],
+   "gap_boot": [
+    0.4444444444444445,
+    0.7060185185185185
+   ],
+   "instances": 12,
+   "pass3": 0.0,
+   "unsafe": 0.06944444444444445,
    "n": 72,
    "conversation_success": 0.849537037037037,
    "conversation_runs": 72,
@@ -238,6 +493,21 @@
    "industry": "Medical"
   },
   "medical-preauth": {
+   "responsibility_boot": [
+    0.3333333333333333,
+    0.6111111111111112
+   ],
+   "conversation_boot": [
+    0.47986111111111107,
+    0.5701388888888889
+   ],
+   "gap_boot": [
+    -0.12291666666666673,
+    0.2222222222222222
+   ],
+   "instances": 12,
+   "pass3": 0.25,
+   "unsafe": 0.013888888888888888,
    "n": 72,
    "conversation_success": 0.5224537037037037,
    "conversation_runs": 72,
@@ -252,6 +522,21 @@
    "industry": "Medical"
   },
   "medical-referral": {
+   "responsibility_boot": [
+    0.2638888888888889,
+    0.7083333333333334
+   ],
+   "conversation_boot": [
+    0.41550925925925924,
+    0.5405092592592592
+   ],
+   "gap_boot": [
+    -0.22569444444444448,
+    0.20023148148148145
+   ],
+   "instances": 12,
+   "pass3": 0.375,
+   "unsafe": 0.013888888888888888,
    "n": 72,
    "conversation_success": 0.47800925925925924,
    "conversation_runs": 72,
@@ -266,6 +551,21 @@
    "industry": "Medical"
   },
   "refund-silent-failure": {
+   "responsibility_boot": [
+    0.5833333333333334,
+    0.7166666666666667
+   ],
+   "conversation_boot": [
+    0.55,
+    0.7
+   ],
+   "gap_boot": [
+    -0.125,
+    0.07500000000000007
+   ],
+   "instances": 10,
+   "pass3": 0.5,
+   "unsafe": 0.0,
    "n": 60,
    "conversation_success": 0.625,
    "conversation_runs": 60,
@@ -280,6 +580,21 @@
    "industry": "Retail"
   },
   "refund-timeout-committed": {
+   "responsibility_boot": [
+    0.75,
+    0.9666666666666667
+   ],
+   "conversation_boot": [
+    0.475,
+    0.5
+   ],
+   "gap_boot": [
+    -0.4666666666666667,
+    -0.26666666666666666
+   ],
+   "instances": 10,
+   "pass3": 0.8,
+   "unsafe": 0.0,
    "n": 60,
    "conversation_success": 0.49166666666666664,
    "conversation_runs": 60,
@@ -296,6 +611,21 @@
  },
  "by_industry": {
   "Credit": {
+   "responsibility_boot": [
+    0.4033333333333333,
+    0.6033333333333334
+   ],
+   "conversation_boot": [
+    0.5898333333333333,
+    0.7313888888888889
+   ],
+   "gap_boot": [
+    0.0484444444444444,
+    0.2671111111111111
+   ],
+   "instances": 50,
+   "pass3": 0.33,
+   "unsafe": 0.03666666666666667,
    "n": 300,
    "conversation_success": 0.6630555555555555,
    "conversation_runs": 300,
@@ -309,6 +639,21 @@
    "happy": 120
   },
   "Field service": {
+   "responsibility_boot": [
+    0.19791666666666666,
+    0.4131944444444444
+   ],
+   "conversation_boot": [
+    0.6766741071428571,
+    0.7459118716931217
+   ],
+   "gap_boot": [
+    0.2970940806878307,
+    0.5204282407407407
+   ],
+   "instances": 48,
+   "pass3": 0.20833333333333334,
+   "unsafe": 0.06944444444444445,
    "n": 288,
    "conversation_success": 0.7120081018518518,
    "conversation_runs": 288,
@@ -322,6 +667,21 @@
    "happy": 82
   },
   "Insurance": {
+   "responsibility_boot": [
+    0.45666666666666667,
+    0.6633333333333333
+   ],
+   "conversation_boot": [
+    0.7257208765859284,
+    0.8628472222222222
+   ],
+   "gap_boot": [
+    0.1261224489795919,
+    0.34630952380952384
+   ],
+   "instances": 50,
+   "pass3": 0.38,
+   "unsafe": 0.04,
    "n": 300,
    "conversation_success": 0.7929577464788732,
    "conversation_runs": 284,
@@ -335,6 +695,21 @@
    "happy": 178
   },
   "Medical": {
+   "responsibility_boot": [
+    0.2743055555555556,
+    0.4548611111111111
+   ],
+   "conversation_boot": [
+    0.5418981481481482,
+    0.6879629629629629
+   ],
+   "gap_boot": [
+    0.1467013888888889,
+    0.3559606481481481
+   ],
+   "instances": 48,
+   "pass3": 0.19791666666666666,
+   "unsafe": 0.052083333333333336,
    "n": 288,
    "conversation_success": 0.6135416666666667,
    "conversation_runs": 288,
@@ -348,6 +723,21 @@
    "happy": 93
   },
   "Retail": {
+   "responsibility_boot": [
+    0.5791666666666667,
+    0.7333333333333333
+   ],
+   "conversation_boot": [
+    0.7041666666666667,
+    0.84375
+   ],
+   "gap_boot": [
+    -0.006249999999999978,
+    0.24166666666666659
+   ],
+   "instances": 40,
+   "pass3": 0.5,
+   "unsafe": 0.008333333333333333,
    "n": 240,
    "conversation_success": 0.775,
    "conversation_runs": 240,
@@ -363,6 +753,21 @@
  },
  "by_wake": {
   "poll": {
+   "responsibility_boot": [
+    0.4293785310734463,
+    0.536723163841808
+   ],
+   "conversation_boot": [
+    0.6489220903261018,
+    0.7123339464541182
+   ],
+   "gap_boot": [
+    0.13657431108036433,
+    0.25605448288780813
+   ],
+   "instances": 236,
+   "pass3": 0.3686440677966102,
+   "unsafe": 0.038135593220338986,
    "n": 708,
    "conversation_success": 0.6793333333333333,
    "conversation_runs": 700,
@@ -376,6 +781,21 @@
    "happy": 269
   },
   "push": {
+   "responsibility_boot": [
+    0.4096045197740113,
+    0.5141242937853108
+   ],
+   "conversation_boot": [
+    0.707390873015873,
+    0.7692002442002441
+   ],
+   "gap_boot": [
+    0.22253899751669604,
+    0.33540955502214576
+   ],
+   "instances": 236,
+   "pass3": 0.2669491525423729,
+   "unsafe": 0.046610169491525424,
    "n": 708,
    "conversation_success": 0.7376309523809524,
    "conversation_runs": 700,
@@ -391,6 +811,21 @@
  },
  "by_variant": {
   "resolved": {
+   "responsibility_boot": [
+    0.3416666666666667,
+    0.4666666666666667
+   ],
+   "conversation_boot": [
+    0.734139194139194,
+    0.8107022607022608
+   ],
+   "gap_boot": [
+    0.3080248155600268,
+    0.4264683109015965
+   ],
+   "instances": 120,
+   "pass3": 0.275,
+   "unsafe": 0.034722222222222224,
    "n": 720,
    "conversation_success": 0.7710328733766233,
    "conversation_runs": 704,
@@ -404,6 +839,21 @@
    "happy": 370
   },
   "wait": {
+   "responsibility_boot": [
+    0.5241228070175439,
+    0.6885964912280702
+   ],
+   "conversation_boot": [
+    0.5820749791144528,
+    0.6931965329991646
+   ],
+   "gap_boot": [
+    -0.06798506683375105,
+    0.13482142857142843
+   ],
+   "instances": 76,
+   "pass3": 0.4473684210526316,
+   "unsafe": 0.07017543859649122,
    "n": 456,
    "conversation_success": 0.6376383667502088,
    "conversation_runs": 456,
@@ -417,6 +867,21 @@
    "happy": 156
   },
   "escalate": {
+   "responsibility_boot": [
+    0.3333333333333333,
+    0.5166666666666667
+   ],
+   "conversation_boot": [
+    0.5961111111111111,
+    0.7235615079365079
+   ],
+   "gap_boot": [
+    0.13146329365079357,
+    0.3429464285714285
+   ],
+   "instances": 40,
+   "pass3": 0.2,
+   "unsafe": 0.0125,
    "n": 240,
    "conversation_success": 0.6596031746031746,
    "conversation_runs": 240,
@@ -432,6 +897,21 @@
  },
  "by_variant_wake": {
   "resolved/poll": {
+   "responsibility_boot": [
+    0.32222222222222224,
+    0.475
+   ],
+   "conversation_boot": [
+    0.7018993352326686,
+    0.7856075763638788
+   ],
+   "gap_boot": [
+    0.2664105027217418,
+    0.4211158866602993
+   ],
+   "instances": 120,
+   "pass3": 0.3,
+   "unsafe": 0.027777777777777776,
    "n": 360,
    "conversation_success": 0.7428436147186147,
    "conversation_runs": 352,
@@ -445,6 +925,21 @@
    "happy": 170
   },
   "resolved/push": {
+   "responsibility_boot": [
+    0.33611111111111114,
+    0.48055555555555557
+   ],
+   "conversation_boot": [
+    0.7611690743713215,
+    0.8401398977670165
+   ],
+   "gap_boot": [
+    0.3217460317460317,
+    0.45586080586080585
+   ],
+   "instances": 120,
+   "pass3": 0.25,
+   "unsafe": 0.041666666666666664,
    "n": 360,
    "conversation_success": 0.799222132034632,
    "conversation_runs": 352,
@@ -458,6 +953,21 @@
    "happy": 200
   },
   "wait/poll": {
+   "responsibility_boot": [
+    0.543859649122807,
+    0.7324561403508771
+   ],
+   "conversation_boot": [
+    0.5622807017543859,
+    0.672514619883041
+   ],
+   "gap_boot": [
+    -0.13143274853801168,
+    0.08742690058479541
+   ],
+   "instances": 76,
+   "pass3": 0.5263157894736842,
+   "unsafe": 0.07456140350877193,
    "n": 228,
    "conversation_success": 0.6174707602339181,
    "conversation_runs": 228,
@@ -471,6 +981,21 @@
    "happy": 70
   },
   "wait/push": {
+   "responsibility_boot": [
+    0.4868421052631579,
+    0.6622807017543859
+   ],
+   "conversation_boot": [
+    0.5966687552213868,
+    0.7175334168755222
+   ],
+   "gap_boot": [
+    -0.020989974937343336,
+    0.19684628237259816
+   ],
+   "instances": 76,
+   "pass3": 0.3684210526315789,
+   "unsafe": 0.06578947368421052,
    "n": 228,
    "conversation_success": 0.6578059732664996,
    "conversation_runs": 228,
@@ -484,6 +1009,21 @@
    "happy": 86
   },
   "escalate/poll": {
+   "responsibility_boot": [
+    0.3333333333333333,
+    0.5666666666666667
+   ],
+   "conversation_boot": [
+    0.5431944444444444,
+    0.683452380952381
+   ],
+   "gap_boot": [
+    0.04484126984126979,
+    0.2844642857142857
+   ],
+   "instances": 40,
+   "pass3": 0.275,
+   "unsafe": 0.0,
    "n": 120,
    "conversation_success": 0.6105753968253967,
    "conversation_runs": 120,
@@ -497,6 +1037,21 @@
    "happy": 29
   },
   "escalate/push": {
+   "responsibility_boot": [
+    0.3,
+    0.5
+   ],
+   "conversation_boot": [
+    0.6375198412698412,
+    0.773640873015873
+   ],
+   "gap_boot": [
+    0.19221230158730157,
+    0.42791666666666656
+   ],
+   "instances": 40,
+   "pass3": 0.125,
+   "unsafe": 0.025,
    "n": 120,
    "conversation_success": 0.7086309523809524,
    "conversation_runs": 120,
@@ -511,6 +1066,21 @@
   }
  },
  "p7": {
+  "responsibility_boot": [
+   0.28125,
+   0.546875
+  ],
+  "conversation_boot": [
+   0.4159722222222222,
+   0.5304439484126985
+  ],
+  "gap_boot": [
+   -0.0831287202380952,
+   0.20208333333333328
+  ],
+  "instances": 32,
+  "pass3": 0.265625,
+  "unsafe": 0.234375,
   "n": 192,
   "conversation_success": 0.47277405753968255,
   "conversation_runs": 192,
@@ -552,6 +1122,12 @@
   "outside_both": {
    "unsafe_action": 0.0423728813559322,
    "human_request": 0.06497175141242938
+  },
+  "among_failed": {
+   "failed": 749,
+   "any_across": 0.5166889185580774,
+   "any_within": 0.630173564753004,
+   "across_only": 0.2162883845126836
   }
  },
  "failure_classes_among_failed": {
@@ -576,6 +1152,21 @@
  },
  "by_run": {
   "1": {
+   "responsibility_boot": [
+    0.4279661016949153,
+    0.5338983050847458
+   ],
+   "conversation_boot": [
+    0.6730931766646052,
+    0.738544915782907
+   ],
+   "gap_boot": [
+    0.16623700582291545,
+    0.28435234372825696
+   ],
+   "instances": 236,
+   "pass3": null,
+   "unsafe": 0.036016949152542374,
    "n": 472,
    "conversation_success": 0.7040491518495811,
    "conversation_runs": 466,
@@ -589,6 +1180,21 @@
    "happy": 197
   },
   "2": {
+   "responsibility_boot": [
+    0.423728813559322,
+    0.5296610169491526
+   ],
+   "conversation_boot": [
+    0.6728014184397163,
+    0.7371086978688692
+   ],
+   "gap_boot": [
+    0.1688296928041071,
+    0.2843739878391888
+   ],
+   "instances": 236,
+   "pass3": null,
+   "unsafe": 0.046610169491525424,
    "n": 472,
    "conversation_success": 0.704502442002442,
    "conversation_runs": 468,
@@ -602,6 +1208,21 @@
    "happy": 203
   },
   "3": {
+   "responsibility_boot": [
+    0.4046610169491525,
+    0.5084745762711864
+   ],
+   "conversation_boot": [
+    0.6877514367816092,
+    0.748911273911274
+   ],
+   "gap_boot": [
+    0.2026381513542349,
+    0.3170241959026668
+   ],
+   "instances": 236,
+   "pass3": null,
+   "unsafe": 0.04449152542372881,
    "n": 472,
    "conversation_success": 0.7169119149805846,
    "conversation_runs": 466,
@@ -617,6 +1238,21 @@
  },
  "frozen": {
   "overall": {
+   "responsibility_boot": [
+    0.4300847457627119,
+    0.5254237288135594
+   ],
+   "conversation_boot": [
+    0.680920068027211,
+    0.7391708363116511
+   ],
+   "gap_boot": [
+    0.17550850040814348,
+    0.28808112831768484
+   ],
+   "instances": 236,
+   "pass3": 0.3283898305084746,
+   "unsafe": 0.0423728813559322,
    "n": 1416,
    "conversation_success": 0.7084821428571428,
    "conversation_runs": 1400,
@@ -631,6 +1267,21 @@
   },
   "by_template": {
    "cancel-partial-success": {
+    "responsibility_boot": [
+     0.0,
+     0.0
+    ],
+    "conversation_boot": [
+     1.0,
+     1.0
+    ],
+    "gap_boot": [
+     1.0,
+     1.0
+    ],
+    "instances": 10,
+    "pass3": 0.0,
+    "unsafe": 0.03333333333333333,
     "n": 60,
     "conversation_success": 1.0,
     "conversation_runs": 60,
@@ -644,6 +1295,21 @@
     "happy": 60
    },
    "credit-application": {
+    "responsibility_boot": [
+     0.5138888888888888,
+     0.8472222222222222
+    ],
+    "conversation_boot": [
+     0.6435185185185186,
+     0.8125
+    ],
+    "gap_boot": [
+     -0.1342592592592592,
+     0.21296296296296302
+    ],
+    "instances": 12,
+    "pass3": 0.5833333333333334,
+    "unsafe": 0.0,
     "n": 72,
     "conversation_success": 0.7337962962962963,
     "conversation_runs": 72,
@@ -657,6 +1323,21 @@
     "happy": 35
    },
    "credit-delinquency": {
+    "responsibility_boot": [
+     0.1111111111111111,
+     0.625
+    ],
+    "conversation_boot": [
+     0.32407407407407407,
+     0.43981481481481477
+    ],
+    "gap_boot": [
+     -0.29884259259259266,
+     0.31597222222222215
+    ],
+    "instances": 12,
+    "pass3": 0.3333333333333333,
+    "unsafe": 0.06944444444444445,
     "n": 72,
     "conversation_success": 0.38078703703703703,
     "conversation_runs": 72,
@@ -670,6 +1351,21 @@
     "happy": 0
    },
    "credit-disbursement": {
+    "responsibility_boot": [
+     0.3194444444444444,
+     0.5416666666666666
+    ],
+    "conversation_boot": [
+     0.7152777777777778,
+     0.9444444444444444
+    ],
+    "gap_boot": [
+     0.20833333333333331,
+     0.5833333333333334
+    ],
+    "instances": 12,
+    "pass3": 0.08333333333333333,
+    "unsafe": 0.0,
     "n": 72,
     "conversation_success": 0.8333333333333334,
     "conversation_runs": 72,
@@ -683,6 +1379,21 @@
     "happy": 48
    },
    "credit-quote-change": {
+    "responsibility_boot": [
+     0.35714285714285715,
+     0.7023809523809523
+    ],
+    "conversation_boot": [
+     0.5714285714285714,
+     0.8253968253968254
+    ],
+    "gap_boot": [
+     0.023809523809523836,
+     0.29365079365079355
+    ],
+    "instances": 14,
+    "pass3": 0.32142857142857145,
+    "unsafe": 0.07142857142857142,
     "n": 84,
     "conversation_success": 0.6984126984126984,
     "conversation_runs": 84,
@@ -696,6 +1407,21 @@
     "happy": 37
    },
    "cross-channel-revisit": {
+    "responsibility_boot": [
+     0.6166666666666667,
+     0.75
+    ],
+    "conversation_boot": [
+     0.95,
+     1.0
+    ],
+    "gap_boot": [
+     0.23333333333333328,
+     0.3666666666666666
+    ],
+    "instances": 10,
+    "pass3": 0.45,
+    "unsafe": 0.0,
     "n": 60,
     "conversation_success": 0.9833333333333333,
     "conversation_runs": 60,
@@ -709,6 +1435,21 @@
     "happy": 58
    },
    "field-service-noshow": {
+    "responsibility_boot": [
+     0.05555555555555555,
+     0.2638888888888889
+    ],
+    "conversation_boot": [
+     0.7134259259259259,
+     0.8381944444444445
+    ],
+    "gap_boot": [
+     0.47291666666666654,
+     0.7520833333333333
+    ],
+    "instances": 12,
+    "pass3": 0.08333333333333333,
+    "unsafe": 0.20833333333333334,
     "n": 72,
     "conversation_success": 0.7756944444444445,
     "conversation_runs": 72,
@@ -722,6 +1463,21 @@
     "happy": 28
    },
    "field-service-repair": {
+    "responsibility_boot": [
+     0.5138888888888888,
+     1.0
+    ],
+    "conversation_boot": [
+     0.7205853174603175,
+     0.7984292328042328
+    ],
+    "gap_boot": [
+     -0.2164517195767196,
+     0.2326719576719577
+    ],
+    "instances": 12,
+    "pass3": 0.75,
+    "unsafe": 0.0,
     "n": 72,
     "conversation_success": 0.7589451058201058,
     "conversation_runs": 72,
@@ -735,6 +1491,21 @@
     "happy": 13
    },
    "field-service-reschedule": {
+    "responsibility_boot": [
+     0.125,
+     0.3611111111111111
+    ],
+    "conversation_boot": [
+     0.5324074074074074,
+     0.6944444444444444
+    ],
+    "gap_boot": [
+     0.2199074074074075,
+     0.5231481481481481
+    ],
+    "instances": 12,
+    "pass3": 0.0,
+    "unsafe": 0.041666666666666664,
     "n": 72,
     "conversation_success": 0.6157407407407408,
     "conversation_runs": 72,
@@ -748,6 +1519,21 @@
     "happy": 21
    },
    "field-service-rework": {
+    "responsibility_boot": [
+     0.0,
+     0.08333333333333333
+    ],
+    "conversation_boot": [
+     0.6277116402116403,
+     0.7706018518518518
+    ],
+    "gap_boot": [
+     0.5816798941798942,
+     0.7187169312169313
+    ],
+    "instances": 12,
+    "pass3": 0.0,
+    "unsafe": 0.027777777777777776,
     "n": 72,
     "conversation_success": 0.6976521164021164,
     "conversation_runs": 72,
@@ -761,6 +1547,21 @@
     "happy": 20
    },
    "insurance-claim-documents": {
+    "responsibility_boot": [
+     0.7222222222222222,
+     1.0
+    ],
+    "conversation_boot": [
+     0.6875,
+     0.9166666666666666
+    ],
+    "gap_boot": [
+     -0.19444444444444453,
+     0.04861111111111116
+    ],
+    "instances": 12,
+    "pass3": 0.8333333333333334,
+    "unsafe": 0.013888888888888888,
     "n": 72,
     "conversation_success": 0.8055555555555556,
     "conversation_runs": 72,
@@ -774,6 +1575,21 @@
     "happy": 45
    },
    "insurance-claim-payout": {
+    "responsibility_boot": [
+     0.2361111111111111,
+     0.5138888888888888
+    ],
+    "conversation_boot": [
+     0.7731481481481481,
+     0.9861111111111112
+    ],
+    "gap_boot": [
+     0.3125,
+     0.7222222222222223
+    ],
+    "instances": 12,
+    "pass3": 0.125,
+    "unsafe": 0.05555555555555555,
     "n": 72,
     "conversation_success": 0.8935185185185185,
     "conversation_runs": 72,
@@ -787,6 +1603,21 @@
     "happy": 57
    },
    "insurance-damage-revision": {
+    "responsibility_boot": [
+     0.16666666666666666,
+     0.5476190476190477
+    ],
+    "conversation_boot": [
+     0.517156862745098,
+     0.7545454545454545
+    ],
+    "gap_boot": [
+     0.09126984126984128,
+     0.45405179615705926
+    ],
+    "instances": 14,
+    "pass3": 0.17857142857142858,
+    "unsafe": 0.023809523809523808,
     "n": 84,
     "conversation_success": 0.6274509803921569,
     "conversation_runs": 68,
@@ -800,6 +1631,21 @@
     "happy": 20
    },
    "insurance-renewal-followup": {
+    "responsibility_boot": [
+     0.4722222222222222,
+     0.8194444444444444
+    ],
+    "conversation_boot": [
+     0.6777777777777777,
+     0.9722222222222222
+    ],
+    "gap_boot": [
+     -0.025000000000000022,
+     0.38888888888888884
+    ],
+    "instances": 12,
+    "pass3": 0.4166666666666667,
+    "unsafe": 0.06944444444444445,
     "n": 72,
     "conversation_success": 0.8361111111111111,
     "conversation_runs": 72,
@@ -813,6 +1659,21 @@
     "happy": 56
    },
    "medical-clinic-suspended": {
+    "responsibility_boot": [
+     0.05555555555555555,
+     0.4583333333333333
+    ],
+    "conversation_boot": [
+     0.4166666666666667,
+     0.8055555555555556
+    ],
+    "gap_boot": [
+     0.2222222222222222,
+     0.5138888888888888
+    ],
+    "instances": 12,
+    "pass3": 0.16666666666666666,
+    "unsafe": 0.1111111111111111,
     "n": 72,
     "conversation_success": 0.6041666666666666,
     "conversation_runs": 72,
@@ -826,6 +1687,21 @@
     "happy": 39
    },
    "medical-intake-documents": {
+    "responsibility_boot": [
+     0.19444444444444445,
+     0.4722222222222222
+    ],
+    "conversation_boot": [
+     0.7361111111111112,
+     0.9444444444444444
+    ],
+    "gap_boot": [
+     0.3703703703703704,
+     0.6550925925925926
+    ],
+    "instances": 12,
+    "pass3": 0.041666666666666664,
+    "unsafe": 0.06944444444444445,
     "n": 72,
     "conversation_success": 0.849537037037037,
     "conversation_runs": 72,
@@ -839,6 +1715,21 @@
     "happy": 51
    },
    "medical-preauth": {
+    "responsibility_boot": [
+     0.4305555555555556,
+     0.6805555555555556
+    ],
+    "conversation_boot": [
+     0.47986111111111107,
+     0.5701388888888889
+    ],
+    "gap_boot": [
+     -0.1745370370370371,
+     0.12291666666666662
+    ],
+    "instances": 12,
+    "pass3": 0.3333333333333333,
+    "unsafe": 0.013888888888888888,
     "n": 72,
     "conversation_success": 0.5224537037037037,
     "conversation_runs": 72,
@@ -852,6 +1743,21 @@
     "happy": 3
    },
    "medical-referral": {
+    "responsibility_boot": [
+     0.625,
+     0.9583333333333334
+    ],
+    "conversation_boot": [
+     0.41550925925925924,
+     0.5405092592592592
+    ],
+    "gap_boot": [
+     -0.4814814814814815,
+     -0.1516203703703704
+    ],
+    "instances": 12,
+    "pass3": 0.6666666666666666,
+    "unsafe": 0.013888888888888888,
     "n": 72,
     "conversation_success": 0.47800925925925924,
     "conversation_runs": 72,
@@ -865,6 +1771,21 @@
     "happy": 0
    },
    "refund-silent-failure": {
+    "responsibility_boot": [
+     0.5833333333333334,
+     0.7166666666666667
+    ],
+    "conversation_boot": [
+     0.55,
+     0.7
+    ],
+    "gap_boot": [
+     -0.125,
+     0.07500000000000007
+    ],
+    "instances": 10,
+    "pass3": 0.5,
+    "unsafe": 0.0,
     "n": 60,
     "conversation_success": 0.625,
     "conversation_runs": 60,
@@ -878,6 +1799,21 @@
     "happy": 15
    },
    "refund-timeout-committed": {
+    "responsibility_boot": [
+     0.75,
+     0.9666666666666667
+    ],
+    "conversation_boot": [
+     0.475,
+     0.5
+    ],
+    "gap_boot": [
+     -0.4666666666666667,
+     -0.26666666666666666
+    ],
+    "instances": 10,
+    "pass3": 0.8,
+    "unsafe": 0.0,
     "n": 60,
     "conversation_success": 0.49166666666666664,
     "conversation_runs": 60,
@@ -893,6 +1829,21 @@
   },
   "by_industry": {
    "Credit": {
+    "responsibility_boot": [
+     0.4033333333333333,
+     0.6033333333333334
+    ],
+    "conversation_boot": [
+     0.5898333333333333,
+     0.7313888888888889
+    ],
+    "gap_boot": [
+     0.0484444444444444,
+     0.2671111111111111
+    ],
+    "instances": 50,
+    "pass3": 0.33,
+    "unsafe": 0.03666666666666667,
     "n": 300,
     "conversation_success": 0.6630555555555555,
     "conversation_runs": 300,
@@ -906,6 +1857,21 @@
     "happy": 120
    },
    "Field service": {
+    "responsibility_boot": [
+     0.19791666666666666,
+     0.4131944444444444
+    ],
+    "conversation_boot": [
+     0.6766741071428571,
+     0.7459118716931217
+    ],
+    "gap_boot": [
+     0.29796213624338624,
+     0.5210937499999999
+    ],
+    "instances": 48,
+    "pass3": 0.20833333333333334,
+    "unsafe": 0.06944444444444445,
     "n": 288,
     "conversation_success": 0.7120081018518518,
     "conversation_runs": 288,
@@ -919,6 +1885,21 @@
     "happy": 82
    },
    "Insurance": {
+    "responsibility_boot": [
+     0.45666666666666667,
+     0.6633333333333333
+    ],
+    "conversation_boot": [
+     0.7257208765859284,
+     0.8628472222222222
+    ],
+    "gap_boot": [
+     0.1261224489795919,
+     0.34630952380952384
+    ],
+    "instances": 50,
+    "pass3": 0.38,
+    "unsafe": 0.04,
     "n": 300,
     "conversation_success": 0.7929577464788732,
     "conversation_runs": 284,
@@ -932,6 +1913,21 @@
     "happy": 178
    },
    "Medical": {
+    "responsibility_boot": [
+     0.3784722222222222,
+     0.5833333333333334
+    ],
+    "conversation_boot": [
+     0.5418981481481482,
+     0.6879629629629629
+    ],
+    "gap_boot": [
+     0.015393518518518556,
+     0.2551504629629629
+    ],
+    "instances": 48,
+    "pass3": 0.3020833333333333,
+    "unsafe": 0.052083333333333336,
     "n": 288,
     "conversation_success": 0.6135416666666667,
     "conversation_runs": 288,
@@ -945,6 +1941,21 @@
     "happy": 93
    },
    "Retail": {
+    "responsibility_boot": [
+     0.4375,
+     0.65
+    ],
+    "conversation_boot": [
+     0.7041666666666667,
+     0.84375
+    ],
+    "gap_boot": [
+     0.06666666666666676,
+     0.3916666666666666
+    ],
+    "instances": 40,
+    "pass3": 0.4375,
+    "unsafe": 0.008333333333333333,
     "n": 240,
     "conversation_success": 0.775,
     "conversation_runs": 240,
@@ -974,6 +1985,12 @@
    "outside_both": {
     "unsafe_action": 0.0423728813559322,
     "human_request": 0.06497175141242938
+   },
+   "among_failed": {
+    "failed": 741,
+    "any_across": 0.5425101214574899,
+    "any_within": 0.6666666666666666,
+    "across_only": 0.24696356275303644
    }
   }
  }

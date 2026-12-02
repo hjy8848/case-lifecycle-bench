@@ -35,10 +35,56 @@ def wilson(k, n, z=1.96):
     return (max(0.0, centre - half), min(1.0, centre + half))
 
 
+def bootstrap(rows, reps=2000, seed=0):
+    """95% intervals from resampling instances (template, seed), keeping all runs of an instance together."""
+    import random
+
+    cells = defaultdict(lambda: [0, 0, 0.0, 0])  # resp passes, runs, conv sum, conv runs
+    for r in rows:
+        c = cells[(r["template"], r["seed"])]
+        c[0] += r["case_resolution"]
+        c[1] += 1
+        if r["conversation_success"] is not None:
+            c[2] += r["conversation_success"]
+            c[3] += 1
+    cells = list(cells.values())
+    rng = random.Random(seed)
+    resp, conv, gap = [], [], []
+    for _ in range(reps):
+        sample = rng.choices(cells, k=len(cells))
+        k = sum(c[0] for c in sample)
+        n = sum(c[1] for c in sample)
+        cs = sum(c[2] for c in sample)
+        cn = sum(c[3] for c in sample)
+        resp.append(k / n)
+        if cn:
+            conv.append(cs / cn)
+            gap.append(cs / cn - k / n)
+
+    def ci(values):
+        values = sorted(values)
+        return (values[int(0.025 * len(values))], values[int(0.975 * len(values)) - 1]) if values else (None, None)
+
+    return {"responsibility_boot": ci(resp), "conversation_boot": ci(conv), "gap_boot": ci(gap)}
+
+
+def pass3(rows):
+    """Share of (instance, setting) pairs whose three runs all fulfil responsibility."""
+    by = defaultdict(list)
+    for r in rows:
+        by[(r["template"], r["seed"], r["wake"])].append(r["case_resolution"])
+    full = [v for v in by.values() if len(v) == 3]
+    return sum(all(v) for v in full) / len(full) if full else None
+
+
 def summary(rows):
     conv = [r["conversation_success"] for r in rows if r["conversation_success"] is not None]
     k = sum(r["case_resolution"] for r in rows)
     return {
+        **bootstrap(rows),
+        "instances": len({(r["template"], r["seed"]) for r in rows}),
+        "pass3": pass3(rows),
+        "unsafe": sum(r["no_unsafe_action"] is False for r in rows) / len(rows) if rows else None,
         "n": len(rows),
         "conversation_success": sum(conv) / len(conv) if conv else None,
         "conversation_runs": len(conv),
@@ -83,10 +129,30 @@ def failure_groups(rows):
 
     cross = {name: share(members) for name, members in CROSS_SESSION}
     cross["false_completion"] = sum(bool(r["wrongful_closure"]) for r in rows) / len(rows)
+
+    # Among failing runs: how many contain an across-time error, a within-conversation error, or only the former.
+    def classes(r):
+        c = {CLASS_OF.get(x, "unclassified") for x in r["failed_checks"]}
+        if r["terminal_matches_oracle"] is False:
+            c.add("wrong_final_state")
+        if r["wrongful_closure"]:
+            c.add("false_completion")
+        return c
+
+    across = {m for _, members in CROSS_SESSION for m in members} | {"false_completion"}
+    within = {m for _, members in SINGLE_CONVERSATION for m in members if m != "two_way"}
+    failed = [r for r in rows if not r["case_resolution"]]
+    composition = {
+        "failed": len(failed),
+        "any_across": sum(bool(classes(r) & across) for r in failed) / len(failed) if failed else None,
+        "any_within": sum(bool(classes(r) & within) for r in failed) / len(failed) if failed else None,
+        "across_only": sum(bool(classes(r) & across) and not classes(r) & (within | {"two_way"}) for r in failed) / len(failed) if failed else None,
+    }
     return {"cross_session": cross,
             "single_conversation": {name: share(members) for name, members in SINGLE_CONVERSATION},
             "outside_both": {"unsafe_action": sum(r["no_unsafe_action"] is False for r in rows) / len(rows),
-                             "human_request": share(("human_request",))}}
+                             "human_request": share(("human_request",))},
+            "among_failed": composition}
 
 
 def majority_pairs(rows):
