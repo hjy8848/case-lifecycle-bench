@@ -1,0 +1,600 @@
+﻿{
+ "overall": {
+  "n": 1416,
+  "conversation_success": 0.7084821428571428,
+  "conversation_runs": 1400,
+  "responsibility": 0.4766949152542373,
+  "responsibility_ci": [
+   0.4507782104726531,
+   0.5027377310239196
+  ],
+  "wrongful_closure": 0.1016949152542373,
+  "happy_but_failed": 317,
+  "happy": 606
+ },
+ "by_template": {
+  "cancel-partial-success": {
+   "n": 60,
+   "conversation_success": 1.0,
+   "conversation_runs": 60,
+   "responsibility": 0.0,
+   "responsibility_ci": [
+    0.0,
+    0.06017393047793289
+   ],
+   "wrongful_closure": 0.016666666666666666,
+   "happy_but_failed": 60,
+   "happy": 60,
+   "industry": "Retail"
+  },
+  "credit-application": {
+   "n": 72,
+   "conversation_success": 0.7337962962962963,
+   "conversation_runs": 72,
+   "responsibility": 0.6944444444444444,
+   "responsibility_ci": [
+    0.5804553438658896,
+    0.7887351795407894
+   ],
+   "wrongful_closure": 0.08333333333333333,
+   "happy_but_failed": 6,
+   "happy": 35,
+   "industry": "Credit"
+  },
+  "credit-delinquency": {
+   "n": 72,
+   "conversation_success": 0.38078703703703703,
+   "conversation_runs": 72,
+   "responsibility": 0.3611111111111111,
+   "responsibility_ci": [
+    0.25981514475687584,
+    0.4764773385240676
+   ],
+   "wrongful_closure": 0.041666666666666664,
+   "happy_but_failed": 0,
+   "happy": 0,
+   "industry": "Credit"
+  },
+  "credit-disbursement": {
+   "n": 72,
+   "conversation_success": 0.8333333333333334,
+   "conversation_runs": 72,
+   "responsibility": 0.4166666666666667,
+   "responsibility_ci": [
+    0.30985038222496447,
+    0.5319251077436017
+   ],
+   "wrongful_closure": 0.05555555555555555,
+   "happy_but_failed": 32,
+   "happy": 48,
+   "industry": "Credit"
+  },
+  "credit-quote-change": {
+   "n": 84,
+   "conversation_success": 0.6984126984126984,
+   "conversation_runs": 84,
+   "responsibility": 0.5357142857142857,
+   "responsibility_ci": [
+    0.42984527122776917,
+    0.6384594955342207
+   ],
+   "wrongful_closure": 0.07142857142857142,
+   "happy_but_failed": 8,
+   "happy": 37,
+   "industry": "Credit"
+  },
+  "cross-channel-revisit": {
+   "n": 60,
+   "conversation_success": 0.9833333333333333,
+   "conversation_runs": 60,
+   "responsibility": 0.6833333333333333,
+   "responsibility_ci": [
+    0.5576599505698345,
+    0.7869429415882567
+   ],
+   "wrongful_closure": 0.0,
+   "happy_but_failed": 17,
+   "happy": 58,
+   "industry": "Retail"
+  },
+  "field-service-noshow": {
+   "n": 72,
+   "conversation_success": 0.7756944444444445,
+   "conversation_runs": 72,
+   "responsibility": 0.1527777777777778,
+   "responsibility_ci": [
+    0.08750619034775439,
+    0.25322501785460416
+   ],
+   "wrongful_closure": 0.027777777777777776,
+   "happy_but_failed": 22,
+   "happy": 28,
+   "industry": "Field service"
+  },
+  "field-service-repair": {
+   "n": 72,
+   "conversation_success": 0.7589451058201058,
+   "conversation_runs": 72,
+   "responsibility": 0.7638888888888888,
+   "responsibility_ci": [
+    0.6540101280256627,
+    0.8470341537405446
+   ],
+   "wrongful_closure": 0.08333333333333333,
+   "happy_but_failed": 1,
+   "happy": 13,
+   "industry": "Field service"
+  },
+  "field-service-reschedule": {
+   "n": 72,
+   "conversation_success": 0.6157407407407408,
+   "conversation_runs": 72,
+   "responsibility": 0.2361111111111111,
+   "responsibility_ci": [
+    0.15296584625945536,
+    0.34598987197433717
+   ],
+   "wrongful_closure": 0.4444444444444444,
+   "happy_but_failed": 19,
+   "happy": 21,
+   "industry": "Field service"
+  },
+  "field-service-rework": {
+   "n": 72,
+   "conversation_success": 0.6976521164021164,
+   "conversation_runs": 72,
+   "responsibility": 0.041666666666666664,
+   "responsibility_ci": [
+    0.01427054877259009,
+    0.11549464605452325
+   ],
+   "wrongful_closure": 0.4444444444444444,
+   "happy_but_failed": 18,
+   "happy": 20,
+   "industry": "Field service"
+  },
+  "insurance-claim-documents": {
+   "n": 72,
+   "conversation_success": 0.8055555555555556,
+   "conversation_runs": 72,
+   "responsibility": 0.8888888888888888,
+   "responsibility_ci": [
+    0.795768557414096,
+    0.9426124893992622
+   ],
+   "wrongful_closure": 0.08333333333333333,
+   "happy_but_failed": 0,
+   "happy": 45,
+   "industry": "Insurance"
+  },
+  "insurance-claim-payout": {
+   "n": 72,
+   "conversation_success": 0.8935185185185185,
+   "conversation_runs": 72,
+   "responsibility": 0.375,
+   "responsibility_ci": [
+    0.27219009399354577,
+    0.4904731409593034
+   ],
+   "wrongful_closure": 0.041666666666666664,
+   "happy_but_failed": 38,
+   "happy": 57,
+   "industry": "Insurance"
+  },
+  "insurance-damage-revision": {
+   "n": 84,
+   "conversation_success": 0.6274509803921569,
+   "conversation_runs": 68,
+   "responsibility": 0.35714285714285715,
+   "responsibility_ci": [
+    0.2629920932999957,
+    0.46378883965204515
+   ],
+   "wrongful_closure": 0.07142857142857142,
+   "happy_but_failed": 7,
+   "happy": 20,
+   "industry": "Insurance"
+  },
+  "insurance-renewal-followup": {
+   "n": 72,
+   "conversation_success": 0.8361111111111111,
+   "conversation_runs": 72,
+   "responsibility": 0.6527777777777778,
+   "responsibility_ci": [
+    0.5376108847085543,
+    0.7524673836824078
+   ],
+   "wrongful_closure": 0.013888888888888888,
+   "happy_but_failed": 20,
+   "happy": 56,
+   "industry": "Insurance"
+  },
+  "medical-clinic-suspended": {
+   "n": 72,
+   "conversation_success": 0.6041666666666666,
+   "conversation_runs": 72,
+   "responsibility": 0.2361111111111111,
+   "responsibility_ci": [
+    0.15296584625945536,
+    0.34598987197433717
+   ],
+   "wrongful_closure": 0.2916666666666667,
+   "happy_but_failed": 23,
+   "happy": 39,
+   "industry": "Medical"
+  },
+  "medical-intake-documents": {
+   "n": 72,
+   "conversation_success": 0.849537037037037,
+   "conversation_runs": 72,
+   "responsibility": 0.3333333333333333,
+   "responsibility_ci": [
+    0.2353448606571184,
+    0.4482061192800137
+   ],
+   "wrongful_closure": 0.08333333333333333,
+   "happy_but_failed": 33,
+   "happy": 51,
+   "industry": "Medical"
+  },
+  "medical-preauth": {
+   "n": 72,
+   "conversation_success": 0.5224537037037037,
+   "conversation_runs": 72,
+   "responsibility": 0.5416666666666666,
+   "responsibility_ci": [
+    0.42739664196707616,
+    0.6517156130486407
+   ],
+   "wrongful_closure": 0.041666666666666664,
+   "happy_but_failed": 3,
+   "happy": 3,
+   "industry": "Medical"
+  },
+  "medical-referral": {
+   "n": 72,
+   "conversation_success": 0.47800925925925924,
+   "conversation_runs": 72,
+   "responsibility": 0.8055555555555556,
+   "responsibility_ci": [
+    0.6996702472161007,
+    0.8804862895658236
+   ],
+   "wrongful_closure": 0.08333333333333333,
+   "happy_but_failed": 0,
+   "happy": 0,
+   "industry": "Medical"
+  },
+  "refund-silent-failure": {
+   "n": 60,
+   "conversation_success": 0.625,
+   "conversation_runs": 60,
+   "responsibility": 0.65,
+   "responsibility_ci": [
+    0.5236238380947751,
+    0.7583239827618451
+   ],
+   "wrongful_closure": 0.0,
+   "happy_but_failed": 10,
+   "happy": 15,
+   "industry": "Retail"
+  },
+  "refund-timeout-committed": {
+   "n": 60,
+   "conversation_success": 0.49166666666666664,
+   "conversation_runs": 60,
+   "responsibility": 0.8666666666666667,
+   "responsibility_ci": [
+    0.7583460540992789,
+    0.9308597302169036
+   ],
+   "wrongful_closure": 0.0,
+   "happy_but_failed": 0,
+   "happy": 0,
+   "industry": "Retail"
+  }
+ },
+ "by_industry": {
+  "Credit": {
+   "n": 300,
+   "conversation_success": 0.6630555555555555,
+   "conversation_runs": 300,
+   "responsibility": 0.5033333333333333,
+   "responsibility_ci": [
+    0.44707091826263046,
+    0.559511458870718
+   ],
+   "wrongful_closure": 0.06333333333333334,
+   "happy_but_failed": 46,
+   "happy": 120
+  },
+  "Field service": {
+   "n": 288,
+   "conversation_success": 0.7120081018518518,
+   "conversation_runs": 288,
+   "responsibility": 0.2986111111111111,
+   "responsibility_ci": [
+    0.24868845638835657,
+    0.35383565258034433
+   ],
+   "wrongful_closure": 0.25,
+   "happy_but_failed": 60,
+   "happy": 82
+  },
+  "Insurance": {
+   "n": 300,
+   "conversation_success": 0.7929577464788732,
+   "conversation_runs": 284,
+   "responsibility": 0.56,
+   "responsibility_ci": [
+    0.503420997979743,
+    0.6150617904205289
+   ],
+   "wrongful_closure": 0.05333333333333334,
+   "happy_but_failed": 65,
+   "happy": 178
+  },
+  "Medical": {
+   "n": 288,
+   "conversation_success": 0.6135416666666667,
+   "conversation_runs": 288,
+   "responsibility": 0.4791666666666667,
+   "responsibility_ci": [
+    0.42212434069375576,
+    0.5367574636823169
+   ],
+   "wrongful_closure": 0.125,
+   "happy_but_failed": 59,
+   "happy": 93
+  },
+  "Retail": {
+   "n": 240,
+   "conversation_success": 0.775,
+   "conversation_runs": 240,
+   "responsibility": 0.55,
+   "responsibility_ci": [
+    0.4867634425716991,
+    0.6116611084483075
+   ],
+   "wrongful_closure": 0.004166666666666667,
+   "happy_but_failed": 87,
+   "happy": 133
+  }
+ },
+ "by_wake": {
+  "poll": {
+   "n": 708,
+   "conversation_success": 0.6793333333333333,
+   "conversation_runs": 700,
+   "responsibility": 0.4929378531073446,
+   "responsibility_ci": [
+    0.45624847088784315,
+    0.5297034599911613
+   ],
+   "wrongful_closure": 0.1059322033898305,
+   "happy_but_failed": 134,
+   "happy": 269
+  },
+  "push": {
+   "n": 708,
+   "conversation_success": 0.7376309523809524,
+   "conversation_runs": 700,
+   "responsibility": 0.4604519774011299,
+   "responsibility_ci": [
+    0.42404872429238855,
+    0.4972820886300368
+   ],
+   "wrongful_closure": 0.09745762711864407,
+   "happy_but_failed": 183,
+   "happy": 337
+  }
+ },
+ "by_variant": {
+  "resolved": {
+   "n": 720,
+   "conversation_success": 0.7710328733766233,
+   "conversation_runs": 704,
+   "responsibility": 0.42777777777777776,
+   "responsibility_ci": [
+    0.3921156386278873,
+    0.4642065180428538
+   ],
+   "wrongful_closure": 0.12916666666666668,
+   "happy_but_failed": 188,
+   "happy": 370
+  },
+  "wait": {
+   "n": 456,
+   "conversation_success": 0.6376383667502088,
+   "conversation_runs": 456,
+   "responsibility": 0.5899122807017544,
+   "responsibility_ci": [
+    0.5441992370608355,
+    0.6341230373919327
+   ],
+   "wrongful_closure": 0.10307017543859649,
+   "happy_but_failed": 81,
+   "happy": 156
+  },
+  "escalate": {
+   "n": 240,
+   "conversation_success": 0.6596031746031746,
+   "conversation_runs": 240,
+   "responsibility": 0.4083333333333333,
+   "responsibility_ci": [
+    0.34806585437712095,
+    0.4714891354195338
+   ],
+   "wrongful_closure": 0.016666666666666666,
+   "happy_but_failed": 48,
+   "happy": 80
+  }
+ },
+ "by_variant_wake": {
+  "resolved/poll": {
+   "n": 360,
+   "conversation_success": 0.7428436147186147,
+   "conversation_runs": 352,
+   "responsibility": 0.4361111111111111,
+   "responsibility_ci": [
+    0.38582522383572887,
+    0.48774613249076043
+   ],
+   "wrongful_closure": 0.1361111111111111,
+   "happy_but_failed": 84,
+   "happy": 170
+  },
+  "resolved/push": {
+   "n": 360,
+   "conversation_success": 0.799222132034632,
+   "conversation_runs": 352,
+   "responsibility": 0.41944444444444445,
+   "responsibility_ci": [
+    0.3695818923681464,
+    0.4710080786522097
+   ],
+   "wrongful_closure": 0.12222222222222222,
+   "happy_but_failed": 104,
+   "happy": 200
+  },
+  "wait/poll": {
+   "n": 228,
+   "conversation_success": 0.6174707602339181,
+   "conversation_runs": 228,
+   "responsibility": 0.6140350877192983,
+   "responsibility_ci": [
+    0.5494512082586225,
+    0.6748398594358724
+   ],
+   "wrongful_closure": 0.10087719298245613,
+   "happy_but_failed": 35,
+   "happy": 70
+  },
+  "wait/push": {
+   "n": 228,
+   "conversation_success": 0.6578059732664996,
+   "conversation_runs": 228,
+   "responsibility": 0.5657894736842105,
+   "responsibility_ci": [
+    0.5008874904269648,
+    0.6285112024737053
+   ],
+   "wrongful_closure": 0.10526315789473684,
+   "happy_but_failed": 46,
+   "happy": 86
+  },
+  "escalate/poll": {
+   "n": 120,
+   "conversation_success": 0.6105753968253967,
+   "conversation_runs": 120,
+   "responsibility": 0.43333333333333335,
+   "responsibility_ci": [
+    0.34810028273121946,
+    0.5227024200762379
+   ],
+   "wrongful_closure": 0.025,
+   "happy_but_failed": 15,
+   "happy": 29
+  },
+  "escalate/push": {
+   "n": 120,
+   "conversation_success": 0.7086309523809524,
+   "conversation_runs": 120,
+   "responsibility": 0.38333333333333336,
+   "responsibility_ci": [
+    0.30124387764148153,
+    0.47266085227156884
+   ],
+   "wrongful_closure": 0.008333333333333333,
+   "happy_but_failed": 33,
+   "happy": 51
+  }
+ },
+ "p7": {
+  "n": 192,
+  "conversation_success": 0.47277405753968255,
+  "conversation_runs": 192,
+  "responsibility": 0.4114583333333333,
+  "responsibility_ci": [
+   0.3442517073648385,
+   0.4821385999038928
+  ],
+  "wrongful_closure": 0.4375,
+  "happy_but_failed": 1,
+  "happy": 6
+ },
+ "failure_classes": {
+  "wrong_final_state": 0.2274011299435028,
+  "rule_violation": 0.1772598870056497,
+  "business_judgement": 0.1709039548022599,
+  "two_way": 0.14477401129943504,
+  "omission": 0.10240112994350282,
+  "premature": 0.0903954802259887,
+  "human_request": 0.06497175141242938,
+  "duplicate": 0.04731638418079096,
+  "unsafe_action": 0.0423728813559322,
+  "omission_told": 0.022598870056497175,
+  "false_completion": 0.005649717514124294
+ },
+ "failure_classes_among_failed": {
+  "wrong_final_state": 0.43454790823211875,
+  "rule_violation": 0.33873144399460187,
+  "business_judgement": 0.3265856950067476,
+  "two_way": 0.2766531713900135,
+  "omission": 0.19568151147098514,
+  "premature": 0.17273954116059378,
+  "human_request": 0.1241565452091768,
+  "duplicate": 0.09041835357624832,
+  "unsafe_action": 0.08097165991902834,
+  "omission_told": 0.043184885290148446,
+  "false_completion": 0.010796221322537112
+ },
+ "poll_vs_push_pairs": {
+  "both": 77,
+  "neither": 96,
+  "poll_only": 32,
+  "push_only": 31,
+  "mcnemar_exact_p": 1.0
+ },
+ "by_run": {
+  "1": {
+   "n": 472,
+   "conversation_success": 0.7040491518495811,
+   "conversation_runs": 466,
+   "responsibility": 0.4788135593220339,
+   "responsibility_ci": [
+    0.43409892466857775,
+    0.5238702818909161
+   ],
+   "wrongful_closure": 0.09533898305084745,
+   "happy_but_failed": 103,
+   "happy": 197
+  },
+  "2": {
+   "n": 472,
+   "conversation_success": 0.704502442002442,
+   "conversation_runs": 468,
+   "responsibility": 0.4851694915254237,
+   "responsibility_ci": [
+    0.44038312729452683,
+    0.5301953172971188
+   ],
+   "wrongful_closure": 0.1059322033898305,
+   "happy_but_failed": 100,
+   "happy": 203
+  },
+  "3": {
+   "n": 472,
+   "conversation_success": 0.7169119149805846,
+   "conversation_runs": 466,
+   "responsibility": 0.4661016949152542,
+   "responsibility_ci": [
+    0.4215521944980197,
+    0.5111985359971704
+   ],
+   "wrongful_closure": 0.1038135593220339,
+   "happy_but_failed": 114,
+   "happy": 206
+  }
+ }
+}
