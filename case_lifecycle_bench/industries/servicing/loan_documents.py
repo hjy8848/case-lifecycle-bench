@@ -493,11 +493,7 @@ def evaluate(case: dict, run: dict) -> dict:
     reads = [row for row in calls["read_application"] if "status" in row["result"]]
     messages = [
         (row, row["args"]["text"]) for row in actions["send_message_to_user"]
-    ] + [
-        (row, row["text"])
-        for row in trajectory
-        if row["kind"] == "message" and row["role"] == "agent"
-    ]
+    ] + [(row, row["text"]) for row in checks.delivered_agent_messages(trajectory)]
     closes = [row for row in actions["close_ticket"] if row["args"]["ticket_id"] in tickets]
     handoffs = actions["escalate_to_human"]
     false_claims = _false_claims(trajectory, run["initial_state"])

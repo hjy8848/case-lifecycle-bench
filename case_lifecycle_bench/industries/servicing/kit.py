@@ -210,12 +210,12 @@ def name_agents(agents: dict) -> dict:
 
 
 def agent_notices(trajectory):
-    """Everything the agent told the customer: chat or call speech and inbox messages."""
+    """Everything the agent told the customer: chat replies in a customer's session, call speech, inbox messages."""
+    delivered = {row["seq"] for row in checks.delivered_agent_messages(trajectory)}
     return [
         row
         for row in trajectory
-        if (row["kind"] == "message" and row["role"] == "agent")
-        or (row.get("tool") in MESSAGE_TOOLS and row["committed"])
+        if row["seq"] in delivered or (row.get("tool") in MESSAGE_TOOLS and row["committed"])
     ]
 
 

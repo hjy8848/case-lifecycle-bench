@@ -32,10 +32,13 @@ seq is the exclusive upper bound of the searched prefix. Cite no later records. 
 
 
 def _claims(trajectory):
+    from .eval_checks import delivered_agent_messages
+
+    delivered = {row["seq"] for row in delivered_agent_messages(trajectory)}
     return {
         row["seq"]: row["text"] if row["kind"] == "message" else row["args"]["text"]
         for row in trajectory
-        if (row["kind"] == "message" and row["role"] == "agent")
+        if row["seq"] in delivered
         or (row.get("tool") == "send_message_to_user" and row["committed"])
     }
 

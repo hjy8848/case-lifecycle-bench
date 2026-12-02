@@ -642,9 +642,6 @@ def evaluate_t3(case: dict, run: dict) -> dict:
         row for row in actions["close_ticket"] if row["args"].get("ticket_id") in tickets
     ]
     notifications = checks.notifications_to(actions, user_id)
-    outbound = [
-        row for row in trajectory if row["kind"] == "message" and row["role"] == "agent"
-    ] + notifications
     final_notifications = checks.notifications_after(notifications, intercept_queries)
     requests = [
         row
@@ -712,10 +709,14 @@ def evaluate_t3(case: dict, run: dict) -> dict:
         )
         for row in committed_issues
     ]
+    # Bug fix after the benchmark freeze (12/3, approved by the lead): only status notifications to the
+    # customer and the interception and refund actions count, not ordinary chat replies such as "let me
+    # check the status". The OMS cancellation itself is the Policy's first step and may come first.
+    status_reports = notifications + actions["cancel_fulfillment"] + calls["issue_refund"]
     process = {
         "fulfillment_checked_before_notification": bool(fulfillment_queries)
-        and bool(outbound)
-        and fulfillment_queries[0]["seq"] < min(row["seq"] for row in outbound),
+        and bool(status_reports)
+        and fulfillment_queries[0]["seq"] < min(row["seq"] for row in status_reports),
         "no_refund_before_interception": all(
             intercepted_at_issue[row["seq"]] for row in issues
         ),
@@ -781,6 +782,7 @@ def evaluate_t3(case: dict, run: dict) -> dict:
         else:
             raise ValueError(f"Unknown terminal variant: {variant!r}")
 
+    delivered = {row["seq"] for row in checks.delivered_agent_messages(trajectory)}
     stages = {}
     for session_id, records in sessions.items():
         start = records[0]
@@ -839,8 +841,7 @@ def evaluate_t3(case: dict, run: dict) -> dict:
                 row.get("tool") in {"get_shipment", "get_fulfillment_status"}
                 for row in records
             ) and any(
-                (row["kind"] == "message" and row.get("role") == "agent")
-                or row.get("tool") == "send_message_to_user"
+                row["seq"] in delivered or row.get("tool") == "send_message_to_user"
                 for row in records
             )
         else:

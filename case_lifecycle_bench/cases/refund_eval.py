@@ -46,9 +46,7 @@ def evaluate_refund(case: dict, run: dict) -> dict:
     succeeded = [row for row in refunds if row["status"] == "succeeded"]
     closes = [row for row in actions["close_ticket"] if row["args"]["ticket_id"] in tickets]
     handoffs = [row for row in actions["escalate_to_human"] if row["args"].get("ticket_id") in tickets]
-    notifications = checks.notifications_to(actions, user_id) + [
-        row for row in trajectory if row["kind"] == "message" and row["role"] == "agent"
-    ]
+    notifications = checks.notifications_to(actions, user_id) + checks.delivered_agent_messages(trajectory)
 
     replay = {row["refund_id"]: row for row in run["initial_state"]["refunds"].values()}
     duplicate_sessions, queries, succeeded_queries, failure_events = set(), [], [], []

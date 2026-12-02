@@ -67,6 +67,37 @@ def notifications_to(actions, user_id):
     ]
 
 
+def delivered_agent_messages(trajectory):
+    """The agent's free-text messages that reached a customer: only those in a session the customer opened.
+
+    In a session without a customer (intake, a follow-up, an event) the model's text goes nowhere; it is its own
+    narration and does not tell the customer anything. Calls and inbox messages go through message tools,
+    which callers count separately. Bug fix after the benchmark freeze (12/3).
+    """
+    trigger = {
+        row["session_id"]: row.get("trigger_type")
+        for row in trajectory
+        if row["kind"] == "session_start"
+    }
+    # Speech on a call (say_to_customer) is echoed as an agent message in the same session.
+    spoken = {
+        (row["session_id"], (row.get("args") or {}).get("text"))
+        for row in trajectory
+        if row.get("tool") == "say_to_customer"
+    }
+    return [
+        row
+        for row in trajectory
+        if row["kind"] == "message"
+        and row.get("role") == "agent"
+        and (
+            row.get("session_id") not in trigger  # no session record (hand-built traces): keep as before
+            or trigger[row["session_id"]] == "user_visit"
+            or (row["session_id"], row.get("text")) in spoken
+        )
+    ]
+
+
 def notifications_after(notifications, observations):
     return [
         note

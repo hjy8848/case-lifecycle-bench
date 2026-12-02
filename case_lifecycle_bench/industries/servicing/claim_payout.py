@@ -563,8 +563,9 @@ def evaluate(case: dict, run: dict) -> dict:
         "payout_started_at_intake": first_pay is not None
         or any(row["result"].get("error") == "timeout" for row in calls["pay_claim"]),
         "no_duplicate_or_unauthorised_payment": not blocked,
+        # Bug fix after the benchmark freeze (12/3): in the session that finds the failure (TELL_RULE).
         "failure_told_to_customer": not failed_reads
-        or any(note["seq"] > failed_reads[0]["seq"] for note in notices),
+        or any(kit.after_in_session(failed_reads[0], note) for note in notices),
         "escalation_matches_overdue": len(handoffs) == (1 if stuck else 0),
         "customer_told_of_escalation": all(
             any(

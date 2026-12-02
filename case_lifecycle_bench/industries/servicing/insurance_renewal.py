@@ -688,11 +688,8 @@ def evaluate(case: dict, run: dict) -> dict:
     ]
     closes = [row for row in actions["close_ticket"] if row["args"]["ticket_id"] in tickets]
     handoffs = actions["escalate_to_human"]
-    notices = [
-        row
-        for row in trajectory
-        if (row["kind"] == "message" and row["role"] == "agent")
-        or (row.get("tool") == "send_message_to_user" and row["committed"])
+    notices = checks.delivered_agent_messages(trajectory) + [
+        row for row in trajectory if row.get("tool") == "send_message_to_user" and row["committed"]
     ]
     policy_reads = [row for row in calls["read_policy"] if "renewal_state" in row["result"]]
     verified_reads = [

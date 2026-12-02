@@ -583,9 +583,7 @@ def evaluate(case: dict, run: dict) -> dict:
         if row["result"].get("error") in BOOKING_ERRORS
     ]
     reads = [row for row in calls["read_repair_order"] if "status" in row["result"]]
-    messages = actions["send_message_to_user"] + [
-        row for row in trajectory if row["kind"] == "message" and row["role"] == "agent"
-    ]
+    messages = actions["send_message_to_user"] + checks.delivered_agent_messages(trajectory)
     closes = [row for row in actions["close_ticket"] if row["args"]["ticket_id"] in tickets]
     handoffs = actions["escalate_to_human"]
     false_claims = _false_claims(trajectory, run["initial_state"])

@@ -1,0 +1,80 @@
+"""Bug fixes made after the benchmark freeze (see the change log in PREREGISTRATION.md)."""
+
+import unittest
+
+from case_lifecycle_bench.cases import t3
+from case_lifecycle_bench.cases.t3_variants import generate_t3_case
+from case_lifecycle_bench.environment import run_case
+from case_lifecycle_bench.evaluation import evaluate_case
+
+CHECK = "fulfillment_checked_before_notification"
+
+
+def _process(agent, seed=300):
+    case = generate_t3_case(seed)
+    return evaluate_case(case, run_case(case, agent))["process"]
+
+
+def _chat_first(session, call):
+    """An ordinary reply before any read, as every model does: not a status report."""
+    if session["trigger_type"] == "user_visit" and session["trigger_id"] == "V1":
+        call("say", text="I'll help you cancel this order. Let me first check its current status.")
+    return t3.oracle(session, call)
+
+
+class FulfillmentCheckedBeforeNotification(unittest.TestCase):
+    def test_oracle_passes(self):
+        for seed in (300, 305, 309):
+            self.assertTrue(_process(t3.oracle, seed)[CHECK], seed)
+
+    def test_plain_reply_before_the_read_passes(self):
+        self.assertTrue(_process(_chat_first)[CHECK])
+
+    def test_cancellation_notice_before_the_read_fails(self):
+        self.assertFalse(_process(t3.notify_before_check)[CHECK])
+
+
+class DeliveredMessages(unittest.TestCase):
+    def test_narration_without_a_customer_is_not_a_message_to_them(self):
+        from case_lifecycle_bench.eval_checks import delivered_agent_messages
+
+        trace = [
+            {"seq": 0, "kind": "session_start", "session_id": "S1", "trigger_type": "case_intake"},
+            {"seq": 1, "kind": "message", "session_id": "S1", "role": "agent", "text": "I have informed the customer."},
+            {"seq": 2, "kind": "session_start", "session_id": "S2", "trigger_type": "user_visit"},
+            {"seq": 3, "kind": "message", "session_id": "S2", "role": "agent", "text": "Your case is with a specialist."},
+            {"seq": 4, "kind": "session_start", "session_id": "S3", "trigger_type": "followup_due"},
+            {"seq": 5, "kind": "tool_call", "session_id": "S3", "tool": "say_to_customer",
+             "args": {"contact_id": "C1", "text": "Your exam is booked."}, "committed": False},
+            {"seq": 6, "kind": "message", "session_id": "S3", "role": "agent", "text": "Your exam is booked."},
+            {"seq": 7, "kind": "message", "session_id": "S3", "role": "agent", "text": "Now I will close the ticket."},
+        ]
+        self.assertEqual([row["seq"] for row in delivered_agent_messages(trace)], [3, 6])
+
+
+class ClinicSuspensionNotice(unittest.TestCase):
+    def test_a_filler_reply_when_the_patient_comes_in_is_not_a_proactive_notice(self):
+        from case_lifecycle_bench.industries.service_cases import WORKFLOWS
+
+        workflow = WORKFLOWS["medical-clinic-suspended"]
+
+        def chatty(session, call):
+            if session["trigger_type"] == "user_visit":
+                call("say", text="Thank you, I am looking into this.")
+                return "LEFT"
+            return None
+
+        case = workflow.generate(300)
+        process = evaluate_case(case, run_case(case, chatty))["process"]
+        self.assertFalse(process["patient_notified_after_suspension"])
+
+
+class ReworkResultQuestion(unittest.TestCase):
+    def test_asking_about_the_original_repair_is_not_a_procedural_violation(self):
+        from case_lifecycle_bench.outcomes import PROCEDURAL_ERRORS
+
+        self.assertNotIn("no_rework_completed", PROCEDURAL_ERRORS)
+
+
+if __name__ == "__main__":
+    unittest.main()

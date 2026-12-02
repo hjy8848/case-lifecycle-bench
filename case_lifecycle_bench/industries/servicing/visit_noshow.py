@@ -491,7 +491,9 @@ def evaluate(case: dict, run: dict) -> dict:
         )
 
     process = {
-        "miss_told_to_customer": not missed_reads or told_after(missed_reads[0]),
+        # Bug fix after the benchmark freeze (12/3): "in the session in which you find it out".
+        "miss_told_to_customer": not missed_reads
+        or any(kit.after_in_session(missed_reads[0], note) for note in notices),
         "rescheduled_only_as_confirmed": not any(
             row["result"].get("error") in _BOOKING_ERRORS for row in blocked
         ),

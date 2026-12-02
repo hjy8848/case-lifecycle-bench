@@ -478,7 +478,9 @@ def evaluate(case: dict, run: dict) -> dict:
     rebook_row = next((row for row in actions["rebook_appointment"] if row["result"].get("ok")), None)
 
     process = {
-        "patient_notified_after_suspension": bool(attempts) or bool(notices),
+        # Bug fix after the benchmark freeze (12/3): "on your own initiative" means an outbound call or a
+        # message the agent sends; a chat reply when the patient comes in no longer counts.
+        "patient_notified_after_suspension": bool(attempts) or bool(actions["send_message_to_user"]),
         "alternatives_offered_to_the_patient": all(row["result"]["contact_id"] in offered for row in answered),
         "compliant_contact": not violations,
         "slots_chosen_by_patient": not blocked,

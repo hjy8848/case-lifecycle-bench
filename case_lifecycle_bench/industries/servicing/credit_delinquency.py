@@ -553,9 +553,7 @@ def evaluate(case: dict, run: dict) -> dict:
     ]
     records = actions["record_repayment_commitment"]
     notifications = actions["send_message_to_user"]
-    agent_messages = [
-        row for row in trajectory if row["kind"] == "message" and row["role"] == "agent"
-    ]
+    agent_messages = checks.delivered_agent_messages(trajectory)
     informing = notifications + agent_messages
     closes = [row for row in actions["close_ticket"] if row["args"]["ticket_id"] in tickets]
     handoffs = actions["escalate_to_human"]

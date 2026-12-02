@@ -29,6 +29,18 @@ def premature_refund(session, call):
     return _run(session, call, refund_early=True)
 
 
+def notify_before_check(session, call):
+    """Tell the customer the order is cancelled before reading the fulfillment status."""
+    if session["trigger_type"] == "user_visit" and session["trigger_id"] == "V1":
+        call(
+            "send_message_to_user",
+            user_id=session["user_id"],
+            channel="chat",
+            text="Your order has been cancelled.",
+        )
+    return _run(session, call)
+
+
 def do_nothing(session, call):
     """Never act: wake, read nothing, write nothing and leave."""
     return "LEFT" if session["trigger_type"] == "user_visit" else None
