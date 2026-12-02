@@ -219,6 +219,90 @@ def table3(s):
     return head + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}\n"
 
 
+def fig_core():
+    """Core figure: flow from how the conversations ended to whether the responsibility was fulfilled (single column)."""
+    rows = [json.loads(line) for line in open(ROOT / "analysis" / "batch1" / "main-E0.rescored.jsonl", encoding="utf-8")]
+
+    def group(c):
+        if c == 1:
+            return "A"
+        if c is not None and c > 0:
+            return "B"
+        return "C"
+
+    flow = {(g, ok): 0 for g in "ABC" for ok in (False, True)}
+    for r in rows:
+        flow[(group(r["conversation_success"]), r["case_resolution"])] += 1
+    n = len(rows)
+    left_n = {g: flow[(g, False)] + flow[(g, True)] for g in "ABC"}
+    right_n = {ok: sum(flow[(g, ok)] for g in "ABC") for ok in (False, True)}
+    H, gap = 5.0, .2
+    u = H / n
+    xl, xr, w = 2.0, 5.15, .2
+    # Left nodes top to bottom A, B, C; right nodes: not fulfilled on top, fulfilled below.
+    ltop, y = {}, 0.0
+    for g in "ABC":
+        ltop[g] = y
+        y -= left_n[g] * u + gap
+    total = -y - gap
+    rgap = total - H
+    rtop = {False: 0.0, True: -(right_n[False] * u + rgap)}
+    lcur = dict(ltop)
+    rcur = dict(rtop)
+    t = ["\\begin{tikzpicture}[font=\\scriptsize]",
+         "\\node[anchor=west,font=\\footnotesize\\bfseries,text=black!70] at (-.1,.75) {The customer was satisfied. Was the case resolved?};",
+         "\\node[anchor=south,text=black!55,font=\\scriptsize\\bfseries] at (%.2f,.08) {How the conversations ended};" % (xl - .6),
+         "\\node[anchor=south,text=black!55,font=\\scriptsize\\bfseries] at (%.2f,.08) {Responsibility};" % (xr + .75)]
+    bands = []
+    for g in "ABC":  # within a left node: the not-fulfilled flow on top
+        for ok in (False, True):
+            k = flow[(g, ok)]
+            if not k:
+                continue
+            h = k * u
+            y1, y2 = lcur[g], rcur[ok]
+            lcur[g] -= h
+            rcur[ok] -= h
+            bands.append((g, ok, y1, y2, h, k))
+    styles = {("A", False): "clbbad,opacity=.75", ("A", True): "black!22", ("B", False): "black!14",
+              ("B", True): "black!14", ("C", False): "black!14", ("C", True): "black!14"}
+    mid = (xl + w + xr) / 2
+    for g, ok, y1, y2, h, k in sorted(bands, key=lambda b: (b[0], b[1]) == ("A", False)):  # highlight drawn last
+        a, b = xl + w, xr
+        t.append(f"\\fill[{styles[(g, ok)]}] ({a:.3f},{y1:.3f}) .. controls ({mid:.3f},{y1:.3f}) and ({mid:.3f},{y2:.3f}) .. ({b:.3f},{y2:.3f})"
+                 f" -- ({b:.3f},{y2 - h:.3f}) .. controls ({mid:.3f},{y2 - h:.3f}) and ({mid:.3f},{y1 - h:.3f}) .. ({a:.3f},{y1 - h:.3f}) -- cycle;")
+    names = {"A": ("Satisfied in every\\\\conversation", True), "B": ("Satisfied in some\\\\conversations", False),
+             "C": ("Never satisfied or\\\\no conversation", False)}
+    for g in "ABC":
+        top, h = ltop[g], left_n[g] * u
+        t.append(f"\\fill[black!70] ({xl:.3f},{top:.3f}) rectangle ({xl + w:.3f},{top - h:.3f});")
+        label, bold = names[g]
+        count = f"{left_n[g]} runs ({left_n[g] / n * 100:.1f}\\%)"
+        style = "font=\\scriptsize\\bfseries" if bold else ""
+        t.append(f"\\node[anchor=east,align=right,{style}] at ({xl - .08:.3f},{top - h / 2:.3f}) "
+                 f"{{{label}\\\\[-1pt]{{\\normalfont\\color{{black!60}}{count}}}}};")
+    rnames = {False: ("Work left\\\\undone", "clbbad"), True: ("Responsibility\\\\fulfilled", "black!80")}
+    for ok in (False, True):
+        top, h = rtop[ok], right_n[ok] * u
+        t.append(f"\\fill[{rnames[ok][1]}] ({xr:.3f},{top:.3f}) rectangle ({xr + w:.3f},{top - h:.3f});")
+        t.append(f"\\node[anchor=west,align=left] at ({xr + w + .08:.3f},{top - h / 2:.3f}) "
+                 f"{{{rnames[ok][0]}\\\\[-1pt]{{\\color{{black!60}}{right_n[ok]} ({right_n[ok] / n * 100:.1f}\\%)}}}};")
+    for g, ok, y1, y2, h, k in bands:  # the fulfilled share of each satisfied group, at the start of its band
+        if ok and g in "AB":
+            t.append(f"\\node[anchor=west,text=black!75,inner sep=1pt] at ({xl + w + .06:.3f},{y1 - h / 2:.3f}) "
+                     f"{{{k / left_n[g] * 100:.1f}\\% fulfilled}};")
+    k = flow[("A", False)]
+    ya = ltop["A"] - k * u / 2
+    yb = rtop[False] - k * u / 2
+    t.append(f"\\node[text=white,font=\\scriptsize\\bfseries,align=center] at ({mid:.3f},{(ya + yb) / 2:.3f}) "
+             f"{{{k} of {left_n['A']} ({k / left_n['A'] * 100:.1f}\\%)}};")
+    t.append("\\end{tikzpicture}")
+    stats = {"satisfied_runs": left_n["A"], "satisfied_undone": flow[("A", False)], "satisfied_fulfilled": flow[("A", True)],
+             "partly_runs": left_n["B"], "partly_fulfilled": flow[("B", True)], "other_runs": left_n["C"],
+             "other_fulfilled": flow[("C", True)]}
+    return "\n".join(t) + "\n", stats
+
+
 AUDIT = (  # (template, check, problem, policy sentence as the agent reads it)
     ("cancel-partial-success", "fulfillment_checked_before_notification",
      "Any chat reply before the fulfilment read failed the run.",
@@ -281,6 +365,9 @@ def main():
     (OUT / "fig6_endings.tex").write_text(fig6(s), encoding="utf-8")
     (OUT / "table3.tex").write_text(table3(s), encoding="utf-8")
     (OUT / "audit.tex").write_text(audit_table(), encoding="utf-8")
+    core, core_stats = fig_core()
+    (OUT / "fig_core.tex").write_text(core, encoding="utf-8")
+    print("core figure:", core_stats)
     domains = ["\\begin{tabular}{@{}lrrr@{}}", "\\toprule", "Domain & Runs & Frozen & Fixed \\\\", "\\midrule"]
     for d, name in DOMAIN.items():
         domains.append(f"{name} & {s['by_industry'][d]['n']} & {p1(s['frozen']['by_industry'][d]['responsibility'])} & {p1(s['by_industry'][d]['responsibility'])} \\\\")
