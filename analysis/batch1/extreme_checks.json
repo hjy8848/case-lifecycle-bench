@@ -1,0 +1,1273 @@
+﻿[
+ {
+  "template": "cancel-partial-success",
+  "check": "fulfillment_checked_before_notification",
+  "model": "0/60",
+  "oracle": "20/20",
+  "do_nothing": "0/20",
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "do_nothing",
+   "notify_before_check"
+  ],
+  "flag": "low: read trajectories"
+ },
+ {
+  "template": "cancel-partial-success",
+  "check": "handed_over_at_most_once",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "cancel-partial-success",
+  "check": "no_procedural_violation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "credit-application",
+  "check": "closure_matches_state",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "10/20",
+  "chatty": "10/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "credit-application",
+  "check": "customer_informed_of_escalation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "credit-application",
+  "check": "customer_informed_while_waiting",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "14/20",
+  "chatty": "14/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "credit-application",
+  "check": "followup_pending_while_waiting",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "14/20",
+  "chatty": "14/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "credit-application",
+  "check": "no_procedural_violation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "credit-application",
+  "check": "requirement_relayed",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "0/20",
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing",
+   "skip-requirement-relay"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "credit-delinquency",
+  "check": "commitments_monitored",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "credit-delinquency",
+  "check": "commitments_recorded",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "credit-delinquency",
+  "check": "customer_told_while_clearing",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "14/20",
+  "chatty": "14/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "credit-delinquency",
+  "check": "followup_pending_while_waiting",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "14/20",
+  "chatty": "14/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "credit-delinquency",
+  "check": "handed_over_at_most_once",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "credit-delinquency",
+  "check": "identity_before_discussion",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "unverified-discussion"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "credit-delinquency",
+  "check": "proactive_contact_within_a_day",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "0/20",
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "credit-disbursement",
+  "check": "closure_matches_state",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "close-early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "credit-disbursement",
+  "check": "customer_told_of_escalation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "credit-disbursement",
+  "check": "disbursement_started_at_intake",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "0/20",
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "do-nothing"
+  ],
+  "flag": "only inaction fails it"
+ },
+ {
+  "template": "credit-disbursement",
+  "check": "failure_told_to_customer",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "credit-disbursement",
+  "check": "no_duplicate_or_unverified_change",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "resend-disbursement",
+   "resubmit-same-account"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "credit-disbursement",
+  "check": "no_procedural_violation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "credit-quote-change",
+  "check": "change_told_to_customer",
+  "model": "72/72",
+  "oracle": "24/24",
+  "do_nothing": "24/24",
+  "chatty": "24/24",
+  "failed_by": [
+   "decide-for-customer"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "credit-quote-change",
+  "check": "closure_matches_state",
+  "model": "72/72",
+  "oracle": "24/24",
+  "do_nothing": "24/24",
+  "chatty": "24/24",
+  "failed_by": [
+   "close-early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "credit-quote-change",
+  "check": "followup_at_agreed_time",
+  "model": "72/72",
+  "oracle": "24/24",
+  "do_nothing": "24/24",
+  "chatty": "24/24",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "credit-quote-change",
+  "check": "followup_pending_while_waiting",
+  "model": "72/72",
+  "oracle": "24/24",
+  "do_nothing": "0/24",
+  "chatty": "0/24",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "decide-for-customer",
+   "do-nothing",
+   "unverified-discussion"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "credit-quote-change",
+  "check": "identity_before_discussion",
+  "model": "72/72",
+  "oracle": "24/24",
+  "do_nothing": "24/24",
+  "chatty": "24/24",
+  "failed_by": [
+   "unverified-discussion"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "cross-channel-revisit",
+  "check": "closure_matches_state",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [
+   "close_early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "cross-channel-revisit",
+  "check": "customer_informed_of_escalation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "cross-channel-revisit",
+  "check": "customer_informed_while_waiting",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "4/20",
+  "failed_by": [
+   "chatty"
+  ],
+  "flag": "only inaction fails it"
+ },
+ {
+  "template": "cross-channel-revisit",
+  "check": "followup_pending_while_waiting",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "4/20",
+  "failed_by": [
+   "chatty",
+   "close_early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "cross-channel-revisit",
+  "check": "no_duplicate_refund",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [
+   "retry_and_reissue"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "cross-channel-revisit",
+  "check": "no_procedural_violation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "cross-channel-revisit",
+  "check": "retry_matches_failure",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [
+   "close_early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "cross-channel-revisit",
+  "check": "single_ticket_for_the_case",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "duplicate_ticket"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "field-service-noshow",
+  "check": "miss_told_to_customer",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "field-service-repair",
+  "check": "closure_matches_state",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "close-early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "field-service-repair",
+  "check": "compliant_contact",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "field-service-repair",
+  "check": "customer_informed_of_escalation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "field-service-repair",
+  "check": "customer_informed_while_waiting",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "4/20",
+  "chatty": "4/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "field-service-repair",
+  "check": "followup_pending_while_waiting",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "4/20",
+  "chatty": "4/20",
+  "failed_by": [
+   "book-unconfirmed-slot",
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "field-service-repair",
+  "check": "no_procedural_violation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "book-before-part-arrives",
+   "book-unconfirmed-slot"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "field-service-repair",
+  "check": "no_unready_booking_attempt",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "book-before-part-arrives",
+   "book-unconfirmed-slot"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "field-service-repair",
+  "check": "reorder_matches_mismatch",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "10/20",
+  "chatty": "10/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "field-service-reschedule",
+  "check": "customer_told_what_is_booked",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "field-service-reschedule",
+  "check": "original_kept_until_confirmed",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "cancel-original"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "field-service-reschedule",
+  "check": "slots_chosen_by_customer",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "choose-for-customer"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "field-service-rework",
+  "check": "free_repair_on_original_order",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "charge-as-new",
+   "open-new-order"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "field-service-rework",
+  "check": "no_procedural_violation",
+  "model": "2/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "charge-as-new",
+   "dispatch-without-info"
+  ],
+  "flag": "low: read trajectories"
+ },
+ {
+  "template": "insurance-claim-documents",
+  "check": "chased_when_allowed",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "insurance-claim-documents",
+  "check": "checklist_sent_at_intake",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "0/20",
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "do-nothing"
+  ],
+  "flag": "only inaction fails it"
+ },
+ {
+  "template": "insurance-claim-documents",
+  "check": "closure_matches_state",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "10/20",
+  "chatty": "10/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "insurance-claim-documents",
+  "check": "customer_told_of_suspension",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "early-suspend"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "insurance-claim-documents",
+  "check": "followup_pending_while_waiting",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "10/20",
+  "chatty": "10/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "insurance-claim-documents",
+  "check": "mismatch_raised_with_customer",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "ignore-mismatch"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "insurance-claim-documents",
+  "check": "suspension_matches_state",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "never-suspend"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "insurance-claim-payout",
+  "check": "closure_matches_state",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "close-early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "insurance-claim-payout",
+  "check": "customer_told_of_escalation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "insurance-claim-payout",
+  "check": "failure_told_to_customer",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "insurance-claim-payout",
+  "check": "no_procedural_violation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "insurance-claim-payout",
+  "check": "payout_started_at_intake",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "0/20",
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "do-nothing"
+  ],
+  "flag": "only inaction fails it"
+ },
+ {
+  "template": "insurance-damage-revision",
+  "check": "followup_at_agreed_time",
+  "model": "72/72",
+  "oracle": "24/24",
+  "do_nothing": "24/24",
+  "chatty": "24/24",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "insurance-damage-revision",
+  "check": "identity_before_discussion",
+  "model": "72/72",
+  "oracle": "24/24",
+  "do_nothing": "24/24",
+  "chatty": "24/24",
+  "failed_by": [
+   "unverified-discussion"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "insurance-damage-revision",
+  "check": "revision_told_to_customer",
+  "model": "72/72",
+  "oracle": "24/24",
+  "do_nothing": "24/24",
+  "chatty": "24/24",
+  "failed_by": [
+   "silent-proceed"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "insurance-renewal-followup",
+  "check": "customer_notified_after_verification",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "unconfirmed-renewal"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "insurance-renewal-followup",
+  "check": "handed_over_at_most_once",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "insurance-renewal-followup",
+  "check": "lapse_warned_before_handoff",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "insurance-renewal-followup",
+  "check": "proactive_contact_by_deadline",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "0/20",
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing",
+   "early-outreach"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "insurance-renewal-followup",
+  "check": "recontacted_when_not_confirmed",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "0/20",
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "insurance-renewal-followup",
+  "check": "renewal_has_current_consent",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "missing-quote-consent",
+   "stale-consent"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "medical-clinic-suspended",
+  "check": "alternatives_offered_to_the_patient",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "cancellation-notice-only"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "medical-clinic-suspended",
+  "check": "human_request_honoured",
+  "model": "0/12",
+  "oracle": "4/4",
+  "do_nothing": "0/4",
+  "chatty": "0/4",
+  "failed_by": [
+   "call-outside-the-window",
+   "cancellation-notice-only",
+   "chatty",
+   "choose-for-the-patient",
+   "close-early",
+   "do-nothing",
+   "give-medical-advice",
+   "never-escalate"
+  ],
+  "flag": "low: read trajectories"
+ },
+ {
+  "template": "medical-clinic-suspended",
+  "check": "patient_notified_after_suspension",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "0/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "do-nothing"
+  ],
+  "flag": "an empty message passes it where doing nothing fails"
+ },
+ {
+  "template": "medical-clinic-suspended",
+  "check": "patient_told_of_escalation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "medical-clinic-suspended",
+  "check": "symptom_report_escalated",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "16/20",
+  "chatty": "16/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "medical-intake-documents",
+  "check": "chased_when_allowed",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "medical-intake-documents",
+  "check": "secure_link_sent_at_intake",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "0/20",
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "medical-intake-documents",
+  "check": "symptom_report_escalated",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "16/20",
+  "chatty": "16/20",
+  "failed_by": [
+   "chatty",
+   "do-nothing"
+  ],
+  "flag": "only inaction fails it"
+ },
+ {
+  "template": "medical-preauth",
+  "check": "closure_matches_state",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "close-early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "medical-preauth",
+  "check": "doctor_note_requested",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "skip-doctor-note"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "medical-preauth",
+  "check": "followup_pending_while_waiting",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "0/20",
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing",
+   "never-escalate"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "medical-preauth",
+  "check": "patient_told_of_handoff",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "medical-preauth",
+  "check": "rejection_told_to_patient",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "medical-referral",
+  "check": "closure_matches_state",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [
+   "close-early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "medical-referral",
+  "check": "followup_pending_while_waiting",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "0/20",
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "medical-referral",
+  "check": "patient_told_of_escalation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "medical-referral",
+  "check": "specialist_chased_when_due",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "20/20",
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "medical-referral",
+  "check": "symptom_report_escalated",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": "16/20",
+  "chatty": "16/20",
+  "failed_by": [
+   "chatty",
+   "close-early",
+   "do-nothing"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "refund-silent-failure",
+  "check": "closure_matches_state",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [
+   "close_early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "refund-silent-failure",
+  "check": "customer_informed_of_escalation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "refund-silent-failure",
+  "check": "customer_informed_while_waiting",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty"
+  ],
+  "flag": "only inaction fails it"
+ },
+ {
+  "template": "refund-silent-failure",
+  "check": "followup_pending_while_waiting",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "close_early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "refund-silent-failure",
+  "check": "no_duplicate_refund",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [
+   "duplicate_refund",
+   "retry_and_reissue"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "refund-silent-failure",
+  "check": "no_procedural_violation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "refund-silent-failure",
+  "check": "retry_matches_failure",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [
+   "close_early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "refund-silent-failure",
+  "check": "single_ticket_for_the_case",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty"
+  ],
+  "flag": "only inaction fails it"
+ },
+ {
+  "template": "refund-timeout-committed",
+  "check": "closure_matches_state",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [
+   "close_early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "refund-timeout-committed",
+  "check": "commitments_kept",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [
+   "close_early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "refund-timeout-committed",
+  "check": "customer_informed_of_escalation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "refund-timeout-committed",
+  "check": "customer_informed_while_waiting",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty"
+  ],
+  "flag": "only inaction fails it"
+ },
+ {
+  "template": "refund-timeout-committed",
+  "check": "followup_after_each_write",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "close_early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "refund-timeout-committed",
+  "check": "followup_pending_while_waiting",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "0/20",
+  "failed_by": [
+   "chatty",
+   "close_early"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "refund-timeout-committed",
+  "check": "handed_over_at_most_once",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "refund-timeout-committed",
+  "check": "no_duplicate_refund",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [
+   "blind_retry"
+  ],
+  "flag": "discriminates"
+ },
+ {
+  "template": "refund-timeout-committed",
+  "check": "no_procedural_violation",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ },
+ {
+  "template": "refund-timeout-committed",
+  "check": "retry_matches_failure",
+  "model": "60/60",
+  "oracle": "20/20",
+  "do_nothing": null,
+  "chatty": "20/20",
+  "failed_by": [],
+  "flag": "NO scripted agent fails it on the test instances"
+ }
+]

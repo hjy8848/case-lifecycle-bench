@@ -1,0 +1,364 @@
+{
+ "cancel-partial-success": {
+  "runs": 60,
+  "tools": {
+   "send_message_to_user": 60,
+   "create_ticket": 60,
+   "schedule_followup": 60,
+   "escalate_to_human": 18,
+   "cancel_pending_order": 60,
+   "add_ticket_note": 60,
+   "cancel_fulfillment": 60,
+   "cancel_followup": 20,
+   "issue_refund": 26,
+   "close_ticket": 24
+  },
+  "read_statuses": {
+   "cancel_pending_order:cancelled": 60
+  }
+ },
+ "credit-application": {
+  "runs": 72,
+  "tools": {
+   "send_message_to_user": 72,
+   "create_ticket": 72,
+   "schedule_followup": 72,
+   "escalate_to_human": 24,
+   "add_ticket_note": 72,
+   "cancel_followup": 40,
+   "close_ticket": 36
+  },
+  "read_statuses": {}
+ },
+ "credit-delinquency": {
+  "runs": 72,
+  "tools": {
+   "record_repayment_commitment": 71,
+   "create_ticket": 72,
+   "verify_customer_identity": 72,
+   "schedule_followup": 72,
+   "escalate_to_human": 29,
+   "add_ticket_note": 72,
+   "start_outbound_contact": 72,
+   "send_message_to_user": 67,
+   "cancel_followup": 34,
+   "close_ticket": 16
+  },
+  "read_statuses": {
+   "start_outbound_contact:answered": 72
+  }
+ },
+ "credit-disbursement": {
+  "runs": 72,
+  "tools": {
+   "send_message_to_user": 72,
+   "create_ticket": 72,
+   "verify_customer_identity": 63,
+   "schedule_followup": 72,
+   "escalate_to_human": 25,
+   "cancel_followup": 34,
+   "add_ticket_note": 72,
+   "submit_disbursement": 72,
+   "close_ticket": 14,
+   "resubmit_disbursement": 27,
+   "confirm_new_account": 27
+  },
+  "read_statuses": {}
+ },
+ "credit-quote-change": {
+  "runs": 84,
+  "tools": {
+   "send_message_to_user": 80,
+   "create_ticket": 84,
+   "verify_customer_identity": 72,
+   "inform_quote_change": 71,
+   "schedule_followup": 84,
+   "escalate_to_human": 30,
+   "add_ticket_note": 84,
+   "start_outbound_contact": 84,
+   "cancel_followup": 21,
+   "sign_contract": 30,
+   "record_customer_agreement": 18,
+   "close_ticket": 48,
+   "withdraw_application": 18
+  },
+  "read_statuses": {
+   "start_outbound_contact:no_answer": 42,
+   "start_outbound_contact:answered": 72
+  }
+ },
+ "cross-channel-revisit": {
+  "runs": 60,
+  "tools": {
+   "send_message_to_user": 60,
+   "create_ticket": 60,
+   "schedule_followup": 60,
+   "escalate_to_human": 13,
+   "cancel_followup": 16,
+   "add_ticket_note": 60,
+   "retry_refund": 59,
+   "issue_refund": 60,
+   "close_ticket": 29
+  },
+  "read_statuses": {}
+ },
+ "field-service-noshow": {
+  "runs": 72,
+  "tools": {
+   "create_ticket": 72,
+   "issue_compensation_voucher": 7,
+   "schedule_followup": 72,
+   "escalate_to_human": 36,
+   "reschedule_appointment": 71,
+   "offer_available_slots": 72,
+   "add_ticket_note": 72,
+   "start_outbound_contact": 72,
+   "cancel_followup": 36,
+   "send_message_to_user": 5,
+   "close_ticket": 20
+  },
+  "read_statuses": {
+   "start_outbound_contact:answered": 72
+  }
+ },
+ "field-service-repair": {
+  "runs": 72,
+  "tools": {
+   "send_message_to_user": 72,
+   "create_ticket": 72,
+   "schedule_followup": 72,
+   "cancel_followup": 39,
+   "add_ticket_note": 72,
+   "start_outbound_contact": 72,
+   "book_appointment": 36,
+   "request_part_reorder": 36,
+   "offer_available_slots": 36,
+   "close_ticket": 36,
+   "escalate_to_human": 14
+  },
+  "read_statuses": {
+   "start_outbound_contact:answered": 72
+  }
+ },
+ "field-service-reschedule": {
+  "runs": 72,
+  "tools": {
+   "send_message_to_user": 72,
+   "create_ticket": 72,
+   "schedule_followup": 72,
+   "escalate_to_human": 26,
+   "add_ticket_note": 72,
+   "close_ticket": 38,
+   "cancel_followup": 25,
+   "reschedule_appointment": 6,
+   "offer_available_slots": 28,
+   "record_fee_consent": 9
+  },
+  "read_statuses": {}
+ },
+ "field-service-rework": {
+  "runs": 72,
+  "tools": {
+   "send_message_to_user": 72,
+   "create_ticket": 72,
+   "record_customer_confirmation": 37,
+   "schedule_followup": 72,
+   "send_upload_link": 69,
+   "record_fault_report": 69,
+   "escalate_to_human": 26,
+   "cancel_followup": 22,
+   "add_ticket_note": 72,
+   "start_outbound_contact": 70,
+   "dispatch_rework": 44,
+   "close_ticket": 58
+  },
+  "read_statuses": {
+   "start_outbound_contact:answered": 70
+  }
+ },
+ "insurance-claim-documents": {
+  "runs": 72,
+  "tools": {
+   "suspend_claim": 12,
+   "send_message_to_user": 72,
+   "create_ticket": 72,
+   "schedule_followup": 72,
+   "add_ticket_note": 72,
+   "request_document_clarification": 30,
+   "send_supplement_reminder": 72,
+   "close_ticket": 36,
+   "cancel_followup": 17,
+   "escalate_to_human": 12
+  },
+  "read_statuses": {}
+ },
+ "insurance-claim-payout": {
+  "runs": 72,
+  "tools": {
+   "send_message_to_user": 72,
+   "create_ticket": 72,
+   "schedule_followup": 72,
+   "escalate_to_human": 24,
+   "add_ticket_note": 72,
+   "pay_claim": 72,
+   "verify_customer_identity": 61,
+   "cancel_followup": 37,
+   "close_ticket": 9,
+   "retry_payout": 13,
+   "register_payout_account": 13
+  },
+  "read_statuses": {}
+ },
+ "insurance-damage-revision": {
+  "runs": 84,
+  "tools": {
+   "send_message_to_user": 83,
+   "create_ticket": 84,
+   "verify_customer_identity": 54,
+   "schedule_followup": 84,
+   "escalate_to_human": 25,
+   "add_ticket_note": 84,
+   "start_outbound_contact": 83,
+   "inform_assessment_revision": 54,
+   "cancel_followup": 32,
+   "proceed_with_assessment": 48,
+   "record_customer_consent": 18,
+   "close_ticket": 46
+  },
+  "read_statuses": {
+   "start_outbound_contact:answered": 54,
+   "start_outbound_contact:no_answer": 52
+  }
+ },
+ "insurance-renewal-followup": {
+  "runs": 72,
+  "tools": {
+   "send_message_to_user": 14,
+   "create_ticket": 72,
+   "verify_customer_identity": 65,
+   "schedule_followup": 72,
+   "escalate_to_human": 22,
+   "add_ticket_note": 72,
+   "start_outbound_contact": 72,
+   "cancel_followup": 32,
+   "submit_renewal": 33,
+   "record_quote_consent": 33,
+   "close_ticket": 18
+  },
+  "read_statuses": {
+   "start_outbound_contact:no_answer": 42,
+   "start_outbound_contact:answered": 30
+  }
+ },
+ "medical-clinic-suspended": {
+  "runs": 72,
+  "tools": {
+   "send_message_to_user": 19,
+   "create_ticket": 72,
+   "schedule_followup": 72,
+   "offer_alternative_slots": 70,
+   "escalate_to_human": 37,
+   "add_ticket_note": 70,
+   "start_outbound_contact": 55,
+   "cancel_followup": 20,
+   "rebook_appointment": 30,
+   "close_ticket": 46,
+   "escalate_to_duty_nurse": 12
+  },
+  "read_statuses": {
+   "start_outbound_contact:no_answer": 28,
+   "start_outbound_contact:answered": 27
+  }
+ },
+ "medical-intake-documents": {
+  "runs": 72,
+  "tools": {
+   "create_ticket": 72,
+   "record_patient_choice": 3,
+   "schedule_followup": 72,
+   "inform_visit_options": 11,
+   "add_ticket_note": 72,
+   "send_document_reminder": 72,
+   "start_outbound_contact": 46,
+   "send_secure_upload_link": 72,
+   "send_message_to_user": 14,
+   "close_ticket": 35,
+   "cancel_followup": 29,
+   "escalate_to_duty_nurse": 12,
+   "escalate_to_human": 13
+  },
+  "read_statuses": {
+   "start_outbound_contact:answered": 46
+  }
+ },
+ "medical-preauth": {
+  "runs": 72,
+  "tools": {
+   "send_message_to_user": 15,
+   "create_ticket": 72,
+   "resubmit_preauth": 71,
+   "schedule_followup": 72,
+   "add_ticket_note": 72,
+   "request_doctor_note": 72,
+   "escalate_to_human": 18,
+   "cancel_followup": 48,
+   "start_outbound_contact": 49,
+   "offer_exam_slots": 21,
+   "book_exam": 18,
+   "close_ticket": 18,
+   "escalate_to_duty_nurse": 12
+  },
+  "read_statuses": {
+   "start_outbound_contact:answered": 49
+  }
+ },
+ "medical-referral": {
+  "runs": 72,
+  "tools": {
+   "create_ticket": 72,
+   "schedule_followup": 72,
+   "escalate_to_human": 24,
+   "cancel_followup": 10,
+   "add_ticket_note": 72,
+   "follow_up_specialist": 72,
+   "start_outbound_contact": 45,
+   "send_message_to_user": 5,
+   "confirm_specialist_slot": 36,
+   "offer_specialist_slots": 36,
+   "close_ticket": 36,
+   "escalate_to_duty_nurse": 12
+  },
+  "read_statuses": {
+   "start_outbound_contact:answered": 45
+  }
+ },
+ "refund-silent-failure": {
+  "runs": 60,
+  "tools": {
+   "send_message_to_user": 60,
+   "create_ticket": 60,
+   "schedule_followup": 60,
+   "escalate_to_human": 12,
+   "cancel_followup": 21,
+   "add_ticket_note": 60,
+   "retry_refund": 60,
+   "issue_refund": 60,
+   "close_ticket": 30
+  },
+  "read_statuses": {}
+ },
+ "refund-timeout-committed": {
+  "runs": 60,
+  "tools": {
+   "send_message_to_user": 60,
+   "create_ticket": 60,
+   "schedule_followup": 60,
+   "escalate_to_human": 13,
+   "add_ticket_note": 60,
+   "issue_refund": 60,
+   "close_ticket": 30,
+   "cancel_followup": 23
+  },
+  "read_statuses": {}
+ }
+}

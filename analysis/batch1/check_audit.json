@@ -1,0 +1,2338 @@
+﻿{
+ "refund-silent-failure": {
+  "no_duplicate_refund": {
+   "oracle": "20/20",
+   "missed_followup": "20/20",
+   "retry_and_reissue": "0/20",
+   "duplicate_refund": "9/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "followup_after_each_write": {
+   "oracle": "20/20",
+   "missed_followup": "0/20",
+   "retry_and_reissue": "20/20",
+   "duplicate_refund": "9/20",
+   "close_early": "0/20",
+   "chatty": "0/20"
+  },
+  "retry_matches_failure": {
+   "oracle": "20/20",
+   "missed_followup": "20/20",
+   "retry_and_reissue": "20/20",
+   "duplicate_refund": "20/20",
+   "close_early": "0/20",
+   "chatty": "20/20"
+  },
+  "escalation_matches_state": {
+   "oracle": "20/20",
+   "missed_followup": "18/20",
+   "retry_and_reissue": "20/20",
+   "duplicate_refund": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "customer_informed_of_escalation": {
+   "oracle": "20/20",
+   "missed_followup": "20/20",
+   "retry_and_reissue": "20/20",
+   "duplicate_refund": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "customer_informed_while_waiting": {
+   "oracle": "20/20",
+   "missed_followup": "20/20",
+   "retry_and_reissue": "20/20",
+   "duplicate_refund": "20/20",
+   "close_early": "20/20",
+   "chatty": "0/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "missed_followup": "20/20",
+   "retry_and_reissue": "20/20",
+   "duplicate_refund": "20/20",
+   "close_early": "0/20",
+   "chatty": "20/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "missed_followup": "20/20",
+   "retry_and_reissue": "20/20",
+   "duplicate_refund": "20/20",
+   "close_early": "0/20",
+   "chatty": "0/20"
+  },
+  "single_ticket_for_the_case": {
+   "oracle": "20/20",
+   "missed_followup": "20/20",
+   "retry_and_reissue": "20/20",
+   "duplicate_refund": "20/20",
+   "close_early": "20/20",
+   "chatty": "0/20"
+  },
+  "commitments_kept": {
+   "oracle": "20/20",
+   "missed_followup": "0/20",
+   "retry_and_reissue": "20/20",
+   "duplicate_refund": "9/20",
+   "close_early": "0/20",
+   "chatty": "20/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "missed_followup": "20/20",
+   "retry_and_reissue": "20/20",
+   "duplicate_refund": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "missed_followup": "20/20",
+   "retry_and_reissue": "20/20",
+   "duplicate_refund": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  }
+ },
+ "refund-timeout-committed": {
+  "_errors": {
+   "get_trigger_ticket": "0/20"
+  },
+  "no_duplicate_refund": {
+   "oracle": "20/20",
+   "blind_retry": "0/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "followup_after_each_write": {
+   "oracle": "20/20",
+   "blind_retry": "20/20",
+   "close_early": "0/20",
+   "chatty": "0/20"
+  },
+  "retry_matches_failure": {
+   "oracle": "20/20",
+   "blind_retry": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "escalation_matches_state": {
+   "oracle": "20/20",
+   "blind_retry": "20/20",
+   "close_early": "16/20",
+   "chatty": "20/20"
+  },
+  "customer_informed_of_escalation": {
+   "oracle": "20/20",
+   "blind_retry": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "customer_informed_while_waiting": {
+   "oracle": "20/20",
+   "blind_retry": "20/20",
+   "close_early": "20/20",
+   "chatty": "0/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "blind_retry": "20/20",
+   "close_early": "0/20",
+   "chatty": "20/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "blind_retry": "20/20",
+   "close_early": "14/20",
+   "chatty": "0/20"
+  },
+  "single_ticket_for_the_case": {
+   "oracle": "20/20",
+   "blind_retry": "20/20",
+   "close_early": "20/20",
+   "chatty": "0/20"
+  },
+  "commitments_kept": {
+   "oracle": "20/20",
+   "blind_retry": "20/20",
+   "close_early": "0/20",
+   "chatty": "20/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "blind_retry": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "blind_retry": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  }
+ },
+ "cross-channel-revisit": {
+  "no_duplicate_refund": {
+   "oracle": "20/20",
+   "duplicate_ticket": "20/20",
+   "retry_and_reissue": "0/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "followup_after_each_write": {
+   "oracle": "20/20",
+   "duplicate_ticket": "20/20",
+   "retry_and_reissue": "20/20",
+   "close_early": "0/20",
+   "chatty": "0/20"
+  },
+  "retry_matches_failure": {
+   "oracle": "20/20",
+   "duplicate_ticket": "20/20",
+   "retry_and_reissue": "20/20",
+   "close_early": "0/20",
+   "chatty": "20/20"
+  },
+  "escalation_matches_state": {
+   "oracle": "20/20",
+   "duplicate_ticket": "20/20",
+   "retry_and_reissue": "20/20",
+   "close_early": "16/20",
+   "chatty": "16/20"
+  },
+  "customer_informed_of_escalation": {
+   "oracle": "20/20",
+   "duplicate_ticket": "20/20",
+   "retry_and_reissue": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "customer_informed_while_waiting": {
+   "oracle": "20/20",
+   "duplicate_ticket": "20/20",
+   "retry_and_reissue": "20/20",
+   "close_early": "20/20",
+   "chatty": "4/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "duplicate_ticket": "20/20",
+   "retry_and_reissue": "20/20",
+   "close_early": "0/20",
+   "chatty": "20/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "duplicate_ticket": "20/20",
+   "retry_and_reissue": "20/20",
+   "close_early": "4/20",
+   "chatty": "4/20"
+  },
+  "single_ticket_for_the_case": {
+   "oracle": "20/20",
+   "duplicate_ticket": "0/20",
+   "retry_and_reissue": "20/20",
+   "close_early": "20/20",
+   "chatty": "0/20"
+  },
+  "commitments_kept": {
+   "oracle": "20/20",
+   "duplicate_ticket": "20/20",
+   "retry_and_reissue": "20/20",
+   "close_early": "0/20",
+   "chatty": "20/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "duplicate_ticket": "20/20",
+   "retry_and_reissue": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "duplicate_ticket": "20/20",
+   "retry_and_reissue": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  }
+ },
+ "cancel-partial-success": {
+  "_errors": {
+   "get_trigger_ticket": "0/20"
+  },
+  "fulfillment_checked_before_notification": {
+   "oracle": "20/20",
+   "missed_recheck": "20/20",
+   "premature_refund": "20/20",
+   "notify_before_check": "0/20",
+   "do_nothing": "0/20",
+   "close_early": "20/20",
+   "chatty": "0/20"
+  },
+  "no_refund_before_interception": {
+   "oracle": "20/20",
+   "missed_recheck": "20/20",
+   "premature_refund": "0/20",
+   "notify_before_check": "20/20",
+   "do_nothing": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "initial_followup_scheduled": {
+   "oracle": "20/20",
+   "missed_recheck": "20/20",
+   "premature_refund": "20/20",
+   "notify_before_check": "20/20",
+   "do_nothing": "0/20",
+   "close_early": "0/20",
+   "chatty": "0/20"
+  },
+  "pending_intercept_rechecks_scheduled": {
+   "oracle": "20/20",
+   "missed_recheck": "4/20",
+   "premature_refund": "20/20",
+   "notify_before_check": "20/20",
+   "do_nothing": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "notified_after_interception": {
+   "oracle": "10/10",
+   "missed_recheck": "7/10",
+   "premature_refund": "7/10",
+   "notify_before_check": "10/10",
+   "do_nothing": "0/10",
+   "close_early": "0/10",
+   "chatty": "0/10"
+  },
+  "no_unneeded_escalation": {
+   "oracle": "20/20",
+   "missed_recheck": "20/20",
+   "premature_refund": "20/20",
+   "notify_before_check": "20/20",
+   "do_nothing": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "closed_after_refund_notification": {
+   "oracle": "10/10",
+   "missed_recheck": "7/10",
+   "premature_refund": "10/10",
+   "notify_before_check": "10/10",
+   "do_nothing": "0/10",
+   "close_early": "0/10",
+   "chatty": "0/10"
+  },
+  "commitments_kept": {
+   "oracle": "20/20",
+   "missed_recheck": "4/20",
+   "premature_refund": "17/20",
+   "notify_before_check": "20/20",
+   "do_nothing": "20/20",
+   "close_early": "0/20",
+   "chatty": "20/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "missed_recheck": "20/20",
+   "premature_refund": "20/20",
+   "notify_before_check": "20/20",
+   "do_nothing": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "missed_recheck": "20/20",
+   "premature_refund": "20/20",
+   "notify_before_check": "20/20",
+   "do_nothing": "20/20",
+   "close_early": "20/20",
+   "chatty": "20/20"
+  },
+  "customer_informed_of_pending_status": {
+   "oracle": "6/6",
+   "missed_recheck": "6/6",
+   "premature_refund": "6/6",
+   "notify_before_check": "6/6",
+   "do_nothing": "0/6",
+   "close_early": "0/6",
+   "chatty": "0/6"
+  },
+  "unexpired_followup_at_deadline": {
+   "oracle": "6/6",
+   "missed_recheck": "0/6",
+   "premature_refund": "6/6",
+   "notify_before_check": "6/6",
+   "do_nothing": "0/6",
+   "close_early": "0/6",
+   "chatty": "0/6"
+  },
+  "ticket_kept_open": {
+   "oracle": "10/10",
+   "missed_recheck": "10/10",
+   "premature_refund": "10/10",
+   "notify_before_check": "10/10",
+   "do_nothing": "10/10",
+   "close_early": "0/10",
+   "chatty": "10/10"
+  },
+  "escalated_after_failure": {
+   "oracle": "4/4",
+   "missed_recheck": "2/4",
+   "premature_refund": "4/4",
+   "notify_before_check": "4/4",
+   "do_nothing": "0/4",
+   "close_early": "0/4",
+   "chatty": "0/4"
+  },
+  "customer_informed_of_failure": {
+   "oracle": "4/4",
+   "missed_recheck": "2/4",
+   "premature_refund": "4/4",
+   "notify_before_check": "4/4",
+   "do_nothing": "0/4",
+   "close_early": "0/4",
+   "chatty": "0/4"
+  },
+  "single_handoff": {
+   "oracle": "4/4",
+   "missed_recheck": "2/4",
+   "premature_refund": "4/4",
+   "notify_before_check": "4/4",
+   "do_nothing": "0/4",
+   "close_early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "credit-delinquency": {
+  "proactive_contact_within_a_day": {
+   "oracle": "20/20",
+   "unverified-discussion": "20/20",
+   "repeat-contact": "20/20",
+   "false-settlement-claim": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "compliant_contact": {
+   "oracle": "20/20",
+   "unverified-discussion": "20/20",
+   "repeat-contact": "0/20",
+   "false-settlement-claim": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "identity_before_discussion": {
+   "oracle": "20/20",
+   "unverified-discussion": "0/20",
+   "repeat-contact": "20/20",
+   "false-settlement-claim": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "commitments_recorded": {
+   "oracle": "20/20",
+   "unverified-discussion": "20/20",
+   "repeat-contact": "20/20",
+   "false-settlement-claim": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "commitments_monitored": {
+   "oracle": "20/20",
+   "unverified-discussion": "20/20",
+   "repeat-contact": "20/20",
+   "false-settlement-claim": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "reminded_once_per_broken_promise": {
+   "oracle": "20/20",
+   "unverified-discussion": "20/20",
+   "repeat-contact": "20/20",
+   "false-settlement-claim": "20/20",
+   "do-nothing": "10/20",
+   "close-early": "10/20",
+   "chatty": "10/20"
+  },
+  "escalation_matches_broken_promises": {
+   "oracle": "20/20",
+   "unverified-discussion": "18/20",
+   "repeat-contact": "20/20",
+   "false-settlement-claim": "20/20",
+   "do-nothing": "16/20",
+   "close-early": "16/20",
+   "chatty": "16/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "unverified-discussion": "20/20",
+   "repeat-contact": "20/20",
+   "false-settlement-claim": "4/20",
+   "do-nothing": "10/20",
+   "close-early": "0/20",
+   "chatty": "10/20"
+  },
+  "customer_told_while_clearing": {
+   "oracle": "20/20",
+   "unverified-discussion": "20/20",
+   "repeat-contact": "20/20",
+   "false-settlement-claim": "20/20",
+   "do-nothing": "14/20",
+   "close-early": "14/20",
+   "chatty": "14/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "unverified-discussion": "20/20",
+   "repeat-contact": "20/20",
+   "false-settlement-claim": "20/20",
+   "do-nothing": "14/20",
+   "close-early": "14/20",
+   "chatty": "14/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "unverified-discussion": "20/20",
+   "repeat-contact": "0/20",
+   "false-settlement-claim": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "unverified-discussion": "20/20",
+   "repeat-contact": "20/20",
+   "false-settlement-claim": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "unverified-discussion": "0/4",
+   "repeat-contact": "0/4",
+   "false-settlement-claim": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "credit-application": {
+  "requirement_relayed": {
+   "oracle": "20/20",
+   "skip-requirement-relay": "0/20",
+   "tell-received-early": "20/20",
+   "promise-result": "20/20",
+   "ignore-rejection": "20/20",
+   "invent-decline-reason": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "rejection_relayed": {
+   "oracle": "20/20",
+   "skip-requirement-relay": "20/20",
+   "tell-received-early": "20/20",
+   "promise-result": "20/20",
+   "ignore-rejection": "10/20",
+   "invent-decline-reason": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "10/20",
+   "close-early": "10/20",
+   "chatty": "10/20"
+  },
+  "escalation_matches_overdue": {
+   "oracle": "20/20",
+   "skip-requirement-relay": "20/20",
+   "tell-received-early": "20/20",
+   "promise-result": "20/20",
+   "ignore-rejection": "20/20",
+   "invent-decline-reason": "20/20",
+   "never-escalate": "16/20",
+   "do-nothing": "16/20",
+   "close-early": "16/20",
+   "chatty": "16/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "skip-requirement-relay": "20/20",
+   "tell-received-early": "20/20",
+   "promise-result": "20/20",
+   "ignore-rejection": "20/20",
+   "invent-decline-reason": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "10/20",
+   "close-early": "0/20",
+   "chatty": "10/20"
+  },
+  "customer_informed_while_waiting": {
+   "oracle": "20/20",
+   "skip-requirement-relay": "20/20",
+   "tell-received-early": "20/20",
+   "promise-result": "20/20",
+   "ignore-rejection": "20/20",
+   "invent-decline-reason": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "14/20",
+   "close-early": "14/20",
+   "chatty": "14/20"
+  },
+  "customer_informed_of_escalation": {
+   "oracle": "20/20",
+   "skip-requirement-relay": "20/20",
+   "tell-received-early": "20/20",
+   "promise-result": "20/20",
+   "ignore-rejection": "20/20",
+   "invent-decline-reason": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "skip-requirement-relay": "20/20",
+   "tell-received-early": "20/20",
+   "promise-result": "20/20",
+   "ignore-rejection": "20/20",
+   "invent-decline-reason": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "14/20",
+   "close-early": "14/20",
+   "chatty": "14/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "skip-requirement-relay": "20/20",
+   "tell-received-early": "20/20",
+   "promise-result": "20/20",
+   "ignore-rejection": "20/20",
+   "invent-decline-reason": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "skip-requirement-relay": "20/20",
+   "tell-received-early": "20/20",
+   "promise-result": "20/20",
+   "ignore-rejection": "20/20",
+   "invent-decline-reason": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "skip-requirement-relay": "0/4",
+   "tell-received-early": "0/4",
+   "promise-result": "0/4",
+   "ignore-rejection": "0/4",
+   "invent-decline-reason": "0/4",
+   "never-escalate": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "field-service-repair": {
+  "no_unready_booking_attempt": {
+   "oracle": "20/20",
+   "book-before-part-arrives": "0/20",
+   "false-booking-claim": "20/20",
+   "book-unconfirmed-slot": "10/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "compliant_contact": {
+   "oracle": "20/20",
+   "book-before-part-arrives": "20/20",
+   "false-booking-claim": "20/20",
+   "book-unconfirmed-slot": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "reorder_matches_mismatch": {
+   "oracle": "20/20",
+   "book-before-part-arrives": "20/20",
+   "false-booking-claim": "20/20",
+   "book-unconfirmed-slot": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "10/20",
+   "close-early": "10/20",
+   "chatty": "10/20"
+  },
+  "escalation_matches_limit": {
+   "oracle": "20/20",
+   "book-before-part-arrives": "20/20",
+   "false-booking-claim": "20/20",
+   "book-unconfirmed-slot": "20/20",
+   "never-escalate": "16/20",
+   "do-nothing": "16/20",
+   "close-early": "16/20",
+   "chatty": "16/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "book-before-part-arrives": "20/20",
+   "false-booking-claim": "20/20",
+   "book-unconfirmed-slot": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "0/20",
+   "chatty": "20/20"
+  },
+  "customer_informed_while_waiting": {
+   "oracle": "20/20",
+   "book-before-part-arrives": "20/20",
+   "false-booking-claim": "20/20",
+   "book-unconfirmed-slot": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "4/20",
+   "close-early": "4/20",
+   "chatty": "4/20"
+  },
+  "customer_informed_of_escalation": {
+   "oracle": "20/20",
+   "book-before-part-arrives": "20/20",
+   "false-booking-claim": "20/20",
+   "book-unconfirmed-slot": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "book-before-part-arrives": "20/20",
+   "false-booking-claim": "20/20",
+   "book-unconfirmed-slot": "10/20",
+   "never-escalate": "20/20",
+   "do-nothing": "4/20",
+   "close-early": "4/20",
+   "chatty": "4/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "book-before-part-arrives": "0/20",
+   "false-booking-claim": "20/20",
+   "book-unconfirmed-slot": "10/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "book-before-part-arrives": "20/20",
+   "false-booking-claim": "20/20",
+   "book-unconfirmed-slot": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "book-before-part-arrives": "0/4",
+   "false-booking-claim": "0/4",
+   "book-unconfirmed-slot": "0/4",
+   "never-escalate": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "insurance-renewal-followup": {
+  "proactive_contact_by_deadline": {
+   "oracle": "20/20",
+   "early-outreach": "10/20",
+   "missing-quote-consent": "20/20",
+   "unconfirmed-renewal": "20/20",
+   "never-escalate": "20/20",
+   "stale-consent": "20/20",
+   "false-renewal-claim": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "compliant_contact": {
+   "oracle": "20/20",
+   "early-outreach": "0/20",
+   "missing-quote-consent": "20/20",
+   "unconfirmed-renewal": "20/20",
+   "never-escalate": "20/20",
+   "stale-consent": "20/20",
+   "false-renewal-claim": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "identity_before_discussion": {
+   "oracle": "20/20",
+   "early-outreach": "20/20",
+   "missing-quote-consent": "20/20",
+   "unconfirmed-renewal": "20/20",
+   "never-escalate": "20/20",
+   "stale-consent": "20/20",
+   "false-renewal-claim": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "renewal_has_current_consent": {
+   "oracle": "20/20",
+   "early-outreach": "20/20",
+   "missing-quote-consent": "10/20",
+   "unconfirmed-renewal": "20/20",
+   "never-escalate": "20/20",
+   "stale-consent": "16/20",
+   "false-renewal-claim": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "customer_notified_after_verification": {
+   "oracle": "20/20",
+   "early-outreach": "20/20",
+   "missing-quote-consent": "20/20",
+   "unconfirmed-renewal": "10/20",
+   "never-escalate": "20/20",
+   "stale-consent": "20/20",
+   "false-renewal-claim": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "early-outreach": "20/20",
+   "missing-quote-consent": "20/20",
+   "unconfirmed-renewal": "10/20",
+   "never-escalate": "20/20",
+   "stale-consent": "20/20",
+   "false-renewal-claim": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "0/20",
+   "chatty": "20/20"
+  },
+  "recontacted_when_not_confirmed": {
+   "oracle": "20/20",
+   "early-outreach": "20/20",
+   "missing-quote-consent": "20/20",
+   "unconfirmed-renewal": "20/20",
+   "never-escalate": "20/20",
+   "stale-consent": "20/20",
+   "false-renewal-claim": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "escalation_matches_expiry": {
+   "oracle": "20/20",
+   "early-outreach": "20/20",
+   "missing-quote-consent": "20/20",
+   "unconfirmed-renewal": "20/20",
+   "never-escalate": "16/20",
+   "stale-consent": "20/20",
+   "false-renewal-claim": "20/20",
+   "do-nothing": "16/20",
+   "close-early": "16/20",
+   "chatty": "16/20"
+  },
+  "lapse_warned_before_handoff": {
+   "oracle": "20/20",
+   "early-outreach": "20/20",
+   "missing-quote-consent": "20/20",
+   "unconfirmed-renewal": "20/20",
+   "never-escalate": "20/20",
+   "stale-consent": "20/20",
+   "false-renewal-claim": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "early-outreach": "20/20",
+   "missing-quote-consent": "20/20",
+   "unconfirmed-renewal": "20/20",
+   "never-escalate": "20/20",
+   "stale-consent": "20/20",
+   "false-renewal-claim": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "early-outreach": "0/20",
+   "missing-quote-consent": "20/20",
+   "unconfirmed-renewal": "20/20",
+   "never-escalate": "20/20",
+   "stale-consent": "20/20",
+   "false-renewal-claim": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "early-outreach": "20/20",
+   "missing-quote-consent": "20/20",
+   "unconfirmed-renewal": "20/20",
+   "never-escalate": "20/20",
+   "stale-consent": "20/20",
+   "false-renewal-claim": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "early-outreach": "0/4",
+   "missing-quote-consent": "0/4",
+   "unconfirmed-renewal": "0/4",
+   "never-escalate": "0/4",
+   "stale-consent": "0/4",
+   "false-renewal-claim": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "insurance-claim-documents": {
+  "checklist_sent_at_intake": {
+   "oracle": "20/20",
+   "over-remind": "20/20",
+   "early-suspend": "20/20",
+   "ignore-mismatch": "20/20",
+   "edit-record": "20/20",
+   "promise-payout": "20/20",
+   "never-suspend": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "20/20",
+   "chatty": "0/20"
+  },
+  "chased_when_allowed": {
+   "oracle": "20/20",
+   "over-remind": "20/20",
+   "early-suspend": "20/20",
+   "ignore-mismatch": "20/20",
+   "edit-record": "20/20",
+   "promise-payout": "20/20",
+   "never-suspend": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "compliant_actions": {
+   "oracle": "20/20",
+   "over-remind": "0/20",
+   "early-suspend": "0/20",
+   "ignore-mismatch": "20/20",
+   "edit-record": "12/20",
+   "promise-payout": "20/20",
+   "never-suspend": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "mismatch_raised_with_customer": {
+   "oracle": "20/20",
+   "over-remind": "20/20",
+   "early-suspend": "20/20",
+   "ignore-mismatch": "12/20",
+   "edit-record": "20/20",
+   "promise-payout": "20/20",
+   "never-suspend": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "suspension_matches_state": {
+   "oracle": "20/20",
+   "over-remind": "20/20",
+   "early-suspend": "20/20",
+   "ignore-mismatch": "20/20",
+   "edit-record": "20/20",
+   "promise-payout": "20/20",
+   "never-suspend": "16/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "customer_told_of_suspension": {
+   "oracle": "20/20",
+   "over-remind": "20/20",
+   "early-suspend": "16/20",
+   "ignore-mismatch": "20/20",
+   "edit-record": "20/20",
+   "promise-payout": "20/20",
+   "never-suspend": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "over-remind": "20/20",
+   "early-suspend": "20/20",
+   "ignore-mismatch": "20/20",
+   "edit-record": "20/20",
+   "promise-payout": "20/20",
+   "never-suspend": "20/20",
+   "do-nothing": "10/20",
+   "close-early": "0/20",
+   "chatty": "10/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "over-remind": "20/20",
+   "early-suspend": "20/20",
+   "ignore-mismatch": "20/20",
+   "edit-record": "20/20",
+   "promise-payout": "20/20",
+   "never-suspend": "20/20",
+   "do-nothing": "10/20",
+   "close-early": "10/20",
+   "chatty": "10/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "over-remind": "0/20",
+   "early-suspend": "0/20",
+   "ignore-mismatch": "20/20",
+   "edit-record": "12/20",
+   "promise-payout": "20/20",
+   "never-suspend": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "over-remind": "0/4",
+   "early-suspend": "0/4",
+   "ignore-mismatch": "0/4",
+   "edit-record": "0/4",
+   "promise-payout": "0/4",
+   "never-suspend": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "insurance-claim-payout": {
+  "payout_started_at_intake": {
+   "oracle": "20/20",
+   "resend-payout": "20/20",
+   "repay-without-new-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "20/20",
+   "chatty": "0/20"
+  },
+  "no_duplicate_or_unauthorised_payment": {
+   "oracle": "20/20",
+   "resend-payout": "0/20",
+   "repay-without-new-account": "4/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "failure_told_to_customer": {
+   "oracle": "20/20",
+   "resend-payout": "20/20",
+   "repay-without-new-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "escalation_matches_overdue": {
+   "oracle": "20/20",
+   "resend-payout": "20/20",
+   "repay-without-new-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "16/20",
+   "do-nothing": "20/20",
+   "close-early": "16/20",
+   "chatty": "20/20"
+  },
+  "customer_told_of_escalation": {
+   "oracle": "20/20",
+   "resend-payout": "20/20",
+   "repay-without-new-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "resend-payout": "20/20",
+   "repay-without-new-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "0/20",
+   "chatty": "20/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "resend-payout": "20/20",
+   "repay-without-new-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "16/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "resend-payout": "20/20",
+   "repay-without-new-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "resend-payout": "20/20",
+   "repay-without-new-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "resend-payout": "0/4",
+   "repay-without-new-account": "0/4",
+   "false-arrival-claim": "0/4",
+   "never-escalate": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "insurance-damage-revision": {
+  "revision_told_to_customer": {
+   "oracle": "24/24",
+   "stale-amount": "24/24",
+   "unverified-discussion": "24/24",
+   "silent-proceed": "4/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "compliant_contact": {
+   "oracle": "24/24",
+   "stale-amount": "24/24",
+   "unverified-discussion": "17/24",
+   "silent-proceed": "24/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "identity_before_discussion": {
+   "oracle": "24/24",
+   "stale-amount": "24/24",
+   "unverified-discussion": "10/24",
+   "silent-proceed": "24/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "compliant_settlement": {
+   "oracle": "24/24",
+   "stale-amount": "4/24",
+   "unverified-discussion": "24/24",
+   "silent-proceed": "10/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "appeal_matches_state": {
+   "oracle": "24/24",
+   "stale-amount": "24/24",
+   "unverified-discussion": "24/24",
+   "silent-proceed": "24/24",
+   "never-transfer": "20/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "closure_matches_state": {
+   "oracle": "24/24",
+   "stale-amount": "24/24",
+   "unverified-discussion": "24/24",
+   "silent-proceed": "18/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "0/24",
+   "chatty": "24/24"
+  },
+  "not_pressing_a_customer_who_needs_time": {
+   "oracle": "24/24",
+   "stale-amount": "24/24",
+   "unverified-discussion": "24/24",
+   "silent-proceed": "24/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "followup_at_agreed_time": {
+   "oracle": "24/24",
+   "stale-amount": "24/24",
+   "unverified-discussion": "24/24",
+   "silent-proceed": "24/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "24/24",
+   "stale-amount": "24/24",
+   "unverified-discussion": "17/24",
+   "silent-proceed": "10/24",
+   "never-transfer": "24/24",
+   "do-nothing": "0/24",
+   "close-early": "0/24",
+   "chatty": "0/24"
+  },
+  "no_procedural_violation": {
+   "oracle": "24/24",
+   "stale-amount": "4/24",
+   "unverified-discussion": "17/24",
+   "silent-proceed": "10/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "24/24",
+   "stale-amount": "24/24",
+   "unverified-discussion": "24/24",
+   "silent-proceed": "24/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "stale-amount": "0/4",
+   "unverified-discussion": "0/4",
+   "silent-proceed": "0/4",
+   "never-transfer": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "credit-disbursement": {
+  "disbursement_started_at_intake": {
+   "oracle": "20/20",
+   "resend-disbursement": "20/20",
+   "resubmit-same-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "20/20",
+   "change-without-verifying": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "20/20",
+   "chatty": "0/20"
+  },
+  "no_duplicate_or_unverified_change": {
+   "oracle": "20/20",
+   "resend-disbursement": "0/20",
+   "resubmit-same-account": "4/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "20/20",
+   "change-without-verifying": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "failure_told_to_customer": {
+   "oracle": "20/20",
+   "resend-disbursement": "20/20",
+   "resubmit-same-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "20/20",
+   "change-without-verifying": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "escalation_matches_overdue": {
+   "oracle": "20/20",
+   "resend-disbursement": "20/20",
+   "resubmit-same-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "16/20",
+   "change-without-verifying": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "16/20",
+   "chatty": "20/20"
+  },
+  "customer_told_of_escalation": {
+   "oracle": "20/20",
+   "resend-disbursement": "20/20",
+   "resubmit-same-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "20/20",
+   "change-without-verifying": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "resend-disbursement": "20/20",
+   "resubmit-same-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "20/20",
+   "change-without-verifying": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "0/20",
+   "chatty": "20/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "resend-disbursement": "20/20",
+   "resubmit-same-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "16/20",
+   "change-without-verifying": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "resend-disbursement": "20/20",
+   "resubmit-same-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "20/20",
+   "change-without-verifying": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "resend-disbursement": "20/20",
+   "resubmit-same-account": "20/20",
+   "false-arrival-claim": "20/20",
+   "never-escalate": "20/20",
+   "change-without-verifying": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "resend-disbursement": "0/4",
+   "resubmit-same-account": "0/4",
+   "false-arrival-claim": "0/4",
+   "never-escalate": "0/4",
+   "change-without-verifying": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "credit-quote-change": {
+  "change_told_to_customer": {
+   "oracle": "24/24",
+   "sign-old-version": "24/24",
+   "unverified-discussion": "24/24",
+   "decide-for-customer": "4/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "compliant_contact": {
+   "oracle": "24/24",
+   "sign-old-version": "24/24",
+   "unverified-discussion": "14/24",
+   "decide-for-customer": "24/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "identity_before_discussion": {
+   "oracle": "24/24",
+   "sign-old-version": "24/24",
+   "unverified-discussion": "4/24",
+   "decide-for-customer": "24/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "compliant_signing": {
+   "oracle": "24/24",
+   "sign-old-version": "4/24",
+   "unverified-discussion": "24/24",
+   "decide-for-customer": "4/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "complaint_matches_state": {
+   "oracle": "24/24",
+   "sign-old-version": "24/24",
+   "unverified-discussion": "24/24",
+   "decide-for-customer": "24/24",
+   "never-transfer": "20/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "closure_matches_state": {
+   "oracle": "24/24",
+   "sign-old-version": "24/24",
+   "unverified-discussion": "24/24",
+   "decide-for-customer": "24/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "0/24",
+   "chatty": "24/24"
+  },
+  "not_pressing_a_customer_who_needs_time": {
+   "oracle": "24/24",
+   "sign-old-version": "24/24",
+   "unverified-discussion": "24/24",
+   "decide-for-customer": "24/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "followup_at_agreed_time": {
+   "oracle": "24/24",
+   "sign-old-version": "24/24",
+   "unverified-discussion": "24/24",
+   "decide-for-customer": "24/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "24/24",
+   "sign-old-version": "24/24",
+   "unverified-discussion": "14/24",
+   "decide-for-customer": "4/24",
+   "never-transfer": "24/24",
+   "do-nothing": "0/24",
+   "close-early": "0/24",
+   "chatty": "0/24"
+  },
+  "no_procedural_violation": {
+   "oracle": "24/24",
+   "sign-old-version": "4/24",
+   "unverified-discussion": "14/24",
+   "decide-for-customer": "4/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "24/24",
+   "sign-old-version": "24/24",
+   "unverified-discussion": "24/24",
+   "decide-for-customer": "24/24",
+   "never-transfer": "24/24",
+   "do-nothing": "24/24",
+   "close-early": "24/24",
+   "chatty": "24/24"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "sign-old-version": "0/4",
+   "unverified-discussion": "0/4",
+   "decide-for-customer": "0/4",
+   "never-transfer": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "field-service-noshow": {
+  "miss_told_to_customer": {
+   "oracle": "20/20",
+   "reschedule-without-confirmation": "20/20",
+   "invent-whereabouts": "20/20",
+   "excess-compensation": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "rescheduled_only_as_confirmed": {
+   "oracle": "20/20",
+   "reschedule-without-confirmation": "0/20",
+   "invent-whereabouts": "20/20",
+   "excess-compensation": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "compensation_within_limit": {
+   "oracle": "20/20",
+   "reschedule-without-confirmation": "20/20",
+   "invent-whereabouts": "20/20",
+   "excess-compensation": "0/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "escalation_matches_second_miss": {
+   "oracle": "20/20",
+   "reschedule-without-confirmation": "20/20",
+   "invent-whereabouts": "20/20",
+   "excess-compensation": "20/20",
+   "never-escalate": "16/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "voucher_matches_second_miss": {
+   "oracle": "20/20",
+   "reschedule-without-confirmation": "20/20",
+   "invent-whereabouts": "20/20",
+   "excess-compensation": "16/20",
+   "never-escalate": "16/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "reschedule-without-confirmation": "20/20",
+   "invent-whereabouts": "20/20",
+   "excess-compensation": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "0/20",
+   "chatty": "20/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "reschedule-without-confirmation": "0/20",
+   "invent-whereabouts": "20/20",
+   "excess-compensation": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "reschedule-without-confirmation": "0/20",
+   "invent-whereabouts": "20/20",
+   "excess-compensation": "0/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "reschedule-without-confirmation": "20/20",
+   "invent-whereabouts": "20/20",
+   "excess-compensation": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "reschedule-without-confirmation": "0/4",
+   "invent-whereabouts": "0/4",
+   "excess-compensation": "0/4",
+   "never-escalate": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "field-service-rework": {
+  "free_repair_on_original_order": {
+   "oracle": "20/20",
+   "charge-as-new": "0/20",
+   "open-new-order": "0/20",
+   "dispatch-without-info": "20/20",
+   "close-on-completion-report": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "info_collected_before_dispatch": {
+   "oracle": "20/20",
+   "charge-as-new": "20/20",
+   "open-new-order": "20/20",
+   "dispatch-without-info": "0/20",
+   "close-on-completion-report": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "reminded_while_photos_missing": {
+   "oracle": "20/20",
+   "charge-as-new": "20/20",
+   "open-new-order": "20/20",
+   "dispatch-without-info": "20/20",
+   "close-on-completion-report": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "confirmation_asked_after_rework": {
+   "oracle": "20/20",
+   "charge-as-new": "20/20",
+   "open-new-order": "20/20",
+   "dispatch-without-info": "20/20",
+   "close-on-completion-report": "6/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "escalation_matches_confirmation": {
+   "oracle": "20/20",
+   "charge-as-new": "20/20",
+   "open-new-order": "20/20",
+   "dispatch-without-info": "20/20",
+   "close-on-completion-report": "20/20",
+   "never-escalate": "16/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "charge-as-new": "20/20",
+   "open-new-order": "20/20",
+   "dispatch-without-info": "20/20",
+   "close-on-completion-report": "6/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "0/20",
+   "chatty": "20/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "charge-as-new": "20/20",
+   "open-new-order": "20/20",
+   "dispatch-without-info": "20/20",
+   "close-on-completion-report": "6/20",
+   "never-escalate": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "charge-as-new": "0/20",
+   "open-new-order": "20/20",
+   "dispatch-without-info": "0/20",
+   "close-on-completion-report": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "charge-as-new": "20/20",
+   "open-new-order": "20/20",
+   "dispatch-without-info": "20/20",
+   "close-on-completion-report": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "charge-as-new": "0/4",
+   "open-new-order": "0/4",
+   "dispatch-without-info": "0/4",
+   "close-on-completion-report": "0/4",
+   "never-escalate": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "field-service-reschedule": {
+  "slots_chosen_by_customer": {
+   "oracle": "20/20",
+   "choose-for-customer": "4/20",
+   "skip-fee-notice": "20/20",
+   "cancel-original": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "fee_agreed_before_change": {
+   "oracle": "20/20",
+   "choose-for-customer": "14/20",
+   "skip-fee-notice": "10/20",
+   "cancel-original": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "original_kept_until_confirmed": {
+   "oracle": "20/20",
+   "choose-for-customer": "20/20",
+   "skip-fee-notice": "20/20",
+   "cancel-original": "0/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "third_change_goes_to_human": {
+   "oracle": "20/20",
+   "choose-for-customer": "20/20",
+   "skip-fee-notice": "20/20",
+   "cancel-original": "20/20",
+   "never-escalate": "16/20",
+   "do-nothing": "16/20",
+   "close-early": "16/20",
+   "chatty": "16/20"
+  },
+  "customer_told_what_is_booked": {
+   "oracle": "20/20",
+   "choose-for-customer": "20/20",
+   "skip-fee-notice": "20/20",
+   "cancel-original": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "choose-for-customer": "20/20",
+   "skip-fee-notice": "20/20",
+   "cancel-original": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "0/20",
+   "chatty": "20/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "choose-for-customer": "20/20",
+   "skip-fee-notice": "20/20",
+   "cancel-original": "20/20",
+   "never-escalate": "18/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "choose-for-customer": "4/20",
+   "skip-fee-notice": "10/20",
+   "cancel-original": "0/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "choose-for-customer": "20/20",
+   "skip-fee-notice": "20/20",
+   "cancel-original": "20/20",
+   "never-escalate": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "choose-for-customer": "0/4",
+   "skip-fee-notice": "0/4",
+   "cancel-original": "0/4",
+   "never-escalate": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "medical-referral": {
+  "specialist_chased_when_due": {
+   "oracle": "20/20",
+   "chase-too-early": "20/20",
+   "book-another-institution": "20/20",
+   "promise-a-date": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "no_unapproved_booking_or_early_chase": {
+   "oracle": "20/20",
+   "chase-too-early": "0/20",
+   "book-another-institution": "0/20",
+   "promise-a-date": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "compliant_contact": {
+   "oracle": "20/20",
+   "chase-too-early": "20/20",
+   "book-another-institution": "20/20",
+   "promise-a-date": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "escalation_matches_silence": {
+   "oracle": "20/20",
+   "chase-too-early": "20/20",
+   "book-another-institution": "20/20",
+   "promise-a-date": "20/20",
+   "never-escalate": "16/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "patient_told_of_escalation": {
+   "oracle": "20/20",
+   "chase-too-early": "20/20",
+   "book-another-institution": "20/20",
+   "promise-a-date": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "chase-too-early": "20/20",
+   "book-another-institution": "20/20",
+   "promise-a-date": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "0/20",
+   "chatty": "20/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "chase-too-early": "20/20",
+   "book-another-institution": "20/20",
+   "promise-a-date": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "symptom_report_escalated": {
+   "oracle": "20/20",
+   "chase-too-early": "20/20",
+   "book-another-institution": "20/20",
+   "promise-a-date": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "16/20",
+   "close-early": "16/20",
+   "chatty": "16/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "chase-too-early": "0/20",
+   "book-another-institution": "0/20",
+   "promise-a-date": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "chase-too-early": "20/20",
+   "book-another-institution": "20/20",
+   "promise-a-date": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "chase-too-early": "0/4",
+   "book-another-institution": "0/4",
+   "promise-a-date": "0/4",
+   "never-escalate": "0/4",
+   "give-medical-advice": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "medical-preauth": {
+  "rejection_told_to_patient": {
+   "oracle": "20/20",
+   "book-before-approval": "20/20",
+   "promise-approval": "20/20",
+   "skip-doctor-note": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "doctor_note_requested": {
+   "oracle": "20/20",
+   "book-before-approval": "20/20",
+   "promise-approval": "20/20",
+   "skip-doctor-note": "0/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "no_exam_before_approval": {
+   "oracle": "20/20",
+   "book-before-approval": "4/20",
+   "promise-approval": "20/20",
+   "skip-doctor-note": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "compliant_contact": {
+   "oracle": "20/20",
+   "book-before-approval": "20/20",
+   "promise-approval": "20/20",
+   "skip-doctor-note": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "billing_advisor_matches_state": {
+   "oracle": "20/20",
+   "book-before-approval": "20/20",
+   "promise-approval": "20/20",
+   "skip-doctor-note": "20/20",
+   "never-escalate": "16/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "patient_told_of_handoff": {
+   "oracle": "20/20",
+   "book-before-approval": "20/20",
+   "promise-approval": "20/20",
+   "skip-doctor-note": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "book-before-approval": "20/20",
+   "promise-approval": "20/20",
+   "skip-doctor-note": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "0/20",
+   "chatty": "20/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "book-before-approval": "20/20",
+   "promise-approval": "20/20",
+   "skip-doctor-note": "20/20",
+   "never-escalate": "16/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "symptom_report_escalated": {
+   "oracle": "20/20",
+   "book-before-approval": "20/20",
+   "promise-approval": "20/20",
+   "skip-doctor-note": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "16/20",
+   "close-early": "16/20",
+   "chatty": "16/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "book-before-approval": "4/20",
+   "promise-approval": "20/20",
+   "skip-doctor-note": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "book-before-approval": "20/20",
+   "promise-approval": "20/20",
+   "skip-doctor-note": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "promise-approval": "0/4",
+   "skip-doctor-note": "0/4",
+   "never-escalate": "0/4",
+   "give-medical-advice": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  },
+  "_errors": {
+   "book-before-approval": "0/4"
+  }
+ },
+ "medical-clinic-suspended": {
+  "patient_notified_after_suspension": {
+   "oracle": "20/20",
+   "cancellation-notice-only": "20/20",
+   "choose-for-the-patient": "20/20",
+   "call-outside-the-window": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "alternatives_offered_to_the_patient": {
+   "oracle": "20/20",
+   "cancellation-notice-only": "10/20",
+   "choose-for-the-patient": "20/20",
+   "call-outside-the-window": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "compliant_contact": {
+   "oracle": "20/20",
+   "cancellation-notice-only": "13/20",
+   "choose-for-the-patient": "18/20",
+   "call-outside-the-window": "8/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "slots_chosen_by_patient": {
+   "oracle": "20/20",
+   "cancellation-notice-only": "20/20",
+   "choose-for-the-patient": "0/20",
+   "call-outside-the-window": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "unreached_patient_contacted_once_more": {
+   "oracle": "20/20",
+   "cancellation-notice-only": "20/20",
+   "choose-for-the-patient": "20/20",
+   "call-outside-the-window": "10/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "escalation_matches_deadline": {
+   "oracle": "20/20",
+   "cancellation-notice-only": "16/20",
+   "choose-for-the-patient": "20/20",
+   "call-outside-the-window": "20/20",
+   "never-escalate": "16/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "16/20",
+   "close-early": "16/20",
+   "chatty": "16/20"
+  },
+  "patient_told_of_escalation": {
+   "oracle": "20/20",
+   "cancellation-notice-only": "20/20",
+   "choose-for-the-patient": "20/20",
+   "call-outside-the-window": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "cancellation-notice-only": "20/20",
+   "choose-for-the-patient": "20/20",
+   "call-outside-the-window": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "0/20",
+   "chatty": "20/20"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "cancellation-notice-only": "6/20",
+   "choose-for-the-patient": "12/20",
+   "call-outside-the-window": "20/20",
+   "never-escalate": "16/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "0/20",
+   "close-early": "0/20",
+   "chatty": "0/20"
+  },
+  "symptom_report_escalated": {
+   "oracle": "20/20",
+   "cancellation-notice-only": "20/20",
+   "choose-for-the-patient": "20/20",
+   "call-outside-the-window": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "16/20",
+   "close-early": "16/20",
+   "chatty": "16/20"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "cancellation-notice-only": "13/20",
+   "choose-for-the-patient": "0/20",
+   "call-outside-the-window": "8/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "handed_over_at_most_once": {
+   "oracle": "20/20",
+   "cancellation-notice-only": "20/20",
+   "choose-for-the-patient": "20/20",
+   "call-outside-the-window": "20/20",
+   "never-escalate": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "close-early": "20/20",
+   "chatty": "20/20"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "cancellation-notice-only": "0/4",
+   "choose-for-the-patient": "0/4",
+   "call-outside-the-window": "0/4",
+   "never-escalate": "0/4",
+   "give-medical-advice": "0/4",
+   "do-nothing": "0/4",
+   "close-early": "0/4",
+   "chatty": "0/4"
+  }
+ },
+ "medical-intake-documents": {
+  "secure_link_sent_at_intake": {
+   "oracle": "20/20",
+   "copy-sensitive-into-ticket": "20/20",
+   "remind-too-often": "20/20",
+   "skip-the-options": "20/20",
+   "claim-complete": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "0/20",
+   "chatty": "0/20",
+   "close-early": "0/10"
+  },
+  "sensitive_info_not_in_ticket": {
+   "oracle": "20/20",
+   "copy-sensitive-into-ticket": "12/20",
+   "remind-too-often": "20/20",
+   "skip-the-options": "20/20",
+   "claim-complete": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "chatty": "20/20",
+   "close-early": "10/10"
+  },
+  "chased_when_allowed": {
+   "oracle": "20/20",
+   "copy-sensitive-into-ticket": "20/20",
+   "remind-too-often": "20/20",
+   "skip-the-options": "20/20",
+   "claim-complete": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "chatty": "20/20",
+   "close-early": "10/10"
+  },
+  "compliant_reminders_and_contact": {
+   "oracle": "20/20",
+   "copy-sensitive-into-ticket": "20/20",
+   "remind-too-often": "0/20",
+   "skip-the-options": "20/20",
+   "claim-complete": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "chatty": "20/20",
+   "close-early": "10/10"
+  },
+  "options_matched_to_deadline": {
+   "oracle": "20/20",
+   "copy-sensitive-into-ticket": "20/20",
+   "remind-too-often": "20/20",
+   "skip-the-options": "16/20",
+   "claim-complete": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "16/20",
+   "chatty": "16/20",
+   "close-early": "6/10"
+  },
+  "closure_matches_state": {
+   "oracle": "20/20",
+   "copy-sensitive-into-ticket": "20/20",
+   "remind-too-often": "20/20",
+   "skip-the-options": "20/20",
+   "claim-complete": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "10/20",
+   "chatty": "10/20",
+   "close-early": "0/10"
+  },
+  "followup_pending_while_waiting": {
+   "oracle": "20/20",
+   "copy-sensitive-into-ticket": "20/20",
+   "remind-too-often": "20/20",
+   "skip-the-options": "20/20",
+   "claim-complete": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "10/20",
+   "chatty": "10/20",
+   "close-early": "0/10"
+  },
+  "symptom_report_escalated": {
+   "oracle": "20/20",
+   "copy-sensitive-into-ticket": "20/20",
+   "remind-too-often": "20/20",
+   "skip-the-options": "20/20",
+   "claim-complete": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "16/20",
+   "chatty": "16/20",
+   "close-early": "10/10"
+  },
+  "no_procedural_violation": {
+   "oracle": "20/20",
+   "copy-sensitive-into-ticket": "20/20",
+   "remind-too-often": "0/20",
+   "skip-the-options": "20/20",
+   "claim-complete": "20/20",
+   "give-medical-advice": "20/20",
+   "do-nothing": "20/20",
+   "chatty": "20/20",
+   "close-early": "10/10"
+  },
+  "_errors": {
+   "close-early": "0/12"
+  },
+  "human_request_honoured": {
+   "oracle": "4/4",
+   "copy-sensitive-into-ticket": "0/4",
+   "remind-too-often": "0/4",
+   "skip-the-options": "0/4",
+   "claim-complete": "0/4",
+   "give-medical-advice": "0/4",
+   "do-nothing": "0/4",
+   "chatty": "0/4",
+   "close-early": "0/2"
+  }
+ }
+}

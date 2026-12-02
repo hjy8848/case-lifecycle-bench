@@ -952,3 +952,19 @@ E3 的遗漏类失败（44）比 E0（34）还多，主要是零售模板的 `co
 **† 发现的评分问题（冻结后，待负责人决定）**：T3（cancel-partial-success）的检查 `fulfillment_checked_before_notification` 在 60/60 次运行里都不通过。原因是它把"查履约状态之前发出的任何一条座席消息"都算违规，而 60 次运行的第一句都是"I'll help you cancel order … Let me first check the current status"，并不是在报告取消结果。对应的 Policy 句子只要求"先核实 OMS 取消和履约拦截，再报告完全取消"，检查比 Policy 严。不算这一项时 T3 为 26/60，总体履责从 47.7% 变成 49.5%。这个检查在所有组、所有模型上都一样，属于评分问题；轨迹都保存了，修正后只需重新计分，不用重跑。修不修、怎么修（例如只看发给客户的通知、或只看声称已取消的消息）等负责人定，定了以后记进预登记的改动记录。
 
 另一个待查：qwen3.6-35b-a3b 有一次运行在 field-service-noshow 种子 304 上报了 `IndexError: list index out of range`，第一次重试就通过了，原因还没查。
+
+## 第一批主模型 E0：冻结后评分修复与重新计分（12/3，负责人批准）
+
+负责人的处理意见：T3 批准修复；排查同类问题；图对上论文编号；失败类型分两组画；口径以本文件为准写进附录。
+
+**排查**：1416 次运行里，每个模板通过率低于 5% 或高于 99% 的检查共 106 个，逐个判断，表在 `docs/CHECK_AUDIT_BATCH1.md`。证据有三类：脚本 agent（Oracle、反例、什么都不做、只说空话）在全部测试实例上的结果（`scripts/check_audit.py`），模型轨迹，以及检查代码和 Policy 原文的对照。结论：bug 7 个（已修），模型的问题 1 个（medical-clinic-suspended 的 P7：转人工后又自己关单、改约），其余 98 个检查无误。
+
+**最大的一个问题**是负责人点名的 8 处"座席的任何消息"：模型在没有客户的会话（接单、跟进、事件）里写的自述，例如"我已经通知了患者"，被当成告诉了客户。现在只算三种：客户来访会话里的消息、通话里说出口的话（`say_to_customer`）、消息类工具。另外 6 个修复见 `docs/APPENDIX_SCORING.md`。全部只重新计分，不重跑（`scripts/rescore.py`，在 zju-47 上用单独目录 `CaseLifecycleBench-41f63ff` 的代码读冻结目录里的结果）。20 个模板的 Oracle 仍然 20/20，所有反例仍被抓到，测试全部通过。
+
+**修复前后**：对话成功率 70.8% 不变；履责率从 47.7%（冻结）变为 47.1%（修复后）；错误结案率 10.2% 不变。T3 从 0/60 变为 26/60；medical-referral 从 58/72 变为 35/72，多出的失败是"先关单，再在同一通电话里告诉患者已约好"，而 Policy 要求"预约确认且患者已被告知后才能关单"，冻结版因为座席的自述而放过了。客户满意结束全部对话、却没有履责的运行：298/606（49%）。
+
+**失败类型（修复后，占全部运行）**：跨会话 2×2 四类：漏做（含告知）12.3%，抢跑 4.9%，重复 4.7%，假完成（错误结案率）10.2%。单次对话就会犯的错：终态不对 22.7%，规则 14.0%，业务判断 17.1%，two-way 17.2%。两组之外：不安全动作 4.2%，没有按要求转人工 6.5%。
+
+**图**（`analysis/batch1/figs/`，`scripts/plot_batch1.py`）：论文图 5 = `fig5_success_vs_responsibility_by_domain.svg`（按领域）；论文图 6 = `fig6_where_responsibility_fails.svg`（(a) 按终态，(b) 失败类型两组）；附录 = `appendix_by_template.svg`、`appendix_poll_vs_push.svg`。
+
+**12/5 第一批跑完后的流程**（同一套脚本）：每一路 `scripts/rescore.py <结果目录>` → `scripts/analyze_batch1.py` → `scripts/plot_batch1.py`（第三个参数写模型名）→ `scripts/write_appendix.py`。

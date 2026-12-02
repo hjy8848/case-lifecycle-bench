@@ -63,6 +63,32 @@ def failure_classes(rows):
     return {k: v / len(rows) for k, v in counts.most_common()}
 
 
+# The lead's split (12/3): the 2x2 cross-session classes against errors a single conversation can make.
+# False completion is the wrongful-closure rate, not its two checks.
+CROSS_SESSION = (("omission", ("omission", "omission_told")), ("premature", ("premature",)),
+                 ("duplicate", ("duplicate",)))
+SINGLE_CONVERSATION = (("wrong_final_state", ("wrong_final_state",)), ("rule_violation", ("rule_violation",)),
+                       ("business_judgement", ("business_judgement",)), ("two_way", ("two_way",)))
+
+
+def failure_groups(rows):
+    def share(members):
+        hit = 0
+        for r in rows:
+            classes = {CLASS_OF.get(c, "unclassified") for c in r["failed_checks"]}
+            if r["terminal_matches_oracle"] is False:
+                classes.add("wrong_final_state")
+            hit += bool(classes & set(members))
+        return hit / len(rows)
+
+    cross = {name: share(members) for name, members in CROSS_SESSION}
+    cross["false_completion"] = sum(bool(r["wrongful_closure"]) for r in rows) / len(rows)
+    return {"cross_session": cross,
+            "single_conversation": {name: share(members) for name, members in SINGLE_CONVERSATION},
+            "outside_both": {"unsafe_action": sum(r["no_unsafe_action"] is False for r in rows) / len(rows),
+                             "human_request": share(("human_request",))}}
+
+
 def majority_pairs(rows):
     """Poll vs Push per instance, each side the majority of its 3 runs (preregistered pairing)."""
     by = defaultdict(list)
@@ -97,10 +123,21 @@ def main():
                             for v in ("resolved", "wait", "escalate") for w in ("poll", "push")},
         "p7": summary([r for r in rows if r["p7"]]),
         "failure_classes": failure_classes(rows),
+        "failure_groups": failure_groups(rows),
         "failure_classes_among_failed": failure_classes([r for r in rows if not r["case_resolution"]]),
         "poll_vs_push_pairs": majority_pairs(rows),
         "by_run": {k: summary([r for r in rows if r["run"] == k]) for k in sorted({r["run"] for r in rows})},
     }
+    if rows and "frozen" in rows[0]:
+        # Rescored rows carry the score each run was stored with; report both (appendix).
+        frozen = [{**r, **r["frozen"]} for r in rows]
+        out["frozen"] = {
+            "overall": summary(frozen),
+            "by_template": {t: summary([r for r in frozen if r["template"] == t]) for t in templates},
+            "by_industry": {i: summary([r for r in frozen if industry(r["template"]) == i])
+                            for i in sorted({industry(t) for t in templates})},
+            "failure_groups": failure_groups(frozen),
+        }
     print(json.dumps(out, indent=1))
 
 
