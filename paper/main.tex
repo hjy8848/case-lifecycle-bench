@@ -62,7 +62,7 @@ On Monday, a customer asks to cancel a shipment. The agent requests interception
 A state check at the end of the chat cannot tell an agent that finished the work from one that only promised to, because the fact that decides the case often arrives after everyone has left \citep{yao2025taubench,barres2025tau2}. \bench{} keeps the world running between sessions and grades what the agent owed by a fixed observation deadline.
 
 \paragraph{Findings.}
-\textbf{A satisfied customer is a weak signal.} \happyFailedPct\% of the runs whose customer ended every conversation satisfied leave work undone (Figure~\ref{fig:gap}).
+\textbf{A satisfied customer is a weak signal.} \happyFailedPct\% of the runs whose customer ended every conversation satisfied leave work undone, about as often as when the customer was satisfied only in part (Figure~\ref{fig:gap}).
 \textbf{Cases that look finished are the least finished.} Resolvable cases have the highest conversation success (\convResolve\%) and the lowest fulfilment (\respResolve\%) (Figure~\ref{fig:endings}).
 \textbf{Waking the agent is not enough.} Event notifications raise conversation success by \convPushGain{} points and do not raise fulfilment (\S\ref{sec:push}).
 \textbf{Every model we test shows the gap} \pending{six-model result, Figure~\ref{fig:models}}.
@@ -150,12 +150,12 @@ GLM-5.3 & Zhipu AI & leaderboard \\
 \label{sec:fail}
 
 \paragraph{A satisfied customer is a weak signal.}
-Conversation success is \convAll\% and responsibility fulfilment \respAll\% (95\% CI \respAllLo--\respAllHi), a gap of \gapAll{} points (Figure~\ref{fig:gap}). Of the \happyRuns{} runs in which the customer ended every conversation satisfied, \happyFailed{} (\happyFailedPct\%) leave a responsibility unfulfilled. The gap is widest in Field service (\gapFieldservice{} points) and narrowest in Retail (\gapRetail{}): field-service cases chain several parties (technician, parts, customer) whose results arrive after the chat, whereas retail cases end in a refund the agent can read back.
+Conversation success is \convAll\% and responsibility fulfilment \respAll\% (95\% CI \respAllLo--\respAllHi), a gap of \gapAll{} points. Of the \happyRuns{} runs in which the customer ended every conversation satisfied, \happyFailed{} (\happyFailedPct\%) leave a responsibility unfulfilled (Figure~\ref{fig:gap}). These runs fulfil their responsibilities \satFulfilledPct\% of the time, against \partlyFulfilledPct\% for the \partlyRuns{} runs whose customer was satisfied only in some conversations (difference 95\% CI \satDiffLo{} to \satDiffHi{} points): knowing that the customer left satisfied says almost nothing about whether the work was done. The gap holds in every domain (Figure~\ref{fig:domains} in Appendix~\ref{app:template-results}). It is widest in Field service (\gapFieldservice{} points) and narrowest in Retail (\gapRetail{}): field-service cases chain several parties (technician, parts, customer) whose results arrive after the chat, whereas retail cases end in a refund the agent can read back.
 
 \begin{figure}[t]
 \centering
-\input{generated/fig5_gap.tex}
-\caption{\happyFailedPct\% of fully satisfied runs leave work undone, and the gap holds in every domain. Open: conversation success; filled: responsibility fulfilled; whiskers: 95\% case-bootstrap intervals; right: gap in points. Primary model, CRM-only context, \nRuns{} runs.}
+\input{generated/fig_core.tex}
+\caption{Customer satisfaction barely predicts whether the work was done: \happyFailedPct\% of the runs whose customer was satisfied in every conversation leave work undone (95\% CI \happyFailedLo--\happyFailedHi), and such runs fulfil their responsibilities about as often as runs whose customer was satisfied only in some conversations (\satFulfilledPct\% vs \partlyFulfilledPct\%). Band widths are proportional to runs. Primary model, CRM-only context, \nRuns{} runs.}
 \label{fig:gap}
 \end{figure}
 
@@ -313,8 +313,14 @@ The customer asks for cancellation on Monday. The reference agent cancels the or
 
 \clearpage
 \onecolumn
-\section{Results by Template}
+\section{Results by Domain and Template}
 \label{app:template-results}
+\begin{center}
+\input{generated/fig_domains.tex}
+\captionof{figure}{The gap between conversation success and responsibility holds in every domain. Open: conversation success; filled: responsibility fulfilled; whiskers: 95\% case-bootstrap intervals; right: gap in points. Primary model, CRM-only context, \nRuns{} runs.}
+\label{fig:domains}
+\end{center}
+\vspace{6pt}
 \begin{center}
 \captionof{table}{Per-template results for the primary model under CRM-only context, both settings pooled. Cases are distinct instances; CS is conversation success, RF responsibility fulfilment with a 95\% case-bootstrap interval, Pass$^3$ the share of case--setting pairs passing all three runs, Unsafe the share of runs with an unsafe attempt. All in \%.}
 \label{tab:template-results}

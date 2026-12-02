@@ -75,3 +75,12 @@ Every number the text cites is a macro in `paper/generated/numbers.tex`, generat
 | `\failedAcrossOnly` | 21.6 | `failure_groups.among_failed.across_only` | share of failing runs whose only errors are across time |
 | `\failUnsafe` | 4.2 | `failure_groups.outside_both.unsafe_action` |  |
 | `\failHumanRequest` | 6.5 | `failure_groups.outside_both.human_request` |  |
+| `\satFulfilledPct` | 50.8 | `fig_core() over analysis/batch1/main-E0.rescored.jsonl` | fulfilled among runs satisfied in every conversation |
+| `\partlyRuns` | 759 | `fig_core() over analysis/batch1/main-E0.rescored.jsonl` | runs satisfied in some but not all conversations |
+| `\partlyFulfilled` | 358 | `fig_core() over analysis/batch1/main-E0.rescored.jsonl` |  |
+| `\partlyFulfilledPct` | 47.2 | `fig_core() over analysis/batch1/main-E0.rescored.jsonl` |  |
+| `\happyFailedLo` | 43.4 | `fig_core() over analysis/batch1/main-E0.rescored.jsonl` | 95% case-bootstrap interval of happyFailedPct |
+| `\happyFailedHi` | 55.2 | `fig_core() over analysis/batch1/main-E0.rescored.jsonl` |  |
+| `\satDiff` | 3.7 | `fig_core() over analysis/batch1/main-E0.rescored.jsonl` | satFulfilledPct - partlyFulfilledPct, points |
+| `\satDiffLo` | $-$4.7 | `fig_core() over analysis/batch1/main-E0.rescored.jsonl` | 95% case-bootstrap interval of the difference |
+| `\satDiffHi` | 11.6 | `fig_core() over analysis/batch1/main-E0.rescored.jsonl` |  |
