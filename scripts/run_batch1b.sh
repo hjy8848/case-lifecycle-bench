@@ -27,8 +27,9 @@ batch() {  # stream run model group workers [extra args]
 }
 
 # The key allows about 100 requests a minute across all models: about 14 runs in flight.
-for r in 1 2 3; do batch main-E0 $r dashscope/qwen3.7-plus E0 14 --user-model $SIM --seeds $TEST; done
-for r in 1 2 3; do batch main-E1 $r dashscope/qwen3.7-plus E1 14 --user-model $SIM --seeds $TEST; done
+# 12/3: every first-batch stream runs once (decided after the leaderboard change; see the change log).
+batch main-E0 1 dashscope/qwen3.7-plus E0 14 --user-model $SIM --seeds $TEST
+batch main-E1 1 dashscope/qwen3.7-plus E1 14 --user-model $SIM --seeds $TEST
 board() {  # model workers
   local slug=${1//\//-}; slug=${slug//./-}
   batch "E0-$slug" 1 $1 E0 $2 --user-model $SIM --seeds $TEST
@@ -37,6 +38,6 @@ board huawei/GLM-5.3 4 & board dashscope/kimi-k3 3 & board dashscope/qwen3.8-max
 board dashscope/deepseek-v4.1-flash 2 & board dashscope/qwen3.6-35b-a3b 2 &
 wait
 batch simcontrol 1 dashscope/qwen3.7-plus E0 14 --user-model dashscope/kimi-k3 --seeds 300 301
-for r in 1 2 3; do batch main-E4 $r dashscope/qwen3.7-plus E0 10 --user-model $SIM --seeds 300 301 302 303 304 305 306 307 308 309 \
-  --templates cancel-partial-success --wakes single; done
+batch main-E4 1 dashscope/qwen3.7-plus E0 10 --user-model $SIM --seeds 300 301 302 303 304 305 306 307 308 309 \
+  --templates cancel-partial-success --wakes single
 echo "$(date '+%F %T') batch 1b finished" >> $OUT/streams.log
