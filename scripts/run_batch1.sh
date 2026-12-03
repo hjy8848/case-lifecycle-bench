@@ -35,14 +35,26 @@ main_rest() {
   for r in 1 2 3; do batch main-E4 $r dashscope/qwen3.7-plus E0 4 --user-model $SIM --seeds 300 301 302 303 304 305 306 307 308 309 \
     --templates cancel-partial-success --wakes single; done
 }
-board() {  # model workers
+board() {  # model workers -- 12/3: leaderboard models run once (r1 only); see the change log
   local slug=${1//\//-}; slug=${slug//./-}
-  for r in 1 2 3; do batch "E0-$slug" $r $1 E0 $2 --user-model $SIM --seeds $TEST; done
+  batch "E0-$slug" 1 $1 E0 $2 --user-model $SIM --seeds $TEST
 }
 
-main_e0
-main_rest &
-board dashscope/qwen3.8-max 2 & board dashscope/kimi-k3 2 & board dashscope/deepseek-v4.1-flash 2 &
-board huawei/GLM-5.3 2 & board dashscope/qwen3.6-35b-a3b 2 &
-wait
+if [ "${PHASE:-restart}" = "first" ]; then
+  main_e0  # done on 12/2; kept so the first launch can be reproduced
+fi
+# Phase A: the leaderboard's first run, workers weighted by what each model still has to do; the main model's E1
+# continues on one worker. Phase B: once the leaderboard is done, E1, the simulator control and E4 get the budget.
+( board huawei/GLM-5.3 5 & board dashscope/kimi-k3 4 & board dashscope/qwen3.8-max 2 &
+  board dashscope/deepseek-v4.1-flash 1 & board dashscope/qwen3.6-35b-a3b 1 & wait ) &
+BOARDS=$!
+( for r in 1 2; do batch main-E1 $r dashscope/qwen3.7-plus E1 1 --user-model $SIM --seeds $TEST; done ) &
+E1=$!
+wait $BOARDS
+kill $E1 2>/dev/null; pkill -u "$USER" -f "[r]un_group_batch.py --output $OUT/main-E1/"; sleep 5
+echo "$(date '+%F %T') leaderboard first run finished; phase B" >> $OUT/streams.log
+for r in 1 2 3; do batch main-E1 $r dashscope/qwen3.7-plus E1 13 --user-model $SIM --seeds $TEST; done
+batch simcontrol 1 dashscope/qwen3.7-plus E0 13 --user-model dashscope/kimi-k3 --seeds 300 301
+for r in 1 2 3; do batch main-E4 $r dashscope/qwen3.7-plus E0 6 --user-model $SIM --seeds 300 301 302 303 304 305 306 307 308 309 \
+  --templates cancel-partial-success --wakes single; done
 echo "$(date '+%F %T') batch 1 finished" >> $OUT/streams.log
