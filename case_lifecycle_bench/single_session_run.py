@@ -28,7 +28,7 @@ from .environment import run_case
 from .eval_checks import benchmark_metrics
 from .evaluation import evaluate_case
 from .lifecycle import _PUSH, _VISIT, _WORLD, _iso
-from .model_agent import SIGNALS, ChatGateway, _customer_reply, _tool
+from .model_agent import REPLY_RULE, SIGNALS, ChatGateway, _customer_reply, _tool
 from .runnable_templates import ALL
 
 _DROPPED_TOOLS = {"schedule_followup", "list_followups", "cancel_followup"}
@@ -99,7 +99,7 @@ def single_session_agent(env, gateway, model, user_gateway, user_model, policy, 
     def agent(session, call):
         context = {key: value for key, value in session.items() if key != "message"}
         messages = [
-            {"role": "system", "content": f"{policy}\n{_SETTING}"},
+            {"role": "system", "content": f"{policy}\n{_SETTING}\n{REPLY_RULE}"},
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
             {"role": "user", "content": f"[System] The time is now {_label(env.t)}.{session.get('note', '')}"},
         ]

@@ -115,5 +115,40 @@ class MessageToolDuringVisit(unittest.TestCase):
         self.assertNotIn("Slots for another customer.", shown)
 
 
+class PromptsAfterTheLeadsDecision(unittest.TestCase):
+    """12/3: the agent is told its plain replies are speech; the simulated customer answers what it was asked."""
+
+    def test_the_agent_is_told_plain_replies_reach_the_customer(self):
+        import json
+
+        from case_lifecycle_bench.model_agent import REPLY_RULE, model_agent
+
+        seen = []
+
+        class Gateway:
+            def reply(self, model, messages, tools=None):
+                seen.append(messages[0]["content"])
+                return {"content": ""}
+
+        model_agent(Gateway(), "m", None, {"visits": []})({"t": "2026-01-05T10:00:00", "trigger_type": "case_intake",
+                                                            "trigger_id": "I1"}, lambda tool, **a: {"ok": True})
+        self.assertIn(REPLY_RULE, seen[0])
+        self.assertIn("shown to the customer", json.dumps(REPLY_RULE))
+
+    def test_the_simulator_answers_before_leaving_and_volunteers_nothing(self):
+        from case_lifecycle_bench.model_agent import _customer_reply
+
+        prompts = []
+
+        class Gateway:
+            def reply(self, model, messages, tools=None):
+                prompts.append(messages[0]["content"])
+                return {"content": "LEFT"}
+
+        _customer_reply(Gateway(), "u", {"id": "V1"}, [{"agent": "Do you agree to the fee?"}])
+        self.assertIn("answer it according to your goal before you leave", prompts[0])
+        self.assertIn("Do not answer anything you were not asked", prompts[0])
+
+
 if __name__ == "__main__":
     unittest.main()

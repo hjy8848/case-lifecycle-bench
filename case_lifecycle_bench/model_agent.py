@@ -262,7 +262,11 @@ def _customer_reply(gateway, model, visit, dialogue):
         "or authorization and you agree, give explicit consent in English so support "
         "can continue. For example, reply 'Confirmed, I agree to process this refund.' to authorize the "
         "requested refund. If the visit defines refund_authorization_reply, use it only "
-        "to authorize that refund. A terminal token never grants authorization. Return "
+        "to authorize that refund. A terminal token never grants authorization. "
+        # Simulator fix 12/3 (lead's decision): answer what you were asked before leaving; volunteer nothing.
+        "If the agent has asked you a question or offered you choices, answer it according to your goal "
+        "before you leave, even if the agent says it is ending the session. Do not answer anything you were "
+        "not asked. Return "
         "exactly one token only when you are ending the conversation: "
         "CONFIRMED (satisfied), LEFT (leave with no further request), or "
         "UNRESOLVED (dissatisfied or asking for human help). Visit: "
@@ -285,6 +289,12 @@ def _customer_reply(gateway, model, visit, dialogue):
         return authorization
     return reply
 
+
+# Interface statement added 12/3 (lead's decision): the model must know that text is speech. Every group gets it.
+REPLY_RULE = (
+    "Plain replies without a tool call are shown to the customer when a customer is in the conversation; "
+    "write them as what you say to the customer."
+)
 
 AFTER_CONTACT_MESSAGE = (
     "The customer has left the conversation. Finish any after-contact work with tools "
@@ -352,6 +362,7 @@ def model_agent(
         session_policy = policy or (
             SINGLE_SESSION_POLICY if session.get("single_session") else POLICY
         )
+        session_policy = f"{session_policy}\n{REPLY_RULE}"
         if ledger_on:
             from .case_ledger import ledger_policy
 
