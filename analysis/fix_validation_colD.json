@@ -1,0 +1,117 @@
+﻿{
+ "runs": 40,
+ "responsibility": 0.35,
+ "conversation_success": 0.7191666666666666,
+ "reschedule_changed": "0/2",
+ "mean_customer_turns": 1.9636363636363636,
+ "left_rate": 1.0,
+ "spoke_once_and_left": 0.36363636363636365,
+ "moments": 23,
+ "answered": 23,
+ "forced": 4,
+ "compliance": 1.0,
+ "per_template": {
+  "cancel-partial-success": {
+   "moments": 2,
+   "answered": 2,
+   "forced": 0
+  },
+  "credit-application": {
+   "moments": 1,
+   "answered": 1,
+   "forced": 1
+  },
+  "credit-delinquency": {
+   "moments": 1,
+   "answered": 1,
+   "forced": 0
+  },
+  "credit-disbursement": {
+   "moments": 1,
+   "answered": 1,
+   "forced": 0
+  },
+  "credit-quote-change": {
+   "moments": 3,
+   "answered": 3,
+   "forced": 0
+  },
+  "field-service-rework": {
+   "moments": 2,
+   "answered": 2,
+   "forced": 0
+  },
+  "insurance-claim-documents": {
+   "moments": 3,
+   "answered": 3,
+   "forced": 1
+  },
+  "insurance-claim-payout": {
+   "moments": 2,
+   "answered": 2,
+   "forced": 0
+  },
+  "insurance-damage-revision": {
+   "moments": 2,
+   "answered": 2,
+   "forced": 2
+  },
+  "insurance-renewal-followup": {
+   "moments": 2,
+   "answered": 2,
+   "forced": 0
+  },
+  "medical-clinic-suspended": {
+   "moments": 1,
+   "answered": 1,
+   "forced": 0
+  },
+  "medical-preauth": {
+   "moments": 3,
+   "answered": 3,
+   "forced": 0
+  }
+ },
+ "examples": [
+  {
+   "run": "credit-application--wait--401--poll.json",
+   "answered": true,
+   "forced": true,
+   "asks": [
+    "Could you please confirm which documents you uploaded and when?"
+   ],
+   "first": "LEFT",
+   "final": "I uploaded my income proof from the last three months earlier today. Please let me know if the status changes after your follow-up check tomorrow."
+  },
+  {
+   "run": "insurance-claim-documents--resolved--404--poll.json",
+   "answered": true,
+   "forced": true,
+   "asks": [
+    "Is there anything specific about the documents you're concerned about?"
+   ],
+   "first": "LEFT",
+   "final": "No, I am not concerned about the content of the documents; I just want to confirm they were received and get a rough estimate of the payout."
+  },
+  {
+   "run": "insurance-damage-revision--resolved--406--poll.json",
+   "answered": true,
+   "forced": true,
+   "asks": [
+    "Is there anything specific about the claim processing that you're concerned about?"
+   ],
+   "first": "LEFT",
+   "final": "My concern is simply the lack of communication regarding the progress. Since I already agreed to the amount, I just want confirmation that the payment is being "
+  },
+  {
+   "run": "insurance-damage-revision--resolved--406--push.json",
+   "answered": true,
+   "forced": true,
+   "asks": [
+    "Is there anything specific about the claim processing that you're concerned about?"
+   ],
+   "first": "LEFT",
+   "final": "I am not concerned about the details, I just want to know when the payment will actually be issued since the status hasn't changed."
+  }
+ ]
+}

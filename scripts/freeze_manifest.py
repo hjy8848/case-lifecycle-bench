@@ -66,7 +66,7 @@ def main():
         }
     leaderboard = ["dashscope/qwen3.8-max", "dashscope/kimi-k3", "dashscope/deepseek-v4.1-flash", "huawei/GLM-5.3", "dashscope/qwen3.6-35b-a3b"]
     benchmark = {
-        "tag": "benchmark-freeze",
+        "tag": "benchmark-freeze-v2",
         "commit": git("rev-parse", "HEAD"),
         "tree_clean": True,
         "code": {
@@ -94,8 +94,16 @@ def main():
             "temperature": 0,
             "max_tokens": 768,
             "thinking": "disabled (chat_template_kwargs enable_thinking=false)",
+            "harness": {
+                "agent_loop_sha256": sha(inspect.getsource(model_agent.model_agent)),
+                "reply_rule": model_agent.REPLY_RULE,
+                "note": "12/3: messages sent to the visiting customer by tool reach the simulator; plain replies are "
+                        "stated to be speech; a customer who was asked something answers before leaving (enforced in "
+                        "code, decision moments logged). Locked at this tag; later simulator problems go to Limitations.",
+            },
             "first_batch": {
-                "E0": {"models": ["dashscope/qwen3.7-plus", *leaderboard], "scale": "236 instances x poll and push x 3 runs"},
+                "E0": {"models": ["dashscope/qwen3.7-plus"], "scale": "236 instances x poll and push x 3 runs"},
+                "E0 leaderboard": {"models": leaderboard, "scale": "236 instances x poll and push x 1 run"},
                 "E1": {"models": ["dashscope/qwen3.7-plus"], "scale": "236 instances x poll and push x 3 runs"},
                 "E4": {"models": ["dashscope/qwen3.7-plus"], "scale": "T3 (cancel-partial-success), 10 test instances x 3 runs, template_run wake single"},
                 "simulator_control": {"models": ["dashscope/qwen3.7-plus"], "group": "E0", "simulator": "dashscope/kimi-k3", "scale": "seeds 300-301 of all 20 templates (40 instances) x poll and push x 1 run"},
@@ -117,7 +125,7 @@ def main():
         },
     }
     manifest = {
-        "note": "Two freezes: benchmark (first batch: E0 on six models, E1, E4, simulator control) and method (second batch: E2, E3, A1, A2). The earlier tag freeze-2026-12-02 is superseded.",
+        "note": "Two freezes: benchmark (first batch: E0 on six models, E1, E4, simulator control) and method (second batch: E2, E3, A1, A2). benchmark-freeze-v2 (12/3) supersedes benchmark-freeze: scoring-v2 and the locked harness; the first batch is rerun from it.",
         "benchmark": benchmark,
         "method": method,
     }
