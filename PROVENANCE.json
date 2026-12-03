@@ -1,12 +1,12 @@
 {
- "note": "Two freezes: benchmark (first batch: E0 on six models, E1, E4, simulator control) and method (second batch: E2, E3, A1, A2). The earlier tag freeze-2026-12-02 is superseded.",
+ "note": "Two freezes: benchmark (first batch: E0 on six models, E1, E4, simulator control) and method (second batch: E2, E3, A1, A2). benchmark-freeze-v2 (12/3) supersedes benchmark-freeze: scoring-v2 and the locked harness; the first batch is rerun from it.",
  "benchmark": {
-  "tag": "benchmark-freeze",
-  "commit": "d5eb2fe20adcd36a8aa8338a101e7d75cb4bac0c",
+  "tag": "benchmark-freeze-v2",
+  "commit": "347d01af1a226d78cad273e952f00c5ea2f29257",
   "tree_clean": true,
   "code": {
-   "package_tree": "ff76cca61b58c43486476c9a27f9db1385097453",
-   "benchmark_code_sha256 (everything except case_ledger/)": "d96acf78b17c669f9c6367ed277bb412629bb20dfd095d2441815fec993ec6b4"
+   "package_tree": "2880fd15b67a88adde8135b2df695ae5179a9685",
+   "benchmark_code_sha256 (everything except case_ledger/)": "3f56038b684c0b9dee6d9aa9864344533ebbce2818c6f83312609067d32c1c18"
   },
   "questions": {
    "templates": 20,
@@ -414,7 +414,7 @@
   },
   "prompts": {
    "retail_policy_sha256": "06407a77f30517e2a36f912f41ae34e18af025ce32098ec0eb52406278605cf0",
-   "customer_simulator_source_sha256": "a2db3e1672bd82255abf41426c65deb5a9c163acf80ef52815db20444f9628db",
+   "customer_simulator_source_sha256": "cc54a21c2f065d54ea5212d2e2cdbf0e88d42fc6a2367c1a44674c14ec02ef9c",
    "after_contact_message_sha256": "363d4bc7a366b9a63a75f5660ddb76239c59cfee144741e89e606080a0273bef",
    "e1_full_history_source_sha256": "09162d11688e2c5a6aeca869306e362ec02bde256a32b37bfb2089b5fdd8674b",
    "e4_single_session_setting_sha256": "fa223224ace16ae622cf797ed967296e420d14953a1a3602656eb394fd34097b",
@@ -426,17 +426,27 @@
    "temperature": 0,
    "max_tokens": 768,
    "thinking": "disabled (chat_template_kwargs enable_thinking=false)",
+   "harness": {
+    "agent_loop_sha256": "adb1c5cb4e3b5999fe239c52421231e4b9a2cce14a69cf62b1beb3864baa576b",
+    "reply_rule": "Plain replies without a tool call are shown to the customer when a customer is in the conversation; write them as what you say to the customer.",
+    "note": "12/3: messages sent to the visiting customer by tool reach the simulator; plain replies are stated to be speech; a customer who was asked something answers before leaving (enforced in code, decision moments logged). Locked at this tag; later simulator problems go to Limitations."
+   },
    "first_batch": {
     "E0": {
      "models": [
-      "dashscope/qwen3.7-plus",
+      "dashscope/qwen3.7-plus"
+     ],
+     "scale": "236 instances x poll and push x 3 runs"
+    },
+    "E0 leaderboard": {
+     "models": [
       "dashscope/qwen3.8-max",
       "dashscope/kimi-k3",
       "dashscope/deepseek-v4.1-flash",
       "huawei/GLM-5.3",
       "dashscope/qwen3.6-35b-a3b"
      ],
-     "scale": "236 instances x poll and push x 3 runs"
+     "scale": "236 instances x poll and push x 1 run"
     },
     "E1": {
      "models": [
