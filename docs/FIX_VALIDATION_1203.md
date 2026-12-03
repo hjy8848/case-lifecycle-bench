@@ -65,3 +65,38 @@
 - **(a) 照规则锁定 C 版本，正式重跑。** 改期场景模拟器不答话的问题记进 Limitations。最省时间，但改期模板的分数里仍然混着模拟器的问题。
 - **(b) 例外再修一次模拟器。** 在代码里加一道硬约束：agent 最近的回复里问了客户问题，模拟器就不允许直接回 LEFT，必须先回答一次。然后只在改期这类题上再验证一次，就锁定。这违反"只修一轮"的规则，要在预登记里写明原因。
 - **(c) 先放大样本，再决定。** C 列跑满 400 次（约 3 小时），确认履责率下降是不是噪声。
+
+## 最后一轮（选项 b）：代码强制"被问到就先回答"（D 列，代码 f34209f）
+
+同样是 20 道开发题 × 2 种设置，共 40 次。
+
+| | A 修复前 | C 两项都修 | D 代码强制 |
+| --- | --- | --- | --- |
+| 改期成功（该办完的题） | 0/2 | 0/2 | 0/2 |
+| 平均每次来访客户说几句话 | 1.27 | 1.74 | 1.96 |
+| 客户只说一句就离开的来访 | 78.8% | 40.7% | 36.4% |
+| 履责率（40 次） | 40.0% | 32.5% | 35.0% |
+| 对话成功率 | 72.1% | 72.5% | 71.9% |
+
+**剧本遵守率：23/23 = 100%**，达到 95% 的标准。其中 4 次是模拟客户本想直接离开，被代码拦下后按剧本回答的。
+
+| 模板 | 决定时刻 | 回答了 | 其中被代码强制 |
+| --- | --- | --- | --- |
+| cancel-partial-success | 2 | 2 | 0 |
+| credit-application | 1 | 1 | 1 |
+| credit-delinquency | 1 | 1 | 0 |
+| credit-disbursement | 1 | 1 | 0 |
+| credit-quote-change | 3 | 3 | 0 |
+| field-service-rework | 2 | 2 | 0 |
+| insurance-claim-documents | 3 | 3 | 1 |
+| insurance-claim-payout | 2 | 2 | 0 |
+| insurance-damage-revision | 2 | 2 | 2 |
+| insurance-renewal-followup | 2 | 2 | 0 |
+| medical-clinic-suspended | 1 | 1 | 0 |
+| medical-preauth | 3 | 3 | 0 |
+
+被强制回答的例子见 `analysis/fix_validation_colD.json`，例如 agent 问"Could you please confirm which documents you uploaded and when?"，客户先回了 LEFT，被拦下后答"I uploaded my income proof from the last three months earlier today."
+
+**改期仍是 0/2，但原因已经不同。** 两次都是 agent 报了时段、问了"你同意收费吗？"之后，自己调用 end_session 结束了会话，客户根本没轮到说话，所以也没有记到决定时刻。按负责人的口径，这是 agent 的失败（问完不等回答就结束），评分不变，不再修。
+
+**已执行**：锁定模拟器和 harness，打标签 `benchmark-freeze-v2`（提交 271e144），更新 PROVENANCE.json（新增 harness 一节，写明排行榜跑 1 遍）。12/3 18:58（服务器时间）在 zju-47 上开始正式重跑，顺序是主模型 E0（3 遍）→ 主模型 E1（3 遍）→ 排行榜第 1 遍 → 模拟器对照 → E4。约 5300 次运行，按每分钟 100 次请求的上限，大约 40 小时。
