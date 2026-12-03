@@ -76,5 +76,44 @@ class ReworkResultQuestion(unittest.TestCase):
         self.assertNotIn("no_rework_completed", PROCEDURAL_ERRORS)
 
 
+class MessageToolDuringVisit(unittest.TestCase):
+    """Harness fix (12/3): what the agent sends the visiting customer with a message tool reaches the simulator."""
+
+    def _run(self, tool_args):
+        import json
+
+        from case_lifecycle_bench.model_agent import model_agent
+
+        class Gateway:
+            def __init__(self):
+                self.script = iter([
+                    {"tool_calls": [{"id": "1", "function": {"name": "send_message_to_user", "arguments": json.dumps(tool_args)}}]},
+                    {"content": "I will wait for your reply."},
+                    {"content": "LEFT"},  # the simulated customer
+                    {"content": ""},  # after-contact work: nothing to do
+                ])
+                self.seen = []
+
+            def reply(self, model, messages, tools=None):
+                self.seen.append(json.dumps(messages))
+                return next(self.script)
+
+        gateway = Gateway()
+        agent = model_agent(gateway, "agent", "customer", {"visits": [{"id": "V1"}]},
+                            tools=[{"type": "function", "function": {"name": "send_message_to_user", "parameters": {}}}])
+        session = {"t": "2026-01-06T20:00:00", "trigger_type": "user_visit", "trigger_id": "V1", "user_id": "U1",
+                   "message": "Can I move it to next week?"}
+        agent(session, lambda tool, **args: {"ok": True})
+        return gateway.seen[2]  # what the simulated customer was shown
+
+    def test_a_message_to_this_customer_is_shown_to_them(self):
+        shown = self._run({"user_id": "U1", "channel": "secure_chat", "text": "Slots: Monday 14:00 or Tuesday 14:00."})
+        self.assertIn("Slots: Monday 14:00 or Tuesday 14:00.", shown)
+
+    def test_a_message_to_someone_else_is_not(self):
+        shown = self._run({"user_id": "U2", "channel": "secure_chat", "text": "Slots for another customer."})
+        self.assertNotIn("Slots for another customer.", shown)
+
+
 if __name__ == "__main__":
     unittest.main()

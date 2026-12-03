@@ -293,6 +293,20 @@ AFTER_CONTACT_MESSAGE = (
 AFTER_CONTACT_TURNS = 8
 
 
+# Tools that deliver text to the customer (retail and service templates).
+CUSTOMER_MESSAGE_TOOLS = {"send_message_to_user", "send_supplement_reminder", "request_document_clarification"}
+
+
+def _reaches_customer(name, args, result, session):
+    """Did this call deliver text to the customer of the current session?"""
+    if name not in CUSTOMER_MESSAGE_TOOLS or not isinstance(args.get("text"), str) or not args["text"].strip():
+        return False
+    if isinstance(result, dict) and result.get("error"):
+        return False
+    target = args.get("user_id") or args.get("customer_id")
+    return target is None or session.get("user_id") is None or target == session.get("user_id")
+
+
 def _numbered(call, wake):
     """Label each tool call of one wake W<wake>.<n>, the same way the ledger wrapper does, so every
     group sees one format. The label of the latest call is left on `last_ref`."""
@@ -434,6 +448,10 @@ def model_agent(
                     result = call(name, **args)
                     if name == "end_session" and not (isinstance(result, dict) and result.get("error")):
                         return "LEFT" if visit is not None else None
+                    if visit is not None and _reaches_customer(name, args, result, session):
+                        # Harness fix (12/3): a message the agent sends this customer while they are in the
+                        # conversation is something they read, so the simulated customer sees it too.
+                        dialogue.append({"agent": args["text"]})
                 except (KeyError, TypeError, ValueError) as error:
                     agent.invalid_arguments += 1
                     # Kept for the result file: a malformed call and a bug behind a call look
