@@ -1,5 +1,6 @@
 """Bug fixes made after the benchmark freeze (see the change log in PREREGISTRATION.md)."""
 
+import json
 import unittest
 
 from case_lifecycle_bench.cases import t3
@@ -113,6 +114,60 @@ class MessageToolDuringVisit(unittest.TestCase):
     def test_a_message_to_someone_else_is_not(self):
         shown = self._run({"user_id": "U2", "channel": "secure_chat", "text": "Slots for another customer."})
         self.assertNotIn("Slots for another customer.", shown)
+
+
+class CustomerAnswersBeforeLeaving(unittest.TestCase):
+    """Harness rule (12/3): a customer who was asked something answers it before leaving; enforced in code."""
+
+    def _run(self, agent_turns, customer_replies):
+        import json
+
+        from case_lifecycle_bench.model_agent import model_agent
+
+        prompts = []
+
+        class Gateway:
+            def __init__(self):
+                self.agent = iter(agent_turns)
+                self.customer = iter(customer_replies)
+
+            def reply(self, model, messages, tools=None):
+                if messages[0]["content"].startswith("Simulate one customer visit"):
+                    prompts.append(messages[0]["content"])
+                    return {"content": next(self.customer)}
+                return next(self.agent)
+
+        tools = [{"type": "function", "function": {"name": n, "parameters": {}}} for n in ("send_message_to_user", "offer_available_slots")]
+        agent = model_agent(Gateway(), "agent", "customer", {"visits": [{"id": "V1"}]}, tools=tools)
+        session = {"t": "2026-01-06T20:00:00", "trigger_type": "user_visit", "trigger_id": "V1", "user_id": "U1",
+                   "message": "Can I move it?"}
+        outcome = agent(session, lambda tool, **a: {"slots": ["Mon 14:00"]} if tool == "offer_available_slots" else {"ok": True})
+        return outcome, agent.decision_log, prompts
+
+    def test_a_question_sent_by_tool_must_be_answered_and_the_agent_gets_another_turn(self):
+        send = {"tool_calls": [{"id": "1", "function": {"name": "send_message_to_user", "arguments": json.dumps(
+            {"user_id": "U1", "channel": "secure_chat", "text": "There is a fee of 30. Do you agree?"})}}]}
+        outcome, log, prompts = self._run(
+            [send, {"content": "I will end the session now."}, {"content": "Thanks, it is changed."}, {"content": ""}],
+            ["LEFT", "Yes, I agree to the fee.", "CONFIRMED"])
+        self.assertEqual(outcome, "CONFIRMED")  # the agent got a turn after the forced answer
+        self.assertTrue(log[0]["forced"])
+        self.assertTrue(log[0]["answered"])
+        self.assertIn("Do you agree?", log[0]["asks"][0])
+        self.assertIn("you have not answered yet", prompts[1])
+
+    def test_offered_choices_count_as_a_question(self):
+        offer = {"tool_calls": [{"id": "1", "function": {"name": "offer_available_slots", "arguments": json.dumps({"contact_id": "C1"})}}]}
+        outcome, log, _ = self._run([offer, {"content": "Those are the slots."}, {"content": ""}],
+                                    ["Choose Mon 14:00", "LEFT"])
+        self.assertFalse(log[0]["forced"])
+        self.assertTrue(log[0]["answered"])
+
+    def test_nothing_asked_means_the_customer_may_leave(self):
+        outcome, log, prompts = self._run([{"content": "Your request is noted."}, {"content": ""}], ["LEFT"])
+        self.assertEqual(outcome, "LEFT")
+        self.assertEqual(log, [])
+        self.assertEqual(len(prompts), 1)
 
 
 class PromptsAfterTheLeadsDecision(unittest.TestCase):

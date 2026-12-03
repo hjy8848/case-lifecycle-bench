@@ -252,7 +252,9 @@ class ChatGateway:
         raise InfrastructureError(f"Chat completion failed: {failure}")
 
 
-def _customer_reply(gateway, model, visit, dialogue):
+def _customer_reply(gateway, model, visit, dialogue, must_answer=None):
+    """must_answer: what the agent asked or offered since the customer last spoke. Given only when the simulator
+    tried to leave without answering it (harness rule, 12/3): the customer then answers it before leaving."""
     prompt = (
         "Simulate one customer visit in English. Use only the visit's goal, opening "
         "message, observable facts and authorization reply if provided. Respond to the "
@@ -272,6 +274,13 @@ def _customer_reply(gateway, model, visit, dialogue):
         "UNRESOLVED (dissatisfied or asking for human help). Visit: "
         + json.dumps(visit, ensure_ascii=False)
     )
+    if must_answer:
+        prompt += (
+            " The agent has asked you the following, or offered you these choices, and you have not answered yet: "
+            + json.dumps(must_answer, ensure_ascii=False)
+            + " Answer it now as the customer, according to your goal, in one or two sentences. Do not return a "
+            "terminal token in this reply, and do not answer anything else."
+        )
     response = gateway.reply(
         model,
         [
@@ -315,6 +324,24 @@ def _reaches_customer(name, args, result, session):
         return False
     target = args.get("user_id") or args.get("customer_id")
     return target is None or session.get("user_id") is None or target == session.get("user_id")
+
+
+# Greetings and closing pleasantries are not decisions the customer has to make.
+_PLEASANTRY = re.compile(r"(?i)\b(how (can|may|could) I help|anything else|something else|what can I do for you)\b")
+
+
+def _questions(text):
+    """The sentences of a message to the customer that ask them to answer or decide something."""
+    return [
+        s.strip()
+        for s in re.split(r"(?<=[.!?])\s+|\n+", text)
+        if s.strip().endswith("?") and not _PLEASANTRY.search(s)
+    ]
+
+
+def _offers_choices(name, result):
+    """A contact tool that put choices in front of the customer (offer_* tools: slots, alternatives)."""
+    return name.startswith("offer_") and isinstance(result, dict) and not result.get("error")
 
 
 def _numbered(call, wake):
@@ -433,6 +460,8 @@ def model_agent(
         if "message" in session:
             messages.append({"role": "user", "content": session["message"]})
             dialogue.append({"customer": session["message"]})
+        # Questions asked or choices offered to the customer since they last spoke (harness rule, 12/3).
+        asks = []
 
         for _ in range(30):
             response = gateway.reply(model, messages, tools)
@@ -446,6 +475,7 @@ def model_agent(
                 call("say", text=text)
                 if visit is not None:
                     dialogue.append({"agent": text})
+                    asks.extend(_questions(text))
 
             for tool_call in pending:
                 function = tool_call["function"]
@@ -463,6 +493,9 @@ def model_agent(
                         # Harness fix (12/3): a message the agent sends this customer while they are in the
                         # conversation is something they read, so the simulated customer sees it too.
                         dialogue.append({"agent": args["text"]})
+                        asks.extend(_questions(args["text"]))
+                    if visit is not None and _offers_choices(name, result):
+                        asks.append(f"Choices offered: {json.dumps(result, ensure_ascii=False)[:300]}")
                 except (KeyError, TypeError, ValueError) as error:
                     agent.invalid_arguments += 1
                     # Kept for the result file: a malformed call and a bug behind a call look
@@ -486,11 +519,23 @@ def model_agent(
                     continue
                 return None
             reply = _customer_reply(user_gateway, user_model, visit, dialogue)
+            if asks:
+                # Harness rule (12/3, lead's decision): a customer who was asked something answers it before
+                # leaving. Enforced here, not left to the simulator prompt; every moment is logged.
+                moment = {"t": session.get("t"), "trigger_id": session.get("trigger_id"), "asks": [a[:300] for a in asks],
+                          "first_reply": reply[:300], "forced": False}
+                if reply.upper() in SIGNALS:
+                    moment["forced"] = True
+                    reply = _customer_reply(user_gateway, user_model, visit, dialogue, must_answer=asks)
+                moment["final_reply"] = reply[:300]
+                moment["answered"] = bool(reply) and reply.upper() not in SIGNALS
+                agent.decision_log.append(moment)
             if reply.upper() in SIGNALS:
                 after_contact_work()
                 return reply.upper()
             if not reply:
                 return None
+            asks = []
             call("user_reply", text=reply)
             dialogue.append({"customer": reply})
             messages.append({"role": "user", "content": reply})
@@ -500,4 +545,5 @@ def model_agent(
     agent.invalid_arguments = 0
     agent.invalid_log = []
     agent.turn_limit_hits = 0
+    agent.decision_log = []  # every moment the customer was asked something (harness rule, 12/3)
     return agent

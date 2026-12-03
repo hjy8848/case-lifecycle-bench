@@ -136,6 +136,7 @@ def run_one(
         invalid_arguments=counter.invalid_arguments,
         invalid_calls=counter.invalid_log,
         turn_limit_hits=getattr(counter, "turn_limit_hits", 0),
+        decision_moments=getattr(counter, "decision_log", []),
     )
     record = {
         "case_id": case["case_id"],
