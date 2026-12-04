@@ -55,6 +55,7 @@ class ResponsibilityBook:
         self.would_reject: list = []
         self.reminders: list = []
         self.statement_tokens: list = []
+        self.statements: list = []  # the text shown on each wake (debugging and the funnel's "seen" step)
         self.stats = {
             "scorekeeper_calls": 0, "scorekeeper_tokens": 0, "scorekeeper_error": 0, "scorekeeper_bad_ref": 0,
             "unbalanced_at_end": 0, "implicit_ends": 0, "ledger_calls": 0, "ledger_arg_errors": 0,
@@ -137,6 +138,7 @@ class ResponsibilityBook:
             else:
                 bill, sections = render(self, session)
                 self.statement_tokens.append(estimate_tokens(bill))
+                self.statements.append({"wake": self.wake_label, "t": session.get("t"), "text": bill})
                 for eid, section in sections.items():
                     self._life(self.entries[eid], "shown", section=section)
                 shown = {**session, "case_ledger": bill}
@@ -444,6 +446,7 @@ class ResponsibilityBook:
             "reminders": self.reminders,
             "would_reject": self.would_reject,
             "uncertain_left": [e["ref"] for e in self.pending if not e["reconciled"]],
+            "statements": self.statements,
             "statement_tokens": self.statement_tokens,
             "statement_tokens_mean": (sum(self.statement_tokens) / len(self.statement_tokens)) if self.statement_tokens else 0,
             **self.stats,

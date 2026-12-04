@@ -65,7 +65,7 @@ def _as_promise(entry):
 
 def woken_by(session) -> str:
     kind = session.get("trigger_type")
-    objects = [str(v) for k, v in session.items() if k.endswith("_id") and k not in {"trigger_id", "user_id", "contact_id", "task_id", "event_id", "customer_id"}]
+    objects = [str(v) for k, v in session.items() if k.endswith("_id") and k not in _NOT_OBJECTS]
     about = f" about {', '.join(objects)}" if objects else ""
     if kind == "system_event":
         return f"a system notification{about} (read it to see what changed)"
@@ -80,8 +80,12 @@ def woken_by(session) -> str:
     return str(kind)
 
 
+_NOT_OBJECTS = {"trigger_id", "user_id", "contact_id", "task_id", "event_id", "customer_id"}
+
+
 def related(book, session):
-    values = {str(v) for k, v in session.items() if k.endswith("_id")}
+    """Owed entries about an object the wake names (people, calls and tasks are not objects)."""
+    values = {str(v) for k, v in session.items() if k.endswith("_id") and k not in _NOT_OBJECTS}
     return [e["id"] for e in book.entries.values() if e["status"] in OWED and e.get("object") and str(e["object"]) in values]
 
 

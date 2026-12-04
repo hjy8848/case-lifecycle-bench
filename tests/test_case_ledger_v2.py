@@ -189,6 +189,14 @@ class StatementTest(unittest.TestCase):
         self.assertIn("held by: human", text)
         self.assertEqual(shown["R2"], "TRIGGERED")
 
+    def test_a_visit_does_not_relate_entries_through_the_customers_own_id(self):
+        book = ResponsibilityBook(LedgerV2Config.full())
+        book._new_entry("promise", {"what": "x", "done_when": "y", "object": "CUS-1"}, "agent", "W0.1")
+        book._new_entry("promise", {"what": "x", "done_when": "y", "object": "C9"}, "agent", "W0.1")
+        text, _ = render(book, {"t": "2026-01-05T10:00:00", "trigger_type": "user_visit", "user_id": "CUS-1", "claim_id": "C9"})
+        self.assertIn("Entries about this: #R2", text)
+        self.assertNotIn("#R1, ", text)
+
     def test_above_the_cap_only_triggered_and_overdue_are_kept(self):
         book = ResponsibilityBook(LedgerV2Config(statement_cap=40))
         book.entries = {}
