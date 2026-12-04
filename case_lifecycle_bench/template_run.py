@@ -26,9 +26,9 @@ from .model_agent import ChatGateway, _customer_reply, model_agent
 from .outcomes import summarize_by_variant
 
 
-GROUPS = ("E0", "E1", "E2", "E3", "A1", "A2")  # E4 (single session) has its own runner
+GROUPS = ("E0", "E1", "E2", "E3", "A1", "A2", "A3")  # E4 (single session) has its own runner
 TEST_SEEDS = {*range(300, 310), *P7_SEEDS, *UNCHANGED_SEEDS}
-LEDGER_GROUPS = ("E2", "E3", "A1", "A2")  # frozen at the method freeze; E0 and E1 belong to the benchmark freeze
+LEDGER_GROUPS = ("E2", "E3", "A1", "A2", "A3")  # frozen at the method freeze; E0 and E1 belong to the benchmark freeze
 
 
 def is_test_instance(name, seed):
@@ -41,9 +41,11 @@ def is_test_instance(name, seed):
 
 
 def _ledger_config(group):
-    from .case_ledger import LedgerConfig
+    """Case Ledger v2 (12/4 design) for E2, E3, A1 and A2; A3 is the promise-only v1 ledger."""
+    from .case_ledger import LedgerConfig, LedgerV2Config
 
-    return {"E2": LedgerConfig.todo, "E3": LedgerConfig.full, "A1": LedgerConfig.no_keep, "A2": LedgerConfig.no_earn}[group]()
+    return {"E2": LedgerV2Config.todo, "E3": LedgerV2Config.full, "A1": LedgerV2Config.no_keep,
+            "A2": LedgerV2Config.no_earn, "A3": LedgerConfig.full}[group]()
 
 
 def run_one(
@@ -62,7 +64,8 @@ def run_one(
         "template": name,
         "seed": seed,
         "wake": wake,
-        "memory": {"E0": "stateless_crm", "E1": "full_history"}.get(group, f"case_ledger_{group}"),
+        # v2 groups carry their own label, so a result file from the v1 ledger is never reused for them.
+        "memory": {"E0": "stateless_crm", "E1": "full_history", "A3": "case_ledger_v1_A3"}.get(group, f"case_ledger_v2_{group}"),
         "agent_model": model,
         "user_model": user_model,
         "temperature": 0,
@@ -101,10 +104,10 @@ def run_one(
 
         agent = FullHistory().wrap(measured)
     else:
-        from .case_ledger import PromiseBook
+        from .case_ledger import make_book
 
         config = _ledger_config(group)
-        book = PromiseBook(
+        book = make_book(
             config,
             policy=workflow.policy,
             ask=lambda prompt: gateway.reply(model, [{"role": "user", "content": prompt}]).get("content"),

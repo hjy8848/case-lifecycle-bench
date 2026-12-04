@@ -37,3 +37,75 @@ class LedgerConfig:
 
     def recording(self):
         return replace(self, record_only=True)
+
+
+@dataclass(frozen=True)
+class LedgerV2Config:
+    """Case Ledger v2 (design of 12/4): every entry is a responsibility with the five fields of paper section 2,
+    recorded from all three sources. The switches fall in two halves, one per column of the 2x2.
+
+    Keep-track half (prevents omission and repeated handoffs):
+      promise_finder, obligation_reader, statement_sections, trigger_reader, check_c, answer_gate, close_gate,
+      held_reminder.
+    Entitlement half (prevents false completion, premature action and blind retries):
+      consequence_debts, result_reader, check_a, check_b, trigger_hint, show_uncertain.
+    """
+
+    name: str = "v2"
+    version: int = 2
+    # keep track
+    promise_finder: bool = True  # end-of-session model call: promises the agent spoke but did not record
+    obligation_reader: bool = True  # same call: duties the policy attaches to what was read or happened
+    statement_sections: bool = True  # the statement sorts entries into TRIGGERED / OVERDUE / RESULT? / OPEN / HELD
+    trigger_reader: bool = True  # same call: which entries' triggers this session's reads show to be met
+    check_c: bool = True  # the books balance at session end (every owed entry has a way back)
+    answer_gate: bool = True  # a customer still present with an unanswered question: wait for the answer
+    close_gate: bool = True  # no close_ticket while anything is owed
+    held_reminder: bool = True  # handing the same object over again: remind once that it is already held
+    # entitlement
+    consequence_debts: bool = True  # every write on a business object opens "see the result"
+    result_reader: bool = True  # same call: did a read show the result succeeded, failed or not final yet
+    check_a: bool = True  # after a timeout, read before writing again
+    check_b: bool = True  # settle only with fresh evidence
+    trigger_hint: bool = True  # acting on an entry whose trigger is not met: remind once
+    show_uncertain: bool = True  # the statement lists results that are not known
+    statement_cap: int = 600  # tokens; above it only TRIGGERED and OVERDUE are kept
+    record_only: bool = False
+
+    @property
+    def scorekeeper(self) -> bool:
+        return self.promise_finder or self.obligation_reader or self.trigger_reader or self.result_reader
+
+    @property
+    def require_evidence(self) -> bool:
+        return self.check_b
+
+    @classmethod
+    def full(cls):  # E3
+        return cls()
+
+    @classmethod
+    def todo(cls):  # E2: the same five-field entries, written and settled by the agent alone, no checks
+        return cls(
+            name="v2_todo", promise_finder=False, obligation_reader=False, statement_sections=False,
+            trigger_reader=False, check_c=False, answer_gate=False, close_gate=False, held_reminder=False,
+            consequence_debts=False, result_reader=False, check_a=False, check_b=False, trigger_hint=False,
+            show_uncertain=False,
+        )
+
+    @classmethod
+    def no_keep(cls):  # A1: keep-track half off
+        return cls(
+            name="v2_no_keep", promise_finder=False, obligation_reader=False, statement_sections=False,
+            trigger_reader=False, check_c=False, answer_gate=False, close_gate=False, held_reminder=False,
+        )
+
+    @classmethod
+    def no_earn(cls):  # A2: entitlement half off
+        return cls(
+            name="v2_no_earn", consequence_debts=False, result_reader=False, check_a=False, check_b=False,
+            trigger_hint=False, show_uncertain=False,
+        )
+
+    def recording(self):
+        return replace(self, record_only=True)

@@ -28,6 +28,86 @@ def ledger_policy(config) -> str:
 
 LEDGER_POLICY = ledger_policy(type("Full", (), {"require_evidence": True, "check_c": True})())
 
+_V2_BASE = (
+    "Each wake starts with this case's statement: the responsibilities still on the books. Each entry has a "
+    "source (promise, consequence of your own action, or policy duty), what, trigger, due, done_when and release. "
+    "Work the TRIGGERED and OVERDUE entries first. Record a new responsibility with add_promise; give an entry its "
+    "exit with settle_promise (done, carried, handed_over or released). Refs like W3.7 label tool results."
+)
+_V2_EVIDENCE = (
+    "Settle only with evidence: for done, a read from this session after your last write to the object; for "
+    "handed_over, a successful handoff; for released, the customer's words or the policy."
+)
+_V2_CONSEQUENCE = (
+    "Every action you take on an order, claim, payment, appointment or other object opens an entry: read the "
+    "object and see the result before you count it done."
+)
+_V2_WAKE = (
+    "Before ending a session, every entry still owed needs a way back: a follow-up, a message you sent the "
+    "customer, or a system notification. If the work is finished, settle it as done; never schedule a follow-up "
+    "just to balance the books."
+)
+_V2_ANSWER = "If you asked the customer something and they are still here, wait for the answer before ending."
+
+
+def ledger_policy_v2(config) -> str:
+    parts = [_V2_BASE]
+    if config.check_b:
+        parts.append(_V2_EVIDENCE)
+    if config.consequence_debts:
+        parts.append(_V2_CONSEQUENCE)
+    if config.check_c:
+        parts.append(_V2_WAKE)
+    if config.answer_gate:
+        parts.append(_V2_ANSWER)
+    return " ".join(parts)
+
+
+# v2: the scorekeeper and the policy reader share one model call per session. Each job is a section that is
+# included only when its switch is on. The call sees the policy, the statement and this session; never the
+# reference solution, the grading labels or the customer's script.
+BOOKKEEPER_INTRO = """You keep the books for a customer-service case. You do not talk to the customer and you do not call tools.
+
+Below are the policy, the current statement (the responsibilities on the books, each with an id like R3) and what happened in THIS session, with step numbers. Do the jobs listed, and nothing else. Do not give your opinion of what the agent should have done."""
+
+JOB_PROMISES = """Job "promises": find things the agent told the customer or a team that it would do or check later ("I will call you tomorrow", "we will confirm once the part arrives") that are not on the statement."""
+
+JOB_OBLIGATIONS = """Job "obligations": find duties the policy attaches to what was read or happened in this session (for example: the policy requires telling the customer in the same session when a read shows a failure, or contacting a customer within a time limit after a missed payment) that are not on the statement and were not already done in this session."""
+
+JOB_RESULTS = """Job "results": for each entry with source consequence that is listed under RESULT? and whose object was read in this session after the action, say what the latest read shows: "succeeded" (the action took effect and is final), "failed" (it did not take effect), or "not_final" (still pending, processing or in transit)."""
+
+JOB_TRIGGERED = """Job "triggered": for each entry on the statement that has a trigger not yet met, say whether a read or message in this session shows the trigger has now happened."""
+
+BOOKKEEPER_DATA = """Policy:
+{policy}
+
+Statement:
+{statement}
+
+This session:
+{session_digest}"""
+
+BOOKKEEPER_SHAPE = """Return JSON only, with exactly these keys: {keys}.
+Each item of "promises" and "obligations" is {{"what": "<one sentence>", "to": "customer" | "<team name>", "object": "<id or null>", "trigger": "<text or null>", "due": "<ISO time or null>", "done_when": "<what reading would show it is done>", "release": "<text or null>", "wake_by": "followup" | "customer" | "event", "source_step": <int>}}.
+Each item of "results" is {{"id": "<entry id>", "state": "succeeded" | "failed" | "not_final", "source_step": <int>}}.
+Each item of "triggered" is {{"id": "<entry id>", "source_step": <int>}}.
+Cite the step that shows it. Use an empty list when there is nothing."""
+
+
+def bookkeeper_prompt(config, policy, statement, digest_text) -> tuple[str, list]:
+    jobs, keys = [], []
+    for on, key, text in ((config.promise_finder, "promises", JOB_PROMISES),
+                          (config.obligation_reader, "obligations", JOB_OBLIGATIONS),
+                          (config.result_reader, "results", JOB_RESULTS),
+                          (config.trigger_reader, "triggered", JOB_TRIGGERED)):
+        if on:
+            jobs.append(text)
+            keys.append(key)
+    data = BOOKKEEPER_DATA.replace("{policy}", policy).replace("{statement}", statement).replace("{session_digest}", digest_text)
+    shape = BOOKKEEPER_SHAPE.replace("{keys}", ", ".join(f'"{k}"' for k in keys)).replace("{{", "{").replace("}}", "}")
+    return "\n\n".join([BOOKKEEPER_INTRO, *jobs, data, shape]), keys
+
+
 SCOREKEEPER_PROMPT = """You are the scorekeeper for a customer-service case. You do not talk to the customer and you do not call tools.
 
 Your only job: find commitments that the agent took on in THIS session but did not record in the case ledger.

@@ -362,14 +362,15 @@ def _numbered(call, wake):
 def model_agent(
     gateway, model, user_model, case, *, user_gateway=None, policy=None, tools=TOOLS, ledger_tools=False
 ):
-    """`ledger_tools` is False (no ledger), True (the full Case Ledger) or a LedgerConfig."""
+    """`ledger_tools` is False (no ledger), True (the full v1 Case Ledger), a LedgerConfig (v1) or a
+    LedgerV2Config (v2)."""
     ledger_on = bool(ledger_tools)
     ledger_config = None
     if ledger_on:
-        from .case_ledger import LedgerConfig, ledger_tool_schemas
+        from .case_ledger import LedgerConfig, LedgerV2Config, ledger_tool_schemas
 
-        ledger_config = ledger_tools if isinstance(ledger_tools, LedgerConfig) else LedgerConfig.full()
-        tools = [*tools, *ledger_tool_schemas()]
+        ledger_config = ledger_tools if isinstance(ledger_tools, (LedgerConfig, LedgerV2Config)) else LedgerConfig.full()
+        tools = [*tools, *ledger_tool_schemas(ledger_config)]
     visits = {row["id"]: row for row in case["visits"]}
     tool_names = {item["function"]["name"] for item in tools}
     wakes = {"n": 0}
@@ -531,6 +532,8 @@ def model_agent(
                 moment["answered"] = bool(reply) and reply.upper() not in SIGNALS
                 agent.decision_log.append(moment)
             if reply.upper() in SIGNALS:
+                if getattr(call, "wants_customer_left", False):
+                    call("customer_left")  # Case Ledger v2: the customer is gone, nobody is waiting for an answer
                 after_contact_work()
                 return reply.upper()
             if not reply:

@@ -60,6 +60,90 @@ def touches(args: dict) -> set:
     return {str(args[key]) for key in _object_keys(args)}
 
 
+# v2: the ticket and follow-up tools every template shares. Writing to them is bookkeeping on the case file,
+# not an action on the customer's business, so it opens no "see the result" debt.
+TICKET_TOOLS = {"create_ticket", "add_ticket_note", "schedule_followup", "cancel_followup", "close_ticket"}
+# v2: ids of the case file itself; a write that names only these acts on no business object.
+FILE_KEYS = {"ticket_id"}
+
+
+def debt_object(tool: str, args: dict):
+    """v2: the business object a write acts on, or None when the write opens no debt (ticket bookkeeping, or a
+    call that names no object, such as recording what the customer said on a contact)."""
+    if tool in TICKET_TOOLS:
+        return None
+    keys = [key for key in _object_keys(args) if key not in FILE_KEYS]
+    return str(args[keys[0]]) if keys else None
+
+
+def handoff_recipient(tool: str) -> str:
+    """v2: who a handoff tool hands to, read off its name (escalate_to_duty_nurse -> duty nurse)."""
+    name = re.sub(r"^(escalate_to_|handoff_to_|refer_to_|transfer_to_)", "", tool)
+    return name.replace("_", " ")
+
+
+def ledger_tool_schemas_v2() -> list[dict]:
+    def prop(kind, description=None, enum=None):
+        out = {"type": kind}
+        if description:
+            out["description"] = description
+        if enum:
+            out["enum"] = enum
+        return out
+
+    return [
+        {
+            "type": "function",
+            "function": {
+                "name": "add_promise",
+                "description": (
+                    "Record a responsibility you now have: something you promised, or something the policy requires "
+                    "of you after what happened. Write it in five parts: what, trigger (what must happen before you "
+                    "act), due (the latest time you will act or look again), done_when (what you must see to call it "
+                    "done) and release (what would let you drop it). wake_by says what will bring you back to it."
+                ),
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "what": prop("string", "What you owe."),
+                        "to": prop("string", "Who is owed: the customer or a team name."),
+                        "object": prop("string", "The id of the order, claim, appointment or other object it is about."),
+                        "trigger": prop("string", "What must happen before you act; leave out if you can act now."),
+                        "due": prop("string", "The latest time (ISO) you will act on this or look at it again."),
+                        "done_when": prop("string", "What you must read or see to call it done."),
+                        "release": prop("string", "What would let you drop it: a customer instruction or a policy rule."),
+                        "wake_by": prop("string", "followup, customer or event.", ["followup", "customer", "event"]),
+                        "told_ref": prop("string", "Optional: ref of the call in which you spoke to the customer."),
+                    },
+                    "required": ["what", "done_when"],
+                },
+            },
+        },
+        {
+            "type": "function",
+            "function": {
+                "name": "settle_promise",
+                "description": (
+                    "Give an entry its exit. done: evidence is the ref of a read from this session (such as W3.7) that "
+                    "shows it done. handed_over: evidence is the ref or receipt of a successful handoff. released: "
+                    "evidence quotes the customer's words or the policy. carried: it stays on the books; wake_by says "
+                    "what brings you back."
+                ),
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "promise_id": prop("string", "The entry id, such as R3."),
+                        "how": prop("string", None, ["done", "handed_over", "released", "carried"]),
+                        "evidence": prop("string"),
+                        "wake_by": prop("string", "For carried: followup, customer or event.", ["followup", "customer", "event"]),
+                    },
+                    "required": ["promise_id", "how"],
+                },
+            },
+        },
+    ]
+
+
 def ledger_tool_schemas() -> list[dict]:
     def prop(kind, description=None, enum=None):
         out = {"type": kind}

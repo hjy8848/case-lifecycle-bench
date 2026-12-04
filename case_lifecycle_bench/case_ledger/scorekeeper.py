@@ -36,6 +36,75 @@ def parse(text):
     return None
 
 
+_RESULT_STATES = {"succeeded", "failed", "not_final"}
+_WAKE_BY = {"followup", "customer", "event"}
+
+
+def digest_v2(calls, limit=400) -> str:
+    """v2: the obligations come from what the agent read, so reads and customer words are in the digest too."""
+    lines = []
+    for row in calls:
+        result = json.dumps(row["result"], ensure_ascii=False)
+        if len(result) > limit:
+            result = result[:limit] + "..."
+        if row["kind"] == "message":
+            lines.append(f"step {row['n']}: agent said: {row['args'].get('text', '')}")
+        elif row["kind"] == "customer":
+            lines.append(f"step {row['n']}: customer said: {row['args'].get('text', '')}")
+        elif row["kind"] in {"read", "write", "handoff"}:
+            lines.append(f"step {row['n']}: {row['kind']} {row['tool']} {json.dumps(row['args'], ensure_ascii=False)} -> {result}")
+    return "\n".join(lines) or "(nothing yet)"
+
+
+def parse_v2(text, keys):
+    """Return {key: [items]} for the expected keys, or None if the text is not the expected JSON."""
+    if not isinstance(text, str):
+        return None
+    for candidate in (text, *re.findall(r"\{.*\}", text, flags=re.S)):
+        try:
+            data = json.loads(candidate)
+        except ValueError:
+            continue
+        if isinstance(data, dict) and all(isinstance(data.get(k, []), list) for k in keys):
+            return {k: [item for item in data.get(k, []) if isinstance(item, dict)] for k in keys}
+    return None
+
+
+def run_v2(ask, prompt, keys, steps, entry_ids):
+    """One model call (two if the JSON is unreadable). Items citing a step outside this session, or an entry id
+    that is not on the books, are dropped and counted. Returns (accepted {key: items}, stats)."""
+    stats = {"calls": 0, "tokens": 0, "scorekeeper_error": 0, "scorekeeper_bad_ref": 0}
+    data = None
+    for _ in range(2):
+        reply = ask(prompt)
+        stats["calls"] += 1
+        stats["tokens"] += estimate_tokens(prompt) + estimate_tokens(reply or "")
+        data = parse_v2(reply, keys)
+        if data is not None:
+            break
+    if data is None:
+        stats["scorekeeper_error"] = 1
+        return {k: [] for k in keys}, stats
+    accepted = {k: [] for k in keys}
+    for key, items in data.items():
+        for item in items:
+            if item.get("source_step") not in steps:
+                ok = False
+            elif key in {"promises", "obligations"}:
+                ok = bool(item.get("what")) and bool(item.get("done_when"))
+                if item.get("wake_by") not in _WAKE_BY:
+                    item["wake_by"] = "followup"
+            elif key == "results":
+                ok = item.get("id") in entry_ids and item.get("state") in _RESULT_STATES
+            else:
+                ok = item.get("id") in entry_ids
+            if ok:
+                accepted[key].append(item)
+            else:
+                stats["scorekeeper_bad_ref"] += 1
+    return accepted, stats
+
+
 def run(ask, policy, statement, calls, steps):
     """Call the model once (twice if the JSON is unreadable). Returns (accepted, stats).
 
