@@ -1,17 +1,36 @@
-% Fig. 2: the four errors (redrawn from fig-duty-matrix.pdf for half text width).
+% Fig. 2: three sources -> one responsibility with five parts -> four ways to lose it (full text width, short).
 \begin{tikzpicture}[font=\scriptsize,
-  cell/.style={draw=black!18,rounded corners=2pt,minimum width=2.95cm,minimum height=1.0cm,text width=2.75cm,align=left,inner sep=3pt}]
-\node[anchor=west,font=\footnotesize\bfseries,text=black!70] at (-.1,2.35) {Was the work due, and was it done?};
-\node[font=\scriptsize\bfseries,text=black!70] at (2.6,1.85) {Keep track};
-\node[text=black!55] at (2.6,1.55) {Lost track of the work};
-\node[font=\scriptsize\bfseries,text=clbgreen] at (5.6,1.85) {Entitlement};
-\node[text=clbgreen] at (5.6,1.55) {Acted or closed without grounds};
-\node[anchor=west,font=\scriptsize\bfseries,text=black!70] at (-.1,.75) {Due};
-\node[anchor=west,font=\scriptsize\bfseries,text=black!70,align=left] at (-.1,-.45) {Not due\\(yet/again)};
-\node[cell,fill=black!4] at (2.6,.75) {\textbf{Omission}\\Miss the promised carrier check.};
-\node[cell,fill=clbgreen!8] at (5.6,.75) {\textbf{\textcolor{clbgreen}{False completion}}\\Close before the refund settled.};
-\node[cell,fill=black!4] (dup) at (2.6,-.45) {\textbf{Duplication}\\Refund again after a timeout.};
-\node[cell,fill=clbgreen!8] (pre) at (5.6,-.45) {\textbf{\textcolor{clbgreen}{Premature action}}\\Refund before interception.};
+  src/.style={draw=black!18,fill=black!4,rounded corners=2pt,text width=2.45cm,align=left,inner sep=2.5pt,minimum height=.74cm},
+  cell/.style={draw=black!18,rounded corners=2pt,minimum width=2.6cm,minimum height=.8cm,text width=2.4cm,align=left,inner sep=3pt},
+  arr/.style={-{To[length=2.5pt]},black!45}]
+\node[anchor=west,font=\footnotesize\bfseries,text=black!70] at (-.1,1.45) {Where a responsibility comes from};
+\node[anchor=west,font=\footnotesize\bfseries,text=black!70] at (9.0,1.45) {Was the work due, and was it done?};
+% sources
+\node[src] (s1) at (1.3,.8) {\textbf{By speaking}\\\lq\lq I'll refund you once it's stopped.\rq\rq};
+\node[src] (s2) at (1.3,-.1) {\textbf{By acting}\\a refund request must be seen to settle};
+\node[src] (s3) at (1.3,-1.0) {\textbf{By reading}\\a failed payout must be told now};
+% the responsibility
+\node[draw=clbgreen,fill=ledgerpale,rounded corners=2pt,align=left,inner sep=3pt] (r) at (5.2,-.1) {%
+  \textbf{\textcolor{clbgreen!80!black}{One responsibility}}\\[1pt]
+  \begin{tabular}{@{}l@{\enspace}l@{}}
+  source & the promise \\
+  trigger & interception confirmed \\
+  due & the policy window \\
+  done when & refund settled, customer told \\
+  release & transferred, or waived \\
+  \end{tabular}};
+\foreach \s in {s1,s2,s3} \draw[arr] (\s.east) -- (r.west);
+% how it gets lost
+\draw[arr,line width=.6pt] (r.east) -- (8.2,-.1) node[midway,above,text=black!60,align=center] {how it\\gets lost};
+% 2x2
+\node[font=\scriptsize\bfseries,text=black!70] at (10.45,1.05) {Keep track};
+\node[font=\scriptsize\bfseries,text=clbgreen] at (13.2,1.05) {Entitlement};
+\node[anchor=east,font=\scriptsize\bfseries,text=black!70] at (9.1,.4) {Due};
+\node[anchor=east,font=\scriptsize\bfseries,text=black!70] at (9.1,-.55) {Not due};
+\node[cell,fill=black!4] at (10.45,.4) {\textbf{Omission}\\Miss the promised check.};
+\node[cell,fill=clbgreen!8] at (13.2,.4) {\textbf{\textcolor{clbgreen}{False completion}}\\Close before it settled.};
+\node[cell,fill=black!4] (dup) at (10.45,-.55) {\textbf{Duplication}\\Refund again after a timeout.};
+\node[cell,fill=clbgreen!8] (pre) at (13.2,-.55) {\textbf{\textcolor{clbgreen}{Premature action}}\\Refund before interception.};
 \draw[{To[length=2pt]}-{To[length=2pt]},black!45] (dup.east) -- (pre.west);
-\node[text=black!55,anchor=west] at (1.0,-1.2) {A duplicate can be a forgotten action or an unchecked retry.};
+\node[text=black!55,anchor=west] at (9.1,-1.2) {A duplicate can be a forgotten action or an unchecked retry.};
 \end{tikzpicture}

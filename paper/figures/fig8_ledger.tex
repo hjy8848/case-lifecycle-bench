@@ -1,0 +1,41 @@
+% Fig. 8: every session opens, keeps and closes the books (same colours and field names as Fig. 2).
+\begin{tikzpicture}[font=\scriptsize,
+  panel/.style={draw=black!15,rounded corners=3pt},
+  title/.style={anchor=north west,font=\footnotesize\bfseries,text=black!75},
+  src/.style={draw=black!18,fill=black!4,rounded corners=2pt,minimum width=1.35cm,minimum height=.42cm,align=center,inner sep=2pt},
+  door/.style={draw=black!20,fill=black!4,rounded corners=2pt,minimum width=1.55cm,minimum height=.4cm,inner sep=2pt},
+  arr/.style={-{To[length=2.5pt]},black!45}]
+\draw[panel] (0,0) rectangle (5.0,-3.25);
+\draw[panel] (5.3,0) rectangle (10.6,-3.25);
+\draw[panel] (10.9,0) rectangle (16.0,-3.25);
+\node[title] at (.08,-.06) {Open: the statement};
+\node[title] at (5.38,-.06) {Keep: three bookkeepers};
+\node[title] at (10.98,-.06) {Close: the books balance};
+% open
+\node[anchor=north west,draw=black!18,fill=white,rounded corners=2pt,text width=4.55cm,align=left,inner sep=3pt,font=\figsmall] at (.17,-.5) {%
+  \textbf{STATEMENT}\enspace woken by: carrier event on the parcel\\[2pt]
+  \textbf{TRIGGERED}\enspace \#1 refund the order \textbar\ trigger met: interception confirmed\\[1pt]
+  \textbf{RESULT?}\enspace \#2 refund R1 timed out \textbar\ read it before writing again\\[1pt]
+  \textbf{HELD}\enspace \#3 damaged item \textbar\ held by: returns team \textbar\ receipt H1\\[2pt]
+  \textcolor{black!55}{only what is still owed}};
+% keep
+\node[src] (sp) at (6.2,-.85) {speak};
+\node[src] (ac) at (6.2,-1.5) {act};
+\node[src] (re) at (6.2,-2.15) {read};
+\node[draw=clbgreen,fill=ledgerpale,rounded corners=2pt,text width=2.55cm,align=left,inner sep=3pt,font=\figsmall] (e) at (9.05,-1.5) {%
+  \textbf{\textcolor{clbgreen!80!black}{one entry}}\\[1pt]
+  source\enspace promise / consequence / obligation\\
+  trigger\enspace due\enspace done when\enspace release};
+\foreach \s in {sp,ac,re} \draw[arr] (\s.east) -- (e.west);
+\node[anchor=north,text=black!55,font=\figsmall,align=center] at (8.0,-2.5) {a write to a business object is not done\\until the agent has seen it done};
+% close
+\foreach \y/\d/\t in {-.72/Done/with this session's evidence,-1.22/Carried/with a way back,-1.72/Handed over/with a receipt,-2.22/Released/by the customer or policy}{
+  \node[door] at (11.9,\y) {\d};
+  \node[anchor=west,text=black!65,font=\figsmall] at (12.7,\y) {\t};
+}
+\node[anchor=north west,text=clbgreen!80!black,font=\figsmall\bfseries,text width=4.8cm] at (11.0,-2.48) {Not while the customer waits for an answer; no closing the ticket with an entry owed.};
+% loop
+\draw[arr,clbgreen,line width=.6pt] (13.45,0) -- (13.45,.3) -- node[above,text=clbgreen!80!black,font=\figsmall\bfseries] {next session} (2.5,.3) -- (2.5,0);
+\draw[arr] (5.0,-1.5) -- (5.3,-1.5);
+\draw[arr] (10.6,-1.5) -- (10.9,-1.5);
+\end{tikzpicture}

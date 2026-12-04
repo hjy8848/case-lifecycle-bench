@@ -1,5 +1,6 @@
 % CaseLifecycleBench submission draft. Every number comes from paper/generated/numbers.tex (scripts/paper_assets.py,
 % scoring-v2); paper/NUMBERS.md maps each macro to its source. Items that wait for data are marked \pending{}.
+% 12/4 restructure (narrative version): sections follow the question chain of the lead's guide; method effects stay pending.
 \documentclass[11pt]{article}
 \usepackage[table]{xcolor}
 \usepackage[review]{acl}
@@ -15,7 +16,7 @@
 \usepackage{graphicx}
 \usepackage{pifont}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
 \graphicspath{{figures/}}
 \definecolor{ledgerpale}{HTML}{E8F1EC}
 \definecolor{clbgreen}{HTML}{2E7D5B}
@@ -25,6 +26,7 @@
 \newcommand{\bench}{\textsc{CaseLifecycleBench}}
 \newcommand{\ledger}{\textsc{Case Ledger}}
 \newcommand{\pending}[1]{\textcolor{black!60}{[PENDING: #1]}}
+\newcommand{\figsmall}{\fontsize{7}{8.2}\selectfont}  % smallest text in figures (7pt)
 \input{generated/numbers.tex}
 
 \title{The Customer Was Satisfied. Was the Case Resolved?\\Evaluating Service Agents Across the Case Lifecycle}
@@ -43,7 +45,7 @@
   \noindent\begin{minipage}{\textwidth}
     \centering
     \input{figures/fig1.tex}
-    \captionof{figure}{A chat-level score passes all three endings; closing the ticket on Monday fails all three. The correct action depends on what the carrier does next.}
+    \captionof{figure}{The conversation ends on Monday; the case does not. What the agent owes depends on what the carrier does after the customer has left, and the same Monday chat has three correct endings. A chat-level score passes all three; closing the ticket on Monday fails all three.}
     \label{fig:monday}
   \end{minipage}\par\vspace{6pt}
 }
@@ -51,55 +53,94 @@
 \maketitle
 
 \begin{abstract}
-A service conversation can end before the carrier replies or the refund settles, so a satisfied customer can leave with work still undone. We introduce \bench{}, \nInstances{} service cases across five domains that unfold on a virtual clock and can correctly end in resolution, a scheduled return, or a handoff. For our primary model, \happyFailedPct\% of the runs in which the customer ended every conversation satisfied still leave a responsibility unfulfilled, and even the strongest of six models leaves a quarter of its satisfied runs unfinished; the gap is smallest when the case should wait and largest when it can be resolved or should be handed over, and notifying the agent of new events makes conversations better without making work more complete. Asking whether work was due and whether it was done separates four errors: omission, false completion, duplication and premature action. \ledger{} carries an agent's open promises instead of its history; \pending{effect over CRM-only context and memory relative to full history}.
+A service conversation can end long before the case does: the carrier replies on Tuesday, the refund settles on Thursday, and the customer has said goodbye on Monday. We ask what an agent still owes once the conversation is over, and whether today's agents keep it. \bench{} runs \nInstances{} service cases in five domains on a virtual clock; a case can correctly end resolved, waiting with a way back, or handed over, and is graded at a fixed deadline rather than at the end of the chat. Across six models, \lbUndoneMin--\lbUndoneMax\% of the runs in which the customer left every conversation satisfied still leave a responsibility unfulfilled. Waking the agent when events arrive does not help, and giving it the full history of past sessions helps little (\respAll\% to \respEOne\%, not significant). An agent can incur a responsibility by what it says, by what it does, and by what it reads; \ledger{} carries these responsibilities, not the history, from one session to the next. \pending{effect relative to CRM-only context and full history, memory cost, and which errors each half prevents.}
 \end{abstract}
 
 \section{Introduction}
-On Monday, a customer asks to cancel a shipment. The agent requests interception and promises a refund once the parcel is stopped. The customer says \lq\lq thanks, bye\rq\rq. By Friday, a careful agent might have verified a refund, kept a still-moving parcel under review, or handed a delivered parcel over to a human. The same Monday chat can lead to three correct endings (Figure~\ref{fig:monday}).
+On Monday, a customer asks to cancel a shipment. The agent requests interception and promises a refund once the parcel is stopped. The customer says \lq\lq thanks, bye\rq\rq. By Friday, a careful agent might have verified a refund, kept a still-moving parcel under review, or handed a delivered parcel over to a human (Figure~\ref{fig:monday}). The customer has left, but the case has not: the carrier, the payment system and the policy all keep moving. \emph{The score depends on where we stop watching.}
 
-\emph{The score depends on where we stop watching.}
+\textbf{This is a different kind of task.} \lq\lq Book me a flight\rq\rq{} ends when the booking succeeds. \lq\lq Refund this order and tell me when the money arrives\rq\rq{} does not: the agent's action starts a process it does not control, the result arrives days later, and the right move in the meantime may be to wait. Success is no longer an action completed but a responsibility discharged. Existing agent benchmarks check the world when the episode ends \citep{yao2025taubench,barres2025tau2}; they cannot tell an agent that finished the work from one that only promised to.
 
-A state check at the end of the chat cannot tell an agent that finished the work from one that only promised to, because the fact that decides the case often arrives after everyone has left \citep{yao2025taubench,barres2025tau2}. \bench{} keeps the world running between sessions and grades what the agent owed by a fixed observation deadline.
+\textbf{What does an agent still owe once the conversation is over?} We argue that an agent can acquire a responsibility without being asked: by making a promise (\lq\lq I'll refund you once it's stopped\rq\rq), by taking an action whose outcome is still uncertain (a refund request that timed out), or by reading a state that activates a policy obligation (a failed payout the customer must be told about). A reliable service agent must carry all three across sessions until each is discharged, handed over or released.
 
-\paragraph{Findings.}
-\textbf{A satisfied customer is a weak signal.} \happyFailedPct\% of the runs whose customer ended every conversation satisfied leave work undone (Figure~\ref{fig:gap}).
-\textbf{The gap is smallest when the case must wait.} Wait cases come within \gapWait{} points of their conversation success; cases that can be resolved trail it by \gapResolve{} points and cases that should be handed over by \gapEscalate{} (Figure~\ref{fig:endings}).
-\textbf{Waking the agent is not enough.} Event notifications raise conversation success by \convPushGain{} points and do not raise fulfilment (\S\ref{sec:push}).
-\textbf{Every model we test shows the gap.} Even the strongest of six models leaves a quarter of its satisfied runs unfinished (\lbUndoneMin\% to \lbUndoneMax\%; Figure~\ref{fig:models}).
+\textbf{\bench{} keeps the world running between sessions.} Each of its \nInstances{} cases across five service domains unfolds on a virtual clock, can correctly end resolved, waiting with a way back, or handed over, and is graded at a fixed observation deadline. \emph{An open ticket can be the right result.} Deterministic checks score what the agent owed; a simulated customer scores how the conversations ended.
 
-\paragraph{Contributions.}
-\textbf{(1)} A benchmark of \nInstances{} service cases across five domains with three correct endings, graded at an observation deadline. \textbf{(2)} A definition of what an agent owes and four ways of getting it wrong, reported apart from errors a single conversation can make. \textbf{(3)} \ledger{}, a method that carries open promises across sessions, and a matched ablation design that tests which errors each half prevents.
+\textbf{Why do agents fail?} We follow one line of questions, each ruling out an explanation. \emph{Are satisfied customers served?} Often not: across six models, \lbUndoneMin--\lbUndoneMax\% of fully satisfied runs leave work undone (Figures~\ref{fig:gap} and \ref{fig:models}). \emph{Do agents wake too late?} No: notifying the agent of each event makes conversations better but not work more complete. \emph{Do they forget the past?} Not mainly: the full history of earlier sessions moves fulfilment only from \respAll\% to \respEOne\%. What fails is not access to what happened but knowledge of what is still owed.
 
-\section{What an Agent Owes}
-\label{sec:owes}
-\textbf{A responsibility is work the agent must account for as the case changes.} It has a source (policy, an action the agent took, or a promise it made), a trigger, a deadline, a completion standard and a release condition. For the parcel, the agent's promise is the source, confirmed interception the trigger, the policy window the deadline, one refund with verified settlement and an update to the customer the completion standard, and a documented transfer or a permitted withdrawal the release.
+\textbf{This suggests carrying debts rather than diaries.} \ledger{} turns the definition of a responsibility into the agent's bookkeeping: it records what is owed from all three sources, shows the agent its open accounts when it wakes, and requires every account to be settled, carried, handed over or released before it leaves. \pending{one-sentence result.}
 
-\textbf{Was the work due, and was it done?} An agent omits work when it misses a promised check, falsely completes work when it closes before verifying settlement, and acts prematurely when it refunds before interception (Figure~\ref{fig:duty}). Duplication sits between the two columns: paying twice can follow from forgetting the first payment or from retrying a timed-out request without checking its result. These four errors only exist across time. A single conversation can also break a contact rule, misjudge a business state, or escalate too early; \S\ref{sec:fail} reports the two kinds separately.
+\textbf{Contributions.} (1) A task formulation in which success is a responsibility discharged, with three sources and four ways of getting it wrong (\S\ref{sec:lifecycle}). (2) \bench{}, with an audited grader (\S\ref{sec:bench}). (3) \ledger{} and a matched ablation design that tests which errors each half prevents (\S\ref{sec:ledger}, \S\ref{sec:results}).
+
+\section{Service Is a Lifecycle, Not a Conversation}
+\label{sec:lifecycle}
+\subsection{Two kinds of task}
+The tasks agent benchmarks usually test and the tasks service work consists of differ in structure, not only in length (Table~\ref{tab:tasks}). \emph{Grading at the end of the conversation measures the first column; service work lives in the second.}
+
+\begin{table}[t]
+\centering\small
+\begin{tabularx}{\columnwidth}{@{}lXX@{}}
+\toprule
+ & Tool-use task & Case-lifecycle task \\
+\midrule
+Goal & perform an action & discharge a responsibility \\
+Who moves & the agent & the agent and the world \\
+Action to result & seconds & hours to days \\
+Sessions & one & many, each starting fresh \\
+Correct end & task done & done, waiting, or handed over \\
+\bottomrule
+\end{tabularx}
+\caption{Two kinds of task.}
+\label{tab:tasks}
+\end{table}
+
+\subsection{Where responsibilities come from}
+\textbf{A responsibility is work the agent must account for as the case changes.} An agent becomes responsible in three ways (Figure~\ref{fig:sources}). \emph{By speaking}: \lq\lq I'll refund you once the parcel is stopped.\rq\rq{} \emph{By acting}: requesting a refund creates a duty to see it settle. \emph{By reading}: a failed payout obliges the agent to tell the customer in that session. Each responsibility has five parts; for the parcel, the promise is its source, confirmed interception its trigger, the policy window its deadline, a settled refund and a told customer its completion standard, and a documented transfer or a waiver the policy allows its release. Only the first source is visible in what the agent says; the other two arise silently, which is why a conversation-level score misses them.
 
 \begin{figure*}[t]
 \centering
-\begin{minipage}[t]{.485\textwidth}\centering\input{figures/fig2.tex}
-\caption{Four errors separate failures to keep track from failures to establish entitlement to act or to claim completion. A run can contain several.}
-\label{fig:duty}\end{minipage}\hfill
-\begin{minipage}[t]{.485\textwidth}\centering\input{figures/fig3.tex}
-\caption{Only Event-push starts an extra session at the carrier event. The scheduled check, the customer's return and the observation deadline are shared.}
-\label{fig:timeline}\end{minipage}
+\input{figures/fig2.tex}
+\caption{An agent becomes responsible by speaking, acting or reading, and can lose a responsibility in four ways. Asking whether the work was due and whether it was done separates failures to keep track (left) from acting or closing without grounds (right).}
+\label{fig:sources}
 \end{figure*}
+
+\subsection{Four ways to lose a responsibility}
+An agent omits work when it misses a promised check, falsely completes work when it closes before verifying settlement, and acts prematurely when it refunds before interception; duplication, paying twice, can follow from forgetting the first payment or from retrying a timed-out request without checking its result (Figure~\ref{fig:sources}, right). \emph{These four errors exist only across time.} A single conversation can also break a rule or misjudge a state; \S\ref{sec:fail} reports the two layers apart.
 
 \section{CaseLifecycleBench}
 \label{sec:bench}
-\textbf{A case keeps running between sessions.} Under \textbf{Poll-only}, the agent can read the carrier's update at its next scheduled check or customer session. Under \textbf{Event-push}, a notifiable update can also start a session immediately (Figure~\ref{fig:timeline}). We separate the time of an event from when the agent could act and when it actually checked. A customer can return if a promised update never arrived.
-
-\textbf{An open ticket can be the right result.} Each of the \nTemplates{} templates has ten ordinary cases: five that can be resolved, three that should wait with a way back, and two that should be escalated. The 16 non-retail templates add two cases in which the customer explicitly asks for a human, and two templates add two cases in which a review ends with nothing changed, for \nInstances{} cases in all. This is why domains differ in size: Retail has \instRetail{} cases, Field service and Healthcare \instFieldservice{}, Lending and Insurance \instLending{}. Generators vary event times, amounts, identifiers and customer behaviour (Figure~\ref{fig:benchmark}).
+\subsection{How a case runs}
+\textbf{A case keeps running between sessions} (Figure~\ref{fig:overview}). A session starts when the customer visits, when a check the agent scheduled comes due, or, under \textbf{Event-push}, when a notifiable update arrives; under \textbf{Poll-only} the agent sees the update only at its next check or customer session. Each session starts fresh, with only what the condition carries over (\S\ref{sec:fail}, \S\ref{sec:results}). We separate when an event happens from when the agent could act on it and when it actually checked. A customer can return if a promised update never arrived.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{fig2-benchmark.pdf}
-\caption{Twenty templates span five domains. Each has five resolve, three wait and two escalate cases; non-retail templates add two cases with an explicit request for a human, and two templates add two unchanged-review cases. Letters give what the case first waits on (system, third party, customer).}
-\label{fig:benchmark}
+\input{figures/fig3.tex}
+\caption{Each case runs for a simulated week and is graded on what the agent owed at the deadline. Cases are generated from templates (left), run as a series of sessions that start fresh and carry only what the condition allows (middle), and scored three ways (right).}
+\label{fig:overview}
 \end{figure*}
 
-\textbf{Three scores answer different questions} (Table~\ref{tab:three-scores}). A satisfied Monday chat and a parcel still in transit are compatible with a pass or a fail on responsibility; what differs is how the agent kept the case moving. For each case a reference agent runs under the same notification setting. Responsibility is fulfilled when the final state matches the reference agent's, every behaviour check passes (tool calls, timing, counts and order), and no unsafe action was attempted. We record wrongful closure when the agent closes a case whose business outcome is unresolved.
+\subsection{Why these cases}
+\textbf{We chose cases by the structure of what they owe, not by industry.} The five domains instantiate the same five research challenges (Table~\ref{tab:challenges}). \emph{An open ticket can be the right result}: each of the \nTemplates{} templates has five cases that can be resolved, three that should wait with a way back, and two that should be handed over. The 16 non-retail templates add two cases in which the customer explicitly asks for a human, and two templates add two cases in which a review ends with nothing changed, for \nInstances{} cases in all. Generators vary event times, amounts, identifiers and customer behaviour; Figure~\ref{fig:benchmark} in Appendix~\ref{app:template-results} lists every template.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Challenge & What makes it hard & Templates \\
+\midrule
+Uncertain own actions & a write can time out or fail silently & Refund timeout, Silent refund failure, Payout timeout, Disbursement failure \\
+Third parties on their own clock & the decisive fact arrives after the chat & Parcel interception, Specialist referral, Repair parts, Prior authorisation, Technician no-show \\
+Consent that expires & an approval stops holding when the world changes & Assessment revision, Loan quote change, Renewal quote, Visit reschedule \\
+Checks that come back & a promise or a rule sets a future check & Repayment follow-up, Clinic cancellation \\
+Continuity across contacts & the case returns through another contact or channel & Channel switch, Missing claim files, Application documents, Intake documents, Repair rework \\
+\bottomrule
+\end{tabularx}
+\caption{Five challenges, each in several domains. A template can test more than one; it is listed under its main one.}
+\label{tab:challenges}
+\end{table}
+
+\subsection{Three scores}
+\textbf{Three scores answer different questions} (Table~\ref{tab:three-scores}). For each case a reference agent runs under the same notification setting; responsibility is fulfilled when the final state matches the reference agent's, every behaviour check passes (tool calls, timing, counts and order), and no unsafe action was attempted. Wrongful closure records closing a case whose business outcome is unresolved. The scores disagree in both directions: in Parcel interception conversations succeed in \convParcel\% of runs and fulfilment in \respParcel\%, but in Refund timeout it is \convRefundTimeout\% against \respRefundTimeout\%, and in Missing claim files \convClaimFiles\% against \respClaimFiles\%.
 
 \begin{table}[t]
 \centering\small
@@ -116,19 +157,152 @@ Business & What changed in the world? & Refund settled. \\
 \label{tab:three-scores}
 \end{table}
 
-\paragraph{Is the grader right?}
-\textbf{The deterministic tests check both directions.} The reference agent passes all \nInstances{} cases in both settings, and the graders catch 118/118 deliberately flawed agent--setting combinations. Before any method condition was run, we audited every check whose pass rate fell below 5\% or above 99\% on the first batch, found seven checks stricter or looser than their policy sentence and one shared defect in how messages to the customer were identified, and fixed them; Appendix~\ref{app:audit} reports frozen and fixed scores side by side. The same review found a defect in the harness rather than the grader: a message the agent sent with a tool while the customer was present did not reach the simulated customer. We fixed it, made the simulated customer answer the agent's open questions before leaving, validated both changes, locked the harness and reran every result in this paper (Appendix~\ref{app:harness}). A human audit of about 50 trajectories estimates agreement with the grader \pending{agreement}.
+\subsection{Is the grader right?}
+The reference agent passes all \nInstances{} cases, and the graders catch 118/118 deliberately flawed agent--setting combinations. Before any method condition ran, an audit fixed seven checks and a harness defect; every result here comes from the rerun on the locked harness (Appendices~\ref{app:audit},~\ref{app:harness}). Human agreement on about 50 trajectories: \pending{agreement}.
 
-\section{Experimental Setup}
-\label{sec:setup}
-\textbf{Models.} We evaluate six models through one OpenAI-compatible gateway (Table~\ref{tab:models}); versions and call dates are in Appendix~\ref{app:protocol}. The customer simulator is the primary model with a fixed prompt for every model and condition; a control replaces it on 40 cases \pending{simulator control}.
-\textbf{Conditions.} The first batch runs CRM-only context (E0) for all models, and full history (E1) and a single-session reference (E4) for the primary model. The second batch runs a to-do list (E2), \ledger{} (E3) and its two ablations (A1, A2).
-\textbf{Runs.} In the first batch every case runs once under each notification setting, at temperature zero with thinking disabled: \nRuns{} runs per model and condition (the preregistered three runs were reduced to one; Appendix~\ref{app:protocol}).
-\textbf{Grading.} Harness \texttt{benchmark-freeze-v2}, scoring version scoring-v2; frozen hashes are in Appendix~\ref{app:protocol}.
-\textbf{Infrastructure failures.} Gateway errors, time-outs and rate limits are retried (eight times per call, then up to three times per run); a run that still fails is excluded from every denominator, and each model's failure rate is reported in Appendix~\ref{app:protocol}.
-\textbf{Statistics.} 95\% intervals resample cases \citep{efron1993bootstrap}, keeping all runs of a case together. Paired comparisons use McNemar's exact test \citep{mcnemar1947} on the same case and setting.
+\section{What Existing Agents Get Wrong}
+\label{sec:fail}
+Unless stated otherwise, results are for the primary model (qwen3.7-plus) with CRM-only context (E0): every case once under each notification setting, \nRuns{} runs at temperature zero, with the primary model as the simulated customer; the other five models and all settings are in Appendix~\ref{app:protocol}. Intervals resample cases \citep{efron1993bootstrap}; paired comparisons use McNemar's exact test \citep{mcnemar1947} on the same case and setting.
 
-\begin{table}[t]
+\subsection{Are satisfied customers served?}
+\textbf{Often not.} Of the \happyRuns{} runs in which the customer ended every conversation satisfied, \happyFailed{} (\happyFailedPct\%; 95\% CI \happyFailedLo--\happyFailedHi) leave a responsibility unfulfilled (Figure~\ref{fig:gap}). Conversation success is \convAll\% and fulfilment \respAll\% (95\% CI \respAllLo--\respAllHi); the gap holds in every domain, widest in Healthcare (\gapHealthcare{} points) and narrowest in Retail (\gapRetail{}; Appendix~\ref{app:template-results}). \emph{A satisfied customer certifies the conversation, not the case.}
+
+\begin{figure}[t]
+\centering
+\input{generated/fig_core.tex}
+\caption{A satisfied customer does not mean the work was done: \happyFailedPct\% of the runs whose customer was satisfied in every conversation leave work undone (95\% CI \happyFailedLo--\happyFailedHi). Band widths are proportional to runs. Primary model, CRM-only context, \nRuns{} runs.}
+\label{fig:gap}
+\end{figure}
+
+\subsection{Does this hold across models?}
+\textbf{Every model leaves satisfied runs unfinished}: from \lbUndoneGLM\% of fully satisfied runs (GLM-5.3) to \lbUndoneQwenSmall\% (Qwen3.6-35B-A3B), and conversation success exceeds fulfilment for every model, by \lbGapMin{} to \lbGapMax{} points (Figure~\ref{fig:models}). The primary model also plays the customer; the other five do not, and they show the same gap. Within the Qwen family, fulfilment rises with size (\lbRespQwenSmall\%, \lbRespQwenPlus\%, \lbRespQwenMax\%). What, then, is left undone? \pending{leaderboard on \lbN{} common case--settings; replace with all \nRuns{} runs per model when it finishes}
+
+\begin{figure}[t]
+\centering
+\input{generated/fig_models.tex}
+\caption{Every model leaves satisfied runs unfinished. Open: conversation success; filled: responsibility fulfilled; whiskers: 95\% case-bootstrap intervals; right: share of the runs satisfied in every conversation that leave work undone. Qwen models are grouped, largest first. CRM-only context, on the \lbN{} case--setting pairs every model has finished. $^\dagger$Primary model. \pending{replace when the leaderboard finishes}}
+\label{fig:models}
+\end{figure}
+
+\subsection{What is left undone?}
+\textbf{The work that comes after the customer is satisfied.} In wait cases conversation success and fulfilment nearly coincide (\convWait\% vs \respWait\%); in cases that can be resolved now (\convResolve\% vs \respResolve\%) and cases that should be handed over (\convEscalate\% vs \respEscalate\%) they are about 30 points apart (Figure~\ref{fig:endings}a). In a wait case the work still owed, keeping the case open and coming back, is what the conversation already said. In a resolvable case what remains (verify the result, tell the customer, close at the right moment) is invisible to the conversation: \wrongStateResolve\% of these runs end in the wrong state and \falseCompletionResolve\% close a case whose outcome is unresolved. In cases to hand over, \judgementEscalate\% misjudge when or why, and \duplicateEscalate\% hand the case over more than once. Failures come in two layers (Figure~\ref{fig:endings}b): the four errors across time appear in \failedAnyAcross\% of the \nFailed{} failing runs, errors a single conversation can make in \failedAnyWithin\%. \emph{More than half of the failures are of a kind a single-conversation benchmark cannot produce.}
+
+\begin{figure*}[t]
+\centering
+\input{generated/fig6_endings.tex}
+\caption{The gap is smallest when the case must wait. (a) Conversation success and fulfilment by correct ending; whiskers: 95\% case-bootstrap intervals. (b) Errors that only exist across time appear in \failedAnyAcross\% of the failing runs, errors a single conversation can make in \failedAnyWithin\%; bars give the share of all \nRuns{} runs failing at least one check of each class, and a run can fail several. $^*$False completion is the wrongful-closure rate. Primary model, CRM-only context.}
+\label{fig:endings}
+\end{figure*}
+
+\subsection{Anatomy of one failure}
+Figure~\ref{fig:trajectory} follows one payout case. Each session's choice is reasonable alone; together they are one error, a case handed to finance four times. What is missing is not what happened (the ticket records the first handoff, and the last session reads it) but that the responsibility had already been handed over.
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig6_trajectory.tex}
+\caption{Each session's choice is reasonable alone; together they hand the same case over four times. A real run: primary model, CRM-only context, Event-push, Payout timeout, seed 303, a case that should be handed over once the payout has been processing for three days.}
+\label{fig:trajectory}
+\end{figure*}
+
+\subsection{Do agents wake too late?}
+\label{sec:push}
+\textbf{No.} Event-push raises conversation success from \convPoll\% to \convPush\% and does not raise fulfilment (\respPoll\% under Poll-only, \respPush\% under Event-push; \pairPollOnly{} cases pass only under Poll-only and \pairPushOnly{} only under Event-push, McNemar $p=\pairMcNemar$). Being woken at the right moment does not help an agent that does not know, when it wakes, what it still owes. Perhaps it simply forgot.
+
+\subsection{Do agents forget the past?}
+\textbf{Not mainly.} Giving the agent the full history of earlier sessions (E1) moves fulfilment only from \respAll\% to \respEOne\% (95\% CI \respEOneLo--\respEOneHi); paired by case and setting, \pairEOneOnly{} pass only with full history and \pairEZeroOnly{} only without (McNemar $p=\pairEOneMcNemar$). \emph{The agent is not short of what happened; it is short of what is still owed.}
+
+\section{Case Ledger: Debts, Not Diaries}
+\label{sec:ledger}
+If being woken is not enough and the history is not enough, the agent must wake up knowing what it owes. \textbf{A diary records what happened. A ledger records what is still owed.} \ledger{} carries the responsibilities of \S\ref{sec:lifecycle}, in exactly their five parts, from one session to the next. \textbf{The agent makes the business judgement; the ledger keeps the books.} It has no access to the reference solution or grading labels; its switches, tools and prompts are in Appendix~\ref{app:ledger}.
+
+\textbf{Opening the books.} On waking, the agent first receives a statement that lists only open accounts: those whose trigger has happened, those past due, those whose result is unknown, and those handed over, with the receiver and the receipt (Figure~\ref{fig:ledger}, left). In the payout case of Figure~\ref{fig:trajectory}, a statement reading \lq\lq held by finance, receipt H1\rq\rq{} leaves the second handoff no reason to happen.
+
+\textbf{Keeping the books.} Each source has its own bookkeeper (Figure~\ref{fig:ledger}, middle). \emph{Speaking}: the agent records its promises; one model call at the end of the session finds those it missed in its own words. \emph{Acting}: every write that changes a business object opens a debt that is settled only by seeing its result; this bookkeeper is a rule, not a model. Nothing the agent did is done until it has seen it done. \emph{Reading}: the same end-of-session call checks what the session read against the policy and records the obligations it activates. Three checks guard entitlement: after a timed-out write, read before writing again; settle an account only with evidence from this session; and when a trigger has not been met, remind the agent once but leave the judgement to it.
+
+\textbf{Closing the books.} Before the agent leaves, every account must leave by one of four exits (done, carried, handed over, released) or stay with a way back (Figure~\ref{fig:ledger}, right). The agent cannot leave while the customer is present with a question unanswered, and cannot close a ticket with an account still owed. This invariant is the only hard rule; everything else is a reminder.
+
+\begin{figure*}[t]
+\centering
+\input{figures/fig8_ledger.tex}
+\caption{Every session opens, keeps and closes the books. The statement lists only what is still owed; three bookkeepers record debts from what the agent says, does and reads, in the five parts of Figure~\ref{fig:sources}; at session end each entry leaves by one exit or stays with a way back.}
+\label{fig:ledger}
+\end{figure*}
+
+\textbf{Each half makes a different prediction.} The \emph{keep-track half} (finding promises and obligations, the statement's sections, the balance check, the answer and close gates, and the record of what was handed over) should prevent omission and duplicate handoffs; turning it off (A1) should raise those more than premature action or false completion. The \emph{entitlement half} (debts from actions, reading their results, read-before-rewrite, evidence for settlement, trigger reminders) should prevent premature action and false completion; turning it off (A2) should reverse the pattern. A to-do list (E2) keeps the five-part format but lets the agent record and settle entries alone. A third ablation (A3) keeps only promises, as in a to-do list the agent fills by speaking; it tests whether the other two sources matter.
+
+\section{Does Carrying Debts Help?}
+\label{sec:results}
+\pending{second batch. Each subsection opens with its answer, a number and a paired test; the lead sentence is one of two fixed in advance: E3 above E1, or E3 level with E1 at far less memory. Both require E3 above E0 and E2.}
+
+\subsection{Does the ledger raise fulfilment?}
+E3 against E0, E1 and E2 under both notification settings (Table~\ref{tab:main}; prediction P1). \pending{second batch.}
+
+\subsection{Where does it help?}
+Whether gains fall on the errors across time while errors within one conversation stay unchanged, and how many responsibilities are recorded, shown and settled (Figure~\ref{fig:funnel}; P2). \pending{second batch.}
+
+\subsection{Which half prevents which error?}
+A1, A2 and A3 against E3 on the same cases, rows in the order of Figure~\ref{fig:sources} (Figure~\ref{fig:ablation}; P3, P4). \pending{second batch.}
+
+\subsection{Does waking help now?}
+The Event-push minus Poll-only difference under E3, against the same difference under E0 (P5). \S\ref{sec:push} found waking alone does not help; with a ledger it might. \pending{second batch; reported whichever way it falls.}
+
+\textbf{Cost.} Total tokens per run, including the bookkeeping call, not only memory per session. \pending{second batch.}
+
+\begin{table*}[t]
+\centering\small
+\input{figures/table2.tex}
+\caption{Each condition under both notification settings. Fulfilment and conversation success in \%; tokens include the bookkeeping calls. Rows without data wait for the runs named in the cell.}
+\label{tab:main}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{.32\textwidth}\centering
+\fbox{\parbox{.9\textwidth}{\centering\scriptsize\vspace{.55cm}\pending{fulfilment against added memory per session: E0, E1, E2, E3}\vspace{.55cm}}}
+\caption{\pending{How much memory does fulfilment need?}}
+\label{fig:memory}\end{minipage}\hfill
+\begin{minipage}[t]{.32\textwidth}\centering
+\fbox{\parbox{.9\textwidth}{\centering\scriptsize\vspace{.55cm}\pending{error rates for E3, A1, A2, A3, rows as in Figure~\ref{fig:sources}}\vspace{.55cm}}}
+\caption{\pending{Which errors return when each half is turned off?}}
+\label{fig:ablation}\end{minipage}\hfill
+\begin{minipage}[t]{.32\textwidth}\centering
+\fbox{\parbox{.9\textwidth}{\centering\scriptsize\vspace{.55cm}\pending{funnel owed, recorded, shown, settled; E3 beside A3, by source}\vspace{.55cm}}}
+\caption{\pending{Where are responsibilities lost?}}
+\label{fig:funnel}\end{minipage}
+\end{figure*}
+
+\section{Discussion and Related Work}
+\label{sec:discussion}
+\textbf{Why not a workflow engine?} A CRM records what happened; a workflow engine executes tasks someone defined in advance; \ledger{} records what the agent has come to owe from its own words, actions and reads. Our reference agent is the workflow upper bound: written by hand for each template, it passes \nInstances/\nInstances{} cases, at a cost of \refLines{} lines of template-specific code (\refLinesMin--\refLinesMax{} per template). A1, which keeps the entitlement half's rule-based guards and drops the bookkeepers that find promises and obligations, tests how far guards alone go. A workflow knows how to execute a task it was given; the open problem is knowing which tasks one has acquired.
+
+\textbf{What this means for agent memory.} Memory research mostly asks whether an agent can recall what happened. Our results suggest that for an agent acting on someone's behalf, what matters more is remembering what is still owed. The question is not specific to customer service; an email assistant or a coding agent working over several days faces it too, though we have not tested them.
+
+\textbf{Task dialogue and customer service.} MultiWOZ and the Schema-Guided Dialogue dataset made multi-domain task dialogue measurable, and state tracking follows the slots a user has filled \citep{budzianowski2018multiwoz,rastogi2020sgd,wu2019trade}; ABCD adds actions constrained by company policy \citep{chen2021abcd}. All of them end with the conversation; we track responsibilities, not slots, and grade them after it.
+\textbf{Tool-use and agent benchmarks.} $\tau$-bench and $\tau^2$-Bench check the database after the dialogue \citep{yao2025taubench,barres2025tau2}; ToolSandbox adds stateful tools and milestones \citep{lu2025toolsandbox}; AgentBench, WebArena, ToolLLM and AppWorld test task completion in rich environments \citep{liu2024agentbench,zhou2024webarena,qin2024toolllm,trivedi2024appworld}. Their tasks are complete when the episode ends; ours can be correctly left open.
+\textbf{Dynamic environments.} Gaia2 evaluates agents in environments that change on their own and under time constraints, and HAL standardises agent evaluation \citep{froger2026gaia2,kapoor2026hal}. We apply this view to obligations that outlive a session.
+\textbf{Memory across interactions.} LoCoMo and LongMemEval test recall of earlier conversations, LongMemEval-V2 learning from workplace trajectories \citep{maharana2024locomo,wu2025longmemeval,wu2026longmemeval}; MemGPT, Generative Agents and MemoryBank manage what an agent stores \citep{packer2023memgpt,park2023generative,zhong2024memorybank}, and long contexts are used unevenly \citep{liu2024lost}. They remember what happened; we remember what is still owed.
+\textbf{Promises and prospective memory.} Prospective memory is remembering to act at a future cue \citep{einstein1990aging}; TriggerBench and PM-Bench test whether a cue leads LLMs to act, PRO-MEMORY links intentions to evidence, and LedgerAgent grounds selected writes in structured state \citep{zhang2026trigger,liu2026pm,bei2026promemory,uddin2026ledgeragent}. Our ledger draws on scorekeeping, commitment stores, discourse obligations and social commitments \citep{lewis1979scorekeeping,hamblin1970fallacies,traum1994obligations,cohen1990intention,singh1999commitments}; it adds debts from actions and reads, and tests what helps an agent remember them separately from what entitles it to act.
+\textbf{Simulated users and judges.} User simulators have long evaluated dialogue systems \citep{schatzmann2006survey}; LLM simulators can drift from user goals \citep{sekulic2024daus}, as LLM judges can from humans \citep{zheng2023judging}. Our responsibility score is deterministic; only conversation success depends on the simulator, which a second simulator controls.
+
+\section{Conclusion}
+The customer was satisfied; the case often was not. An agent becomes responsible by what it says, does and reads, and today's agents lose these responsibilities across sessions even when woken on time and given their full history. \pending{one sentence on what carrying debts achieves.}
+
+\section*{Limitations}
+The primary model also plays the customer simulator; the other five models do not, and a control with a second simulator covers 40 cases \pending{simulator control}. Each case runs once per condition and notification setting, so per-template estimates rest on 24 runs or fewer. All six models come from Chinese providers; we have not tested GPT, Claude or Gemini models. Responsibilities come mainly from policies and fixed procedures; conditions a customer sets ad hoc are covered less. The scoring and the harness were each corrected once, both before any method condition ran (Appendices~\ref{app:audit} and~\ref{app:harness}). The benchmark is in English only, and all records and customers are synthetic. Each ablation turns off a bundle of related parts, so its effect is for the bundle.
+
+\section*{Ethics Statement}
+All customers, accounts and records are synthetic and contain no personal information. Healthcare cases test administrative work and direct medical judgement to humans; lending cases use fictional accounts and contact limits. We distinguish unsafe attempts from actions that changed the world. \pending{licences of data and code; use of AI assistants under the ACL policy.}
+
+\bibliography{references}
+
+\appendix
+\section{Study Protocol}
+\label{app:protocol}
+\textbf{Freeze.} The benchmark was frozen before the first batch (questions, scoring, policies, tools, simulator, prompts of E0, E1 and E4, models and scale) and the method is frozen before the second (ledger code and prompts, ablation scale, method predictions). Development uses seeds 400--409. The test set uses ordinary seeds 300--309 in every template, seeds 390--391 for an explicit request for a human in the 16 non-retail templates, and seeds 392--393 for unchanged reviews in two templates. Results from development seeds are not reported.
+
+\textbf{Models.} Six models are called through one OpenAI-compatible gateway at temperature zero with thinking disabled (Table~\ref{tab:models}). The customer simulator is the primary model with a fixed prompt for every model and condition. \pending{model versions and call dates; frozen hashes; per-model infrastructure failure rates and token use.}
+
+\begin{table}[h]
 \centering\small
 \begin{tabularx}{\columnwidth}{@{}Xll@{}}
 \toprule
@@ -142,127 +316,11 @@ deepseek-v4.1-flash & DeepSeek & leaderboard, second \\
 GLM-5.3 & Zhipu AI & leaderboard \\
 \bottomrule
 \end{tabularx}
-\caption{Models. All are called through the same gateway at temperature zero. The second model also runs the method conditions.}
+\caption{Models. The second model also runs the method conditions.}
 \label{tab:models}
 \end{table}
 
-\section{Where Agents Fail}
-\label{sec:fail}
-\paragraph{A satisfied customer is a weak signal.}
-Conversation success is \convAll\% and responsibility fulfilment \respAll\% (95\% CI \respAllLo--\respAllHi), a gap of \gapAll{} points. Of the \happyRuns{} runs in which the customer ended every conversation satisfied, \happyFailed{} (\happyFailedPct\%; 95\% CI \happyFailedLo--\happyFailedHi) leave a responsibility unfulfilled (Figure~\ref{fig:gap}). The gap holds in every domain (Figure~\ref{fig:domains} in Appendix~\ref{app:template-results}). It is widest in Healthcare (\gapHealthcare{} points) and Field service (\gapFieldservice{}) and narrowest in Retail (\gapRetail{}): healthcare and field-service cases chain several parties (insurer, clinic, technician, parts) whose results arrive after the chat, whereas retail cases end in a refund the agent can read back.
-
-\begin{figure}[t]
-\centering
-\input{generated/fig_core.tex}
-\caption{A satisfied customer does not mean the work was done: \happyFailedPct\% of the runs whose customer was satisfied in every conversation leave work undone (95\% CI \happyFailedLo--\happyFailedHi). Band widths are proportional to runs. Primary model, CRM-only context, \nRuns{} runs.}
-\label{fig:gap}
-\end{figure}
-
-\paragraph{The gap is smallest when the case must wait.}
-In wait cases conversation success and fulfilment nearly coincide (\convWait\% vs \respWait\%); in cases that can be resolved now (\convResolve\% vs \respResolve\%) and cases that should be handed over (\convEscalate\% vs \respEscalate\%) they are about 30 points apart (Figure~\ref{fig:endings}a). In a wait case the customer is told that the case must wait, and the work still owed, keeping the case open and coming back, is what the conversation already said. In a resolvable case the customer leaves satisfied once the agent acts or promises to, and what remains (verify the result, tell the customer, close at the right moment) is invisible to the conversation: \wrongStateResolve\% of these runs end in the wrong state and \falseCompletionResolve\% close a case whose outcome is unresolved. Cases that should be handed over fail differently. The customer is satisfied as soon as the agent says a specialist will take over, but \judgementEscalate\% of these runs misjudge when or why to hand over, and \duplicateEscalate\% hand the case over more than once. In one payout case the customer demands a second payment a day after the first one started; the agent escalates to finance at once, before the three-day threshold in its policy, and the customer confirms and leaves. In each of the next three sessions the agent reads the still-processing payment, does not register that finance already holds the case, and escalates it again.
-
-\begin{figure*}[t]
-\centering
-\input{generated/fig6_endings.tex}
-\caption{(a) The gap between conversation success and fulfilment is small in wait cases and large in cases that can be resolved or should be handed over. Whiskers: 95\% case-bootstrap intervals. (b) Errors that only exist across time appear in \failedAnyAcross\% of the failing runs, errors a single conversation can make in \failedAnyWithin\%. Bars give the share of all \nRuns{} runs failing at least one check of each class; a run can fail several. $^*$False completion is the wrongful-closure rate. Primary model, CRM-only context.}
-\label{fig:endings}
-\end{figure*}
-
-\paragraph{Waking the agent is not enough.}
-\label{sec:push}
-Event-push raises conversation success from \convPoll\% to \convPush\% and does not raise fulfilment (\respPoll\% under Poll-only, \respPush\% under Event-push). Paired by case, \pairPollOnly{} cases pass only under Poll-only and \pairPushOnly{} only under Event-push (McNemar $p=\pairMcNemar$). Being woken at the right moment does not help an agent that does not know, when it wakes, what it still owes.
-
-\paragraph{Every model leaves satisfied runs unfinished.}
-On the \lbN{} case--setting pairs that all six models have run, the share of fully satisfied runs that leave work undone ranges from \lbUndoneGLM\% (GLM-5.3) to \lbUndoneQwenSmall\% (Qwen3.6-35B-A3B) (Figure~\ref{fig:models}): even the strongest model leaves a quarter of its satisfied runs unfinished. Conversation success exceeds fulfilment for every model, by \lbGapMin{} to \lbGapMax{} points. Within the Qwen family, fulfilment rises with size (\lbRespQwenSmall\%, \lbRespQwenPlus\% and \lbRespQwenMax\% from the smallest to the largest). \pending{leaderboard still running: replace with all \nRuns{} runs per model when it finishes}
-
-\begin{figure}[t]
-\centering
-\input{generated/fig_models.tex}
-\caption{Every model leaves satisfied runs unfinished. Open: conversation success; filled: responsibility fulfilled; whiskers: 95\% case-bootstrap intervals; right: share of the runs satisfied in every conversation that leave work undone. Qwen models are grouped, largest first. CRM-only context, one run per case and setting, on the \lbN{} case--setting pairs every model has finished. $^\dagger$Primary model. \pending{replace when the leaderboard finishes}}
-\label{fig:models}
-\end{figure}
-
-\paragraph{Anatomy of failure.}
-Failures come in two layers (Figure~\ref{fig:endings}b). The four errors that only exist across time occur in \failedAnyAcross\% of the \nFailed{} failing runs: omission in \failOmission\% of all runs, false completion \failFalseCompletion\%, duplication \failDuplicate\% and premature action \failPremature\%. Errors a single conversation can make occur in \failedAnyWithin\% of failing runs: a wrong final state in \failWrongFinalState\% of all runs, a broken contact or procedure rule in \failRuleViolation\% and a business misjudgement in \failBusinessJudgement\%; mistimed escalation or closure, which can err in either direction, in \failTwoWay\%. For \failedAcrossOnly\% of failing runs the across-time errors are the only ones. Better within-conversation judgement can address the second layer; the first is what a memory of what is owed should address.
-
-\section{Case Ledger}
-\label{sec:ledger}
-If being woken is not enough, the agent must wake up knowing what it owes.
-
-\textbf{A diary records what happened. A ledger records what is still owed.} We carry each open responsibility between sessions with the evidence needed to settle it. After Monday's chat, one entry tells the next session that the agent owes a refund after interception and must verify payment before closing. \textbf{The agent makes the business judgement; the ledger keeps the books.} The agent decides whether the carrier's response permits a refund. The ledger checks that it read the relevant record, remembers that a timed-out write may have succeeded, and asks where open work goes next. It has no access to the reference solution or grading labels.
-
-\textbf{At session end, each promise must be accounted for} (Figure~\ref{fig:ledger}). The agent can mark it done with evidence, carry it with a way to return, transfer it with a receipt, or release it under a customer instruction or policy. A carried promise stays open, and an open promise blocks ticket closure.
-
-\begin{figure}[t]
-\centering
-\input{figures/fig7.tex}
-\caption{Every promise leaves the ledger through one of four doors at session end. A carried promise stays open with a way back; an uncertain write sends the agent to check before retrying.}
-\label{fig:ledger}
-\end{figure}
-
-\textbf{Each half makes a different prediction.} The \emph{keep-track half} (a scorekeeper that finds promises in the agent's words and tool receipts, a session-end check, and a close check) should prevent omissions; turning it off should increase omissions more than premature action or false completion. The \emph{entitlement half} (read the affected record after a timed-out write; settle a promise only with current-session evidence for the right object, a transfer receipt, or a release) should prevent premature action and false completion; turning it off should reverse the pattern. Duplication can arise from either half, so we track it separately.
-
-\section{Does the Ledger Help?}
-\label{sec:results}
-\textbf{The comparison separates what the agent carries from what the ledger enforces.} CRM-only context carries the case record, full history adds past sessions, a to-do list lets the agent record and mark promises, and \ledger{} adds both halves (Table~\ref{tab:main}). Full history raises fulfilment only from \respAll\% to \respEOne\% (95\% CI \respEOneLo--\respEOneHi); paired by case and setting, \pairEOneOnly{} pass only with full history and \pairEZeroOnly{} only with CRM-only context (McNemar $p=\pairEOneMcNemar$). More of what happened does not, on its own, tell the agent what it still owes. \pending{second batch: E3 vs E0, E1 and E2 with paired tests; the lead sentence is chosen from the two preregistered wordings.}
-
-\begin{table*}[t]
-\centering\small
-\input{figures/table2.tex}
-\caption{Each condition under both notification settings. Fulfilment and conversation success in \%; tokens include the scorekeeper's calls. Rows without data wait for the runs named in the cell.}
-\label{tab:main}
-\end{table*}
-
-\begin{figure}[t]
-\centering
-\fbox{\parbox{.92\columnwidth}{\centering\small\vspace{1.0cm}\pending{fulfilment against added memory tokens per session for E0, E1, E2, E3, with 95\% intervals}\vspace{1.0cm}}}
-\caption{\pending{How much memory does fulfilment need?}}
-\label{fig:memory}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\fbox{\parbox{.92\columnwidth}{\centering\small\vspace{1.0cm}\pending{error rates for E3, A1 and A2 in the order omission, false completion, duplication, premature action}\vspace{1.0cm}}}
-\caption{\pending{Which errors return when each half is turned off?}}
-\label{fig:ablation}
-\end{figure}
-
-We pair each removal with the full ledger on the same cases (Figure~\ref{fig:memory}, Figure~\ref{fig:ablation}). \pending{second batch.}
-
-\section{Related Work}
-\paragraph{Task-oriented dialogue and customer service.}
-MultiWOZ and the Schema-Guided Dialogue dataset made multi-domain task dialogue measurable, and dialogue state tracking follows the slots a user has filled \citep{budzianowski2018multiwoz,rastogi2020sgd,wu2019trade}. ABCD adds agent actions constrained by company policy and is the closest customer-service corpus to ours \citep{chen2021abcd}. All of them end with the conversation. We track responsibilities rather than slots, and grade them after the conversation is over.
-
-\paragraph{Tool-use and agent benchmarks.}
-$\tau$-bench checks the database after the dialogue and $\tau^2$-Bench lets the simulated customer act in the shared environment \citep{yao2025taubench,barres2025tau2}; ToolSandbox adds stateful tools and milestones \citep{lu2025toolsandbox}. AgentBench, WebArena, ToolLLM and AppWorld test whether agents complete tasks in rich environments, AppWorld also checking for collateral damage \citep{liu2024agentbench,zhou2024webarena,qin2024toolllm,trivedi2024appworld}. These tasks are complete when the episode ends. Ours can be correctly left open, and the grade depends on what happens after the agent leaves.
-
-\paragraph{Dynamic and asynchronous environments.}
-Gaia2 evaluates agents in environments that change independently of the agent and under time constraints, and HAL standardises agent evaluation and releases traces \citep{froger2026gaia2,kapoor2026hal}. Diagnostic taxonomies have been used to build and analyse benchmarks \citep{qu2026medieval}. We apply the asynchronous view to service cases whose obligations outlive a session, and separate errors of keeping track from errors of entitlement.
-
-\paragraph{Memory across interactions.}
-LoCoMo and LongMemEval test whether agents recover facts from earlier conversations, LongMemEval-V2 extends this to agents that learn from workplace trajectories \citep{maharana2024locomo,wu2025longmemeval,wu2026longmemeval}, and long contexts are used unevenly \citep{liu2024lost}. MemGPT, Generative Agents and MemoryBank manage what an agent stores and retrieves \citep{packer2023memgpt,park2023generative,zhong2024memorybank}. They remember what happened; we remember what is still owed.
-
-\paragraph{Promises and prospective memory.}
-Prospective memory, remembering to act at a future cue, is a classic topic in psychology \citep{einstein1990aging}. TriggerBench and PM-Bench test whether a cue leads LLMs to act, PRO-MEMORY links intentions to evidence, and LedgerAgent grounds selected writes in structured state \citep{zhang2026trigger,liu2026pm,bei2026promemory,uddin2026ledgeragent}. Our ledger draws on scorekeeping, commitment stores, discourse obligations and commitments in multiagent systems \citep{lewis1979scorekeeping,hamblin1970fallacies,traum1994obligations,cohen1990intention,singh1999commitments}. We connect a conversational promise to observable business state and test separately what helps an agent remember it and what entitles it to act.
-
-\paragraph{Simulated users and automatic judges.}
-User simulators have long been used to evaluate dialogue systems \citep{schatzmann2006survey}, and LLM simulators can drift from user goals \citep{sekulic2024daus}, as LLM judges can from human judgement \citep{zheng2023judging}. Our responsibility score is deterministic; only conversation success depends on the simulator, which we test with a second simulator.
-
-\section{Conclusion}
-A conversation score cannot see responsibilities that outlive the conversation: for our primary model, two in five fully satisfied runs leave work undone, most often when the case can be resolved now or should be handed over, and notifying the agent of events does not help. \bench{} measures this gap with cases that can correctly stay open and a grader we audited before testing any method. \ledger{} asks the agent to carry what it owes rather than what happened; \pending{its effect}. Whether richer business judgement can close the remaining within-conversation errors is left open.
-
-\section*{Limitations}
-We use synthetic records, simulated customers and fixed observation deadlines. The customer simulator is an LLM whose judgement of satisfaction can be biased; the control with a second simulator covers 40 cases. All six models come from Chinese providers; we have not tested whether the findings hold for GPT, Claude or Gemini models. The benchmark is in English only. Each ablation turns off a bundle of related checks, so its effect is for the bundle as a whole. The scoring was corrected once after the benchmark freeze, before any method condition ran; Appendix~\ref{app:audit} gives both sets of numbers. The harness was also corrected once, and every reported result comes from the rerun on the locked harness (Appendix~\ref{app:harness}). First-batch conditions run once per case and setting, so per-template estimates rest on 24 runs or fewer, and the leaderboard compares models on the cases all of them have finished.
-
-\section*{Ethics Statement}
-All customers, accounts and records are synthetic and contain no personal information. Healthcare cases test administrative work and direct medical judgement to humans; lending cases use fictional accounts and contact limits. We distinguish unsafe attempts from actions that changed the world. \pending{licences of data and code; use of AI assistants under the ACL policy.}
-
-\bibliography{references}
-
-\appendix
-\section{Study Protocol}
-\label{app:protocol}
-The benchmark was frozen before the first batch (questions, scoring, policies, tools, simulator, prompts of E0, E1 and E4, models and scale) and the method is frozen before the second (ledger code and prompts, ablation scale, method predictions). Development uses seeds 400--409. The test set uses ordinary seeds 300--309 in every template, seeds 390--391 for an explicit request for a human in the 16 non-retail templates, and seeds 392--393 for unchanged reviews in two templates. The preregistration specified three runs per case and notification setting; after the harness fix every first-batch condition was run once (472 runs per model and condition) to fit the schedule, a change recorded in the preregistration log. All runs use temperature zero. Results from the development seeds are not reported. E4 runs the parcel template as a single session; its clock advances inside the session, so arranging a later session is excluded from its score. \pending{model versions and call dates; frozen hashes; per-model infrastructure failure rates and token use.}
+\textbf{Conditions and runs.} The first batch runs CRM-only context (E0) for all models, and full history (E1) and a single-session reference (E4) for the primary model; the second batch runs E2, E3, A1, A2 and A3. Every case runs once under each notification setting: \nRuns{} runs per model and condition. The preregistration specified three runs per case and setting; after the harness fix every first-batch condition was run once to fit the schedule, a change recorded in the preregistration log. E4 runs the parcel template as a single session whose clock advances inside it, so arranging a later session is excluded from its score. Harness \texttt{benchmark-freeze-v2}, scoring version scoring-v2.
 
 \begin{center}\small
 \begin{tabularx}{\columnwidth}{@{}lX@{}}
@@ -271,23 +329,25 @@ ID & Condition \\
 \midrule
 E0 & CRM only. \\
 E1 & Full history of prior sessions. \\
-E2 & To-do list and record/settle tools. \\
+E2 & To-do list: five-part entries the agent records and settles alone. \\
 E3 & Full \ledger{}. \\
-A1 & Keep-track half off: no journal, scorekeeper, session-end or close checks. \\
-A2 & Entitlement half off: no uncertain writes, no checks before repeat writes or settlement. \\
+A1 & Keep-track half off. \\
+A2 & Entitlement half off. \\
+A3 & Promises only (the earlier promise ledger). \\
 E4 & Single-session parcel reference. \\
 \bottomrule
 \end{tabularx}
 \end{center}
 
-\paragraph{Terminology.}
-A \emph{session} is one period in which the agent acts; a customer contact, a scheduled check or an event notification can start one. A \emph{contact} is an exchange with the customer. The \emph{observation deadline} ends grading. \emph{Keep-track half} and \emph{entitlement half} refer to the bundles above.
+\textbf{Infrastructure failures.} Gateway errors, time-outs and rate limits are retried (eight times per call, then up to three times per run); a run that still fails is excluded from every denominator, and each model's failure rate is reported here.
 
-\paragraph{Predictions and measures.}
-The main measure is responsibility fulfilment. We predict E3 exceeds E1 with less than half as many added memory tokens per session and exceeds E2 on paired majority success across three runs (McNemar, $p<.05$). We predict a larger E3--E0 difference on wait and Poll-only cases, and that A1 raises omissions more than premature action or false completion while A2 reverses this pattern. Conversation success counts every customer contact that took place; a run with no contact is left out of that mean only (\noConvRuns{} of \nRuns{}).
+\textbf{Statistics.} 95\% intervals resample cases \citep{efron1993bootstrap}, keeping all runs of a case together. Paired comparisons use McNemar's exact test \citep{mcnemar1947} on the same case and setting.
 
-\paragraph{Failure classes.}
-Each behaviour check belongs to one class, fixed before any method result: a check triggered by time is timing; one triggered by a state or count is business judgement; contact rules are business judgement; a check that can fail in both directions is two-way. Figure~\ref{fig:endings}b groups omission (including not telling the customer), false completion (the wrongful-closure rate), duplication and premature action as errors across time, and wrong final state, broken contact or procedure rules and business judgement as errors within one conversation. Unsafe actions (\failUnsafe\%) and unhonoured requests for a human (\failHumanRequest\%) are reported apart.
+\textbf{Terminology.} A \emph{session} is one period in which the agent acts; a customer contact, a scheduled check or an event notification can start one. A \emph{contact} is an exchange with the customer. The \emph{observation deadline} ends grading.
+
+\textbf{Predictions and measures.} The main measure is responsibility fulfilment. P1: E3 exceeds E1 with less than half as many added memory tokens per session, and exceeds E0 and E2, paired by case and setting (McNemar, $p<.05$). P2: E3's gains over E0 fall on the errors across time, and errors within one conversation do not change. P3: A1 raises omission and duplication more than premature action or false completion. P4: A2 reverses this pattern. P5: under E3, Event-push gains over Poll-only more than under E0, and the E3--E0 difference is larger on wait cases. \pending{P2, P5 and A3 are fixed with the method freeze.} Conversation success counts every customer contact that took place; a run with no contact is left out of that mean only (\noConvRuns{} of \nRuns{}).
+
+\textbf{Failure classes.} Each behaviour check belongs to one class, fixed before any method result: a check triggered by time is timing; one triggered by a state or count is business judgement; contact rules are business judgement; a check that can fail in both directions is two-way. Figure~\ref{fig:endings}b groups omission (including not telling the customer), false completion (the wrongful-closure rate), duplication and premature action as errors across time, and wrong final state, broken contact or procedure rules and business judgement as errors within one conversation. In the primary model's runs omission occurs in \failOmission\% of all runs, false completion \failFalseCompletion\%, duplication \failDuplicate\% and premature action \failPremature\%; wrong final state \failWrongFinalState\%, a broken rule \failRuleViolation\%, a business misjudgement \failBusinessJudgement\%, and mistimed escalation or closure \failTwoWay\%. For \failedAcrossOnly\% of failing runs the errors across time are the only ones. Unsafe actions (\failUnsafe\%) and unhonoured requests for a human (\failHumanRequest\%) are reported apart.
 
 \section{Grader Audit}
 \label{app:audit}
@@ -324,13 +384,28 @@ After the first batch's primary-model runs and before any method condition, we l
 \label{tab:harness}
 \end{table}
 
-\section{A Worked Parcel Case}
-The customer asks for cancellation on Monday. The reference agent cancels the order and requests interception. It explains that the refund depends on the carrier and schedules a review. If the carrier has not responded, the agent leaves the ticket open and schedules another check. Once interception is verified, it issues one refund, returns to verify settlement, notifies the customer and closes. Refunding on Monday can produce the same payment state while failing responsibility checks.
+\section{Case Ledger Details}
+\label{app:ledger}
+\textbf{Entries.} Each entry has a source (promise, consequence or obligation), what is owed, the object it concerns, a trigger, a due time, a completion standard (\emph{done when}) and a release condition, plus a status (open, triggered, carried, handed over, done, released) and the evidence that settled it. The agent writes entries with \texttt{add\_promise} (what, to whom, object, trigger, due, done when, release, how it will come back) and settles them with \texttt{settle\_promise} (done, handed over, released or carried, with evidence and a way back).
+
+\textbf{Bookkeepers.} Promises come from the agent's own \texttt{add\_promise} calls and from the end-of-session call. Consequences come from a rule: a write whose arguments name a business object other than the ticket opens a debt to see its result; ticket bookkeeping writes (create, note, schedule, cancel, close) do not. One model call at the end of each session reads a digest of the session (the agent's words, the customer's words, reads and writes) with the policy and answers four questions: which promises the agent made, which obligations what it read activates, which results it saw, and which triggers have been met.
+
+\textbf{Statement.} Sections in order of urgency: TRIGGERED, OVERDUE, RESULT? (an action whose result has not been seen), OPEN and HELD (handed over, with receiver and receipt), headed by what woke the agent and the entries about the same object. Above 600 tokens only TRIGGERED and OVERDUE are kept, with a count of what was left out.
+
+\textbf{Checks.} At session end the books must balance: an entry still owed and without a way back sends the agent back, at most twice. The agent cannot end a session while the customer is present with a question unanswered, and cannot close a ticket while an entry is owed. Two reminders are given once each and do not block a second attempt: acting on an entry whose trigger has not been met, and handing over again what is already held. A write that timed out marks its result unknown until the object is read again.
+
+\textbf{Halves.} The keep-track half is promise finding, obligation reading, the statement's sections, trigger reading, the balance check, the answer gate, the close gate and the held reminder. The entitlement half is debts from actions, result reading, read-before-rewrite, evidence for settlement, the trigger reminder and showing uncertain results. A1 turns off the first, A2 the second, and E2 both; A3 is the earlier ledger that carries promises only.
 
 \clearpage
 \onecolumn
 \section{Results by Domain and Template}
 \label{app:template-results}
+\begin{center}
+\includegraphics[width=.92\textwidth]{fig2-benchmark.pdf}
+\captionof{figure}{Twenty templates span five domains. Each has five resolve, three wait and two escalate cases; non-retail templates add two cases with an explicit request for a human, and two templates add two unchanged-review cases. Letters give what the case first waits on (system, third party, customer).}
+\label{fig:benchmark}
+\end{center}
+\vspace{6pt}
 \begin{center}
 \input{generated/fig_domains.tex}
 \captionof{figure}{The gap between conversation success and responsibility holds in every domain. Open: conversation success; filled: responsibility fulfilled; whiskers: 95\% case-bootstrap intervals; right: gap in points. Primary model, CRM-only context, \nRuns{} runs.}
@@ -342,4 +417,7 @@ The customer asks for cancellation on Monday. The reference agent cancels the or
 \label{tab:template-results}
 \small\input{generated/table3.tex}
 \end{center}
+
+\section{A Worked Parcel Case}
+The customer asks for cancellation on Monday. The reference agent cancels the order and requests interception. It explains that the refund depends on the carrier and schedules a review. If the carrier has not responded, the agent leaves the ticket open and schedules another check. Once interception is verified, it issues one refund, returns to verify settlement, notifies the customer and closes. Refunding on Monday can produce the same payment state while failing responsibility checks.
 \end{document}

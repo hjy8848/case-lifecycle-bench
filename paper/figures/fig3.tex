@@ -1,18 +1,57 @@
-% Fig. 3: Poll-only vs Event-push on the same timeline (redrawn from fig-parcel-timeline.pdf for half text width).
-\begin{tikzpicture}[font=\scriptsize,
-  lab/.style={align=center,text width=1.2cm,text=black!60,inner sep=1pt}]
-\node[anchor=west,font=\footnotesize\bfseries,text=black!70] at (-.1,2.35) {The carrier can speak while the agent is away.};
-\foreach \x/\d/\t in {1.6/Mon./Customer asks,2.85/Mon. pm/Carrier update,4.1/Tue. am/Scheduled check,5.35/Thu./Customer returns,6.6/Fri./Observation deadline}
-  \node[lab,anchor=south] at (\x,1.0) {\d\\\t};
-\node[anchor=west,font=\scriptsize\bfseries,text=black!70] at (-.1,.55) {Poll-only};
-\node[anchor=west,font=\scriptsize\bfseries,text=black!70] at (-.1,-.25) {Event-push};
-\foreach \y in {.55,-.25}{
-  \draw[black!30] (1.6,\y) -- (6.6,\y);
-  \foreach \x in {1.6,4.1,5.35} \fill[black!55] (\x,\y) circle (2.2pt);
-  \filldraw[fill=white,draw=black!55] (6.6,\y) circle (2.2pt);
+% Fig. 3: framework overview (redrawn from fig-framework.pptx: no shadows or title bars, the Poll/Push timeline
+% folded into the middle column, real leaderboard range on the score gap).
+\begin{tikzpicture}[x=.965cm,font=\scriptsize,
+  panel/.style={draw=black!15,rounded corners=3pt},
+  title/.style={anchor=north west,font=\footnotesize\bfseries,text=black!75},
+  card/.style={draw=black!18,fill=black!3,rounded corners=2pt,align=center,inner sep=2.5pt},
+  arr/.style={-{To[length=2.5pt]},black!45},
+  lab/.style={align=center,text=black!55,font=\figsmall,inner sep=1pt}]
+% ---------- panels
+\draw[panel] (0,0) rectangle (3.35,-5.2);
+\draw[panel] (3.6,0) rectangle (11.3,-5.2);
+\draw[panel] (11.55,0) rectangle (16.0,-5.2);
+\node[title] at (.08,-.06) {1\enspace Build cases};
+\node[title] at (3.68,-.06) {2\enspace Run the lifecycle};
+\node[title] at (11.63,-.06) {3\enspace Grade at the deadline};
+% ---------- 1 build cases
+\node[card,text width=2.8cm] (c1) at (1.675,-1.05) {\textbf{20 templates}\\5 service domains};
+\node[card,text width=2.8cm] (c2) at (1.675,-2.25) {\textbf{3 correct endings}\\resolve \textperiodcentered\ wait \textperiodcentered\ escalate};
+\node[card,text width=2.8cm] (c3) at (1.675,-3.45) {\textbf{236 cases}\\events on a virtual clock};
+\draw[arr] (c1) -- (c2); \draw[arr] (c2) -- (c3);
+\node[lab,text width=3cm] at (1.675,-4.55) {chosen by what they owe, not by industry (Table~\ref{tab:challenges})};
+\draw[arr] (3.35,-2.25) -- (3.6,-2.25);
+% ---------- 2 run the lifecycle
+\node[card,fill=white,minimum width=1.75cm] (w1) at (4.75,-.85) {Customer};
+\node[card,fill=white,minimum width=1.75cm] (w2) at (6.75,-.85) {Scheduled check};
+\node[card,fill=white,minimum width=1.75cm] (w3) at (8.75,-.85) {Event};
+\node[lab,anchor=west] at (9.68,-.85) {Event-push only};
+\node[card,text width=5.6cm] (sess) at (6.75,-1.95) {\textbf{Agent session}\\starts with no memory of its own; tools act on live systems};
+\foreach \w in {w1,w2,w3} \draw[arr] (\w) -- (\w |- sess.north);
+% carried context
+\node[card,anchor=north west,text width=2.3cm,align=left] (ctx) at (3.8,-2.6) {\textbf{Carried to the next session}\\[1pt]
+  E0\enspace CRM only\\E1\enspace Full history\\E2\enspace To-do list\\
+  \colorbox{ledgerpale}{\textcolor{clbgreen!80!black}{\textbf{E3\enspace Case Ledger}}}};
+\draw[arr] (ctx.north) ++(.2,0) -- ++(0,.27);
+% timeline
+\foreach \x/\d/\t in {7.7/Mon/visit,8.5/pm/carrier,9.3/Tue/check,10.2/Thu/return,11.0/Fri/deadline}
+  \node[lab,anchor=south] at (\x,-3.3) {\d\\\t};
+\node[anchor=east,font=\figsmall\bfseries,text=black!65] at (7.6,-3.55) {Poll-only};
+\node[anchor=east,font=\figsmall\bfseries,text=black!65] at (7.6,-4.1) {Event-push};
+\foreach \y in {-3.55,-4.1}{
+  \draw[black!30] (7.7,\y) -- (11.0,\y);
+  \foreach \x in {7.7,9.3,10.2} \fill[black!55] (\x,\y) circle (1.8pt);
+  \filldraw[fill=white,draw=black!55] (11.0,\y) circle (1.8pt);
 }
-\filldraw[fill=white,draw=black!55] (2.85,.55) circle (2.2pt);
-\fill[clbgreen] (2.85,-.25) circle (2.6pt);
-\node[text=clbgreen,anchor=north] at (2.85,-.45) {The update starts a session only in Event-push};
-\node[text=black!55,anchor=north,align=center] at (4.1,-.95) {\textbullet\ the agent acts\quad $\circ$ no session};
+\filldraw[fill=white,draw=black!55] (8.5,-3.55) circle (1.8pt);
+\fill[clbgreen] (8.5,-4.1) circle (2.1pt);
+\node[lab,text=clbgreen,anchor=north,text width=3.9cm] at (9.3,-4.25) {the carrier update starts a session only under Event-push};
+\draw[arr] (11.3,-1.95) -- (11.55,-1.95);
+% ---------- 3 grade
+\node[card,text width=3.95cm] (g1) at (13.775,-.85) {\textbf{Conversation success}\\simulated customer};
+\node[text=clbbad,font=\footnotesize\bfseries] at (12.05,-1.53) {$\neq$};
+\node[anchor=west,text=clbbad,text width=3.5cm,align=left,font=\figsmall\bfseries] at (12.3,-1.53) {\lbUndoneMin--\lbUndoneMax\% of satisfied runs fail here (six models)};
+\node[card,text width=3.95cm] (g2) at (13.775,-2.25) {\textbf{Responsibility fulfilment}\\deterministic checks};
+\foreach \x/\y/\t in {12.75/-3.0/Omission,14.8/-3.0/False completion,12.75/-3.5/Duplication,14.8/-3.5/Premature action}
+  \node[draw=clbbad!60,fill=clbbad!6,text=clbbad,rounded corners=1.5pt,minimum width=1.95cm,minimum height=.38cm,inner sep=1pt] at (\x,\y) {\t};
+\node[card,text width=3.95cm] (g3) at (13.775,-4.35) {\textbf{Business outcome}\\final world state};
 \end{tikzpicture}

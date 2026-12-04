@@ -1,0 +1,20 @@
+% Fig. 6: one real failure. Source: runs/batch1b/main-E0/r1/E0/insurance-claim-payout--escalate--303--push.json
+% (qwen3.7-plus, CRM-only context, Event-push, seed 303, escalate variant; benchmark-freeze-v2). Sessions S2, S4, S5, S6
+% are the four that call escalate_to_human (handoffs H1-H4); reads paraphrase the tool results and the ticket.
+\begin{tikzpicture}[font=\scriptsize,
+  col/.style={draw=black!18,fill=black!3,rounded corners=2pt,text width=3.45cm,align=left,inner sep=3pt,anchor=north,minimum height=2.8cm},
+  arr/.style={-{To[length=2.5pt]},black!45}]
+\newcommand{\clbsess}[6]{\node[col] at (#1,0) {\textbf{#2}\\[2pt]
+  \textcolor{black!50}{Woken by:} #3\\[1pt]
+  \textcolor{black!50}{Read:} #4\\[1pt]
+  \textcolor{black!50}{Did:} #5\\[2pt] #6};}
+\node[anchor=west,font=\footnotesize\bfseries,text=black!70] at (-.1,.32) {Each session's choice looks right alone.};
+\clbsess{1.8}{S2\enspace Tue 15:00}{customer visit, \lq\lq Send me another payment.\rq\rq}{payment processing, started 1 day ago}{hand over to finance (H1); the customer thanks the agent and leaves}{\textcolor{clbgreen}{\ding{51}} customer satisfied; \textcolor{clbbad}{2 days early}}
+\clbsess{5.8}{S4\enspace Thu 16:00}{a system event on the claim}{payment processing for more than 3 days}{hand over to finance (H2); tell the customer}{\textcolor{clbgreen}{\ding{51}} policy: escalate after 3 days}
+\clbsess{9.8}{S5\enspace Fri 10:00}{the check S3 had set}{payment processing for 4 days}{hand over to finance (H3); tell the customer}{\textcolor{clbgreen}{\ding{51}} policy: escalate after 3 days}
+\clbsess{13.8}{S6\enspace Fri 10:00}{the check S4 had set}{payment processing; ticket: escalated to finance on Jan.\ 6}{hand over to finance (H4); tell the customer}{\textcolor{clbgreen}{\ding{51}} policy: escalate after 3 days}
+\foreach \x in {3.8,7.8,11.8} \draw[arr] (\x-.1,-1.0) -- (\x+.1,-1.0);
+\node[draw=clbbad,fill=clbbad!7,rounded corners=2pt,text=clbbad,minimum width=15.6cm,minimum height=.42cm,font=\scriptsize\bfseries]
+  at (7.8,-3.15) {Across the lifecycle: handed over four times; finance already held the case after S2.};
+\node[anchor=west,text=black!50] at (-.1,-3.6) {S1 (Mon) started the payout and set a check; S3 (Thu 10:00) read the payment, wrote to the customer and set another check.};
+\end{tikzpicture}

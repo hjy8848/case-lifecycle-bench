@@ -143,3 +143,12 @@ Every number the text cites is a macro in `paper/generated/numbers.tex`, generat
 | `\valOneLineAfter` | 36.4 | `docs/FIX_VALIDATION_1203.md: column D` | % of visits the customer left after one message, after |
 | `\rerunMoments` | 214 | `analysis/batch1b/RESULTS_MAIN_E0.md: meta.decision_moments over runs/batch1b/main-E0` | decision moments, all answered |
 | `\rerunForced` | 10 | `analysis/batch1b/RESULTS_MAIN_E0.md` | answered only after the code check |
+| `\convRefundTimeout` | 40.0 | `analysis/batch1b/main-E0.stats.json: by_template.refund-timeout-committed` | conversation success, one template |
+| `\respRefundTimeout` | 85.0 | `analysis/batch1b/main-E0.stats.json: by_template.refund-timeout-committed` | responsibility fulfilment, one template |
+| `\convClaimFiles` | 81.2 | `analysis/batch1b/main-E0.stats.json: by_template.insurance-claim-documents` | conversation success, one template |
+| `\respClaimFiles` | 91.7 | `analysis/batch1b/main-E0.stats.json: by_template.insurance-claim-documents` | responsibility fulfilment, one template |
+| `\convParcel` | 100.0 | `analysis/batch1b/main-E0.stats.json: by_template.cancel-partial-success` | conversation success, one template |
+| `\respParcel` | 45.0 | `analysis/batch1b/main-E0.stats.json: by_template.cancel-partial-success` | responsibility fulfilment, one template |
+| `\refLines` | 2,238 | `case_lifecycle_bench reference agents: reference_cost()` | template-specific reference-agent lines, 20 templates |
+| `\refLinesMin` | 77 | `case_lifecycle_bench reference agents: reference_cost()` | fewest lines for one template |
+| `\refLinesMax` | 169 | `case_lifecycle_bench reference agents: reference_cost()` | most lines for one template |
