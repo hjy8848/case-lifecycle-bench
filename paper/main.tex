@@ -45,27 +45,27 @@
   \noindent\begin{minipage}{\textwidth}
     \centering
     \input{figures/fig1.tex}
-    \captionof{figure}{The conversation ends on Monday; the case does not. What the agent owes depends on what the carrier does after the customer has left, and the same Monday chat has three correct endings. A chat-level score passes all three; closing the ticket on Monday fails all three.}
+    \captionof{figure}{The conversation ends on Monday; the case does not. The same chat has three correct endings, set by what the carrier does after the customer has left: a chat-level score passes all three, and closing on Monday fails all three.}
     \label{fig:monday}
-  \end{minipage}\par\vspace{6pt}
+  \end{minipage}\par\vspace{2pt}
 }
 \makeatother
 \maketitle
 
 \begin{abstract}
-A service conversation can end long before the case does: the carrier replies on Tuesday, the refund settles on Thursday, and the customer has said goodbye on Monday. We ask what an agent still owes once the conversation is over, and whether today's agents keep it. \bench{} runs \nInstances{} service cases in five domains on a virtual clock; a case can correctly end resolved, waiting with a way back, or handed over, and is graded at a fixed deadline rather than at the end of the chat. Across six models, \lbUndoneMin--\lbUndoneMax\% of the runs in which the customer left every conversation satisfied still leave a responsibility unfulfilled. Waking the agent when events arrive does not help, and giving it the full history of past sessions helps little (\respAll\% to \respEOne\%, not significant). An agent can incur a responsibility by what it says, by what it does, and by what it reads; \ledger{} carries these responsibilities, not the history, from one session to the next. \pending{effect relative to CRM-only context and full history, memory cost, and which errors each half prevents.}
+A service conversation can end long before the case does: the carrier replies on Tuesday, the refund settles on Thursday, and the customer has said goodbye on Monday. We ask what an agent still owes once the conversation is over, and whether today's agents keep it. \bench{} runs \nInstances{} service cases in five domains on a virtual clock; a case can correctly end resolved, waiting with a way back, or handed over, and is graded at a fixed deadline rather than at the end of the chat. Across six models, \lbUndoneMin--\lbUndoneMax\% of the runs in which the customer left every conversation satisfied still leave a responsibility unfulfilled. Waking the agent when events arrive does not help, and giving it the full history of past sessions helps little (\respAll\% to \respEOne\%, not significant). An agent can incur a responsibility by what it says, by what it does, and by what it reads; \ledger{} carries these responsibilities, not the history, from one session to the next. \pending{\ledger{} results.}
 \end{abstract}
 
 \section{Introduction}
 On Monday, a customer asks to cancel a shipment. The agent requests interception and promises a refund once the parcel is stopped. The customer says \lq\lq thanks, bye\rq\rq. By Friday, a careful agent might have verified a refund, kept a still-moving parcel under review, or handed a delivered parcel over to a human (Figure~\ref{fig:monday}). The customer has left, but the case has not: the carrier, the payment system and the policy all keep moving. \emph{The score depends on where we stop watching.}
 
-\textbf{This is a different kind of task.} \lq\lq Book me a flight\rq\rq{} ends when the booking succeeds. \lq\lq Refund this order and tell me when the money arrives\rq\rq{} does not: the agent's action starts a process it does not control, the result arrives days later, and the right move in the meantime may be to wait. Success is no longer an action completed but a responsibility discharged. Existing agent benchmarks check the world when the episode ends \citep{yao2025taubench,barres2025tau2}; they cannot tell an agent that finished the work from one that only promised to.
+\textbf{This is a different kind of task.} \lq\lq Book me a flight\rq\rq{} ends when the booking succeeds. \lq\lq Refund this order and tell me when the money arrives\rq\rq{} does not: the agent's action starts a process it does not control, the result arrives days later, and the right move in the meantime may be to wait. Success is no longer an action completed but a responsibility discharged. Existing benchmarks grade the world at episode end \citep{yao2025taubench,barres2025tau2}; they cannot tell finished work from a promise.
 
-\textbf{What does an agent still owe once the conversation is over?} We argue that an agent can acquire a responsibility without being asked: by making a promise (\lq\lq I'll refund you once it's stopped\rq\rq), by taking an action whose outcome is still uncertain (a refund request that timed out), or by reading a state that activates a policy obligation (a failed payout the customer must be told about). A reliable service agent must carry all three across sessions until each is discharged, handed over or released.
+\textbf{What does an agent still owe once the conversation is over?} An agent can acquire a responsibility without being asked: by a promise (\lq\lq I'll refund you once it's stopped\rq\rq), by an action whose outcome is still uncertain (a refund request that timed out), or by reading a state that activates a policy obligation (a failed payout the customer must be told about). An agent must carry all three until each is discharged, handed over or released.
 
-\textbf{\bench{} keeps the world running between sessions.} Each of its \nInstances{} cases across five service domains unfolds on a virtual clock, can correctly end resolved, waiting with a way back, or handed over, and is graded at a fixed observation deadline. \emph{An open ticket can be the right result.} Deterministic checks score what the agent owed; a simulated customer scores how the conversations ended.
+\textbf{\bench{} keeps the world running between sessions.} Each of its \nInstances{} cases unfolds on a virtual clock, can correctly end resolved, waiting with a way back, or handed over, and is graded at a fixed deadline. \emph{An open ticket can be the right result.} Deterministic checks score what was owed; a simulated customer scores the conversations.
 
-\textbf{Why do agents fail?} We follow one line of questions, each ruling out an explanation. \emph{Are satisfied customers served?} Often not: across six models, \lbUndoneMin--\lbUndoneMax\% of fully satisfied runs leave work undone (Figures~\ref{fig:gap} and \ref{fig:models}). \emph{Do agents wake too late?} No: notifying the agent of each event makes conversations better but not work more complete. \emph{Do they forget the past?} Not mainly: the full history of earlier sessions moves fulfilment only from \respAll\% to \respEOne\%. What fails is not access to what happened but knowledge of what is still owed.
+\textbf{Why do agents fail?} Each question rules out one explanation. \emph{Are satisfied customers served?} Often not: across six models, \lbUndoneMin--\lbUndoneMax\% of fully satisfied runs leave work undone (Figures~\ref{fig:gap} and \ref{fig:models}). \emph{Do agents wake too late?} No: event notifications improve conversations, not completed work. \emph{Do they forget the past?} Not mainly: full history moves fulfilment only from \respAll\% to \respEOne\%. What fails is not access to what happened but knowledge of what is still owed.
 
 \textbf{This suggests carrying debts rather than diaries.} \ledger{} turns the definition of a responsibility into the agent's bookkeeping: it records what is owed from all three sources, shows the agent its open accounts when it wakes, and requires every account to be settled, carried, handed over or released before it leaves. \pending{one-sentence result.}
 
@@ -232,22 +232,6 @@ If being woken is not enough and the history is not enough, the agent must wake 
 
 \section{Does Carrying Debts Help?}
 \label{sec:results}
-\pending{second batch. Each subsection opens with its answer, a number and a paired test; the lead sentence is one of two fixed in advance: E3 above E1, or E3 level with E1 at far less memory. Both require E3 above E0 and E2.}
-
-\subsection{Does the ledger raise fulfilment?}
-E3 against E0, E1 and E2 under both notification settings (Table~\ref{tab:main}; prediction P1). \pending{second batch.}
-
-\subsection{Where does it help?}
-Whether gains fall on the errors across time while errors within one conversation stay unchanged, and how many responsibilities are recorded, shown and settled (Figure~\ref{fig:funnel}; P2). \pending{second batch.}
-
-\subsection{Which half prevents which error?}
-A1, A2 and A3 against E3 on the same cases, rows in the order of Figure~\ref{fig:sources} (Figure~\ref{fig:ablation}; P3, P4). \pending{second batch.}
-
-\subsection{Does waking help now?}
-The Event-push minus Poll-only difference under E3, against the same difference under E0 (P5). \S\ref{sec:push} found waking alone does not help; with a ledger it might. \pending{second batch; reported whichever way it falls.}
-
-\textbf{Cost.} Total tokens per run, including the bookkeeping call, not only memory per session. \pending{second batch.}
-
 \begin{table*}[t]
 \centering\small
 \input{figures/table2.tex}
@@ -270,6 +254,24 @@ The Event-push minus Poll-only difference under E3, against the same difference 
 \caption{\pending{Where are responsibilities lost?}}
 \label{fig:funnel}\end{minipage}
 \end{figure*}
+
+\pending{second batch. Each subsection opens with its answer, a number and a paired test; the lead sentence is one of two fixed in advance: E3 above E1, or E3 level with E1 at far less memory. Both require E3 above E0 and E2.}
+
+\subsection{Does the ledger raise fulfilment?}
+E3 against E0, E1 and E2 under both notification settings (Table~\ref{tab:main}; prediction P1). \pending{second batch.}
+
+\subsection{Where does it help?}
+Whether gains fall on the errors across time while errors within one conversation stay unchanged, and how many responsibilities are recorded, shown and settled (Figure~\ref{fig:funnel}; P2). \pending{second batch.}
+
+\subsection{Which half prevents which error?}
+A1, A2 and A3 against E3 on the same cases, rows in the order of Figure~\ref{fig:sources} (Figure~\ref{fig:ablation}; P3, P4). \pending{second batch.}
+
+\subsection{Does waking help now?}
+The Event-push minus Poll-only difference under E3, against the same difference under E0 (P5). \S\ref{sec:push} found waking alone does not help; with a ledger it might. \pending{second batch; reported whichever way it falls.}
+
+\textbf{Cost.} Total tokens per run, including the bookkeeping call, not only memory per session. \pending{second batch.}
+
+
 
 \section{Discussion and Related Work}
 \label{sec:discussion}
