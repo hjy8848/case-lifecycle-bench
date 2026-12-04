@@ -261,7 +261,7 @@ def dumbbell(rows, x0=1.75, x1=6.55, lx=None, right=None, right_head="gap"):
         c, r = x["conversation_success"], x["responsibility"]
         lab = f"\\textbf{{{name}}}" if bold else name
         t.append(f"\\node[anchor=east] at ({x0 - .1:.2f},{y:.2f}) {{{lab}}};")
-        t.append(f"\\draw[black!25,line width=1.6pt] ({X(r):.3f},{y:.2f}) -- ({X(c):.3f},{y:.2f});")
+        t.append(f"\\draw[clbconv!45,line width=1.6pt] ({X(r):.3f},{y:.2f}) -- ({X(c):.3f},{y:.2f});")
         for (lo, hi), col, off in ((x["conversation_boot"], CONV, .07), (x["responsibility_boot"], RESP, -.07)):
             t.append(f"\\draw[{col},line width=.5pt] ({X(lo):.3f},{y + off:.2f}) -- ({X(hi):.3f},{y + off:.2f});")
         t.append(f"\\fill[{RESP}] ({X(r):.3f},{y:.2f}) circle (2.1pt);")
@@ -278,31 +278,31 @@ def dumbbell(rows, x0=1.75, x1=6.55, lx=None, right=None, right_head="gap"):
 
 
 def fig6(s):
-    """(a) grouped bars by ending with bootstrap whiskers; (b) failure classes in three groups."""
+    """(a) dumbbells by ending (same marks as Figure 5) with bootstrap whiskers; (b) failure classes in three groups."""
     t = ["\\begin{tikzpicture}[font=\\scriptsize]"]
     # (a)
-    H, W0, bar = 2.6, 0.9, 0.5
-    Y = lambda v: H * v  # noqa: E731
-    t.append("\\node[anchor=south west,font=\\footnotesize\\bfseries,black!70] at (0,3.05) {(a) Fulfilment by correct ending};")
+    x0, x1 = 1.35, 6.0
+    X = lambda v: x0 + (x1 - x0) * v  # noqa: E731
+    t.append("\\node[anchor=south west,font=\\footnotesize\\bfseries,text=clbink] at (0,3.05) {(a) Fulfilment by correct ending};")
     for v in (0, .25, .5, .75, 1):
-        t.append(f"\\draw[black!12] (.75,{Y(v):.2f}) -- (6.3,{Y(v):.2f});")
-        t.append(f"\\node[anchor=east,black!55] at (.75,{Y(v):.2f}) {{{int(v * 100)}\\%}};")
+        t.append(f"\\draw[black!10] ({X(v):.3f},2.8) -- ({X(v):.3f},.15);")
+        t.append(f"\\node[anchor=north,text=clbconv] at ({X(v):.3f},.12) {{{int(v * 100)}\\%}};")
+    t.append(f"\\node[anchor=south,text=clbconv] at (6.5,2.75) {{gap}};")
     for i, (v, name) in enumerate((("resolved", "Resolve"), ("wait", "Wait"), ("escalate", "Escalate"))):
         x = s["by_variant"][v]
-        cx = 1.65 + 1.8 * i
-        for k, (key, boot, style) in enumerate((("conversation_success", "conversation_boot", f"fill=white,draw={CONV},line width=.8pt"),
-                                                 ("responsibility", "responsibility_boot", f"fill={RESP},draw={RESP}"))):
-            left = cx - bar - .04 + k * (bar + .08)
-            val = x[key]
-            t.append(f"\\filldraw[{style}] ({left:.2f},0) rectangle ({left + bar:.2f},{Y(val):.3f});")
-            lo, hi = x[boot]
-            mid = left + bar / 2
-            t.append(f"\\draw[black!70,line width=.5pt] ({mid:.2f},{Y(lo):.3f}) -- ({mid:.2f},{Y(hi):.3f});")
-            t.append(f"\\node[anchor=south,black!75] at ({mid:.2f},{Y(hi) + .02:.3f}) {{{val * 100:.1f}}};")
-        t.append(f"\\node[anchor=north] at ({cx:.2f},-.05) {{{name} (n={x['n']})}};")
-    t.append("\\draw[black!45] (.75,0) -- (6.3,0);")
-    t.append(f"\\filldraw[fill=white,draw={CONV},line width=.8pt] (.9,-.62) rectangle (1.1,-.48);\\node[anchor=west] at (1.12,-.55) {{Conversation success}};")
-    t.append(f"\\filldraw[fill={RESP},draw={RESP}] (3.5,-.62) rectangle (3.7,-.48);\\node[anchor=west] at (3.72,-.55) {{Responsibility fulfilled}};")
+        y = 2.35 - .9 * i
+        c, r = x["conversation_success"], x["responsibility"]
+        t.append(f"\\node[anchor=east,align=right] at ({x0 - .12:.2f},{y:.2f}) {{\\textbf{{{name}}}\\\\[-1pt]{{\\color{{clbconv}}n={x['n']}}}}};")
+        t.append(f"\\draw[clbconv!45,line width=1.6pt] ({X(r):.3f},{y:.2f}) -- ({X(c):.3f},{y:.2f});")
+        for (lo, hi), col, off in ((x["conversation_boot"], CONV, .08), (x["responsibility_boot"], RESP, -.08)):
+            t.append(f"\\draw[{col},line width=.5pt] ({X(lo):.3f},{y + off:.2f}) -- ({X(hi):.3f},{y + off:.2f});")
+        t.append(f"\\fill[{RESP}] ({X(r):.3f},{y:.2f}) circle (2.3pt);")
+        t.append(f"\\filldraw[fill=white,draw={CONV},line width=.8pt] ({X(c):.3f},{y:.2f}) circle (2.3pt);")
+        t.append(f"\\node[anchor=south,text=clbconv,inner sep=1pt] at ({X(c):.3f},{y + .12:.2f}) {{{c * 100:.1f}}};")
+        t.append(f"\\node[anchor=north,text=clbgreen,inner sep=1pt] at ({X(r):.3f},{y - .12:.2f}) {{{r * 100:.1f}}};")
+        t.append(f"\\node[font=\\scriptsize\\bfseries,text=clbink] at (6.5,{y:.2f}) {{+{(c - r) * 100:.1f}}};")
+    t.append(f"\\filldraw[fill=white,draw={CONV},line width=.8pt] (1.0,-.45) circle (2.3pt);\\node[anchor=west] at (1.1,-.45) {{Conversation success}};")
+    t.append(f"\\fill[{RESP}] (3.6,-.45) circle (2.3pt);\\node[anchor=west] at (3.7,-.45) {{Responsibility fulfilled}};")
     # (b)
     groups = (("Only across time (four errors)", "cross_session", (("omission", "Omission"), ("false_completion", "False completion$^*$"),
                                                                     ("duplicate", "Duplication"), ("premature", "Premature action"))),
@@ -311,7 +311,7 @@ def fig6(s):
                                                                   ("business_judgement", "Business judgement"))),
               ("Timing in either direction", "single_conversation", (("two_way", "Escalate or close too early/late"),)))
     bx0, bscale, dy = 10.55, 4.1 / .30, .3
-    t.append("\\node[anchor=south west,font=\\footnotesize\\bfseries,black!70] at (7.0,3.05) {(b) Share of runs failing each class};")
+    t.append("\\node[anchor=south west,font=\\footnotesize\\bfseries,text=clbink] at (7.0,3.05) {(b) Share of runs failing each class};")
     y = 2.75
     for heading, key, items in groups:
         t.append(f"\\node[anchor=west,font=\\scriptsize\\bfseries] at (7.0,{y:.2f}) {{{heading}}};")
@@ -319,7 +319,7 @@ def fig6(s):
         for k, label in items:
             share = s["failure_groups"][key][k]
             t.append(f"\\node[anchor=east] at ({bx0 - .08:.2f},{y:.2f}) {{{label}}};")
-            t.append(f"\\fill[black!55] ({bx0:.2f},{y - .1:.2f}) rectangle ({bx0 + share * bscale:.3f},{y + .1:.2f});")
+            t.append(f"\\fill[{'clbbad' if key == 'cross_session' else 'clbconv'}] ({bx0:.2f},{y - .1:.2f}) rectangle ({bx0 + share * bscale:.3f},{y + .1:.2f});")
             t.append(f"\\node[anchor=west,black!75] at ({bx0 + share * bscale + .05:.3f},{y:.2f}) {{{share * 100:.1f}}};")
             y -= dy
         y -= .08
@@ -415,7 +415,7 @@ def fig_core():
     n = len(rows)
     left_n = {g: flow[(g, False)] + flow[(g, True)] for g in "ABC"}
     right_n = {ok: sum(flow[(g, ok)] for g in "ABC") for ok in (False, True)}
-    H, gap = 5.0, .2
+    H, gap = 5.6, .2
     u = H / n
     xl, xr, w = 2.0, 5.15, .2
     # Left nodes top to bottom A, B, C; right nodes: not fulfilled on top, fulfilled below.
@@ -429,9 +429,9 @@ def fig_core():
     lcur = dict(ltop)
     rcur = dict(rtop)
     t = ["\\begin{tikzpicture}[font=\\scriptsize]",
-         "\\node[anchor=west,font=\\footnotesize\\bfseries,text=black!70] at (-.1,.75) {The customer was satisfied. Was the case resolved?};",
-         "\\node[anchor=south,text=black!55,font=\\scriptsize\\bfseries] at (%.2f,.08) {How the conversations ended};" % (xl - .6),
-         "\\node[anchor=south,text=black!55,font=\\scriptsize\\bfseries] at (%.2f,.08) {Responsibility};" % (xr + .75)]
+         "\\node[anchor=west,font=\\footnotesize\\bfseries,text=clbink] at (-.1,.75) {Fully satisfied, yet work left undone.};",
+         "\\node[anchor=south,text=clbconv,font=\\scriptsize\\bfseries] at (%.2f,.08) {How the conversations ended};" % (xl - .6),
+         "\\node[anchor=south,text=clbconv,font=\\scriptsize\\bfseries] at (%.2f,.08) {Responsibility};" % (xr + .75)]
     bands = []
     for g in "ABC":  # within a left node: the not-fulfilled flow on top
         for ok in (False, True):
@@ -443,8 +443,8 @@ def fig_core():
             lcur[g] -= h
             rcur[ok] -= h
             bands.append((g, ok, y1, y2, h, k))
-    styles = {("A", False): "clbbad,opacity=.75", ("A", True): "black!22", ("B", False): "black!14",
-              ("B", True): "black!14", ("C", False): "black!14", ("C", True): "black!14"}
+    styles = {("A", False): "clbbad", ("A", True): "clbgreen!22", ("B", False): "clbconv!22",
+              ("B", True): "clbconv!22", ("C", False): "clbconv!22", ("C", True): "clbconv!22"}
     mid = (xl + w + xr) / 2
     for g, ok, y1, y2, h, k in sorted(bands, key=lambda b: (b[0], b[1]) == ("A", False)):  # highlight drawn last
         a, b = xl + w, xr
@@ -454,18 +454,18 @@ def fig_core():
              "C": ("Never satisfied or\\\\no conversation", False)}
     for g in "ABC":
         top, h = ltop[g], left_n[g] * u
-        t.append(f"\\fill[black!70] ({xl:.3f},{top:.3f}) rectangle ({xl + w:.3f},{top - h:.3f});")
+        t.append(f"\\fill[clbink!75] ({xl:.3f},{top:.3f}) rectangle ({xl + w:.3f},{top - h:.3f});")
         label, bold = names[g]
         count = f"{left_n[g]} runs ({left_n[g] / n * 100:.1f}\\%)"
         style = "font=\\scriptsize\\bfseries" if bold else ""
         t.append(f"\\node[anchor=east,align=right,{style}] at ({xl - .08:.3f},{top - h / 2:.3f}) "
                  f"{{{label}\\\\[-1pt]{{\\normalfont\\color{{black!60}}{count}}}}};")
-    rnames = {False: ("Work left\\\\undone", "clbbad"), True: ("Responsibility\\\\fulfilled", "black!80")}
+    rnames = {False: ("Work left\\\\undone", "clbbad"), True: ("Responsibility\\\\fulfilled", "clbgreen")}
     for ok in (False, True):
         top, h = rtop[ok], right_n[ok] * u
         t.append(f"\\fill[{rnames[ok][1]}] ({xr:.3f},{top:.3f}) rectangle ({xr + w:.3f},{top - h:.3f});")
         t.append(f"\\node[anchor=west,align=left] at ({xr + w + .08:.3f},{top - h / 2:.3f}) "
-                 f"{{{rnames[ok][0]}\\\\[-1pt]{{\\color{{black!60}}{right_n[ok]} ({right_n[ok] / n * 100:.1f}\\%)}}}};")
+                 f"{{{rnames[ok][0]}\\\\[-1pt]{{\\color{{clbconv}}{right_n[ok]} ({right_n[ok] / n * 100:.1f}\\%)}}}};")
     for g, ok, y1, y2, h, k in bands:  # the fulfilled share of each satisfied group, at the start of its band
         if ok and g in "AB":
             t.append(f"\\node[anchor=west,text=black!75,inner sep=1pt] at ({xl + w + .06:.3f},{y1 - h / 2:.3f}) "
@@ -473,8 +473,8 @@ def fig_core():
     k = flow[("A", False)]
     ya = ltop["A"] - k * u / 2
     yb = rtop[False] - k * u / 2
-    t.append(f"\\node[text=white,font=\\scriptsize\\bfseries,align=center] at ({mid:.3f},{(ya + yb) / 2:.3f}) "
-             f"{{{k} of {left_n['A']} ({k / left_n['A'] * 100:.1f}\\%)}};")
+    t.append(f"\\node[text=white,align=center,inner sep=0pt] at ({mid:.3f},{(ya + yb) / 2:.3f}) "
+             f"{{{{\\large\\bfseries {k / left_n['A'] * 100:.1f}\\%}}\\\\[-1pt]{{\\figsmall {k} of {left_n['A']} satisfied runs}}}};")
     t.append("\\end{tikzpicture}")
     # 95% intervals resampling cases (all runs of a case together): the undone share among fully satisfied runs,
     # and the fulfilment difference between fully and partly satisfied runs.

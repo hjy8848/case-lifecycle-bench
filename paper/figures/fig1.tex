@@ -1,44 +1,44 @@
-% Fig. 1: the conversation ends on Monday, the case runs to Friday; the same chat has three correct endings.
+% Fig. 1: the conversation ends on Monday, the responsibility runs to Friday; the same chat has three correct endings.
 \begin{tikzpicture}[x=.96cm,font=\scriptsize,
-  box/.style={draw=black!18,fill=#1,rounded corners=2pt,minimum height=.44cm,align=center,inner sep=2pt},
+  box/.style={draw=black!18,fill=#1,rounded corners=2pt,minimum height=.46cm,align=center,inner sep=2pt},
   box/.default=white,
-  head/.style={font=\scriptsize\bfseries,text=black!65,align=center},
-  lane/.style={anchor=east,font=\scriptsize\bfseries,text=black!70},
-  arr/.style={-{To[length=2pt]},black!45}]
-\node[anchor=west,font=\small\bfseries,text=black!70] at (-1.75,1.0) {The conversation ends on Monday; the case does not.};
+  head/.style={font=\scriptsize\bfseries,text=clbink!80,align=center},
+  lane/.style={anchor=east,font=\scriptsize\bfseries,text=clbink}]
+\node[anchor=west,font=\small\bfseries,text=clbink] at (-1.75,1.2) {The conversation ends on Monday; the case does not.};
 % day axis
-\foreach \x/\d in {0/Mon,1.55/Tue,3.1/Wed,4.65/Thu,6.2/Fri}
-  \node[text=black!50] at (\x,.45) {\d};
-% conversation lane
-\node[lane] at (-.25,0) {Conversation};
-\draw[black!45,line width=.8pt] (0,0) -- (.3,0);
-\draw[black!15,dashed] (.3,0) -- (6.2,0);
-\fill[black!60] (0,0) circle (2.2pt);
-\node[anchor=west,text=black!70,fill=white,inner sep=1pt] at (.18,0) {\lq\lq Thanks, bye.\rq\rq\ \textcolor{clbgreen}{\ding{51}}};
-\node[anchor=west,text=black!45,fill=white,inner sep=1pt] at (2.6,0) {nothing left to grade};
-% case lane
-\node[lane] at (-.25,-.85) {Case};
-\draw[black!45,line width=.8pt] (0,-.85) -- (6.2,-.85);
-\fill[black!60] (0,-.85) circle (2.2pt);
-\node[below=1pt,text=black!60,font=\figsmall] at (0,-.85) {interception};
-\fill[clbgreen] (.75,-.85) circle (2.4pt);
-\node[above=1pt,text=clbgreen!80!black,font=\figsmall] at (.75,-.85) {carrier update};
-\fill[black!60] (1.55,-.85) circle (2.2pt);
-\node[below=1pt,text=black!60,font=\figsmall] at (1.75,-.85) {scheduled check};
-\fill[black!60] (4.65,-.85) circle (2.2pt);
-\node[above=1pt,text=black!60,font=\figsmall] at (4.65,-.85) {customer returns};
-\filldraw[fill=white,draw=black!70,line width=.7pt] (6.2,-.85) circle (2.6pt);
-\node[below=1pt,text=black!80,font=\figsmall\bfseries] at (6.2,-.85) {graded here};
-\node[anchor=west,text=black!60,font=\figsmall] at (-.05,-1.42) {owed: verify stop, refund once, check settlement, tell customer};
+\foreach \x/\d in {0/Mon,1.55/Tue,3.1/Wed,4.65/Thu,6.2/Fri}{
+  \node[text=clbconv] at (\x,.68) {\d};
+  \draw[black!8] (\x,.5) -- (\x,-1.25);
+}
+% conversation: short, then nothing
+\node[lane] at (-.25,.15) {Conversation};
+\draw[clbconv,line width=1.2pt] (0,.15) -- (.25,.15);
+\filldraw[fill=white,draw=clbconv,line width=.8pt] (0,.15) circle (2.4pt);
+\node[anchor=west,text=clbink,inner sep=1pt] at (.3,.15) {\lq\lq Thanks, bye.\rq\rq\ \textcolor{clbgreen}{\ding{51}}};
+\node[anchor=west,text=clbconv,font=\figsmall\itshape] at (2.75,.15) {nothing left to grade};
+% case: the responsibility stays open all week
+\node[lane] at (-.25,-.75) {Case};
+\fill[clbgreen!16] (0,-.62) rectangle (6.2,-.88);
+\draw[clbgreen,line width=1.2pt] (0,-.75) -- (6.2,-.75);
+\fill[clbgreen] (0,-.75) circle (2.4pt);
+\node[below=3pt,text=clbink,font=\figsmall] at (0,-.75) {interception};
+\fill[clbink] (.75,-.75) circle (2.2pt);
+\node[above=3pt,text=clbink,font=\figsmall] at (.75,-.75) {carrier update};
+\fill[clbink] (1.55,-.75) circle (2.2pt);
+\node[below=3pt,text=clbink,font=\figsmall] at (1.75,-.75) {scheduled check};
+\fill[clbink] (4.65,-.75) circle (2.2pt);
+\node[above=3pt,text=clbink,font=\figsmall] at (4.65,-.75) {customer returns};
+\filldraw[fill=white,draw=clbink,line width=.8pt] (6.2,-.75) circle (2.8pt);
+\node[below=3pt,text=clbink,font=\figsmall\bfseries] at (6.2,-.75) {graded here};
+\node[anchor=west,text=clbgreen!85!black,font=\figsmall\bfseries] at (-.08,-1.5) {Owed all week: verify the stop, refund once, tell the customer.};
 % three endings
-\draw[black!15] (6.95,.7) -- (6.95,-1.75);
-\foreach \x/\t in {7.95/Carrier\\update,9.45/Correct\\ending,11.05/What is\\owed,12.55/Chat\\score,13.75/Closed\\on Mon.}
-  \node[head,anchor=south] at (\x,.18) {\t};
-\foreach \y/\upd/\ending/\owed in {0/Stopped/Resolve/{refund, verify},-.6/Still moving/Wait/{keep open, check},-1.2/Delivered/Escalate/hand over}{
-  \node[box,minimum width=1.55cm] at (7.95,\y-.1) {\upd};
-  \node[box=black!6,minimum width=1.3cm] at (9.45,\y-.1) {\ending};
-  \node[text=black!65] at (11.05,\y-.1) {\owed};
-  \node[text=clbgreen] at (12.55,\y-.1) {\ding{51}};
-  \node[text=clbbad] at (13.75,\y-.1) {\ding{55}};
+\draw[black!12] (7.15,.95) -- (7.15,-1.7);
+\foreach \x/\t in {8.3/Carrier\\update,10.05/Correct\\ending,11.85/Chat\\score,13.45/Closed\\on Mon.}
+  \node[head,anchor=south] at (\x,.32) {\t};
+\foreach \y/\upd/\ending in {0/Stopped/Resolve,-.65/Still moving/Wait,-1.3/Delivered/Escalate}{
+  \node[box,minimum width=1.75cm] at (8.3,\y-.05) {\upd};
+  \node[box=ledgerpale,minimum width=1.45cm,text=clbgreen!85!black,font=\scriptsize\bfseries] at (10.05,\y-.05) {\ending};
+  \node[text=clbconv,font=\small] at (11.85,\y-.05) {\ding{51}};
+  \node[text=clbbad,font=\small] at (13.45,\y-.05) {\ding{55}};
 }
 \end{tikzpicture}

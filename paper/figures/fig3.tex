@@ -2,10 +2,10 @@
 % folded into the middle column, real leaderboard range on the score gap).
 \begin{tikzpicture}[x=.965cm,font=\scriptsize,
   panel/.style={draw=black!15,rounded corners=3pt},
-  title/.style={anchor=north west,font=\footnotesize\bfseries,text=black!75},
-  card/.style={draw=black!18,fill=black!3,rounded corners=2pt,align=center,inner sep=2.5pt},
-  arr/.style={-{To[length=2.5pt]},black!45},
-  lab/.style={align=center,text=black!55,font=\figsmall,inner sep=1pt}]
+  title/.style={anchor=north west,font=\footnotesize\bfseries,text=clbink},
+  card/.style={draw=black!15,fill=clbpaper,rounded corners=2pt,align=center,inner sep=2.5pt,text=clbink},
+  arr/.style={-{To[length=2.5pt]},clbconv},
+  lab/.style={align=center,text=clbconv,font=\figsmall,inner sep=1pt}]
 % ---------- panels
 \draw[panel] (0,0) rectangle (3.35,-5.2);
 \draw[panel] (3.6,0) rectangle (11.3,-5.2);
@@ -35,8 +35,8 @@
 % timeline
 \foreach \x/\d/\t in {7.7/Mon/visit,8.5/pm/carrier,9.3/Tue/check,10.2/Thu/return,11.0/Fri/deadline}
   \node[lab,anchor=south] at (\x,-3.3) {\d\\\t};
-\node[anchor=east,font=\figsmall\bfseries,text=black!65] at (7.6,-3.55) {Poll-only};
-\node[anchor=east,font=\figsmall\bfseries,text=black!65] at (7.6,-4.1) {Event-push};
+\node[anchor=east,font=\figsmall\bfseries,text=clbink] at (7.6,-3.55) {Poll-only};
+\node[anchor=east,font=\figsmall\bfseries,text=clbink] at (7.6,-4.1) {Event-push};
 \foreach \y in {-3.55,-4.1}{
   \draw[black!30] (7.7,\y) -- (11.0,\y);
   \foreach \x in {7.7,9.3,10.2} \fill[black!55] (\x,\y) circle (1.8pt);
@@ -48,8 +48,8 @@
 \draw[arr] (11.3,-1.95) -- (11.55,-1.95);
 % ---------- 3 grade
 \node[card,text width=3.95cm] (g1) at (13.775,-.85) {\textbf{Conversation success}\\simulated customer};
-\node[text=clbbad,font=\footnotesize\bfseries] at (12.05,-1.53) {$\neq$};
-\node[anchor=west,text=clbbad,text width=3.5cm,align=left,font=\figsmall\bfseries] at (12.3,-1.53) {\lbUndoneMin--\lbUndoneMax\% of satisfied runs fail here (six models)};
+\node[text=clbink,font=\footnotesize\bfseries] at (12.05,-1.53) {$\neq$};
+\node[anchor=west,text=clbink,text width=3.5cm,align=left,font=\figsmall] at (12.3,-1.53) {a satisfied customer does not mean the work was done};
 \node[card,text width=3.95cm] (g2) at (13.775,-2.25) {\textbf{Responsibility fulfilment}\\deterministic checks};
 \foreach \x/\y/\t in {12.75/-3.0/Omission,14.8/-3.0/False completion,12.75/-3.5/Duplication,14.8/-3.5/Premature action}
   \node[draw=clbbad!60,fill=clbbad!6,text=clbbad,rounded corners=1.5pt,minimum width=1.95cm,minimum height=.38cm,inner sep=1pt] at (\x,\y) {\t};

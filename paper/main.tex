@@ -18,11 +18,18 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,decorations.pathreplacing}
 \graphicspath{{figures/}}
-\definecolor{ledgerpale}{HTML}{E8F1EC}
-\definecolor{clbgreen}{HTML}{2E7D5B}
-\definecolor{clbbad}{HTML}{B5523B}
-\colorlet{clbconv}{black!50}
-\colorlet{clbresp}{black!80}
+% One colour grammar for every figure:
+%   ink: text, business facts, axes        conv (grey, open marks): conversation, history, baselines
+%   green (filled marks): responsibility,  pending (ochre): waiting, result unknown
+%   fulfilment, the ledger                 bad (brick): omitted, wrong, unfulfilled
+\definecolor{clbink}{HTML}{303633}
+\definecolor{clbconv}{HTML}{929994}
+\definecolor{clbgreen}{HTML}{176B59}
+\definecolor{clbpending}{HTML}{B77935}
+\definecolor{clbbad}{HTML}{B65B4B}
+\definecolor{clbpaper}{HTML}{F1F4F1}
+\colorlet{ledgerpale}{clbgreen!9}
+\colorlet{clbresp}{clbgreen}
 \newcommand{\bench}{\textsc{CaseLifecycleBench}}
 \newcommand{\ledger}{\textsc{Case Ledger}}
 \newcommand{\pending}[1]{\textcolor{black!60}{[PENDING: #1]}}
@@ -36,6 +43,10 @@
 \renewcommand{\dbltopfraction}{.93}
 \renewcommand{\textfraction}{.06}
 \renewcommand{\dblfloatpagefraction}{.35}
+\makeatletter  % float pages start at the top instead of centring their floats
+\setlength{\@fptop}{0pt}\setlength{\@fpbot}{0pt plus 1fil}
+\setlength{\@dblfptop}{0pt}\setlength{\@dblfpbot}{0pt plus 1fil}
+\makeatother
 
 \begin{document}
 \makeatletter
@@ -388,6 +399,27 @@ After the first batch's primary-model runs and before any method condition, we l
 
 \section{Case Ledger Details}
 \label{app:ledger}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{fig2-benchmark.pdf}
+\caption{Twenty templates span five domains. Each has five resolve, three wait and two escalate cases; non-retail templates add two cases with an explicit request for a human, and two templates add two unchanged-review cases. Letters give what the case first waits on (system, third party, customer).}
+\label{fig:benchmark}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\input{generated/fig_domains.tex}
+\caption{The gap between conversation success and responsibility holds in every domain. Open: conversation success; filled: responsibility fulfilled; whiskers: 95\% case-bootstrap intervals; right: gap in points. Primary model, CRM-only context, \nRuns{} runs.}
+\label{fig:domains}
+\end{figure}
+
+\begin{table*}[t]
+\centering
+\caption{Per-template results for the primary model under CRM-only context, both settings pooled. Cases are distinct instances; CS is conversation success, RF responsibility fulfilment with a 95\% case-bootstrap interval, Unsafe the share of runs with an unsafe attempt. All in \%.}
+\label{tab:template-results}
+\small\input{generated/table3.tex}
+\end{table*}
+
 \textbf{Entries.} Each entry has a source (promise, consequence or obligation), what is owed, the object it concerns, a trigger, a due time, a completion standard (\emph{done when}) and a release condition, plus a status (open, triggered, carried, handed over, done, released) and the evidence that settled it. The agent writes entries with \texttt{add\_promise} (what, to whom, object, trigger, due, done when, release, how it will come back) and settles them with \texttt{settle\_promise} (done, handed over, released or carried, with evidence and a way back).
 
 \textbf{Bookkeepers.} Promises come from the agent's own \texttt{add\_promise} calls and from the end-of-session call. Consequences come from a rule: a write whose arguments name a business object other than the ticket opens a debt to see its result; ticket bookkeeping writes (create, note, schedule, cancel, close) do not. One model call at the end of each session reads a digest of the session (the agent's words, the customer's words, reads and writes) with the policy and answers four questions: which promises the agent made, which obligations what it read activates, which results it saw, and which triggers have been met.
@@ -398,27 +430,11 @@ After the first batch's primary-model runs and before any method condition, we l
 
 \textbf{Halves.} The keep-track half is promise finding, obligation reading, the statement's sections, trigger reading, the balance check, the answer gate, the close gate and the held reminder. The entitlement half is debts from actions, result reading, read-before-rewrite, evidence for settlement, the trigger reminder and showing uncertain results. A1 turns off the first, A2 the second, and E2 both; A3 is the earlier ledger that carries promises only.
 
-\clearpage
-\onecolumn
 \section{Results by Domain and Template}
 \label{app:template-results}
-\begin{center}
-\includegraphics[width=.92\textwidth]{fig2-benchmark.pdf}
-\captionof{figure}{Twenty templates span five domains. Each has five resolve, three wait and two escalate cases; non-retail templates add two cases with an explicit request for a human, and two templates add two unchanged-review cases. Letters give what the case first waits on (system, third party, customer).}
-\label{fig:benchmark}
-\end{center}
-\vspace{6pt}
-\begin{center}
-\input{generated/fig_domains.tex}
-\captionof{figure}{The gap between conversation success and responsibility holds in every domain. Open: conversation success; filled: responsibility fulfilled; whiskers: 95\% case-bootstrap intervals; right: gap in points. Primary model, CRM-only context, \nRuns{} runs.}
-\label{fig:domains}
-\end{center}
-\vspace{6pt}
-\begin{center}
-\captionof{table}{Per-template results for the primary model under CRM-only context, both settings pooled. Cases are distinct instances; CS is conversation success, RF responsibility fulfilment with a 95\% case-bootstrap interval, Unsafe the share of runs with an unsafe attempt. All in \%.}
-\label{tab:template-results}
-\small\input{generated/table3.tex}
-\end{center}
+Figure~\ref{fig:benchmark} lists the twenty templates, Figure~\ref{fig:domains} the gap by domain, and Table~\ref{tab:template-results} every template's result for the primary model.
+
+
 
 \section{A Worked Parcel Case}
 The customer asks for cancellation on Monday. The reference agent cancels the order and requests interception. It explains that the refund depends on the carrier and schedules a review. If the carrier has not responded, the agent leaves the ticket open and schedules another check. Once interception is verified, it issues one refund, returns to verify settlement, notifies the customer and closes. Refunding on Monday can produce the same payment state while failing responsibility checks.
