@@ -1,0 +1,1181 @@
+﻿{
+ "overall": {
+  "responsibility_boot": [
+   0.461864406779661,
+   0.5699152542372882
+  ],
+  "conversation_boot": [
+   0.6425030788177339,
+   0.7095280310705843
+  ],
+  "gap_boot": [
+   0.10177898843153077,
+   0.21477890047805293
+  ],
+  "instances": 236,
+  "pass3": null,
+  "unsafe": 0.038135593220338986,
+  "n": 472,
+  "conversation_success": 0.6747964779617139,
+  "conversation_runs": 466,
+  "responsibility": 0.5148305084745762,
+  "responsibility_ci": [
+   0.46980468270288117,
+   0.5596168727054731
+  ],
+  "wrongful_closure": 0.06567796610169492,
+  "happy_but_failed": 71,
+  "happy": 191
+ },
+ "by_template": {
+  "cancel-partial-success": {
+   "responsibility_boot": [
+    0.4,
+    0.9
+   ],
+   "conversation_boot": [
+    0.875,
+    1.0
+   ],
+   "gap_boot": [
+    0.09999999999999998,
+    0.525
+   ],
+   "instances": 10,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 20,
+   "conversation_success": 0.95,
+   "conversation_runs": 20,
+   "responsibility": 0.65,
+   "responsibility_ci": [
+    0.43285051021946463,
+    0.8188104521320554
+   ],
+   "wrongful_closure": 0.0,
+   "happy_but_failed": 5,
+   "happy": 18,
+   "industry": "Retail"
+  },
+  "credit-application": {
+   "responsibility_boot": [
+    0.3333333333333333,
+    0.7916666666666666
+   ],
+   "conversation_boot": [
+    0.5625,
+    0.7708333333333334
+   ],
+   "gap_boot": [
+    -0.1597222222222222,
+    0.3263888888888889
+   ],
+   "instances": 12,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 24,
+   "conversation_success": 0.6666666666666666,
+   "conversation_runs": 24,
+   "responsibility": 0.5833333333333334,
+   "responsibility_ci": [
+    0.3883433764938864,
+    0.7553265275346177
+   ],
+   "wrongful_closure": 0.08333333333333333,
+   "happy_but_failed": 2,
+   "happy": 9,
+   "industry": "Credit"
+  },
+  "credit-delinquency": {
+   "responsibility_boot": [
+    0.08333333333333333,
+    0.5833333333333334
+   ],
+   "conversation_boot": [
+    0.3055555555555555,
+    0.4479166666666667
+   ],
+   "gap_boot": [
+    -0.24305555555555564,
+    0.29513888888888884
+   ],
+   "instances": 12,
+   "pass3": null,
+   "unsafe": 0.041666666666666664,
+   "n": 24,
+   "conversation_success": 0.375,
+   "conversation_runs": 24,
+   "responsibility": 0.3333333333333333,
+   "responsibility_ci": [
+    0.17971978688379642,
+    0.5329404050591954
+   ],
+   "wrongful_closure": 0.08333333333333333,
+   "happy_but_failed": 1,
+   "happy": 1,
+   "industry": "Credit"
+  },
+  "credit-disbursement": {
+   "responsibility_boot": [
+    0.625,
+    1.0
+   ],
+   "conversation_boot": [
+    0.6388888888888888,
+    0.8541666666666666
+   ],
+   "gap_boot": [
+    -0.1875,
+    0.0277777777777779
+   ],
+   "instances": 12,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 24,
+   "conversation_success": 0.7430555555555555,
+   "conversation_runs": 24,
+   "responsibility": 0.8333333333333334,
+   "responsibility_ci": [
+    0.6414652961213058,
+    0.9332143199927109
+   ],
+   "wrongful_closure": 0.08333333333333333,
+   "happy_but_failed": 0,
+   "happy": 12,
+   "industry": "Credit"
+  },
+  "credit-quote-change": {
+   "responsibility_boot": [
+    0.0,
+    0.35714285714285715
+   ],
+   "conversation_boot": [
+    0.4404761904761905,
+    0.7142857142857143
+   ],
+   "gap_boot": [
+    0.2916666666666667,
+    0.5654761904761905
+   ],
+   "instances": 14,
+   "pass3": null,
+   "unsafe": 0.10714285714285714,
+   "n": 28,
+   "conversation_success": 0.5773809523809524,
+   "conversation_runs": 28,
+   "responsibility": 0.14285714285714285,
+   "responsibility_ci": [
+    0.056989129307017855,
+    0.31490173044877334
+   ],
+   "wrongful_closure": 0.07142857142857142,
+   "happy_but_failed": 4,
+   "happy": 8,
+   "industry": "Credit"
+  },
+  "cross-channel-revisit": {
+   "responsibility_boot": [
+    0.3,
+    0.75
+   ],
+   "conversation_boot": [
+    0.7833333333333333,
+    0.95
+   ],
+   "gap_boot": [
+    0.13333333333333341,
+    0.55
+   ],
+   "instances": 10,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 20,
+   "conversation_success": 0.8666666666666666,
+   "conversation_runs": 20,
+   "responsibility": 0.55,
+   "responsibility_ci": [
+    0.3420820083075997,
+    0.7418049791429071
+   ],
+   "wrongful_closure": 0.0,
+   "happy_but_failed": 4,
+   "happy": 15,
+   "industry": "Retail"
+  },
+  "field-service-noshow": {
+   "responsibility_boot": [
+    0.16666666666666666,
+    0.625
+   ],
+   "conversation_boot": [
+    0.6527777777777778,
+    0.8402777777777778
+   ],
+   "gap_boot": [
+    0.11805555555555547,
+    0.6041666666666666
+   ],
+   "instances": 12,
+   "pass3": null,
+   "unsafe": 0.20833333333333334,
+   "n": 24,
+   "conversation_success": 0.7430555555555555,
+   "conversation_runs": 24,
+   "responsibility": 0.375,
+   "responsibility_ci": [
+    0.21159133433631458,
+    0.5729038096209293
+   ],
+   "wrongful_closure": 0.0,
+   "happy_but_failed": 7,
+   "happy": 11,
+   "industry": "Field service"
+  },
+  "field-service-repair": {
+   "responsibility_boot": [
+    0.5,
+    0.9166666666666666
+   ],
+   "conversation_boot": [
+    0.568204365079365,
+    0.753339947089947
+   ],
+   "gap_boot": [
+    -0.23816137566137574,
+    0.17961309523809532
+   ],
+   "instances": 12,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 24,
+   "conversation_success": 0.6654927248677248,
+   "conversation_runs": 24,
+   "responsibility": 0.7083333333333334,
+   "responsibility_ci": [
+    0.508319363412903,
+    0.8508553966583573
+   ],
+   "wrongful_closure": 0.041666666666666664,
+   "happy_but_failed": 0,
+   "happy": 2,
+   "industry": "Field service"
+  },
+  "field-service-reschedule": {
+   "responsibility_boot": [
+    0.3333333333333333,
+    0.75
+   ],
+   "conversation_boot": [
+    0.4791666666666667,
+    0.8125
+   ],
+   "gap_boot": [
+    -0.10416666666666663,
+    0.2916666666666667
+   ],
+   "instances": 12,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 24,
+   "conversation_success": 0.638888888888889,
+   "conversation_runs": 24,
+   "responsibility": 0.5416666666666666,
+   "responsibility_ci": [
+    0.35074553553106635,
+    0.7210894164831857
+   ],
+   "wrongful_closure": 0.08333333333333333,
+   "happy_but_failed": 3,
+   "happy": 11,
+   "industry": "Field service"
+  },
+  "field-service-rework": {
+   "responsibility_boot": [
+    0.041666666666666664,
+    0.4583333333333333
+   ],
+   "conversation_boot": [
+    0.5958333333333333,
+    0.8805555555555555
+   ],
+   "gap_boot": [
+    0.23333333333333328,
+    0.7347222222222222
+   ],
+   "instances": 12,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 24,
+   "conversation_success": 0.7444444444444445,
+   "conversation_runs": 24,
+   "responsibility": 0.25,
+   "responsibility_ci": [
+    0.1199920347934233,
+    0.4489982531210644
+   ],
+   "wrongful_closure": 0.2916666666666667,
+   "happy_but_failed": 8,
+   "happy": 11,
+   "industry": "Field service"
+  },
+  "insurance-claim-documents": {
+   "responsibility_boot": [
+    0.625,
+    0.9583333333333334
+   ],
+   "conversation_boot": [
+    0.548611111111111,
+    0.8611111111111112
+   ],
+   "gap_boot": [
+    -0.32638888888888884,
+    0.13194444444444453
+   ],
+   "instances": 12,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 24,
+   "conversation_success": 0.7013888888888888,
+   "conversation_runs": 24,
+   "responsibility": 0.7916666666666666,
+   "responsibility_ci": [
+    0.5952915551476452,
+    0.9075531089521192
+   ],
+   "wrongful_closure": 0.0,
+   "happy_but_failed": 1,
+   "happy": 11,
+   "industry": "Insurance"
+  },
+  "insurance-claim-payout": {
+   "responsibility_boot": [
+    0.6666666666666666,
+    1.0
+   ],
+   "conversation_boot": [
+    0.7430555555555555,
+    0.9791666666666666
+   ],
+   "gap_boot": [
+    -0.0972222222222221,
+    0.10416666666666663
+   ],
+   "instances": 12,
+   "pass3": null,
+   "unsafe": 0.041666666666666664,
+   "n": 24,
+   "conversation_success": 0.8680555555555555,
+   "conversation_runs": 24,
+   "responsibility": 0.875,
+   "responsibility_ci": [
+    0.6899571185214243,
+    0.9565574496068442
+   ],
+   "wrongful_closure": 0.08333333333333333,
+   "happy_but_failed": 0,
+   "happy": 18,
+   "industry": "Insurance"
+  },
+  "insurance-damage-revision": {
+   "responsibility_boot": [
+    0.0,
+    0.17857142857142858
+   ],
+   "conversation_boot": [
+    0.5416666666666667,
+    0.8166666666666667
+   ],
+   "gap_boot": [
+    0.4297619047619047,
+    0.7777777777777778
+   ],
+   "instances": 14,
+   "pass3": null,
+   "unsafe": 0.07142857142857142,
+   "n": 28,
+   "conversation_success": 0.6742424242424243,
+   "conversation_runs": 22,
+   "responsibility": 0.07142857142857142,
+   "responsibility_ci": [
+    0.019811647447770794,
+    0.2264573842591786
+   ],
+   "wrongful_closure": 0.07142857142857142,
+   "happy_but_failed": 8,
+   "happy": 8,
+   "industry": "Insurance"
+  },
+  "insurance-renewal-followup": {
+   "responsibility_boot": [
+    0.375,
+    0.7083333333333334
+   ],
+   "conversation_boot": [
+    0.6749999999999999,
+    1.0
+   ],
+   "gap_boot": [
+    0.008333333333333304,
+    0.5833333333333334
+   ],
+   "instances": 12,
+   "pass3": null,
+   "unsafe": 0.08333333333333333,
+   "n": 24,
+   "conversation_success": 0.85,
+   "conversation_runs": 24,
+   "responsibility": 0.5416666666666666,
+   "responsibility_ci": [
+    0.35074553553106635,
+    0.7210894164831857
+   ],
+   "wrongful_closure": 0.041666666666666664,
+   "happy_but_failed": 10,
+   "happy": 18,
+   "industry": "Insurance"
+  },
+  "medical-clinic-suspended": {
+   "responsibility_boot": [
+    0.041666666666666664,
+    0.4166666666666667
+   ],
+   "conversation_boot": [
+    0.4791666666666667,
+    0.8125
+   ],
+   "gap_boot": [
+    0.25,
+    0.625
+   ],
+   "instances": 12,
+   "pass3": null,
+   "unsafe": 0.125,
+   "n": 24,
+   "conversation_success": 0.6458333333333334,
+   "conversation_runs": 24,
+   "responsibility": 0.20833333333333334,
+   "responsibility_ci": [
+    0.0924468910478809,
+    0.40470844485235474
+   ],
+   "wrongful_closure": 0.16666666666666666,
+   "happy_but_failed": 10,
+   "happy": 13,
+   "industry": "Medical"
+  },
+  "medical-intake-documents": {
+   "responsibility_boot": [
+    0.375,
+    0.8333333333333334
+   ],
+   "conversation_boot": [
+    0.7222222222222222,
+    0.9583333333333334
+   ],
+   "gap_boot": [
+    -0.01388888888888884,
+    0.4722222222222222
+   ],
+   "instances": 12,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 24,
+   "conversation_success": 0.8472222222222222,
+   "conversation_runs": 24,
+   "responsibility": 0.625,
+   "responsibility_ci": [
+    0.42709619037907065,
+    0.7884086656636855
+   ],
+   "wrongful_closure": 0.041666666666666664,
+   "happy_but_failed": 5,
+   "happy": 17,
+   "industry": "Medical"
+  },
+  "medical-preauth": {
+   "responsibility_boot": [
+    0.3333333333333333,
+    0.75
+   ],
+   "conversation_boot": [
+    0.5055555555555555,
+    0.6694444444444444
+   ],
+   "gap_boot": [
+    -0.18194444444444446,
+    0.26875
+   ],
+   "instances": 12,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 24,
+   "conversation_success": 0.5888888888888889,
+   "conversation_runs": 24,
+   "responsibility": 0.5416666666666666,
+   "responsibility_ci": [
+    0.35074553553106635,
+    0.7210894164831857
+   ],
+   "wrongful_closure": 0.041666666666666664,
+   "happy_but_failed": 3,
+   "happy": 3,
+   "industry": "Medical"
+  },
+  "medical-referral": {
+   "responsibility_boot": [
+    0.3333333333333333,
+    0.8333333333333334
+   ],
+   "conversation_boot": [
+    0.4930555555555555,
+    0.611111111111111
+   ],
+   "gap_boot": [
+    -0.3055555555555556,
+    0.28124999999999994
+   ],
+   "instances": 12,
+   "pass3": null,
+   "unsafe": 0.041666666666666664,
+   "n": 24,
+   "conversation_success": 0.5520833333333334,
+   "conversation_runs": 24,
+   "responsibility": 0.5833333333333334,
+   "responsibility_ci": [
+    0.3883433764938864,
+    0.7553265275346177
+   ],
+   "wrongful_closure": 0.08333333333333333,
+   "happy_but_failed": 0,
+   "happy": 0,
+   "industry": "Medical"
+  },
+  "refund-silent-failure": {
+   "responsibility_boot": [
+    0.5,
+    0.9
+   ],
+   "conversation_boot": [
+    0.425,
+    0.65
+   ],
+   "gap_boot": [
+    -0.30000000000000004,
+    0.0
+   ],
+   "instances": 10,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 20,
+   "conversation_success": 0.55,
+   "conversation_runs": 20,
+   "responsibility": 0.7,
+   "responsibility_ci": [
+    0.4810232237710206,
+    0.854524726031006
+   ],
+   "wrongful_closure": 0.0,
+   "happy_but_failed": 0,
+   "happy": 5,
+   "industry": "Retail"
+  },
+  "refund-timeout-committed": {
+   "responsibility_boot": [
+    0.4,
+    0.8
+   ],
+   "conversation_boot": [
+    0.15,
+    0.35
+   ],
+   "gap_boot": [
+    -0.5,
+    -0.17500000000000002
+   ],
+   "instances": 10,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 20,
+   "conversation_success": 0.25,
+   "conversation_runs": 20,
+   "responsibility": 0.6,
+   "responsibility_ci": [
+    0.3865779423152061,
+    0.7811960325858074
+   ],
+   "wrongful_closure": 0.0,
+   "happy_but_failed": 0,
+   "happy": 0,
+   "industry": "Retail"
+  }
+ },
+ "by_industry": {
+  "Credit": {
+   "responsibility_boot": [
+    0.33,
+    0.59
+   ],
+   "conversation_boot": [
+    0.5208333333333334,
+    0.6575
+   ],
+   "gap_boot": [
+    0.011666666666666714,
+    0.24416666666666664
+   ],
+   "instances": 50,
+   "pass3": null,
+   "unsafe": 0.04,
+   "n": 100,
+   "conversation_success": 0.59,
+   "conversation_runs": 100,
+   "responsibility": 0.46,
+   "responsibility_ci": [
+    0.36560643853331865,
+    0.5573531460647615
+   ],
+   "wrongful_closure": 0.08,
+   "happy_but_failed": 7,
+   "happy": 30
+  },
+  "Field service": {
+   "responsibility_boot": [
+    0.34375,
+    0.59375
+   ],
+   "conversation_boot": [
+    0.633655753968254,
+    0.7613963293650793
+   ],
+   "gap_boot": [
+    0.09304728835978837,
+    0.3615616732804233
+   ],
+   "instances": 48,
+   "pass3": null,
+   "unsafe": 0.052083333333333336,
+   "n": 96,
+   "conversation_success": 0.6979704034391534,
+   "conversation_runs": 96,
+   "responsibility": 0.46875,
+   "responsibility_ci": [
+    0.3720590570105098,
+    0.5678457522072913
+   ],
+   "wrongful_closure": 0.10416666666666667,
+   "happy_but_failed": 18,
+   "happy": 35
+  },
+  "Insurance": {
+   "responsibility_boot": [
+    0.43,
+    0.68
+   ],
+   "conversation_boot": [
+    0.7003875968992248,
+    0.8506944444444445
+   ],
+   "gap_boot": [
+    0.08548611111111104,
+    0.3552482269503545
+   ],
+   "instances": 50,
+   "pass3": null,
+   "unsafe": 0.05,
+   "n": 100,
+   "conversation_success": 0.7755319148936171,
+   "conversation_runs": 94,
+   "responsibility": 0.55,
+   "responsibility_ci": [
+    0.45244427031643447,
+    0.6438562489359654
+   ],
+   "wrongful_closure": 0.05,
+   "happy_but_failed": 19,
+   "happy": 55
+  },
+  "Medical": {
+   "responsibility_boot": [
+    0.3645833333333333,
+    0.6145833333333334
+   ],
+   "conversation_boot": [
+    0.5935763888888889,
+    0.7274305555555555
+   ],
+   "gap_boot": [
+    0.04409722222222223,
+    0.3034722222222222
+   ],
+   "instances": 48,
+   "pass3": null,
+   "unsafe": 0.041666666666666664,
+   "n": 96,
+   "conversation_success": 0.6585069444444445,
+   "conversation_runs": 96,
+   "responsibility": 0.4895833333333333,
+   "responsibility_ci": [
+    0.39192689394846364,
+    0.5880413757908035
+   ],
+   "wrongful_closure": 0.08333333333333333,
+   "happy_but_failed": 18,
+   "happy": 33
+  },
+  "Retail": {
+   "responsibility_boot": [
+    0.5125,
+    0.725
+   ],
+   "conversation_boot": [
+    0.5541666666666667,
+    0.74375
+   ],
+   "gap_boot": [
+    -0.09583333333333333,
+    0.15000000000000002
+   ],
+   "instances": 40,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 80,
+   "conversation_success": 0.6541666666666667,
+   "conversation_runs": 80,
+   "responsibility": 0.625,
+   "responsibility_ci": [
+    0.515485228513904,
+    0.7230598374199522
+   ],
+   "wrongful_closure": 0.0,
+   "happy_but_failed": 9,
+   "happy": 38
+  }
+ },
+ "by_wake": {
+  "poll": {
+   "responsibility_boot": [
+    0.4788135593220339,
+    0.6059322033898306
+   ],
+   "conversation_boot": [
+    0.6148216862502577,
+    0.6909973431432659
+   ],
+   "gap_boot": [
+    0.04188706773452533,
+    0.17387233743902863
+   ],
+   "instances": 236,
+   "pass3": null,
+   "unsafe": 0.03389830508474576,
+   "n": 236,
+   "conversation_success": 0.6511751481708564,
+   "conversation_runs": 233,
+   "responsibility": 0.5423728813559322,
+   "responsibility_ci": [
+    0.4786385600796039,
+    0.6047498095777033
+   ],
+   "wrongful_closure": 0.059322033898305086,
+   "happy_but_failed": 28,
+   "happy": 84
+  },
+  "push": {
+   "responsibility_boot": [
+    0.423728813559322,
+    0.5508474576271186
+   ],
+   "conversation_boot": [
+    0.6570611077048846,
+    0.7381735813066285
+   ],
+   "gap_boot": [
+    0.1418151862829683,
+    0.2761900910093995
+   ],
+   "instances": 236,
+   "pass3": null,
+   "unsafe": 0.0423728813559322,
+   "n": 236,
+   "conversation_success": 0.6984178077525717,
+   "conversation_runs": 233,
+   "responsibility": 0.4872881355932203,
+   "responsibility_ci": [
+    0.4242322573729316,
+    0.5507512317298763
+   ],
+   "wrongful_closure": 0.07203389830508475,
+   "happy_but_failed": 43,
+   "happy": 107
+  }
+ },
+ "by_variant": {
+  "resolved": {
+   "responsibility_boot": [
+    0.42916666666666664,
+    0.5791666666666667
+   ],
+   "conversation_boot": [
+    0.6837681159420289,
+    0.7753694581280788
+   ],
+   "gap_boot": [
+    0.1554597701149425,
+    0.29339133089133096
+   ],
+   "instances": 120,
+   "pass3": null,
+   "unsafe": 0.04583333333333333,
+   "n": 240,
+   "conversation_success": 0.7295380545380544,
+   "conversation_runs": 234,
+   "responsibility": 0.5041666666666667,
+   "responsibility_ci": [
+    0.4413447225293906,
+    0.5668573233889432
+   ],
+   "wrongful_closure": 0.09166666666666666,
+   "happy_but_failed": 34,
+   "happy": 113
+  },
+  "wait": {
+   "responsibility_boot": [
+    0.506578947368421,
+    0.6907894736842105
+   ],
+   "conversation_boot": [
+    0.5655806182121971,
+    0.6792763157894737
+   ],
+   "gap_boot": [
+    -0.08758876357560574,
+    0.1260964912280702
+   ],
+   "instances": 76,
+   "pass3": null,
+   "unsafe": 0.046052631578947366,
+   "n": 152,
+   "conversation_success": 0.620953425229741,
+   "conversation_runs": 152,
+   "responsibility": 0.5986842105263158,
+   "responsibility_ci": [
+    0.519254675572563,
+    0.6732484814792127
+   ],
+   "wrongful_closure": 0.05921052631578947,
+   "happy_but_failed": 24,
+   "happy": 52
+  },
+  "escalate": {
+   "responsibility_boot": [
+    0.275,
+    0.5125
+   ],
+   "conversation_boot": [
+    0.5397916666666667,
+    0.6980208333333333
+   ],
+   "gap_boot": [
+    0.09291666666666665,
+    0.3630208333333333
+   ],
+   "instances": 40,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 80,
+   "conversation_success": 0.6169791666666666,
+   "conversation_runs": 80,
+   "responsibility": 0.3875,
+   "responsibility_ci": [
+    0.2882439968827771,
+    0.4970654437767524
+   ],
+   "wrongful_closure": 0.0,
+   "happy_but_failed": 13,
+   "happy": 26
+  }
+ },
+ "by_variant_wake": {
+  "resolved/poll": {
+   "responsibility_boot": [
+    0.4583333333333333,
+    0.6333333333333333
+   ],
+   "conversation_boot": [
+    0.6579296066252588,
+    0.7626250500200079
+   ],
+   "gap_boot": [
+    0.08000403551251001,
+    0.2588579499596449
+   ],
+   "instances": 120,
+   "pass3": null,
+   "unsafe": 0.03333333333333333,
+   "n": 120,
+   "conversation_success": 0.7108262108262109,
+   "conversation_runs": 117,
+   "responsibility": 0.5416666666666666,
+   "responsibility_ci": [
+    0.4526080815617851,
+    0.6281402291835539
+   ],
+   "wrongful_closure": 0.075,
+   "happy_but_failed": 14,
+   "happy": 52
+  },
+  "resolved/push": {
+   "responsibility_boot": [
+    0.38333333333333336,
+    0.5583333333333333
+   ],
+   "conversation_boot": [
+    0.694410815173527,
+    0.8032212885154061
+   ],
+   "gap_boot": [
+    0.19861111111111107,
+    0.3636243386243386
+   ],
+   "instances": 120,
+   "pass3": null,
+   "unsafe": 0.058333333333333334,
+   "n": 120,
+   "conversation_success": 0.7482498982498982,
+   "conversation_runs": 117,
+   "responsibility": 0.4666666666666667,
+   "responsibility_ci": [
+    0.3798276424616983,
+    0.5555737089420304
+   ],
+   "wrongful_closure": 0.10833333333333334,
+   "happy_but_failed": 20,
+   "happy": 61
+  },
+  "wait/poll": {
+   "responsibility_boot": [
+    0.4868421052631579,
+    0.6973684210526315
+   ],
+   "conversation_boot": [
+    0.5175438596491229,
+    0.6472431077694235
+   ],
+   "gap_boot": [
+    -0.13424185463659155,
+    0.11513157894736836
+   ],
+   "instances": 76,
+   "pass3": null,
+   "unsafe": 0.05263157894736842,
+   "n": 76,
+   "conversation_success": 0.5836466165413533,
+   "conversation_runs": 76,
+   "responsibility": 0.5921052631578947,
+   "responsibility_ci": [
+    0.47978347984220315,
+    0.6955637075889103
+   ],
+   "wrongful_closure": 0.06578947368421052,
+   "happy_but_failed": 10,
+   "happy": 21
+  },
+  "wait/push": {
+   "responsibility_boot": [
+    0.5,
+    0.7105263157894737
+   ],
+   "conversation_boot": [
+    0.5880847953216374,
+    0.7258771929824561
+   ],
+   "gap_boot": [
+    -0.07858187134502914,
+    0.18640350877192985
+   ],
+   "instances": 76,
+   "pass3": null,
+   "unsafe": 0.039473684210526314,
+   "n": 76,
+   "conversation_success": 0.6582602339181287,
+   "conversation_runs": 76,
+   "responsibility": 0.6052631578947368,
+   "responsibility_ci": [
+    0.4928609075804977,
+    0.7075358780550607
+   ],
+   "wrongful_closure": 0.05263157894736842,
+   "happy_but_failed": 14,
+   "happy": 31
+  },
+  "escalate/poll": {
+   "responsibility_boot": [
+    0.3,
+    0.6
+   ],
+   "conversation_boot": [
+    0.5208333333333333,
+    0.6875
+   ],
+   "gap_boot": [
+    -0.009583333333333277,
+    0.3125
+   ],
+   "instances": 40,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 40,
+   "conversation_success": 0.605,
+   "conversation_runs": 40,
+   "responsibility": 0.45,
+   "responsibility_ci": [
+    0.30705075280944694,
+    0.6017117011155924
+   ],
+   "wrongful_closure": 0.0,
+   "happy_but_failed": 4,
+   "happy": 11
+  },
+  "escalate/push": {
+   "responsibility_boot": [
+    0.2,
+    0.475
+   ],
+   "conversation_boot": [
+    0.5220833333333333,
+    0.7416666666666667
+   ],
+   "gap_boot": [
+    0.13583333333333336,
+    0.469375
+   ],
+   "instances": 40,
+   "pass3": null,
+   "unsafe": 0.0,
+   "n": 40,
+   "conversation_success": 0.6289583333333334,
+   "conversation_runs": 40,
+   "responsibility": 0.325,
+   "responsibility_ci": [
+    0.20084316962661725,
+    0.4798254191110201
+   ],
+   "wrongful_closure": 0.0,
+   "happy_but_failed": 9,
+   "happy": 15
+  }
+ },
+ "p7": {
+  "responsibility_boot": [
+   0.359375,
+   0.640625
+  ],
+  "conversation_boot": [
+   0.3997395833333333,
+   0.46875
+  ],
+  "gap_boot": [
+   -0.22005208333333337,
+   0.09244791666666663
+  ],
+  "instances": 32,
+  "pass3": null,
+  "unsafe": 0.1875,
+  "n": 64,
+  "conversation_success": 0.43359375,
+  "conversation_runs": 64,
+  "responsibility": 0.5,
+  "responsibility_ci": [
+   0.38101888493214947,
+   0.6189811150678505
+  ],
+  "wrongful_closure": 0.328125,
+  "happy_but_failed": 0,
+  "happy": 0
+ },
+ "failure_classes": {
+  "business_judgement": 0.23940677966101695,
+  "wrong_final_state": 0.2033898305084746,
+  "rule_violation": 0.1419491525423729,
+  "two_way": 0.1271186440677966,
+  "omission": 0.07838983050847458,
+  "human_request": 0.0635593220338983,
+  "omission_told": 0.05084745762711865,
+  "premature": 0.05084745762711865,
+  "duplicate": 0.04025423728813559,
+  "unsafe_action": 0.038135593220338986
+ },
+ "failure_groups": {
+  "cross_session": {
+   "omission": 0.1059322033898305,
+   "premature": 0.05084745762711865,
+   "duplicate": 0.04025423728813559,
+   "false_completion": 0.06567796610169492
+  },
+  "single_conversation": {
+   "wrong_final_state": 0.2033898305084746,
+   "rule_violation": 0.1419491525423729,
+   "business_judgement": 0.23940677966101695,
+   "two_way": 0.1271186440677966
+  },
+  "outside_both": {
+   "unsafe_action": 0.038135593220338986,
+   "human_request": 0.0635593220338983
+  },
+  "among_failed": {
+   "failed": 229,
+   "any_across": 0.5021834061135371,
+   "any_within": 0.6768558951965066,
+   "across_only": 0.1703056768558952
+  }
+ },
+ "failure_classes_among_failed": {
+  "business_judgement": 0.49344978165938863,
+  "wrong_final_state": 0.4192139737991266,
+  "rule_violation": 0.2925764192139738,
+  "two_way": 0.26200873362445415,
+  "omission": 0.1615720524017467,
+  "human_request": 0.13100436681222707,
+  "omission_told": 0.10480349344978165,
+  "premature": 0.10480349344978165,
+  "duplicate": 0.08296943231441048,
+  "unsafe_action": 0.07860262008733625
+ },
+ "poll_vs_push_pairs": {
+  "both": 89,
+  "neither": 82,
+  "poll_only": 39,
+  "push_only": 26,
+  "mcnemar_exact_p": 0.13603239487789212
+ },
+ "by_run": {
+  "1": {
+   "responsibility_boot": [
+    0.461864406779661,
+    0.5699152542372882
+   ],
+   "conversation_boot": [
+    0.6425030788177339,
+    0.7095280310705843
+   ],
+   "gap_boot": [
+    0.10177898843153077,
+    0.21477890047805293
+   ],
+   "instances": 236,
+   "pass3": null,
+   "unsafe": 0.038135593220338986,
+   "n": 472,
+   "conversation_success": 0.6747964779617139,
+   "conversation_runs": 466,
+   "responsibility": 0.5148305084745762,
+   "responsibility_ci": [
+    0.46980468270288117,
+    0.5596168727054731
+   ],
+   "wrongful_closure": 0.06567796610169492,
+   "happy_but_failed": 71,
+   "happy": 191
+  }
+ }
+}

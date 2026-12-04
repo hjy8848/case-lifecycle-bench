@@ -1,16 +1,17 @@
-% Table 2. E0 primary filled from generated/numbers.tex (scoring-v2); other rows wait for their runs.
+% Table 2 (Table 3 in the PDF). Primary-model E0 and E1 from generated/numbers.tex (benchmark-freeze-v2, scoring-v2);
+% other rows wait for their runs.
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
  & & \multicolumn{2}{c}{Fulfilment} & & & \multicolumn{2}{c}{Tokens} \\
 \cmidrule(lr){3-4}\cmidrule(l){7-8}
 Model & Context & Poll & Push & Conversation & Wrongful closure & Added/session & Total/run \\
 \midrule
-Primary & CRM only (E0) & \respPoll & \respPush & \convAll & \wrongfulAll & 0 & \pending{12/5} \\
- & Full history (E1) & \multicolumn{6}{c}{\pending{first batch, 12/5}} \\
+Primary & CRM only (E0) & \respPoll & \respPush & \convAll & \wrongfulAll & 0 & \textcolor{black!60}{--} \\
+ & Full history (E1) & \respEOnePoll & \respEOnePush & \convEOne & \wrongfulEOne & \multicolumn{2}{c}{\pending{tokens}} \\
  & To-do list (E2) & \multicolumn{6}{c}{\pending{second batch}} \\
 \rowcolor{ledgerpale} & Case Ledger (E3) & \multicolumn{6}{c}{\pending{second batch}} \\
 \midrule
-Second & CRM only (E0) & \multicolumn{6}{c}{\pending{first batch, 12/5}} \\
+Second & CRM only (E0) & \multicolumn{6}{c}{\pending{leaderboard, running}} \\
  & To-do list (E2) & \multicolumn{6}{c}{\pending{second batch}} \\
 \rowcolor{ledgerpale} & Case Ledger (E3) & \multicolumn{6}{c}{\pending{second batch}} \\
 \bottomrule
