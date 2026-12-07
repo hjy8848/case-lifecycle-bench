@@ -105,7 +105,7 @@ class LedgerV2Config:
         (on the agent's own entries and its actions' consequences). No evidence check, no balance check, no
         answer gate, no reminders; the settle_promise text is E2's."""
         return cls(
-            name="v2_simple", revision="2.2", check_c=False, answer_gate=False, held_reminder=False,
+            name="v2_simple", revision="2.2.1", check_c=False, answer_gate=False, held_reminder=False,
             check_a=False, check_b=False, trigger_hint=False,
         )
 

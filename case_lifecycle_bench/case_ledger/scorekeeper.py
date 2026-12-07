@@ -80,20 +80,27 @@ def _step(value):
     return int(match.group(1)) if match else None
 
 
-def _drop_reason(key, item, steps, entry_ids, known_ids):
-    """Why an item is dropped (None if it is kept). v2.1 counts each reason apart, so bad_ref can be read."""
+_NOT_ALLOWED = {"results": "id_not_consequence", "triggered": "id_not_triggerable"}
+
+
+def _drop_reason(key, item, steps, entry_ids, known_ids, allowed=None):
+    """Why an item is dropped (None if it is kept). v2.1 counts each reason apart, so bad_ref can be read.
+    v2.2.1: `allowed` maps "results" / "triggered" to the only ids that job may cite."""
     if _step(item.get("source_step")) not in steps:
         return "step_invalid"
     if key in {"promises", "obligations"}:
         return None if item.get("what") and item.get("done_when") else "fields_missing"
-    if item.get("id") not in entry_ids:
+    if allowed is not None and key in allowed:
+        if item.get("id") not in allowed[key]:
+            return _NOT_ALLOWED[key] if item.get("id") in known_ids else "id_unknown"
+    elif item.get("id") not in entry_ids:
         return "id_not_owed" if item.get("id") in known_ids else "id_unknown"
     if key == "results" and item.get("state") not in _RESULT_STATES:
         return "state_invalid"
     return None
 
 
-def run_v2(ask, prompt, keys, steps, entry_ids, known_ids=None):
+def run_v2(ask, prompt, keys, steps, entry_ids, known_ids=None, allowed=None):
     """One model call (two if the JSON is unreadable). Items citing a step outside this session, or an entry id
     that is not owed, are dropped and counted by reason. A promise or obligation the model marks "same_as" an entry
     already on the books is not added and not counted as an error.
@@ -119,7 +126,7 @@ def run_v2(ask, prompt, keys, steps, entry_ids, known_ids=None):
             if key in {"promises", "obligations"} and item.get("same_as") in known_ids:
                 stats["same_as"].append({"key": key, "same_as": item["same_as"], "what": item.get("what")})
                 continue
-            reason = _drop_reason(key, item, steps, entry_ids, known_ids)
+            reason = _drop_reason(key, item, steps, entry_ids, known_ids, allowed)
             if reason is None:
                 item["source_step"] = _step(item.get("source_step"))
                 if key in {"promises", "obligations"} and item.get("wake_by") not in _WAKE_BY:

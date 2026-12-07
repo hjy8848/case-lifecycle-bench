@@ -103,7 +103,14 @@ Ids on the statement: {ids}. Use only these ids.
 If a promise or obligation you found is already on the statement, even in other words, leave it out, or give it as {{"same_as": "<entry id>"}}."""
 
 
-def bookkeeper_prompt(config, policy, statement, digest_text, steps=None, ids=None) -> tuple[str, list]:
+# v2.2.1: each id-citing job gets its own list of the ids it may cite.
+BOOKKEEPER_JOB_IDS = {
+    "results": 'In "results", use only these ids (consequences whose result is not known yet): {ids}.',
+    "triggered": 'In "triggered", use only these ids (entries with a trigger not yet met): {ids}.',
+}
+
+
+def bookkeeper_prompt(config, policy, statement, digest_text, steps=None, ids=None, job_ids=None) -> tuple[str, list]:
     jobs, keys = [], []
     for on, key, text in ((config.promise_finder, "promises", JOB_PROMISES),
                           (config.obligation_reader, "obligations", JOB_OBLIGATIONS),
@@ -118,6 +125,10 @@ def bookkeeper_prompt(config, policy, statement, digest_text, steps=None, ids=No
     if steps is not None:
         refs = (BOOKKEEPER_REFS.replace("{steps}", ", ".join(str(s) for s in sorted(steps)) or "none")
                 .replace("{ids}", ", ".join(ids or []) or "none").replace("{{", "{").replace("}}", "}"))
+        if job_ids is not None:
+            refs = refs.replace("Use only these ids.", "Cite no other id.")
+            refs += "".join("\n" + BOOKKEEPER_JOB_IDS[k].replace("{ids}", ", ".join(job_ids[k]) or "none")
+                            for k in keys if k in job_ids)
         parts.append(refs)
     return "\n\n".join(parts), keys
 

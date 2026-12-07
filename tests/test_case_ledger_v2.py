@@ -592,13 +592,43 @@ class SimpleLedgerTest(unittest.TestCase):
         self.assertEqual([r["check"] for r in book.rejections], ["close_gate"])
         self.assertTrue(any(e["added_by"] == "policy_reader" for e in book.entries.values()))
 
+    def test_results_and_triggered_jobs_may_cite_only_their_own_ids(self):
+        """12/8 fix: "results" cites only owed consequences, "triggered" only entries with a trigger not yet met."""
+        import re
+
+        def reply(prompt):
+            result_ids = re.search(r'In "results", use only these ids \([^)]*\): ([^.\n]*)\.', prompt).group(1)
+            consequence = result_ids.split(", ")[0]
+            return {"promises": [], "obligations": [],
+                    "results": [{"id": "R1", "state": "succeeded", "source_step": 2},
+                                {"id": consequence, "state": "not_final", "source_step": 2}],
+                    "triggered": [{"id": "R1", "source_step": 2}, {"id": "R99", "source_step": 2}]}
+
+        ask = asker(reply)
+        book = ResponsibilityBook(LedgerV2Config.simple(), ask=ask)
+
+        def agent(call):
+            call("add_promise", what="Check the refund tomorrow", done_when="refund read")
+            call("issue_refund", order_id="O1")
+            call("end_session")
+
+        wake(book, Env(), agent, trigger_type="user_visit", message="Where is my refund?", contact_id="K1")
+        prompt = ask.prompts[0]
+        self.assertIn('In "triggered", use only these ids (entries with a trigger not yet met): none.', prompt)
+        self.assertNotIn("R1", re.search(r'In "results", use only these ids[^\n]*', prompt).group(0))
+        log = book.log()
+        self.assertEqual(log["bad_ref_reasons"], {"id_not_consequence": 1, "id_not_triggerable": 1, "id_unknown": 1})
+        consequence = next(e for e in book.entries.values() if e["source"] == "consequence")
+        self.assertEqual(consequence["result"], "not_final")
+        self.assertNotIn(book.entries["R1"]["status"], {"done", "triggered"})
+
     def test_simple_keeps_e2s_settle_text_and_has_its_own_label(self):
         from case_lifecycle_bench.template_run import _ledger_config, _ledger_label
 
         simple = {t["function"]["name"]: t for t in ledger_tool_schemas(LedgerV2Config.simple())}
         todo = {t["function"]["name"]: t for t in ledger_tool_schemas(LedgerV2Config.todo())}
         self.assertEqual(simple["settle_promise"], todo["settle_promise"])
-        self.assertEqual(_ledger_label("E3S"), "case_ledger_v2.2_E3S")
+        self.assertEqual(_ledger_label("E3S"), "case_ledger_v2.2.1_E3S")
         self.assertEqual(_ledger_config("E3S").name, "v2_simple")
         policy = ledger_policy(LedgerV2Config.simple())
         self.assertNotIn("Settle with evidence", policy)

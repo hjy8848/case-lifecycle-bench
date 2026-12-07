@@ -389,9 +389,14 @@ class ResponsibilityBook:
         state["scored"] = True
         statement, _ = render(self, session)
         steps = {row["n"] for row in wake_calls}
-        owed_ids = [e["id"] for e in self.owed()]
-        prompt, keys = bookkeeper_prompt(self.config, self.policy, statement, digest_v2(wake_calls), steps, owed_ids)
-        accepted, stats = run_v2(self.ask, prompt, keys, steps, set(owed_ids), set(self.entries))
+        owed = self.owed()
+        owed_ids = [e["id"] for e in owed]
+        job_ids = {"results": [e["id"] for e in owed if e["source"] == "consequence"],
+                   "triggered": [e["id"] for e in owed if e.get("trigger") and e["status"] != "triggered"]}
+        prompt, keys = bookkeeper_prompt(self.config, self.policy, statement, digest_v2(wake_calls), steps, owed_ids,
+                                         job_ids)
+        accepted, stats = run_v2(self.ask, prompt, keys, steps, set(owed_ids), set(self.entries),
+                                 {k: set(v) for k, v in job_ids.items()})
         for key in ("calls", "tokens", "scorekeeper_error", "scorekeeper_bad_ref"):
             self.stats["scorekeeper_" + key if key in {"calls", "tokens"} else key] += stats[key]
         for reason, n in stats["reasons"].items():
