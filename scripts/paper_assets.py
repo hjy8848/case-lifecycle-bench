@@ -4,8 +4,9 @@
 
 Results come from the locked harness (benchmark-freeze-v2, scoring-v2), analysis/batch1b/:
   main-E0.jsonl / main-E0.stats.json   primary model, CRM-only context (one run per case and setting)
-  partial/main-E1.jsonl / main-E1.stats.json   primary model, full history
-  partial/E0-*.jsonl                   leaderboard models (partway; compared on the case-settings all have run)
+  final/main-E1.jsonl / main-E1.stats.json   primary model, full history
+  final/E0-*.jsonl                     leaderboard models (one run per case and setting, all finished)
+  final/simcontrol.jsonl               primary model with Kimi-K3 as the customer, seeds 300-301
 The grader audit (Appendix B) and the harness before/after table read the pre-fix runs in analysis/batch1/.
 Writes into paper/generated/ (numbers.tex, figures, tables) and paper/NUMBERS.md, the number-to-source table.
 """
@@ -21,7 +22,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 B1B = ROOT / "analysis" / "batch1b"
 STATS = B1B / "main-E0.stats.json"
 E0_ROWS = B1B / "main-E0.jsonl"
-E1_ROWS = B1B / "partial" / "main-E1.jsonl"
+FINAL = B1B / "final"  # every first-batch stream, finished (extracted 12/5 from zju-47 runs/batch1b)
+E1_ROWS = FINAL / "main-E1.jsonl"
 E1_STATS = B1B / "main-E1.stats.json"
 OLD_STATS = ROOT / "analysis" / "batch1" / "main-E0.stats.json"  # pre-fix harness, frozen and fixed scoring
 OLD_ROWS = ROOT / "analysis" / "batch1" / "main-E0.rescored.jsonl"
@@ -235,7 +237,7 @@ def models_summary():
     from analyze_batch1 import summary
 
     by_model = {}
-    for path in [E0_ROWS, *sorted((B1B / "partial").glob("E0-*.jsonl"))]:
+    for path in [E0_ROWS, *sorted(FINAL.glob("E0-*.jsonl"))]:
         rows = [json.loads(line) for line in open(path, encoding="utf-8")]
         rows = [r for r in rows if r["run"] == 1]
         by_model[rows[0]["model"]] = rows
@@ -244,7 +246,45 @@ def models_summary():
     return len(common), {m: summary([r for r in rows if key(r) in common]) for m, rows in by_model.items()}
 
 
-def dumbbell(rows, x0=1.75, x1=6.55, lx=None, right=None, right_head="gap"):
+def second_numbers(N):
+    """Table 4, second model (DeepSeek-V4.1-Flash), CRM only: the row the method conditions will be compared with."""
+    from analyze_batch1 import summary
+
+    path = FINAL / "E0-dashscope-deepseek-v4-1-flash.jsonl"
+    rows = [json.loads(line) for line in open(path, encoding="utf-8")]
+    src = "analysis/batch1b/final/E0-dashscope-deepseek-v4-1-flash.jsonl: summary()"
+    o = summary(rows)
+    N.add("convDS", p1(o["conversation_success"]), src, "second model, conversation success")
+    N.add("wrongfulDS", p1(o["wrongful_closure"]), src, "second model, wrongful closure")
+    for w, name in (("poll", "Poll"), ("push", "Push")):
+        N.add(f"respDS{name}", p1(summary([r for r in rows if r["wake"] == w])["responsibility"]), src + f" wake={w}")
+
+
+def simcontrol_numbers(N):
+    """Simulator control: the primary model with Kimi-K3 as the customer against the same case-settings with the
+    primary model as the customer (seeds 300-301)."""
+    from analyze_batch1 import summary
+
+    ctrl = [json.loads(line) for line in open(FINAL / "simcontrol.jsonl", encoding="utf-8")]
+    key = lambda r: (r["template"], r["seed"], r["wake"])  # noqa: E731
+    keys = {key(r) for r in ctrl}
+    base = [json.loads(line) for line in open(E0_ROWS, encoding="utf-8")]
+    base = [r for r in base if key(r) in keys]
+    src = "analysis/batch1b/final/simcontrol.jsonl vs main-E0.jsonl on the same case-settings: summary()"
+    a, b = summary(base), summary(ctrl)
+    N.add("simN", str(len(ctrl)), src, "runs in the simulator control")
+    N.add("simCases", str(len({(r["template"], r["seed"]) for r in ctrl})), src, "cases in the simulator control")
+    N.add("simConvSelf", p1(a["conversation_success"]), src, "primary model as customer")
+    N.add("simRespSelf", p1(a["responsibility"]), src)
+    N.add("simConvKimi", p1(b["conversation_success"]), src, "Kimi-K3 as customer")
+    N.add("simRespKimi", p1(b["responsibility"]), src)
+    N.add("simUndoneSelf", p1(a["happy_but_failed"] / a["happy"]), src, "satisfied in every conversation, work undone")
+    N.add("simUndoneKimi", p1(b["happy_but_failed"] / b["happy"]), src)
+    print("simcontrol:", len(base), len(ctrl), {k: a[k] for k in ("conversation_success", "responsibility")},
+          {k: b[k] for k in ("conversation_success", "responsibility")}, a["happy_but_failed"], a["happy"], b["happy_but_failed"], b["happy"])
+
+
+def dumbbell(rows,x0=1.75, x1=6.55, lx=None, right=None, right_head="gap"):
     """rows: [(label, summary, bold)]; open circle conversation success, filled responsibility, 95% bootstrap whiskers.
     lx: where the legend starts (default x0). right: summary -> text for the right column (default: the gap)."""
     dy = 0.42
@@ -586,8 +626,10 @@ def main():
     (OUT / "fig_models.tex").write_text(dumbbell([(label, ms[m], False) for m, label, _ in MODELS], x0=2.45, x1=6.35, lx=.9,
                                                  right=lambda x: f"{x['happy_but_failed'] / x['happy'] * 100:.1f}\\%",
                                                  right_head="satisfied,\\\\undone"), encoding="utf-8")
-    lkey = "analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()"
-    N.add("lbN", str(n_common), lkey, "case-settings every model has finished (leaderboard still running)")
+    lkey = "analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()"
+    N.add("lbN", str(n_common), lkey, "case-settings every model has finished")
+    second_numbers(N)
+    simcontrol_numbers(N)
     gaps = {short: (ms[m]["conversation_success"] - ms[m]["responsibility"]) * 100 for m, _, short in MODELS}
     resps = {short: ms[m]["responsibility"] * 100 for m, _, short in MODELS}
     undone = {short: ms[m]["happy_but_failed"] / ms[m]["happy"] * 100 for m, _, short in MODELS}

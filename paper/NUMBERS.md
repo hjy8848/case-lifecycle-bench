@@ -82,29 +82,41 @@ Every number the text cites is a macro in `paper/generated/numbers.tex`, generat
 | `\satDiff` | 16.6 | `analysis/batch1b/main-E0.jsonl: fig_core()` | satFulfilledPct - partlyFulfilledPct, points |
 | `\satDiffLo` | 6.6 | `analysis/batch1b/main-E0.jsonl: fig_core()` | 95% case-bootstrap interval of the difference |
 | `\satDiffHi` | 26.6 | `analysis/batch1b/main-E0.jsonl: fig_core()` |  |
-| `\lbN` | 179 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` | case-settings every model has finished (leaderboard still running) |
-| `\lbRespQwenMax` | 53.6 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbGapQwenMax` | 25.3 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbUndoneQwenMax` | 41.3 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` | satisfied in every conversation, work undone |
-| `\lbRespQwenPlus` | 48.0 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbGapQwenPlus` | 26.2 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbUndoneQwenPlus` | 37.3 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` | satisfied in every conversation, work undone |
-| `\lbRespQwenSmall` | 17.3 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbGapQwenSmall` | 45.1 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbUndoneQwenSmall` | 75.0 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` | satisfied in every conversation, work undone |
-| `\lbRespDeepSeek` | 63.7 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbGapDeepSeek` | 20.3 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbUndoneDeepSeek` | 31.6 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` | satisfied in every conversation, work undone |
-| `\lbRespGLM` | 69.3 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbGapGLM` | 3.7 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbUndoneGLM` | 25.3 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` | satisfied in every conversation, work undone |
-| `\lbRespKimi` | 63.1 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbGapKimi` | 8.4 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbUndoneKimi` | 32.2 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` | satisfied in every conversation, work undone |
-| `\lbGapMin` | 3.7 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbGapMax` | 45.1 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbUndoneMin` | 25.3 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
-| `\lbUndoneMax` | 75.0 | `analysis/batch1b/partial/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbN` | 472 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` | case-settings every model has finished |
+| `\convDS` | 78.1 | `analysis/batch1b/final/E0-dashscope-deepseek-v4-1-flash.jsonl: summary()` | second model, conversation success |
+| `\wrongfulDS` | 6.8 | `analysis/batch1b/final/E0-dashscope-deepseek-v4-1-flash.jsonl: summary()` | second model, wrongful closure |
+| `\respDSPoll` | 61.0 | `analysis/batch1b/final/E0-dashscope-deepseek-v4-1-flash.jsonl: summary() wake=poll` |  |
+| `\respDSPush` | 64.4 | `analysis/batch1b/final/E0-dashscope-deepseek-v4-1-flash.jsonl: summary() wake=push` |  |
+| `\simN` | 80 | `analysis/batch1b/final/simcontrol.jsonl vs main-E0.jsonl on the same case-settings: summary()` | runs in the simulator control |
+| `\simCases` | 40 | `analysis/batch1b/final/simcontrol.jsonl vs main-E0.jsonl on the same case-settings: summary()` | cases in the simulator control |
+| `\simConvSelf` | 73.9 | `analysis/batch1b/final/simcontrol.jsonl vs main-E0.jsonl on the same case-settings: summary()` | primary model as customer |
+| `\simRespSelf` | 50.0 | `analysis/batch1b/final/simcontrol.jsonl vs main-E0.jsonl on the same case-settings: summary()` |  |
+| `\simConvKimi` | 69.1 | `analysis/batch1b/final/simcontrol.jsonl vs main-E0.jsonl on the same case-settings: summary()` | Kimi-K3 as customer |
+| `\simRespKimi` | 50.0 | `analysis/batch1b/final/simcontrol.jsonl vs main-E0.jsonl on the same case-settings: summary()` |  |
+| `\simUndoneSelf` | 40.5 | `analysis/batch1b/final/simcontrol.jsonl vs main-E0.jsonl on the same case-settings: summary()` | satisfied in every conversation, work undone |
+| `\simUndoneKimi` | 46.2 | `analysis/batch1b/final/simcontrol.jsonl vs main-E0.jsonl on the same case-settings: summary()` |  |
+| `\lbRespQwenMax` | 49.2 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbGapQwenMax` | 24.2 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbUndoneQwenMax` | 41.5 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` | satisfied in every conversation, work undone |
+| `\lbRespQwenPlus` | 47.7 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbGapQwenPlus` | 21.8 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbUndoneQwenPlus` | 41.3 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` | satisfied in every conversation, work undone |
+| `\lbRespQwenSmall` | 19.5 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbGapQwenSmall` | 41.4 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbUndoneQwenSmall` | 77.2 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` | satisfied in every conversation, work undone |
+| `\lbRespDeepSeek` | 62.7 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbGapDeepSeek` | 15.4 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbUndoneDeepSeek` | 35.1 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` | satisfied in every conversation, work undone |
+| `\lbRespGLM` | 65.0 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbGapGLM` | 6.1 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbUndoneGLM` | 29.8 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` | satisfied in every conversation, work undone |
+| `\lbRespKimi` | 56.8 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbGapKimi` | 11.5 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbUndoneKimi` | 35.2 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` | satisfied in every conversation, work undone |
+| `\lbGapMin` | 6.1 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbGapMax` | 41.4 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbUndoneMin` | 29.8 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
+| `\lbUndoneMax` | 77.2 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
 | `\convEOne` | 67.5 | `analysis/batch1b/main-E1.stats.json: overall.conversation_success` |  |
 | `\respEOne` | 51.5 | `analysis/batch1b/main-E1.stats.json: overall.responsibility` |  |
 | `\respEOneLo` | 46.2 | `analysis/batch1b/main-E1.stats.json: overall.responsibility_boot[0]` |  |

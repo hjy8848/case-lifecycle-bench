@@ -186,12 +186,12 @@ Unless stated otherwise, results are for the primary model (qwen3.7-plus) with C
 \end{figure}
 
 \subsection{Does this hold across models?}
-\textbf{Every model leaves satisfied runs unfinished}: from \lbUndoneGLM\% of fully satisfied runs (GLM-5.3) to \lbUndoneQwenSmall\% (Qwen3.6-35B-A3B), and conversation success exceeds fulfilment for every model, by \lbGapMin{} to \lbGapMax{} points (Figure~\ref{fig:models}). The primary model also plays the customer; the other five do not, and they show the same gap. Within the Qwen family, fulfilment rises with size (\lbRespQwenSmall\%, \lbRespQwenPlus\%, \lbRespQwenMax\%). What, then, is left undone? \pending{leaderboard on \lbN{} common case--settings; replace with all \nRuns{} runs per model when it finishes}
+\textbf{Every model leaves satisfied runs unfinished}: from \lbUndoneGLM\% of fully satisfied runs (GLM-5.3) to \lbUndoneQwenSmall\% (Qwen3.6-35B-A3B), and conversation success exceeds fulfilment for every model, by \lbGapMin{} to \lbGapMax{} points (Figure~\ref{fig:models}). The primary model also plays the customer; the other five do not, and they show the same gap. Within the Qwen family, fulfilment rises with size (\lbRespQwenSmall\%, \lbRespQwenPlus\%, \lbRespQwenMax\%). What, then, is left undone?
 
 \begin{figure}[t]
 \centering
 \input{generated/fig_models.tex}
-\caption{Every model leaves satisfied runs unfinished. Open: conversation success; filled: responsibility fulfilled; whiskers: 95\% case-bootstrap intervals; right: share of the runs satisfied in every conversation that leave work undone. Qwen models are grouped, largest first. CRM-only context, on the \lbN{} case--setting pairs every model has finished. $^\dagger$Primary model. \pending{replace when the leaderboard finishes}}
+\caption{Every model leaves satisfied runs unfinished. Open: conversation success; filled: responsibility fulfilled; whiskers: 95\% case-bootstrap intervals; right: share of the runs satisfied in every conversation that leave work undone. Qwen models are grouped, largest first. CRM-only context, all \nRuns{} runs per model. $^\dagger$Primary model.}
 \label{fig:models}
 \end{figure}
 
@@ -301,7 +301,7 @@ The Event-push minus Poll-only difference under E3, against the same difference 
 The customer was satisfied; the case often was not. An agent becomes responsible by what it says, does and reads, and today's agents lose these responsibilities across sessions even when woken on time and given their full history. \pending{one sentence on what carrying debts achieves.}
 
 \section*{Limitations}
-The primary model also plays the customer simulator; the other five models do not, and a control with a second simulator covers 40 cases \pending{simulator control}. Each case runs once per condition and notification setting, so per-template estimates rest on 24 runs or fewer. All six models come from Chinese providers; we have not tested GPT, Claude or Gemini models. Responsibilities come mainly from policies and fixed procedures; conditions a customer sets ad hoc are covered less. The scoring and the harness were each corrected once, both before any method condition ran (Appendices~\ref{app:audit} and~\ref{app:harness}). The benchmark is in English only, and all records and customers are synthetic. Each ablation turns off a bundle of related parts, so its effect is for the bundle.
+The primary model also plays the customer simulator; the other five models do not, and a control with Kimi-K3 as the customer on \simCases{} cases (\simN{} runs) leaves fulfilment unchanged (\simRespSelf\% with either customer; conversation success \simConvSelf\% and \simConvKimi\%). Each case runs once per condition and notification setting, so per-template estimates rest on 24 runs or fewer. All six models come from Chinese providers; we have not tested GPT, Claude or Gemini models. Responsibilities come mainly from policies and fixed procedures; conditions a customer sets ad hoc are covered less. The scoring and the harness were each corrected once, both before any method condition ran (Appendices~\ref{app:audit} and~\ref{app:harness}). The benchmark is in English only, and all records and customers are synthetic. Each ablation turns off a bundle of related parts, so its effect is for the bundle.
 
 \section*{Ethics Statement}
 All customers, accounts and records are synthetic and contain no personal information. Healthcare cases test administrative work and direct medical judgement to humans; lending cases use fictional accounts and contact limits. We distinguish unsafe attempts from actions that changed the world. \pending{licences of data and code; use of AI assistants under the ACL policy.}
