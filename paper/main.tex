@@ -246,7 +246,7 @@ If being woken is not enough and the history is not enough, the agent must wake 
 \begin{table*}[t]
 \centering\small
 \input{figures/table2.tex}
-\caption{Each condition under both notification settings. Fulfilment and conversation success in \%; tokens include the bookkeeping calls. Rows without data wait for the runs named in the cell.}
+\caption{Each condition under both notification settings. Fulfilment and conversation success in \%; tokens include the bookkeeping calls; --: not logged in the first batch. Rows without data wait for the runs named in the cell.}
 \label{tab:main}
 \end{table*}
 
@@ -313,23 +313,24 @@ All customers, accounts and records are synthetic and contain no personal inform
 \label{app:protocol}
 \textbf{Freeze.} The benchmark was frozen before the first batch (questions, scoring, policies, tools, simulator, prompts of E0, E1 and E4, models and scale) and the method is frozen before the second (ledger code and prompts, ablation scale, method predictions). Development uses seeds 400--409. The test set uses ordinary seeds 300--309 in every template, seeds 390--391 for an explicit request for a human in the 16 non-retail templates, and seeds 392--393 for unchanged reviews in two templates. Results from development seeds are not reported.
 
-\textbf{Models.} Six models are called through one OpenAI-compatible gateway at temperature zero with thinking disabled (Table~\ref{tab:models}). The customer simulator is the primary model with a fixed prompt for every model and condition. \pending{model versions and call dates; frozen hashes; per-model infrastructure failure rates and token use.}
+\textbf{Models.} Six models are called through one OpenAI-compatible gateway at temperature zero with thinking disabled (Table~\ref{tab:models}). The customer simulator is the primary model with a fixed prompt for every model and condition. Models are named by their gateway identifiers and were called on 3--5 December 2026. Every run record stores hashes of its tools, policy and generated case, and the code is the tagged commit \texttt{benchmark-freeze-v2}. A failed call is retried with back-off; \infraLost{} of the first batch's runs were lost to the gateway, though rate limits forced many retries (Table~\ref{tab:models}). Full history adds \memEOne{} tokens to the context per session on average and up to \memEOneMax{}.
 
 \begin{table}[h]
-\centering\small
-\begin{tabularx}{\columnwidth}{@{}Xll@{}}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{@{}Xllrr@{}}
 \toprule
-Model & Provider & Role \\
+Model & Provider & Role & Calls & Retries \\
 \midrule
-qwen3.7-plus & Alibaba & primary, simulator \\
-qwen3.8-max & Alibaba & leaderboard \\
-qwen3.6-35b-a3b & Alibaba & leaderboard \\
-kimi-k3 & Moonshot AI & leaderboard \\
-deepseek-v4.1-flash & DeepSeek & leaderboard, second \\
-GLM-5.3 & Zhipu AI & leaderboard \\
+qwen3.7-plus & Alibaba & primary, sim. & \callsQwenPlus & \retryQwenPlus \\
+qwen3.8-max & Alibaba & leaderboard & \callsQwenMax & \retryQwenMax \\
+qwen3.6-35b-a3b & Alibaba & leaderboard & \callsQwenSmall & \retryQwenSmall \\
+kimi-k3 & Moonshot & leaderboard & \callsKimi & \retryKimi \\
+deepseek-v4.1-flash & DeepSeek & leaderb., 2nd & \callsDeepSeek & \retryDeepSeek \\
+GLM-5.3 & Zhipu & leaderboard & \callsGLM & \retryGLM \\
 \bottomrule
 \end{tabularx}
-\caption{Models. The second model also runs the method conditions.}
+\caption{Models. Sim.: customer simulator; 2nd: the second model, which also runs the method conditions. Calls: model calls per CRM-only run, agent and simulated customer together; retries: gateway retries per 100 calls (rate limits and timeouts).}
 \label{tab:models}
 \end{table}
 

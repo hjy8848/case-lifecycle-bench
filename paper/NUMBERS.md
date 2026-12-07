@@ -95,6 +95,21 @@ Every number the text cites is a macro in `paper/generated/numbers.tex`, generat
 | `\simRespKimi` | 50.0 | `analysis/batch1b/final/simcontrol.jsonl vs main-E0.jsonl on the same case-settings: summary()` |  |
 | `\simUndoneSelf` | 40.5 | `analysis/batch1b/final/simcontrol.jsonl vs main-E0.jsonl on the same case-settings: summary()` | satisfied in every conversation, work undone |
 | `\simUndoneKimi` | 46.2 | `analysis/batch1b/final/simcontrol.jsonl vs main-E0.jsonl on the same case-settings: summary()` |  |
+| `\callsQwenMax` | 46.4 | `analysis/batch1b/final/*.jsonl: model_calls, model_retries (E0-dashscope-qwen3-8-max)` | model calls per run (agent, customer) |
+| `\retryQwenMax` | 43 | `analysis/batch1b/final/*.jsonl: model_calls, model_retries (E0-dashscope-qwen3-8-max)` | % of calls retried (HTTP 429 and timeouts) |
+| `\callsQwenPlus` | 42.8 | `analysis/batch1b/final/*.jsonl: model_calls, model_retries (main-E0)` | model calls per run (agent, customer) |
+| `\retryQwenPlus` | 52 | `analysis/batch1b/final/*.jsonl: model_calls, model_retries (main-E0)` | % of calls retried (HTTP 429 and timeouts) |
+| `\callsQwenSmall` | 48.4 | `analysis/batch1b/final/*.jsonl: model_calls, model_retries (E0-dashscope-qwen3-6-35b-a3b)` | model calls per run (agent, customer) |
+| `\retryQwenSmall` | 36 | `analysis/batch1b/final/*.jsonl: model_calls, model_retries (E0-dashscope-qwen3-6-35b-a3b)` | % of calls retried (HTTP 429 and timeouts) |
+| `\callsDeepSeek` | 37.2 | `analysis/batch1b/final/*.jsonl: model_calls, model_retries (E0-dashscope-deepseek-v4-1-flash)` | model calls per run (agent, customer) |
+| `\retryDeepSeek` | 36 | `analysis/batch1b/final/*.jsonl: model_calls, model_retries (E0-dashscope-deepseek-v4-1-flash)` | % of calls retried (HTTP 429 and timeouts) |
+| `\callsGLM` | 37.2 | `analysis/batch1b/final/*.jsonl: model_calls, model_retries (E0-huawei-GLM-5-3)` | model calls per run (agent, customer) |
+| `\retryGLM` | 62 | `analysis/batch1b/final/*.jsonl: model_calls, model_retries (E0-huawei-GLM-5-3)` | % of calls retried (HTTP 429 and timeouts) |
+| `\callsKimi` | 36.6 | `analysis/batch1b/final/*.jsonl: model_calls, model_retries (E0-dashscope-kimi-k3)` | model calls per run (agent, customer) |
+| `\retryKimi` | 58 | `analysis/batch1b/final/*.jsonl: model_calls, model_retries (E0-dashscope-kimi-k3)` | % of calls retried (HTTP 429 and timeouts) |
+| `\infraLost` | 0 | `analysis/batch1b/final/*.jsonl: model_calls, model_retries` | runs lost to the gateway after retries, six E0 streams |
+| `\memEOne` | 2,458 | `analysis/batch1b/final/main-E1.jsonl: memory_tokens (per wake)` | tokens the diary adds per wake, mean |
+| `\memEOneMax` | 21,583 | `analysis/batch1b/final/main-E1.jsonl: memory_tokens (per wake)` | largest addition on one wake |
 | `\lbRespQwenMax` | 49.2 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
 | `\lbGapQwenMax` | 24.2 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
 | `\lbUndoneQwenMax` | 41.5 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` | satisfied in every conversation, work undone |

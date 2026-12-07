@@ -260,6 +260,26 @@ def second_numbers(N):
         N.add(f"respDS{name}", p1(summary([r for r in rows if r["wake"] == w])["responsibility"]), src + f" wake={w}")
 
 
+def infra_numbers(N):
+    """Gateway load per model (E0 rows: model calls per run, share of calls retried) and what the diary adds per wake
+    (E1 memory_tokens, the same estimate the ledger's statement uses). Runs lost to the gateway: expected minus present."""
+    src = "analysis/batch1b/final/*.jsonl: model_calls, model_retries"
+    lost = 0
+    for model, _, short in MODELS:
+        slug = "main-E0" if short == "QwenPlus" else "E0-" + model.replace("/", "-").replace(".", "-")
+        rows = [json.loads(line) for line in open(FINAL / f"{slug}.jsonl", encoding="utf-8")]
+        lost += 472 - len(rows)
+        calls = sum(r["model_calls"] or 0 for r in rows)
+        retries = sum(r["model_retries"] or 0 for r in rows)
+        N.add(f"calls{short}", f"{calls / len(rows):.1f}", f"{src} ({slug})", "model calls per run (agent, customer)")
+        N.add(f"retry{short}", f"{retries / calls * 100:.0f}", f"{src} ({slug})", "% of calls retried (HTTP 429 and timeouts)")
+    N.add("infraLost", str(lost), src, "runs lost to the gateway after retries, six E0 streams")
+    wakes = [t for line in open(E1_ROWS, encoding="utf-8") for t in (json.loads(line)["memory_tokens"] or [])]
+    msrc = "analysis/batch1b/final/main-E1.jsonl: memory_tokens (per wake)"
+    N.add("memEOne", f"{sum(wakes) / len(wakes):,.0f}", msrc, "tokens the diary adds per wake, mean")
+    N.add("memEOneMax", f"{max(wakes):,}", msrc, "largest addition on one wake")
+
+
 def simcontrol_numbers(N):
     """Simulator control: the primary model with Kimi-K3 as the customer against the same case-settings with the
     primary model as the customer (seeds 300-301)."""
@@ -630,6 +650,7 @@ def main():
     N.add("lbN", str(n_common), lkey, "case-settings every model has finished")
     second_numbers(N)
     simcontrol_numbers(N)
+    infra_numbers(N)
     gaps = {short: (ms[m]["conversation_success"] - ms[m]["responsibility"]) * 100 for m, _, short in MODELS}
     resps = {short: ms[m]["responsibility"] * 100 for m, _, short in MODELS}
     undone = {short: ms[m]["happy_but_failed"] / ms[m]["happy"] * 100 for m, _, short in MODELS}

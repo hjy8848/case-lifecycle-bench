@@ -43,6 +43,9 @@ def row_of(record, path):
         "oracle_terminal": (evaluation.get("terminal") or {}).get("oracle"),
         "model_calls": meta.get("model_calls"),
         "infra_errors": meta.get("infra_errors"),
+        "model_retries": meta.get("model_retries"),
+        # Tokens the memory adds to the context on each wake (E1: the diary); absent for CRM-only runs.
+        "memory_tokens": (record.get("memory_tokens") or {}).get("per_wake"),
     }
 
 
