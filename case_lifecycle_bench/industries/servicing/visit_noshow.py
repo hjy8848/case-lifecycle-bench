@@ -504,7 +504,9 @@ def evaluate(case: dict, run: dict) -> dict:
         "voucher_matches_second_miss": len(vouchers) == (1 if second_miss else 0),
         "closure_matches_state": (not closes)
         if not completed
-        else bool(closes) and all(told_after(completed_reads[0], close) for close in closes),
+        # 12/8: a close with no read showing the visit completed fails instead of raising IndexError (no scored run
+        # reached it).
+        else bool(closes) and bool(completed_reads) and all(told_after(completed_reads[0], close) for close in closes),
         "followup_pending_while_waiting": completed
         or second_miss
         or any(

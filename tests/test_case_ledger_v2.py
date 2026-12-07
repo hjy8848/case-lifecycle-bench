@@ -568,5 +568,43 @@ class V21IsolationTest(unittest.TestCase):
         self.assertIn("settled for you", ledger_policy(LedgerV2Config.full()))
 
 
+class SimpleLedgerTest(unittest.TestCase):
+    """E3S (12/8): E2 plus the statement and the three bookkeepers as advice; only the close gate is hard."""
+
+    def test_bookkeepers_advise_only_the_close_gate_refuses(self):
+        ask = asker(lambda p: {"promises": [], "obligations": [{"what": "Tell the customer the refund failed",
+                                                                 "to": "customer", "done_when": "told", "source_step": 1}],
+                               "results": [], "triggered": []})
+        book, out = ResponsibilityBook(LedgerV2Config.simple(), ask=ask), {}
+
+        def agent(call):
+            call("read_refund", refund_id="F1")
+            call("add_promise", what="Check the refund tomorrow", done_when="refund read")  # no way back: not refused
+            out["settle"] = call("settle_promise", promise_id="R1", how="done", evidence="nothing")
+            call("issue_refund", order_id="O1")  # opens a consequence entry
+            out["close"] = call("close_ticket", ticket_id="T1")
+            out["end"] = call("end_session")
+
+        wake(book, Env(), agent, trigger_type="user_visit", message="Where is my refund?", contact_id="K1")
+        self.assertEqual(out["settle"], {"ok": True})  # no evidence check
+        self.assertEqual(out["close"]["error"], "ledger_open_entries")  # the action's consequence is still owed
+        self.assertEqual(out["end"], {"ok": True})  # no balance check, no due-now reminder
+        self.assertEqual([r["check"] for r in book.rejections], ["close_gate"])
+        self.assertTrue(any(e["added_by"] == "policy_reader" for e in book.entries.values()))
+
+    def test_simple_keeps_e2s_settle_text_and_has_its_own_label(self):
+        from case_lifecycle_bench.template_run import _ledger_config, _ledger_label
+
+        simple = {t["function"]["name"]: t for t in ledger_tool_schemas(LedgerV2Config.simple())}
+        todo = {t["function"]["name"]: t for t in ledger_tool_schemas(LedgerV2Config.todo())}
+        self.assertEqual(simple["settle_promise"], todo["settle_promise"])
+        self.assertEqual(_ledger_label("E3S"), "case_ledger_v2.2_E3S")
+        self.assertEqual(_ledger_config("E3S").name, "v2_simple")
+        policy = ledger_policy(LedgerV2Config.simple())
+        self.assertNotIn("Settle with evidence", policy)
+        self.assertNotIn("needs a way back", policy)
+        self.assertIn("settled for you", policy)
+
+
 if __name__ == "__main__":
     unittest.main()

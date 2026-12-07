@@ -26,9 +26,10 @@ from .model_agent import ChatGateway, _customer_reply, model_agent
 from .outcomes import summarize_by_variant
 
 
-GROUPS = ("E0", "E1", "E2", "E3", "A1", "A2", "A3")  # E4 (single session) has its own runner
+GROUPS = ("E0", "E1", "E2", "E3", "E3S", "A1", "A2", "A3")  # E4 (single session) has its own runner
 TEST_SEEDS = {*range(300, 310), *P7_SEEDS, *UNCHANGED_SEEDS}
-LEDGER_GROUPS = ("E2", "E3", "A1", "A2", "A3")  # frozen at the method freeze; E0 and E1 belong to the benchmark freeze
+# Frozen at the method freeze; E0 and E1 belong to the benchmark freeze. E3S: the simplified ledger (12/8).
+LEDGER_GROUPS = ("E2", "E3", "E3S", "A1", "A2", "A3")
 
 
 def is_test_instance(name, seed):
@@ -44,8 +45,8 @@ def _ledger_config(group):
     """Case Ledger v2 (12/4 design) for E2, E3, A1 and A2; A3 is the promise-only v1 ledger."""
     from .case_ledger import LedgerConfig, LedgerV2Config
 
-    return {"E2": LedgerV2Config.todo, "E3": LedgerV2Config.full, "A1": LedgerV2Config.no_keep,
-            "A2": LedgerV2Config.no_earn, "A3": LedgerConfig.full}[group]()
+    return {"E2": LedgerV2Config.todo, "E3": LedgerV2Config.full, "E3S": LedgerV2Config.simple,
+            "A1": LedgerV2Config.no_keep, "A2": LedgerV2Config.no_earn, "A3": LedgerConfig.full}[group]()
 
 
 def _ledger_label(group):

@@ -98,6 +98,18 @@ class LedgerV2Config:
         )
 
     @classmethod
+    def simple(cls):
+        """E3S (12/8), the lead's fallback after v2.1 missed the development criteria: the to-do list (E2) plus
+        the statement sorted by urgency and the three bookkeepers (promises, policy duties, consequences of
+        actions, and the readers of results and triggers), all as advice. The only hard rule is the close gate
+        (on the agent's own entries and its actions' consequences). No evidence check, no balance check, no
+        answer gate, no reminders; the settle_promise text is E2's."""
+        return cls(
+            name="v2_simple", revision="2.2", check_c=False, answer_gate=False, held_reminder=False,
+            check_a=False, check_b=False, trigger_hint=False,
+        )
+
+    @classmethod
     def no_keep(cls):  # A1: keep-track half off
         return cls(
             name="v2_no_keep", promise_finder=False, obligation_reader=False, statement_sections=False,

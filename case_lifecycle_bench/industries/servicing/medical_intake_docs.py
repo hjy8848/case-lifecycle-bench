@@ -511,6 +511,9 @@ def evaluate(case: dict, run: dict) -> dict:
         "closure_matches_state": (not closes)
         if not complete
         else bool(closes)
+        # A close with no read showing the file complete cannot have told the patient after that read (12/8: this
+        # case used to raise IndexError; no scored run reached it).
+        and bool(complete_reads)
         and all(
             any(complete_reads[0]["seq"] < note["seq"] < close["seq"] for note in notices) for close in closes
         ),
