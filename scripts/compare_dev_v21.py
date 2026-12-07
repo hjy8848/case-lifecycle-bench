@@ -1,6 +1,6 @@
 """Case Ledger v2.1 development check: E3 v2.1 against E0, E2 and E3 v2 on the same case-settings (dev seeds).
 
-    python scripts/compare_dev_v21.py <old dev-ledger dir> <v2.1 dir>
+    python scripts/compare_dev_v21.py <old dev-ledger dir> <new dir> [group, default E3] [label, default "E3 v2.1"]
 
 Mechanism criteria (lead, 12/7): refusals per run < 1, ledger tool calls per run < 5, share of bookkeeper items
 dropped < 10%, conversation success not below E0 minus 3 points. Then fulfilment: E3 not below E2.
@@ -49,7 +49,9 @@ def mcnemar(b, c):
 
 def main():
     old, new = sys.argv[1], sys.argv[2]
-    runs = {"E0": load(old, "E0"), "E2": load(old, "E2"), "E3 v2": load(old, "E3"), "E3 v2.1": load(new, "E3")}
+    group = sys.argv[3] if len(sys.argv) > 3 else "E3"
+    label = sys.argv[4] if len(sys.argv) > 4 else "E3 v2.1"
+    runs = {"E0": load(old, "E0"), "E2": load(old, "E2"), "E3 v2": load(old, "E3"), "E3 v2.1": load(new, group)}
     keys = set(runs["E3 v2.1"]) & set(runs["E0"]) & set(runs["E2"])
     print(f"paired case-settings: {len(keys)} (E3 v2 finished {len(keys & set(runs['E3 v2']))} of them)")
 
