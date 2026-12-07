@@ -48,6 +48,12 @@ def _ledger_config(group):
             "A2": LedgerV2Config.no_earn, "A3": LedgerConfig.full}[group]()
 
 
+def _ledger_label(group):
+    """case_ledger_v2_<group> for revision 2 (E2 keeps it), case_ledger_v2.1_<group> for the 12/7 revision."""
+    revision = getattr(_ledger_config(group), "revision", "2")
+    return f"case_ledger_v2_{group}" if revision == "2" else f"case_ledger_v{revision}_{group}"
+
+
 def run_one(
     name, seed, wake, model, user_model, base, output, *, enable_thinking, llm_customer=False, group="E0"
 ):
@@ -65,7 +71,7 @@ def run_one(
         "seed": seed,
         "wake": wake,
         # v2 groups carry their own label, so a result file from the v1 ledger is never reused for them.
-        "memory": {"E0": "stateless_crm", "E1": "full_history", "A3": "case_ledger_v1_A3"}.get(group, f"case_ledger_v2_{group}"),
+        "memory": {"E0": "stateless_crm", "E1": "full_history", "A3": "case_ledger_v1_A3"}.get(group) or _ledger_label(group),
         "agent_model": model,
         "user_model": user_model,
         "temperature": 0,

@@ -115,6 +115,89 @@ def check_b(how, evidence, promise, refs, wake, customer_texts, policy):
     return {"error": "evidence_not_found", "why": "Quote at least 8 characters of the customer's words or of the policy."}
 
 
+# -- check B, v2.1: what counts as evidence depends on what is owed -----------------------------
+
+# Who an entry is owed to, read off its fields (no template words): the customer side, or anyone else.
+_CUSTOMER_SIDE = re.compile(r"\b(customer|client|patient|applicant|borrower|policyholder|caller|user)\b", re.I)
+_TELLING = re.compile(r"^\s*(tell|inform|notify|reply|respond|confirm|explain|let|update|call|message|contact|remind|answer)\b", re.I)
+_RELEASE_OVERLAP = 0.6
+_STOP = {"the", "and", "for", "that", "this", "with", "you", "your", "are", "was", "not", "but", "has", "have",
+         "its", "from", "will", "can", "all", "any", "our", "they", "their", "them", "when", "then", "only"}
+
+
+def owed_to_customer(entry) -> bool:
+    """An entry owed to the customer: its `to` names the customer side, or its `what` is telling them something."""
+    return bool(_CUSTOMER_SIDE.search(str(entry.get("to") or ""))) or bool(_TELLING.search(str(entry.get("what") or "")))
+
+
+def evidence_kind(entry) -> str:
+    """consequence (see the result of an action), customer (tell, reply, confirm) or other."""
+    if entry.get("source") == "consequence":
+        return "consequence"
+    return "customer" if owed_to_customer(entry) else "other"
+
+
+def _words(text) -> set:
+    return {w for w in _squash(text).split() if len(w) >= 3 and w not in _STOP}
+
+
+def loosely_quotes(evidence, texts) -> bool:
+    """The evidence restates one of the texts: after normalising, at least 60% of its words (three or more) appear in
+    one text. A paraphrase that keeps the content words passes; a sentence about something else does not."""
+    wanted = _words(evidence)
+    if len(wanted) < 3:
+        return False
+    return any(len(wanted & _words(text)) / len(wanted) >= _RELEASE_OVERLAP for text in texts)
+
+
+def _policy_sentences(policy) -> list:
+    return [s for s in re.split(r"(?<=[.!?;:])\s+|\n+", str(policy or "")) if s.strip()]
+
+
+def _about(row, subject) -> bool:
+    return subject in row["touches"] or str(subject) in json.dumps(row["result"], ensure_ascii=False)
+
+
+def check_b_v2(how, evidence, entry, refs, wake, customer_texts, policy):
+    """Return None, or {"error", "why"} for a settle_promise call. The book checks only that the evidence exists,
+    belongs to this session and is about the same object; what kind of step it must be follows what is owed:
+      the result of an action  a read of the object after the last write to it (unchanged from v2)
+      owed to the customer     a message to the customer, or the customer's own words while present
+      anything else            any read, write, handoff or message of this session about the same object
+    """
+    ref = normalize_ref(evidence)
+    row = refs.get(ref)
+    subject = entry.get("object")
+    if how == "done":
+        kind = evidence_kind(entry)
+        if kind == "consequence":
+            return check_b("done", evidence, {"subject": subject}, refs, wake, customer_texts, policy)
+        if row is None or row["wake"] != wake:
+            return {"error": "evidence_not_found" if row is None else "evidence_not_fresh",
+                    "why": "Evidence for done must be the ref of a step from this session."}
+        if kind == "customer":
+            if row["kind"] in {"message", "customer"} or (row.get("direct") and not row.get("error")):
+                return None
+            return {"error": "evidence_not_a_message",
+                    "why": "This entry is owed to the customer: evidence for done is the ref of the message in which you told them."}
+        if row["kind"] not in {"read", "write", "handoff", "message", "customer"} or row.get("error"):
+            return {"error": "evidence_not_a_step", "why": "Evidence for done must be the ref of a read, action or message that succeeded."}
+        if subject and row["kind"] in {"read", "write", "handoff"} and not _about(row, subject):
+            return {"error": "evidence_not_related", "why": f"The step must be about {subject}."}
+        return None
+    if how == "handed_over":
+        return check_b("handed_over", evidence, {"subject": subject}, refs, wake, customer_texts, policy)
+    if row is not None and row["kind"] == "customer":
+        return None  # released by the customer's own words, cited by ref
+    quote = _squash(evidence)
+    if len(quote) >= 8 and (any(quote in _squash(text) for text in customer_texts) or quote in _squash(policy)):
+        return None
+    if loosely_quotes(evidence, [*customer_texts, *_policy_sentences(policy)]):
+        return None
+    return {"error": "evidence_not_found",
+            "why": "For released, give the ref of the customer's message (a visit's first message is W<n>.0) or restate the policy rule."}
+
+
 # -- check C: the books must balance ------------------------------------------------------
 
 

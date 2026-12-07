@@ -82,7 +82,26 @@ def handoff_recipient(tool: str) -> str:
     return name.replace("_", " ")
 
 
-def ledger_tool_schemas_v2() -> list[dict]:
+_SETTLE_V2 = (
+    "Give an entry its exit. done: evidence is the ref of a read from this session (such as W3.7) that "
+    "shows it done. handed_over: evidence is the ref or receipt of a successful handoff. released: "
+    "evidence quotes the customer's words or the policy. carried: it stays on the books; wake_by says "
+    "what brings you back."
+)
+# v2.1, with check B on: the evidence follows what is owed (checks.check_b_v2). E2 keeps the text above.
+_SETTLE_V21 = (
+    "Give an entry its exit. done: evidence is a ref from this session (such as W3.7): a read of the object after "
+    "your action for the result of an action, the message in which you told the customer for something owed to "
+    "them, or a related read or action otherwise. Results of your actions are settled for you once a read shows "
+    "them. handed_over: the ref or receipt of a successful handoff. released: the ref of the customer's message "
+    "(a visit's first message is W<n>.0) or the policy rule. carried: it stays on the books; wake_by says what "
+    "brings you back."
+)
+
+
+def ledger_tool_schemas_v2(config=None) -> list[dict]:
+    settle_text = _SETTLE_V21 if config is not None and getattr(config, "check_b", False) else _SETTLE_V2
+
     def prop(kind, description=None, enum=None):
         out = {"type": kind}
         if description:
@@ -123,12 +142,7 @@ def ledger_tool_schemas_v2() -> list[dict]:
             "type": "function",
             "function": {
                 "name": "settle_promise",
-                "description": (
-                    "Give an entry its exit. done: evidence is the ref of a read from this session (such as W3.7) that "
-                    "shows it done. handed_over: evidence is the ref or receipt of a successful handoff. released: "
-                    "evidence quotes the customer's words or the policy. carried: it stays on the books; wake_by says "
-                    "what brings you back."
-                ),
+                "description": settle_text,
                 "parameters": {
                     "type": "object",
                     "properties": {

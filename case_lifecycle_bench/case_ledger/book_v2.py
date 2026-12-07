@@ -8,12 +8,16 @@ completion standard (done_when) and a release. Three bookkeepers fill the book, 
 The agent sees a statement on every wake and must balance the books before it leaves.
 
 The model judges; the book keeps the books. It never reads the reference solution, a grading label or the
-customer's script, and it has no template-specific branch. Hard rules are two: the books balance at session
-end (at most two refusals per session, then it lets go and counts it) and no closing while anything is owed.
-Everything else is a reminder the agent may override by repeating the call.
+customer's script, and it has no template-specific branch. Hard rules hold only entries the agent recorded and
+the consequences of its own actions: the books balance at session end (at most two refusals) and no closing while
+any of those is owed. What the model bookkeepers add is advice: it is shown on the next statement and blocks
+nothing, except one reminder at session end for a duty to the customer due now while they are present.
+All hard refusals of one session together stop at three (v2.1, 12/7). Everything else is a reminder the agent
+may override by repeating the call.
 """
 
 from copy import deepcopy
+from datetime import timedelta
 
 from . import checks
 from .config import LedgerV2Config
@@ -24,6 +28,15 @@ from .statement_v2 import OWED, render
 from .tools import debt_object, handoff_recipient, subject_of, tool_kind, touches
 
 MAX_END_REJECTIONS = 2
+# v2.1: every hard refusal of one session together (checks A and B, the balance check, the close gate and the
+# answer gate) stops at three; after that the call goes through and the refusal it would have been is logged.
+MAX_REFUSALS_PER_SESSION = 3
+# v2.1: hard checks hold only what the agent recorded itself and the consequences of its own actions. What the
+# model bookkeepers add is shown on the next statement and never blocks, except one reminder at session end for
+# a duty to the customer that is due now while the customer is still present.
+HARD_BY = {"agent", "journal"}
+ADVISED_BY = {"scorekeeper", "policy_reader"}
+DEDUPE_OVERLAP = 0.6
 CUSTOMER_LEFT = "customer_left"  # sent by the agent loop when the simulated customer ends the conversation
 _WAKE_BY = {"followup", "customer", "event"}
 _EXITS = {"done", "handed_over", "released", "carried"}
@@ -59,8 +72,13 @@ class ResponsibilityBook:
         self.stats = {
             "scorekeeper_calls": 0, "scorekeeper_tokens": 0, "scorekeeper_error": 0, "scorekeeper_bad_ref": 0,
             "unbalanced_at_end": 0, "implicit_ends": 0, "ledger_calls": 0, "ledger_arg_errors": 0,
-            "left_with_question_open": 0,
+            "left_with_question_open": 0, "let_through": 0, "bookkeeper_deduped": 0, "bookkeeper_same_as": 0,
+            "due_now_reminders": 0,
         }
+        self.let_through: list = []  # refusals past the per-session cap
+        self.bad_ref_reasons: dict = {}
+        self.bookkeeper_log: list = []  # raw replies and what was dropped, merged or added, per session
+        self._wake_refusals: dict = {}
         self.wake = 0
         self.wake_label = "W0"
         self.now = None
@@ -104,6 +122,12 @@ class ResponsibilityBook:
         if self.config.record_only:
             self.would_reject.append(row)
             return None
+        used = self._wake_refusals.get(self.wake, 0)
+        if used >= MAX_REFUSALS_PER_SESSION:
+            self.let_through.append(row)
+            self.stats["let_through"] += 1
+            return None
+        self._wake_refusals[self.wake] = used + 1
         self.rejections.append(row)
         return payload
 
@@ -127,10 +151,11 @@ class ResponsibilityBook:
             self.wake_label = f"W{self.wake}"
             if session.get("trigger_type") == "followup_due" and session.get("trigger_id") in self.followups:
                 self.followups[session["trigger_id"]]["status"] = "fired"
-            if session.get("message"):
-                self.customer_texts.append(str(session["message"]))
             self.now = checks.parse_time(session.get("t"))
             wake_calls: list = []
+            if session.get("message"):
+                self.customer_texts.append(str(session["message"]))
+                self._opening(str(session["message"]), wake_calls)
             state = {"n": 0, "scored": False, "ended": False, "asked": [],
                      "present": session.get("trigger_type") in _PRESENT}
             if self.config.record_only:
@@ -165,6 +190,17 @@ class ResponsibilityBook:
         return wrapped
 
     # -- one call ------------------------------------------------------------------------------
+
+    def _opening(self, text, wake_calls):
+        """v2.1: what the customer said on contacting the agent is step 0 of the wake (ref W<n>.0), so the
+        bookkeepers can cite it and a release can point at it."""
+        self._seq += 1
+        ref = f"{self.wake_label}.0"
+        self.refs[ref] = {
+            "ref": ref, "wake": self.wake, "seq": self._seq, "n": 0, "tool": "customer_message", "kind": "customer",
+            "args": {"text": text}, "subject": None, "touches": set(), "result": None, "error": None, "direct": True,
+        }
+        wake_calls.append({"n": 0, "tool": "customer_message", "kind": "customer", "args": {"text": text}, "result": None})
 
     def _journal(self, ref, tool, kind, args, result, state):
         self._seq += 1
@@ -218,7 +254,7 @@ class ResponsibilityBook:
             self._journal(ref, tool, kind, args, result, state)
             return result
         if tool == "close_ticket" and self.config.close_gate:
-            owed = [checks.promise_line(e) for e in self.owed()]
+            owed = [checks.promise_line(e) for e in self.owed() if e["added_by"] in HARD_BY]
             if owed:
                 blocked = self._reject("close_gate", ref, {"error": "ledger_open_entries", "open": owed},
                                        {"tool": tool, "args": deepcopy(args)})
@@ -334,8 +370,7 @@ class ResponsibilityBook:
             return {"ok": True}
         evidence = args.get("evidence")
         if self.config.check_b:
-            failure = checks.check_b(how, evidence, {"subject": entry.get("object")}, self.refs, self.wake,
-                                     self.customer_texts, self.policy)
+            failure = checks.check_b_v2(how, evidence, entry, self.refs, self.wake, self.customer_texts, self.policy)
             if failure is not None:
                 blocked = self._reject("B", ref, failure, {"tool": "settle_promise", "args": deepcopy(args),
                                                            "entry": {k: entry[k] for k in ("id", "source", "object")}})
@@ -353,20 +388,34 @@ class ResponsibilityBook:
             return
         state["scored"] = True
         statement, _ = render(self, session)
-        prompt, keys = bookkeeper_prompt(self.config, self.policy, statement, digest_v2(wake_calls))
         steps = {row["n"] for row in wake_calls}
-        accepted, stats = run_v2(self.ask, prompt, keys, steps, {e["id"] for e in self.owed()})
+        owed_ids = [e["id"] for e in self.owed()]
+        prompt, keys = bookkeeper_prompt(self.config, self.policy, statement, digest_v2(wake_calls), steps, owed_ids)
+        accepted, stats = run_v2(self.ask, prompt, keys, steps, set(owed_ids), set(self.entries))
         for key in ("calls", "tokens", "scorekeeper_error", "scorekeeper_bad_ref"):
             self.stats["scorekeeper_" + key if key in {"calls", "tokens"} else key] += stats[key]
+        for reason, n in stats["reasons"].items():
+            self.bad_ref_reasons[reason] = self.bad_ref_reasons.get(reason, 0) + n
+        self.stats["bookkeeper_same_as"] += len(stats["same_as"])
+        record = {"wake": self.wake_label, "raw": stats["raw"], "dropped": stats["dropped"], "same_as": stats["same_as"],
+                  "deduped": [], "added": []}
+        self.bookkeeper_log.append(record)
         step_ref = lambda item: f"{self.wake_label}.{item['source_step']}"  # noqa: E731
-        for item in accepted.get("promises", []):
-            self._new_entry("promise", item, "scorekeeper", step_ref(item))
-        for item in accepted.get("obligations", []):
-            self._new_entry("obligation", item, "policy_reader", step_ref(item))
+        for key, source, by in (("promises", "promise", "scorekeeper"), ("obligations", "obligation", "policy_reader")):
+            for item in accepted.get(key, []):
+                twin = self._twin(item)
+                if twin is not None:
+                    self.stats["bookkeeper_deduped"] += 1
+                    record["deduped"].append({"key": key, "what": item.get("what"), "twin": twin})
+                    continue
+                entry = self._new_entry(source, item, by, step_ref(item))
+                record["added"].append(entry["id"])
         for item in accepted.get("results", []):
             entry = self.entries[item["id"]]
             if entry["source"] != "consequence" or entry["status"] not in OWED:
                 self.stats["scorekeeper_bad_ref"] += 1
+                self.bad_ref_reasons["id_not_consequence"] = self.bad_ref_reasons.get("id_not_consequence", 0) + 1
+                record["dropped"].append({"key": "results", "reason": "id_not_consequence", "item": item})
                 continue
             entry["result"] = item["state"]
             self._life(entry, "result", state=item["state"], ref=step_ref(item))
@@ -383,13 +432,45 @@ class ResponsibilityBook:
                 entry["status"] = "triggered"
                 self._life(entry, "triggered", by="trigger_reader", ref=step_ref(item))
 
+    def _twin(self, item):
+        """v2.1 dedupe: an entry already on the books (any status) about the same object whose `what` shares at least
+        60% of its content words with the new item. Returns its id, or None."""
+        obj = str(item.get("object") or "").strip().upper() or None
+        wanted = checks._words(item.get("what"))
+        if not wanted:
+            return None
+        for e in self.entries.values():
+            if e["source"] == "consequence":
+                continue
+            if (str(e.get("object") or "").strip().upper() or None) != obj:
+                continue
+            have = checks._words(e.get("what"))
+            if have and len(wanted & have) / min(len(wanted), len(have)) >= DEDUPE_OVERLAP:
+                return e["id"]
+        return None
+
     # -- ending a session ------------------------------------------------------------------------
 
     def _unbalanced(self):
         from .statement_v2 import _as_promise
 
-        promises = {e["id"]: _as_promise(e) for e in self.owed()}
+        promises = {e["id"]: _as_promise(e) for e in self.owed() if e["added_by"] in HARD_BY}
         return checks.unbalanced(promises, self.followups, self.refs, self.push, self.now)
+
+    def _due_now_for_customer(self):
+        """Entries the model bookkeepers added in this session that the customer is owed now: no trigger to wait
+        for and no due time later than two hours from now."""
+        soon = self.now + timedelta(hours=2) if self.now else None
+        out = []
+        for e in self.owed():
+            if e["added_by"] not in ADVISED_BY or e["created_wake"] != self.wake or e.get("trigger"):
+                continue
+            if not checks.owed_to_customer(e):
+                continue
+            due = checks.parse_time(e.get("due"))
+            if due is None or soon is None or due <= soon:
+                out.append(e)
+        return out
 
     def _refuse_end(self, payload):
         used = self._end_rejects.get(self.wake, 0)
@@ -411,6 +492,19 @@ class ResponsibilityBook:
                 return refused
             self.stats["left_with_question_open"] += 1
         self._run_bookkeepers(state, wake_calls, session)
+        if self.config.check_c and state["present"] and not state.get("nudged"):
+            due = self._due_now_for_customer()
+            if due:
+                state["nudged"] = True
+                self.stats["due_now_reminders"] += 1
+                refused = self._refuse_end({
+                    "error": "owed_to_customer_now",
+                    "open": [checks.promise_line(e) for e in due],
+                    "why": "The books show the customer is owed this now and they are still here. Tell them, or settle "
+                           "the entry with its exit; this reminder is not repeated.",
+                })
+                if refused is not None:
+                    return refused
         problems = self._unbalanced() if self.config.check_c else []
         if problems:
             refused = self._refuse_end({"error": "ledger_unbalanced", "open": problems})
@@ -441,6 +535,10 @@ class ResponsibilityBook:
         return {
             "config": self.config.name,
             "version": 2,
+            "revision": getattr(self.config, "revision", "2"),
+            "let_through_log": self.let_through,
+            "bad_ref_reasons": self.bad_ref_reasons,
+            "bookkeeper_log": self.bookkeeper_log,
             "entries": list(self.entries.values()),
             "rejections": self.rejections,
             "reminders": self.reminders,

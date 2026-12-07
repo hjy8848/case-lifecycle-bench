@@ -397,5 +397,176 @@ class ModelAgentV2Test(unittest.TestCase):
         self.assertEqual(book.rejections, [])  # the fee question did not block: the customer had left
 
 
+class V21EvidenceTest(unittest.TestCase):
+    """Fix 1 and 2 (12/7): evidence follows what is owed; release by ref or by a loose restatement."""
+
+    def test_an_entry_owed_to_the_customer_is_done_by_the_message_that_told_them(self):
+        book, env, out = ResponsibilityBook(LedgerV2Config.full()), Env(), {}
+
+        def agent(call):
+            call("add_promise", what="Tell the customer the payout failed", to="customer", done_when="customer told")
+            call("read_payout", claim_id="C1")
+            out["read"] = call("settle_promise", promise_id="R1", how="done", evidence=call.last_ref)
+            call("say", text="Your payout failed; we will retry it.")
+            out["said"] = call("settle_promise", promise_id="R1", how="done", evidence=call.last_ref)
+            call("end_session")
+
+        wake(book, env, agent)
+        self.assertEqual(out["read"]["error"], "evidence_not_a_message")
+        self.assertEqual(out["said"], {"ok": True})
+
+    def test_any_other_entry_is_done_by_a_related_step_of_this_session(self):
+        book, env, out = ResponsibilityBook(LedgerV2Config.full()), Env(), {}
+
+        def agent(call):
+            call("add_promise", what="Check the part order", to="parts team", object="P1", done_when="order seen")
+            call("read_order", order_id="P2")
+            out["other"] = call("settle_promise", promise_id="R1", how="done", evidence=call.last_ref)
+            call("read_order", order_id="P1")
+            out["same"] = call("settle_promise", promise_id="R1", how="done", evidence=call.last_ref)
+            call("end_session")
+
+        wake(book, env, agent)
+        self.assertEqual(out["other"]["error"], "evidence_not_related")
+        self.assertEqual(out["same"], {"ok": True})
+
+    def test_release_by_the_ref_of_the_customers_opening_words(self):
+        book, out = ResponsibilityBook(LedgerV2Config.full()), {}
+
+        def agent(call):
+            call("add_promise", what="Call back about the refund", to="customer", done_when="called")
+            out["r"] = call("settle_promise", promise_id="R1", how="released", evidence="W1.0")
+            call("end_session")
+
+        _, holder = wake(book, Env(), agent, trigger_type="user_visit", message="Please do not call me again.", contact_id="K1")
+        self.assertEqual(out["r"], {"ok": True})
+        self.assertIn("first message on this wake is ref W1.0", holder["session"]["case_ledger"])
+
+    def test_release_by_a_restatement_of_the_policy_but_not_by_an_unrelated_sentence(self):
+        policy = "Document requirements are only sent to the customer when the application status is incomplete."
+        book, out = ResponsibilityBook(LedgerV2Config.full(), policy=policy), {}
+
+        def agent(call):
+            call("add_promise", what="Tell the customer which documents are missing", to="customer", done_when="told")
+            out["bad"] = call("settle_promise", promise_id="R1", how="released", evidence="The customer seemed happy today.")
+            out["ok"] = call("settle_promise", promise_id="R1", how="released",
+                             evidence="Policy: document requirements go to the customer only when the application status is incomplete")
+            call("end_session")
+
+        wake(book, Env(), agent)
+        self.assertEqual(out["bad"]["error"], "evidence_not_found")
+        self.assertEqual(out["ok"], {"ok": True})
+
+
+class V21HardChecksTest(unittest.TestCase):
+    """Fix 3 and 4: only the agent's own entries block; one cap on refusals per session."""
+
+    def _advice(self, obligation):
+        return asker(lambda p: {"promises": [], "obligations": [obligation], "results": [], "triggered": []})
+
+    def test_what_the_bookkeepers_add_neither_unbalances_the_books_nor_blocks_closing(self):
+        ask = self._advice({"what": "Review the account next week", "to": "risk team", "done_when": "reviewed",
+                            "trigger": "statement posted", "source_step": 1})
+        book, env, out = ResponsibilityBook(LedgerV2Config.full(), ask=ask), Env(), {}
+
+        def agent(call):
+            call("read_account", account_id="A1")
+            out["end"] = call("end_session")
+
+        wake(book, env, agent)
+        self.assertEqual(out["end"], {"ok": True})
+        self.assertEqual(book.entries["R1"]["added_by"], "policy_reader")
+        out2 = {}
+        wake(book, env, lambda call: out2.setdefault("close", call("close_ticket", ticket_id="T1")), t="2026-01-06T10:00:00")
+        self.assertEqual(out2["close"], {"ok": True})
+
+    def test_a_duty_to_the_customer_due_now_is_reminded_once_while_they_are_present(self):
+        ask = self._advice({"what": "Tell the customer the claim was rejected", "to": "customer", "done_when": "told",
+                            "source_step": 1})
+        book, out = ResponsibilityBook(LedgerV2Config.full(), ask=ask), {}
+
+        def agent(call):
+            call("read_claim", claim_id="C1")
+            out["first"] = call("end_session")
+            out["second"] = call("end_session")
+
+        wake(book, Env(), agent, trigger_type="user_visit", message="Any news on my claim?", contact_id="K1")
+        self.assertEqual(out["first"]["error"], "owed_to_customer_now")
+        self.assertEqual(out["second"], {"ok": True})
+        self.assertEqual(book.stats["due_now_reminders"], 1)
+
+    def test_all_hard_refusals_of_one_session_stop_at_three(self):
+        book, out = ResponsibilityBook(LedgerV2Config.full()), []
+
+        def agent(call):
+            call("add_promise", what="Tell the customer the result", to="customer", done_when="told")
+            out.extend(call("settle_promise", promise_id="R1", how="done", evidence="W9.9") for _ in range(4))
+            call("end_session")
+
+        wake(book, Env(), agent)
+        self.assertEqual([o.get("error") for o in out[:3]], ["evidence_not_found"] * 3)
+        self.assertEqual(out[3], {"ok": True})
+        self.assertEqual(book.stats["let_through"], 1)
+        self.assertEqual(len(book.rejections), 3)
+        self.assertEqual(book.log()["let_through_log"][0]["check"], "B")
+
+
+class V21BookkeeperTest(unittest.TestCase):
+    """Fix 5: step 0, the valid steps and ids in the prompt, same_as, dedupe, reasons and raw output."""
+
+    def test_step_zero_ids_same_as_dedupe_and_reasons(self):
+        def reply(prompt):
+            return {
+                "promises": [{"what": "Call the customer back about the refund", "to": "customer", "done_when": "called",
+                              "source_step": 0},
+                             {"same_as": "R1"},
+                             {"what": "Call back the customer about refund", "to": "customer", "done_when": "called",
+                              "source_step": "step 2"}],
+                "obligations": [{"what": "x", "done_when": "y", "source_step": 42}],
+                "results": [{"id": "R77", "state": "succeeded", "source_step": 2}],
+                "triggered": [],
+            }
+
+        ask = asker(reply)
+        book, out = ResponsibilityBook(LedgerV2Config.full(), ask=ask), {}
+
+        def agent(call):
+            call("add_promise", what="Call the customer back about the refund", to="customer", done_when="called",
+                 wake_by="customer")
+            call("say", text="I will call you back.")
+            out["end"] = call("end_session")
+
+        wake(book, Env(), agent, trigger_type="user_visit", message="Where is my refund?", contact_id="K1")
+        prompt = ask.prompts[0]
+        self.assertIn("step 0: customer said: Where is my refund?", prompt)
+        self.assertIn("must be one of these step numbers: 0, 2", prompt)
+        self.assertIn("Ids on the statement: R1", prompt)
+        self.assertEqual(len(book.entries), 1)  # the two restatements of R1 are not added
+        log = book.log()
+        self.assertEqual(log["bookkeeper_same_as"], 1)
+        self.assertEqual(log["bookkeeper_deduped"], 2)
+        self.assertEqual(log["bad_ref_reasons"], {"step_invalid": 1, "id_unknown": 1})
+        self.assertEqual(json.loads(log["bookkeeper_log"][0]["raw"][0])["results"][0]["id"], "R77")
+
+
+class V21IsolationTest(unittest.TestCase):
+    """E2 behaves as before, so its development results stay comparable; E3 runs under its own label."""
+
+    def test_the_todo_list_keeps_its_tool_text_policy_statement_and_label(self):
+        from case_lifecycle_bench.template_run import _ledger_label
+
+        todo = {t["function"]["name"]: t for t in ledger_tool_schemas(LedgerV2Config.todo())}
+        self.assertTrue(todo["settle_promise"]["function"]["description"].startswith("Give an entry its exit. done: evidence is the ref of a read"))
+        self.assertNotIn("settled for you", ledger_policy(LedgerV2Config.todo()))
+        book = ResponsibilityBook(LedgerV2Config.todo())
+        _, holder = wake(book, Env(), lambda call: call("end_session"), trigger_type="user_visit", message="hi", contact_id="K1")
+        self.assertNotIn("first message", holder["session"]["case_ledger"])
+        self.assertEqual(_ledger_label("E2"), "case_ledger_v2_E2")
+        self.assertEqual(_ledger_label("E3"), "case_ledger_v2.1_E3")
+        full = {t["function"]["name"]: t for t in ledger_tool_schemas(LedgerV2Config.full())}
+        self.assertIn("the message in which you told the customer", full["settle_promise"]["function"]["description"])
+        self.assertIn("settled for you", ledger_policy(LedgerV2Config.full()))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -53,6 +53,10 @@ class LedgerV2Config:
 
     name: str = "v2"
     version: int = 2
+    # 2.1 (12/7, after the first development run): evidence by what is owed, loose release matching, hard checks
+    # only on the agent's own entries, one cap on refusals per session, bookkeeper dedupe and raw-output log.
+    # E2 has no checks and no bookkeeper, so it behaves as in 2 and keeps that label.
+    revision: str = "2.1"
     # keep track
     promise_finder: bool = True  # end-of-session model call: promises the agent spoke but did not record
     obligation_reader: bool = True  # same call: duties the policy attaches to what was read or happened
@@ -90,7 +94,7 @@ class LedgerV2Config:
             name="v2_todo", promise_finder=False, obligation_reader=False, statement_sections=False,
             trigger_reader=False, check_c=False, answer_gate=False, close_gate=False, held_reminder=False,
             consequence_debts=False, result_reader=False, check_a=False, check_b=False, trigger_hint=False,
-            show_uncertain=False,
+            show_uncertain=False, revision="2",
         )
 
     @classmethod

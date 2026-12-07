@@ -19,7 +19,7 @@ def ledger_policy(config) -> str:
 
 
 def ledger_tool_schemas(config=None) -> list[dict]:
-    return ledger_tool_schemas_v2() if getattr(config, "version", 1) == 2 else _schemas_v1()
+    return ledger_tool_schemas_v2(config) if getattr(config, "version", 1) == 2 else _schemas_v1()
 
 
 def make_book(config, **kwargs):

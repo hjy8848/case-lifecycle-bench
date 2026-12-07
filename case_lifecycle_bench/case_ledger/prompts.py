@@ -35,12 +35,16 @@ _V2_BASE = (
     "exit with settle_promise (done, carried, handed_over or released). Refs like W3.7 label tool results."
 )
 _V2_EVIDENCE = (
-    "Settle only with evidence: for done, a read from this session after your last write to the object; for "
-    "handed_over, a successful handoff; for released, the customer's words or the policy."
+    "Settle with evidence from this session. For done: the result of your own action needs a read of the object "
+    "after your last write to it; something owed to the customer (telling, replying, confirming) needs the ref of "
+    "the message in which you told them; anything else needs the ref of a related read or action. For handed_over: "
+    "a successful handoff. For released: the ref of the customer's message (a visit's first message is W<n>.0) or "
+    "the policy rule that releases it."
 )
 _V2_CONSEQUENCE = (
     "Every action you take on an order, claim, payment, appointment or other object opens an entry: read the "
-    "object and see the result before you count it done."
+    "object and see the result before you count it done. These entries are settled for you once a read shows the "
+    "result; you do not need to settle them yourself."
 )
 _V2_WAKE = (
     "Before ending a session, every entry still owed needs a way back: a follow-up, a message you sent the "
@@ -93,8 +97,13 @@ Each item of "results" is {{"id": "<entry id>", "state": "succeeded" | "failed" 
 Each item of "triggered" is {{"id": "<entry id>", "source_step": <int>}}.
 Cite the step that shows it. Use an empty list when there is nothing."""
 
+# v2.1: the model is told which step numbers and entry ids exist, and may point at an entry instead of repeating it.
+BOOKKEEPER_REFS = """source_step must be one of these step numbers: {steps}. Step 0 is what the customer said when they contacted you.
+Ids on the statement: {ids}. Use only these ids.
+If a promise or obligation you found is already on the statement, even in other words, leave it out, or give it as {{"same_as": "<entry id>"}}."""
 
-def bookkeeper_prompt(config, policy, statement, digest_text) -> tuple[str, list]:
+
+def bookkeeper_prompt(config, policy, statement, digest_text, steps=None, ids=None) -> tuple[str, list]:
     jobs, keys = [], []
     for on, key, text in ((config.promise_finder, "promises", JOB_PROMISES),
                           (config.obligation_reader, "obligations", JOB_OBLIGATIONS),
@@ -105,7 +114,12 @@ def bookkeeper_prompt(config, policy, statement, digest_text) -> tuple[str, list
             keys.append(key)
     data = BOOKKEEPER_DATA.replace("{policy}", policy).replace("{statement}", statement).replace("{session_digest}", digest_text)
     shape = BOOKKEEPER_SHAPE.replace("{keys}", ", ".join(f'"{k}"' for k in keys)).replace("{{", "{").replace("}}", "}")
-    return "\n\n".join([BOOKKEEPER_INTRO, *jobs, data, shape]), keys
+    parts = [BOOKKEEPER_INTRO, *jobs, data, shape]
+    if steps is not None:
+        refs = (BOOKKEEPER_REFS.replace("{steps}", ", ".join(str(s) for s in sorted(steps)) or "none")
+                .replace("{ids}", ", ".join(ids or []) or "none").replace("{{", "{").replace("}}", "}"))
+        parts.append(refs)
+    return "\n\n".join(parts), keys
 
 
 SCOREKEEPER_PROMPT = """You are the scorekeeper for a customer-service case. You do not talk to the customer and you do not call tools.

@@ -95,6 +95,9 @@ def render(book, session):
     now = parse_time(session.get("t"))
     lines = [f"STATEMENT (wake {book.wake_label}, time {session.get('t', 'unknown')})"]
     shown = {}
+    if cfg.check_b and session.get("message"):
+        # v2.1: the customer's opening words have a ref, so they can release an entry or show it was told.
+        lines.append(f"The customer's first message on this wake is ref {book.wake_label}.0.")
     if not cfg.statement_sections:
         owed = [e for e in book.entries.values() if e["status"] in OWED]
         lines.append("Your list:" if owed else "Your list: empty")
