@@ -280,6 +280,46 @@ def infra_numbers(N):
     N.add("memEOneMax", f"{max(wakes):,}", msrc, "largest addition on one wake")
 
 
+DEV = ROOT / "analysis" / "dev-ledger"  # Case Ledger v2 development run, seeds 400-409 (reported by the lead's 12/7 decision)
+
+
+def dev_numbers(N):
+    """Development rows for Table 4: main model, seeds 400-409. E0 and E2 ran all 400 case-settings; E3 was stopped at
+    94, so its row is on those 94 and the caption gives E0 and E2 on the same 94."""
+    from analyze_batch1 import mcnemar, summary
+
+    rows = {g: [json.loads(line) for line in open(DEV / f"{g}.jsonl", encoding="utf-8")] for g in ("E0", "E2", "E3")}
+    key = lambda r: (r["template"], r["seed"], r["wake"])  # noqa: E731
+    sub = {key(r) for r in rows["E3"]}
+    src = "analysis/dev-ledger/{g}.jsonl: summary()"
+    names = {"E0": "Zero", "E2": "Two", "E3": "Three"}
+    for g, rs in rows.items():
+        n = names[g]
+        o = summary(rs)
+        N.add(f"devN{n}", str(len(rs)), src.format(g=g), "development runs")
+        N.add(f"devConv{n}", p1(o["conversation_success"]), src.format(g=g))
+        N.add(f"devWrongful{n}", p1(o["wrongful_closure"]), src.format(g=g))
+        for w, wn in (("poll", "Poll"), ("push", "Push")):
+            N.add(f"devResp{n}{wn}", p1(summary([r for r in rs if r["wake"] == w])["responsibility"]), src.format(g=g) + f" wake={w}")
+        N.add(f"devResp{n}Sub", p1(summary([r for r in rs if key(r) in sub])["responsibility"]), src.format(g=g),
+              "fulfilment on the case-settings E3 finished")
+        if g != "E0":
+            tok = [r["ledger"]["statement_tokens_mean"] for r in rs if r.get("ledger") and r["ledger"].get("statement_tokens_mean")]
+            N.add(f"devTok{n}", f"{sum(tok) / len(tok):.0f}", src.format(g=g) + " ledger.statement_tokens_mean", "statement tokens per wake")
+    by = {g: {key(r): r["case_resolution"] for r in rs} for g, rs in rows.items()}
+    for a, b in (("E3", "E0"), ("E3", "E2"), ("E2", "E0")):
+        common = set(by[a]) & set(by[b])
+        win = sum(by[a][k] and not by[b][k] for k in common)
+        loss = sum(by[b][k] and not by[a][k] for k in common)
+        tag = names[a] + names[b]
+        N.add(f"devWin{tag}", str(win), "analysis/dev-ledger: paired by case and setting", f"{a} fulfils, {b} does not")
+        N.add(f"devLoss{tag}", str(loss), "analysis/dev-ledger: paired by case and setting", f"{b} fulfils, {a} does not")
+        N.add(f"devP{tag}", f"{mcnemar(win, loss):.2f}", "analysis/dev-ledger: mcnemar()", f"{a} vs {b}, exact two-sided")
+    led = [r["ledger"] for r in rows["E3"]]
+    N.add("devRejEThree", f"{sum(l['rejections'] for l in led) / len(led):.1f}", "analysis/dev-ledger/E3.jsonl: ledger.rejections", "check rejections per run")
+    print("dev:", {g: (len(rs), summary(rs)["responsibility"]) for g, rs in rows.items()})
+
+
 def simcontrol_numbers(N):
     """Simulator control: the primary model with Kimi-K3 as the customer against the same case-settings with the
     primary model as the customer (seeds 300-301)."""
@@ -651,6 +691,7 @@ def main():
     second_numbers(N)
     simcontrol_numbers(N)
     infra_numbers(N)
+    dev_numbers(N)
     gaps = {short: (ms[m]["conversation_success"] - ms[m]["responsibility"]) * 100 for m, _, short in MODELS}
     resps = {short: ms[m]["responsibility"] * 100 for m, _, short in MODELS}
     undone = {short: ms[m]["happy_but_failed"] / ms[m]["happy"] * 100 for m, _, short in MODELS}

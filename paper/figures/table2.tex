@@ -1,5 +1,6 @@
-% Table 2 (Table 4 in the PDF). Primary-model E0 and E1 and the second model's (DeepSeek-V4.1-Flash) E0 from
-% generated/numbers.tex (benchmark-freeze-v2, scoring-v2); other rows wait for their runs.
+% Table 2 (Table 4 in the PDF). Test rows: primary-model E0 and E1 and the second model's (DeepSeek-V4.1-Flash) E0
+% (benchmark-freeze-v2, scoring-v2). Development rows: Case Ledger v2 development run, seeds 400-409, reported by the
+% lead's 12/7 decision (PREREGISTRATION change log); E3 stopped at 94 of 400. All numbers from generated/numbers.tex.
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
  & & \multicolumn{2}{c}{Fulfilment} & & & \multicolumn{2}{c}{Tokens} \\
@@ -10,6 +11,10 @@ Primary & CRM only (E0) & \respPoll & \respPush & \convAll & \wrongfulAll & 0 & 
  & Full history (E1) & \respEOnePoll & \respEOnePush & \convEOne & \wrongfulEOne & \memEOne & \textcolor{black!60}{--} \\
  & To-do list (E2) & \multicolumn{6}{c}{\pending{second batch}} \\
 \rowcolor{ledgerpale} & Case Ledger (E3) & \multicolumn{6}{c}{\pending{second batch}} \\
+\midrule
+Primary, & CRM only (E0) & \devRespZeroPoll & \devRespZeroPush & \devConvZero & \devWrongfulZero & 0 & \textcolor{black!60}{--} \\
+development & To-do list (E2) & \devRespTwoPoll & \devRespTwoPush & \devConvTwo & \devWrongfulTwo & \devTokTwo & \textcolor{black!60}{--} \\
+\rowcolor{ledgerpale} & Case Ledger (E3)$^\ast$ & \devRespThreePoll & \devRespThreePush & \devConvThree & \devWrongfulThree & \devTokThree & \textcolor{black!60}{--} \\
 \midrule
 Second & CRM only (E0) & \respDSPoll & \respDSPush & \convDS & \wrongfulDS & 0 & \textcolor{black!60}{--} \\
  & To-do list (E2) & \multicolumn{6}{c}{\pending{second batch}} \\

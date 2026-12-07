@@ -246,7 +246,7 @@ If being woken is not enough and the history is not enough, the agent must wake 
 \begin{table*}[t]
 \centering\small
 \input{figures/table2.tex}
-\caption{Each condition under both notification settings. Fulfilment and conversation success in \%; tokens include the bookkeeping calls; --: not logged in the first batch. Rows without data wait for the runs named in the cell.}
+\caption{Each condition under both notification settings. Fulfilment and conversation success in \%; tokens include the bookkeeping calls; --: not logged in the first batch. Rows without data wait for the runs named in the cell. Development rows: the first version of the method on development seeds 400--409 (\devNZero{} runs per condition), before the method freeze; for E2 and E3, added tokens are the statement shown on each wake. $^\ast$E3 was stopped after \devNThree{} runs; on those case--settings fulfilment is \devRespThreeSub\% against \devRespZeroSub\% for E0 (\devWinThreeZero{} vs \devLossThreeZero{} discordant pairs, $p=\devPThreeZero$) and \devRespTwoSub\% for E2 (\devWinThreeTwo{} vs \devLossThreeTwo{}, $p=\devPThreeTwo$).}
 \label{tab:main}
 \end{table*}
 
@@ -311,8 +311,7 @@ All customers, accounts and records are synthetic and contain no personal inform
 \appendix
 \section{Study Protocol}
 \label{app:protocol}
-\textbf{Freeze.} The benchmark was frozen before the first batch (questions, scoring, policies, tools, simulator, prompts of E0, E1 and E4, models and scale) and the method is frozen before the second (ledger code and prompts, ablation scale, method predictions). Development uses seeds 400--409. The test set uses ordinary seeds 300--309 in every template, seeds 390--391 for an explicit request for a human in the 16 non-retail templates, and seeds 392--393 for unchanged reviews in two templates. Results from development seeds are not reported.
-
+\textbf{Freeze.} The benchmark was frozen before the first batch (questions, scoring, policies, tools, simulator, prompts of E0, E1 and E4, models and scale) and the method is frozen before the second (ledger code and prompts, ablation scale, method predictions). Development uses seeds 400--409; the first method version's development run is shown in Table~\ref{tab:main}, marked as development, and is not used to test the predictions. The test set uses ordinary seeds 300--309 in every template, seeds 390--391 for an explicit request for a human in the 16 non-retail templates, and seeds 392--393 for unchanged reviews in two templates.
 \textbf{Models.} Six models are called through one OpenAI-compatible gateway at temperature zero with thinking disabled (Table~\ref{tab:models}). The customer simulator is the primary model with a fixed prompt for every model and condition. Models are named by their gateway identifiers and were called on 3--5 December 2026. Every run record stores hashes of its tools, policy and generated case, and the code is the tagged commit \texttt{benchmark-freeze-v2}. A failed call is retried with back-off; \infraLost{} of the first batch's runs were lost to the gateway, though rate limits forced many retries (Table~\ref{tab:models}). Full history adds \memEOne{} tokens to the context per session on average and up to \memEOneMax{}.
 
 \begin{table}[h]

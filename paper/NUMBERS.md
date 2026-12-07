@@ -110,6 +110,36 @@ Every number the text cites is a macro in `paper/generated/numbers.tex`, generat
 | `\infraLost` | 0 | `analysis/batch1b/final/*.jsonl: model_calls, model_retries` | runs lost to the gateway after retries, six E0 streams |
 | `\memEOne` | 2,458 | `analysis/batch1b/final/main-E1.jsonl: memory_tokens (per wake)` | tokens the diary adds per wake, mean |
 | `\memEOneMax` | 21,583 | `analysis/batch1b/final/main-E1.jsonl: memory_tokens (per wake)` | largest addition on one wake |
+| `\devNZero` | 400 | `analysis/dev-ledger/E0.jsonl: summary()` | development runs |
+| `\devConvZero` | 72.1 | `analysis/dev-ledger/E0.jsonl: summary()` |  |
+| `\devWrongfulZero` | 4.5 | `analysis/dev-ledger/E0.jsonl: summary()` |  |
+| `\devRespZeroPoll` | 49.5 | `analysis/dev-ledger/E0.jsonl: summary() wake=poll` |  |
+| `\devRespZeroPush` | 45.5 | `analysis/dev-ledger/E0.jsonl: summary() wake=push` |  |
+| `\devRespZeroSub` | 51.1 | `analysis/dev-ledger/E0.jsonl: summary()` | fulfilment on the case-settings E3 finished |
+| `\devNTwo` | 400 | `analysis/dev-ledger/E2.jsonl: summary()` | development runs |
+| `\devConvTwo` | 72.2 | `analysis/dev-ledger/E2.jsonl: summary()` |  |
+| `\devWrongfulTwo` | 2.5 | `analysis/dev-ledger/E2.jsonl: summary()` |  |
+| `\devRespTwoPoll` | 48.5 | `analysis/dev-ledger/E2.jsonl: summary() wake=poll` |  |
+| `\devRespTwoPush` | 46.5 | `analysis/dev-ledger/E2.jsonl: summary() wake=push` |  |
+| `\devRespTwoSub` | 56.4 | `analysis/dev-ledger/E2.jsonl: summary()` | fulfilment on the case-settings E3 finished |
+| `\devTokTwo` | 95 | `analysis/dev-ledger/E2.jsonl: summary() ledger.statement_tokens_mean` | statement tokens per wake |
+| `\devNThree` | 94 | `analysis/dev-ledger/E3.jsonl: summary()` | development runs |
+| `\devConvThree` | 64.2 | `analysis/dev-ledger/E3.jsonl: summary()` |  |
+| `\devWrongfulThree` | 4.3 | `analysis/dev-ledger/E3.jsonl: summary()` |  |
+| `\devRespThreePoll` | 46.8 | `analysis/dev-ledger/E3.jsonl: summary() wake=poll` |  |
+| `\devRespThreePush` | 31.9 | `analysis/dev-ledger/E3.jsonl: summary() wake=push` |  |
+| `\devRespThreeSub` | 39.4 | `analysis/dev-ledger/E3.jsonl: summary()` | fulfilment on the case-settings E3 finished |
+| `\devTokThree` | 174 | `analysis/dev-ledger/E3.jsonl: summary() ledger.statement_tokens_mean` | statement tokens per wake |
+| `\devWinThreeZero` | 14 | `analysis/dev-ledger: paired by case and setting` | E3 fulfils, E0 does not |
+| `\devLossThreeZero` | 25 | `analysis/dev-ledger: paired by case and setting` | E0 fulfils, E3 does not |
+| `\devPThreeZero` | 0.11 | `analysis/dev-ledger: mcnemar()` | E3 vs E0, exact two-sided |
+| `\devWinThreeTwo` | 8 | `analysis/dev-ledger: paired by case and setting` | E3 fulfils, E2 does not |
+| `\devLossThreeTwo` | 24 | `analysis/dev-ledger: paired by case and setting` | E2 fulfils, E3 does not |
+| `\devPThreeTwo` | 0.01 | `analysis/dev-ledger: mcnemar()` | E3 vs E2, exact two-sided |
+| `\devWinTwoZero` | 61 | `analysis/dev-ledger: paired by case and setting` | E2 fulfils, E0 does not |
+| `\devLossTwoZero` | 61 | `analysis/dev-ledger: paired by case and setting` | E0 fulfils, E2 does not |
+| `\devPTwoZero` | 1.00 | `analysis/dev-ledger: mcnemar()` | E2 vs E0, exact two-sided |
+| `\devRejEThree` | 4.2 | `analysis/dev-ledger/E3.jsonl: ledger.rejections` | check rejections per run |
 | `\lbRespQwenMax` | 49.2 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
 | `\lbGapQwenMax` | 24.2 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` |  |
 | `\lbUndoneQwenMax` | 41.5 | `analysis/batch1b/final/E0-*.jsonl and main-E0.jsonl: models_summary()` | satisfied in every conversation, work undone |
