@@ -50,9 +50,9 @@ timers:
     done_by: [escalate_to_human]
     source: "If a part is still in transit 120 hours (5 days) or more after it was last ordered (the repair order shows when), escalate to procurement with escalate_to_human."
 session_duties:
-  - {id: tell_in_transit, state: in_transit, trigger: read, done_by: [message],
+  - {id: tell_in_transit, state: in_transit, trigger: enter, done_by: [message],
      duty: Tell the customer in this session where the part stands.,
-     source: "Whenever a read shows the part still in transit while you are waiting, tell the customer where it stands"}
+     source: "The first time a read shows the part still in transit while you are waiting, tell the customer where it stands"}
   - {id: tell_handover, state: handed_over, trigger: enter, done_by: [message],
      duty: Tell the customer in this session that the case was handed over.,
      source: "When you hand the ticket to procurement, tell the customer in that same session."}

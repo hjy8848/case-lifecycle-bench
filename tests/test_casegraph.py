@@ -82,7 +82,6 @@ class RuntimeTest(unittest.TestCase):
         g.observe("send_message_to_user", {"text": "still on its way"}, {"ok": True})
         self.assertFalse([d for d in g.open_duties() if d["kind"] == "session"])
 
-    @unittest.expectedFailure  # the reference agent does not tell the customer at every in-transit read
     def test_the_reference_run_leaves_no_session_duty_open(self):
         for seed in DEV_SEEDS:
             for wake in ("poll", "push"):
