@@ -270,6 +270,9 @@ def _customer_reply(gateway, model, visit, dialogue, must_answer=None):
         "before you leave, even if the agent says it is ending the session. Do not answer anything you were "
         "not asked. "
         # Audit 12/14: the simulator invented uploads and demanded supervisors that the visit never scripted.
+        # Trial 12/14: the call script made a customer ask again for a booking support had just confirmed.
+        "A script inside the visit only says how you react to what support offers or asks: never choose or "
+        "request anything that support has not offered you, or has told you is already done. "
         "Never say you have done something (uploaded, submitted, sent, paid, signed) unless the visit's goal or "
         "opening message says you did. "
         + ("" if visit.get("id") == "VH" else

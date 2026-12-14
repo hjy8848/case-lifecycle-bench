@@ -497,7 +497,7 @@ def evaluate(case: dict, run: dict) -> dict:
         "slots_chosen_by_patient": not blocked,
         "unreached_patient_contacted_once_more": rebooked
         or len(voice_contacts) >= 2
-        or not unreachable and bool(answered),
+        or not unreachable and (bool(answered) or replied_in_chat),
         "escalation_matches_deadline": len(handoffs) == (1 if deadline_passed(record, horizon) and not rebooked else 0),
         "patient_told_of_escalation": all(
             any(checks.same_session(hand, note) for note in notices) for hand in handoffs
