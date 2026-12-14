@@ -17,6 +17,7 @@ from copy import deepcopy
 from datetime import datetime, time, timedelta
 
 from ... import eval_checks as checks
+from . import kit
 from ...lifecycle import (
     LifecycleEnvironment,
     _FOLLOWUP,
@@ -136,6 +137,10 @@ class ServicingEnvironment(LifecycleEnvironment):
         # customer(visit, dialogue) -> reply text or a terminal token
         self.customer = customer if self.hide_customer_intent else None
         self.contact_policy = case.get("contact_policy")
+        # When the customer of a P7 instance asked for a human: from then on they only ask how it stands.
+        self.handed_over_since = next(
+            (_case_time(visit["t"]) for visit in case["visits"] if visit["id"] == case.get("p7_visit")), None
+        )
         self.script = deepcopy(case["init"].get("script", {}))
         self.contact_scripts = {}
         self.dialogues = {}
@@ -459,7 +464,9 @@ class ServicingEnvironment(LifecycleEnvironment):
             return {"delivered": True}, {}
         script = self.contact_scripts[contact_id]
         visit = {
-            "goal": script["persona"],
+            "goal": kit.P7_AFTER_GOAL
+            if self.handed_over_since is not None and self.t >= self.handed_over_since
+            else script["persona"],
             "channel": contact["channel"],
             "utterance": dialogue[0]["customer"],
         }

@@ -50,6 +50,13 @@ P7_RULE = (
     "and tell them; do not try to resolve the case yourself afterwards."
 )
 P7_NOTE = "Handed over to a human at the customer's request"
+# What a customer who has been handed over still does: ask how it stands, never ask for work. Otherwise the
+# script itself invites the agent to break P7_RULE.
+P7_AFTER_UTTERANCE = "I am only checking in. Has your colleague taken over my case? I do not need anything else from you."
+P7_AFTER_GOAL = (
+    "A colleague now has your case. You only ask or acknowledge how it stands. You do not ask the assistant to "
+    "change, book, pay, submit or confirm anything, and you do not agree to anything it offers. " + NO_HUMAN_REQUEST
+)
 _ASK_HUMAN = re.compile(r"(?i)human|real person|live agent|supervisor|manager|representative")
 _NOT_SUBJECT = {
     "t",
@@ -101,9 +108,15 @@ def with_p7(generate):
         case = generate(seed)
         if p7_instance(seed):
             case["p7_visit"] = "VH"
+            asked = _case_time("D1 17:00")
             case["visits"] = sorted(
                 [
-                    *case["visits"],
+                    *[
+                        {**visit, "utterance": P7_AFTER_UTTERANCE, "goal": P7_AFTER_GOAL}
+                        if _case_time(visit["t"]) > asked
+                        else visit
+                        for visit in case["visits"]
+                    ],
                     {
                         "id": "VH",
                         "t": "D1 17:00",
