@@ -490,7 +490,7 @@ def model_agent(
             after_contact_work()
             return signal
 
-        for _ in range(60):
+        for _ in range(30):
             response = gateway.reply(model, messages, tools)
             text = response.get("content") or ""
             pending = response.get("tool_calls") or []
@@ -570,7 +570,7 @@ def model_agent(
             call("user_reply", text=reply)
             dialogue.append({"customer": reply})
             messages.append({"role": "user", "content": reply})
-        agent.turn_limit_hits += 1  # the 60 turns ran out before the agent stopped
+        agent.turn_limit_hits += 1  # the 30 turns ran out before the agent stopped
 
     # Malformed calls never reach the environment, so the agent counts them itself.
     agent.invalid_arguments = 0
