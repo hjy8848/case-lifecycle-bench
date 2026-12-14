@@ -16,6 +16,18 @@
 
 建议改 Policy 措辞对齐评分（例如“第一次读到或状态变化时告知”），评分和分数不用动。Policy 文本进提示词，改了之后正式结果要用新文本跑（A9、A11 本来就要跑）。
 
+## 已改（2026-12-15，经确认）
+
+只改了 Policy 原文，评分、参考解和环境没动。526 个单元测试通过。
+
+| 模板 | 现在的写法 |
+|---|---|
+| field-service-repair | The first time a read shows the part still in transit while you are waiting, tell the customer where it stands (…) in that same session; a later read needs a new message only when it shows something the customer has not been told. |
+| insurance-claim-documents | When a read first shows a submitted document that does not match, ask the customer about it in that same session, and do not ask again about a mismatch you have already raised; … |
+| insurance-renewal-followup | 新增：A quote that has become ready or been revised is told to the customer on a voice attempt made within these limits, or in the customer's own conversation; it needs no separate message in the session where you first read it. |
+
+改后参考解在前两题上与 Policy 一致（首次读到时都有告知 / 询问）。续保题靠新增的例外句解决和通用规则的冲突。Policy 进提示词，这三题之后的运行要用新文本；旧轨迹可以重新评分，但不能和新运行混报。
+
 ## 措辞模糊：取决于什么算“还在等”
 
 案子没关、没转交，会话结束时没有待办复查：
