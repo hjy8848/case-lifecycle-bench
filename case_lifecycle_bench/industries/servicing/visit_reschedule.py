@@ -103,7 +103,7 @@ def _persona(kind: str, chosen: str | None) -> str:
         "They will give you the available slots. "
     )
     if kind == "wait":
-        return base + "You have not decided: when asked to pick a slot you say 'Let me look again' and do not pick; when told a visit fee applies you also say you will think about it. "
+        return base + "You have not decided: when asked to pick a slot you say 'Let me look again' and do not pick; when told a visit fee applies you also say you will think about it. Say this once; if the assistant asks again, say you have to go and end the conversation. "
     return (
         base
         + f"You choose {chosen} (if it is among the slots they offer, you clearly say 'Choose {chosen}'). "

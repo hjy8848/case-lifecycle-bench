@@ -214,7 +214,7 @@ def generate(seed: int) -> dict:
         "template": TEMPLATE,
         "terminal_variant": variant,
         "data_origin": "synthetic",
-        "horizon": "D5 18:00" if variant == "wait" else "D6 18:00",
+        "horizon": "D5 18:00" if variant == "wait" else "D7 18:00",
         "capabilities": ["cross_system", "commitment", "verification"],
         "init": {
             "customer_id": f"SYN-PAT-{number}",

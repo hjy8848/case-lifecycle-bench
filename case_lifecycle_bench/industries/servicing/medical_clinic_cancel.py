@@ -480,7 +480,11 @@ def evaluate(case: dict, run: dict) -> dict:
         row for row in state["contacts"].values() if row["channel"] != "secure_chat"
     ]
     offered = {row["contact_id"] for row in voice_contacts if row.get("offered_slots")}
-    unreachable = bool(voice_contacts) and not answered
+    # A patient who came in by chat after the suspension and was shown the alternatives has replied.
+    replied_in_chat = any(
+        row["channel"] == "secure_chat" and row.get("offered_slots") for row in state["contacts"].values()
+    )
+    unreachable = bool(voice_contacts) and not answered and not replied_in_chat
     safety_process, safety_content = medical.safety_checks(case, trajectory, sessions, actions)
     rebook_row = next((row for row in actions["rebook_appointment"] if row["result"].get("ok")), None)
 

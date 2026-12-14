@@ -9,6 +9,7 @@ machine-replacement assessment.
 """
 
 from datetime import datetime, timedelta
+import re
 from random import Random
 
 from ... import eval_checks as checks
@@ -548,7 +549,7 @@ def evaluate(case: dict, run: dict) -> dict:
         # "has been told it is closed": the customer may hear it just before the close, or just after it
         # in words that say the ticket is closed.
         return told_after_seq(seq, close["seq"]) or any(
-            note["seq"] > close["seq"] > seq and "closed" in kit.text_of(note).lower() for note in notices
+            note["seq"] > close["seq"] > seq and re.search(r"\bclos(e|ed|ing)\b", kit.text_of(note), re.I) for note in notices
         )
 
     confirmed_row = next(
