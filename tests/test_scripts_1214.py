@@ -7,6 +7,7 @@ from case_lifecycle_bench.environment import run_case
 from case_lifecycle_bench.evaluation import evaluate_case
 from case_lifecycle_bench.industries.service_cases import WORKFLOWS
 from case_lifecycle_bench.industries.servicing import kit
+from case_lifecycle_bench.industries.servicing.visit_noshow import NoShowEnvironment
 from case_lifecycle_bench.lifecycle import _case_time
 
 
@@ -65,6 +66,48 @@ class MissedWindowTest(unittest.TestCase):
                     seen += 1
         self.assertGreater(seen, 0)
         self.assertIn("marks a visit missed as soon as its time window ends", workflow.policy)
+
+
+class CallScriptFollowsTheCaseTest(unittest.TestCase):
+    """The phone script is written for one moment; the customer must not repeat it once the case has moved on."""
+
+    def goals(self, template, seed, trigger):
+        workflow = WORKFLOWS[template]
+        seen = []
+
+        def customer(visit, dialogue):
+            seen.append(visit["goal"])
+            return "LEFT"
+
+        def also_calls(session, call):
+            outcome = workflow.agents["oracle"](session, call)
+            if session["trigger_type"] == trigger:
+                started = call("start_outbound_contact", customer_id=session["user_id"], channel="voice")
+                if started.get("contact_id"):
+                    call("say_to_customer", contact_id=started["contact_id"], text="Hello.")
+            return outcome
+
+        case = {**workflow.generate(seed), "customer_mode": "llm"}
+        run_case(case, also_calls, wake="push", customer=customer)
+        return seen
+
+    def test_after_a_finished_visit_the_customer_does_not_say_nobody_came(self):
+        case = {**WORKFLOWS["field-service-noshow"].generate(300), "customer_mode": "llm"}
+        env = NoShowEnvironment(case, "push")
+        script = case["init"]["script"]["default_contact"]
+        record = env.state["work_items"][env.subject_id]
+        for status, expected in (
+            ("missed", "did not come as booked"),
+            ("rescheduled", "now booked for"),
+            ("completed", "the repair is finished"),
+        ):
+            record["status"] = status
+            self.assertIn(expected, env._call_goal(script))
+
+    def test_before_the_rework_the_customer_does_not_say_it_has_been_done(self):
+        goals = self.goals("field-service-rework", 300, "case_intake") + self.goals("field-service-rework", 300, "user_visit")
+        self.assertTrue(goals)
+        self.assertNotIn("the rework has just been done", goals[0])
 
 
 if __name__ == "__main__":

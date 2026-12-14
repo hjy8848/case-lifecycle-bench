@@ -304,6 +304,16 @@ class ReworkEnvironment(ServicingEnvironment):
             return {"error": "duplicate_order"}, {}
         return None
 
+    def _call_goal(self, script):
+        # The script is a follow-up after the rework, so it only holds once the rework has been done.
+        if self._record()["status"] == "rework_completed":
+            return super()._call_goal(script)
+        return (
+            "You are a washing machine repair customer: the machine leaked again after a repair and the rework has not "
+            "been done yet. You are taking a call from the service company. You say it still leaks if asked, you raise "
+            "no other requests, and you may end the call once the next step is clear." + kit.NO_HUMAN_REQUEST
+        )
+
     def _contact_tool(self, tool, contact, args):
         record = self._record()
         script = self.contact_scripts[contact["contact_id"]]

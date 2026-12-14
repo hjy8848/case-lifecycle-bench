@@ -270,6 +270,17 @@ class NoShowEnvironment(ChatContactMixin, ServicingEnvironment):
             }
         return None
 
+    def _call_goal(self, script):
+        # The script is written for the missed visit. Without this the customer denies a visit that happened.
+        record = self._record()
+        who = "You are a customer of a repair visit, taking a call from the service company. "
+        rest = " You raise no other requests; once the call has covered it you may end it." + kit.NO_HUMAN_REQUEST
+        if record["status"] == "completed":
+            return who + "The technician came and the repair is finished; you were there and you agree it is done." + rest
+        if record["status"] == "rescheduled":
+            return who + f"Your visit is now booked for {record['appointment']['slot']} and you are fine with that time." + rest
+        return super()._call_goal(script)
+
     def _contact_tool(self, tool, contact, args):
         record = self._record()
         script = self.contact_scripts[contact["contact_id"]]

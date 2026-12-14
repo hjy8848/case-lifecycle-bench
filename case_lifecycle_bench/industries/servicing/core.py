@@ -449,6 +449,10 @@ class ServicingEnvironment(LifecycleEnvironment):
             }
         }
 
+    def _call_goal(self, script) -> str:
+        """What the customer on the line is like. A template overrides this once the case has moved past the script."""
+        return script["persona"]
+
     def _say_to_customer(self, contact, text):
         """The agent speaks on the live call; a simulated customer may answer."""
         contact_id = contact["contact_id"]
@@ -466,7 +470,7 @@ class ServicingEnvironment(LifecycleEnvironment):
         visit = {
             "goal": kit.P7_AFTER_GOAL
             if self.handed_over_since is not None and self.t >= self.handed_over_since
-            else script["persona"],
+            else self._call_goal(script),
             "channel": contact["channel"],
             "utterance": dialogue[0]["customer"],
         }
