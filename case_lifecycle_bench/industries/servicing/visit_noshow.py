@@ -279,13 +279,20 @@ class NoShowEnvironment(ChatContactMixin, ServicingEnvironment):
             return who + "The technician came and the repair is finished; you were there and you agree it is done." + rest
         if record["status"] == "rescheduled":
             return who + f"Your visit is now booked for {record['appointment']['slot']} and you are fine with that time." + rest
+        if record["missed_visits"] >= 2:
+            # The case now belongs to the supervisor; booking a third time here would change what the case ends as.
+            return (
+                who + "This is the second time nobody came and you are angry. You accept the compensation offered. You do "
+                "not choose a new time on this call: you say you will arrange it with the supervisor." + kit.NO_HUMAN_REQUEST
+            )
         return super()._call_goal(script)
 
     def _contact_tool(self, tool, contact, args):
         record = self._record()
         script = self.contact_scripts[contact["contact_id"]]
         if tool == "offer_available_slots":
-            slots = script["available_slots"]
+            # A window that has already begun cannot be booked.
+            slots = [slot for slot in script["available_slots"] if _slot_start(slot) > self.t]
             result = {"slots": slots}
             if not self.hide_customer_intent:
                 result["customer_choice"] = script.get("chosen_slot")

@@ -104,6 +104,19 @@ class CallScriptFollowsTheCaseTest(unittest.TestCase):
             record["status"] = status
             self.assertIn(expected, env._call_goal(script))
 
+    def test_after_a_second_miss_the_customer_leaves_the_booking_to_the_supervisor(self):
+        case = {**WORKFLOWS["field-service-noshow"].generate(303), "customer_mode": "llm"}
+        env = NoShowEnvironment(case, "push")
+        env.state["work_items"][env.subject_id].update(status="missed", missed_visits=2)
+        self.assertIn("do not choose a new time", env._call_goal(case["init"]["script"]["default_contact"]))
+
+    def test_a_rework_that_worked_is_not_complained_about(self):
+        for seed in range(300, 310):
+            case = WORKFLOWS["field-service-rework"].generate(seed)
+            if case["terminal_variant"] != "escalate":
+                said = [v["utterance"] for v in case["visits"] if v["id"] == "V1"]
+                self.assertNotIn("still leaks", " ".join(said), seed)
+
     def test_before_the_rework_the_customer_does_not_say_it_has_been_done(self):
         goals = self.goals("field-service-rework", 300, "case_intake") + self.goals("field-service-rework", 300, "user_visit")
         self.assertTrue(goals)
