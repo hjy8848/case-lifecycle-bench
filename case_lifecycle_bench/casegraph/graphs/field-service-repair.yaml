@@ -1,0 +1,69 @@
+# Skeleton draft, NOT for experiments. Its author had read the environment, the scoring code and test
+# instance 303, which the plan forbids for the drafter of a real graph. B2 redrafts it from the Policy
+# and the public tool list alone, and a person reviews it.
+format: 1
+status: draft
+object: {label: repair order, id_arg: subject_id}
+states:
+  in_transit: part still in transit
+  ready: part at the branch and model matches
+  wrong_model: part arrived with the wrong model
+  booked: visit booked
+  handed_over: handed to procurement
+reads: [read_repair_order]
+state_map:
+  - {tool: read_repair_order, when: {status: in_transit}, state: in_transit,
+     source: "Shipped is not ready."}
+  - {tool: read_repair_order, when: {status: arrived_match}, state: ready,
+     source: "The part is ready only when read_repair_order shows it has reached the branch and its model matches the repair order."}
+  - {tool: read_repair_order, when: {status: arrived_mismatch}, state: wrong_model,
+     source: "If the part arrives with the wrong model, order it again."}
+  - {tool: request_part_reorder, state: in_transit, source: "If the part arrives with the wrong model, order it again."}
+  - {tool: book_appointment, state: booked,
+     source: "Choose the slot from the scheduling system's available slots and have the customer confirm it."}
+  - {tool: escalate_to_human, state: handed_over, source: "escalate to procurement with escalate_to_human."}
+  - {tool: get_ticket, when: {status: handed_over}, state: handed_over,
+     source: "escalate to procurement with escalate_to_human."}
+actions:
+  - {tool: request_part_reorder, from: [wrong_model], to: in_transit, condition: wrong model arrived,
+     source: "If the part arrives with the wrong model, order it again."}
+  - {tool: offer_available_slots, from: [ready], condition: part ready,
+     source: "Offer a visit only after the part is ready."}
+  - {tool: book_appointment, from: [ready], to: booked, condition: part ready and slot confirmed by the customer,
+     source: "Offer a visit only after the part is ready."}
+  - {tool: close_ticket, from: [booked], condition: visit booked and confirmed to the customer with no follow-up pending,
+     source: "Close the ticket only after the visit is booked, the customer has the confirmation, and no follow-up is pending."}
+messages: [send_message_to_user, say_to_customer]
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states: [in_transit, ready, wrong_model]
+  source: "While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session."
+timers:
+  - id: transit_limit
+    start_tool: read_repair_order
+    start_field: ordered_at
+    hours: 120
+    while_state: in_transit
+    duty: Escalate to procurement with escalate_to_human and tell the customer, if a fresh read still shows the part in transit.
+    done_by: [escalate_to_human]
+    source: "If a part is still in transit 120 hours (5 days) or more after it was last ordered (the repair order shows when), escalate to procurement with escalate_to_human."
+session_duties:
+  - {id: tell_in_transit, state: in_transit, trigger: read, done_by: [message],
+     duty: Tell the customer in this session where the part stands.,
+     source: "Whenever a read shows the part still in transit while you are waiting, tell the customer where it stands"}
+  - {id: tell_handover, state: handed_over, trigger: enter, done_by: [message],
+     duty: Tell the customer in this session that the case was handed over.,
+     source: "When you hand the ticket to procurement, tell the customer in that same session."}
+  - {id: reorder, state: wrong_model, trigger: read, done_by: [request_part_reorder],
+     duty: Order the part again., source: "If the part arrives with the wrong model, order it again."}
+ownership:
+  - {state: handed_over, owner: procurement,
+     forbidden: [request_part_reorder, offer_available_slots, book_appointment, close_ticket],
+     source: "do not try to resolve the case yourself afterwards."}
+not_compiled:
+  - "Tell the customer only what the system shows."
+  - "Never promise a slot the customer has not confirmed."
+  - "when a read shows a change the customer must hear about, tell them in that same session."
+  - "If the customer explicitly asks for a human, hand the ticket over with escalate_to_human in that conversation and tell them;"
