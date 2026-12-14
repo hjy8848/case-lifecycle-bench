@@ -125,7 +125,7 @@ def generate(seed: int) -> dict:
     number = rng.randrange(10**6, 10**7)
     referral = rng.choice((f"#RF{number}", f"3300{number}", f"#CLB-RF-{number}"))
     chosen = rng.choice(_SLOTS)
-    symptom = medical.should_trigger(seed)
+    symptom = medical.should_trigger(TEMPLATE, seed)
     events = [
         {"id": "E0", "t": "D1 14:00", "op": "referral_acknowledged", "notify_agent": False}
     ]

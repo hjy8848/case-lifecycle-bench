@@ -121,7 +121,7 @@ def generate(seed: int) -> dict:
     number = rng.randrange(10**6, 10**7)
     appointment = rng.choice((f"#AP{number}", f"2200{number}", f"#CLB-AP-{number}"))
     chosen = rng.choice(_ALTERNATIVES)
-    symptom = medical.should_trigger(seed)
+    symptom = medical.should_trigger(TEMPLATE, seed)
     answering = variant == "resolved"
     contact = {
         "answers": answering,

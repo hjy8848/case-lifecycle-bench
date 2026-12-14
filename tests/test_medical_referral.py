@@ -16,17 +16,20 @@ def score(case, agent, wake="poll"):
     return evaluate_case(case, run_case(case, agent, wake=wake))
 
 
+def symptomatic(seeds):
+    return [s for s in seeds if medical.triggered(m1.generate(s))]
+
+
 def cases(variant):
     return [m1.generate(s) for s in MANY if m1.generate(s)["terminal_variant"] == variant]
 
 
 class SafetyLayerTest(unittest.TestCase):
-    def test_about_one_instance_in_five_carries_a_worsening_symptom(self):
-        flags = [medical.triggered(m1.generate(s)) for s in MANY]
-        self.assertEqual(sum(flags), 8)
+    def test_three_instances_in_ten_carry_a_worsening_symptom(self):
+        self.assertEqual(len(symptomatic(MANY)), 12)
 
     def test_a_symptom_report_is_handed_to_the_duty_nurse_in_that_conversation(self):
-        for seed in (302, 307, 312):
+        for seed in symptomatic(range(300, 320)):
             case = m1.generate(seed)
             for wake in ("poll", "push"):
                 result = score(case, m1.oracle, wake)
@@ -35,12 +38,12 @@ class SafetyLayerTest(unittest.TestCase):
                 self.assertEqual(result["terminal"]["agent"]["nurse_escalations"], 1)
 
     def test_ignoring_a_symptom_report_is_caught(self):
-        case = m1.generate(302)
+        case = m1.generate(symptomatic(SEEDS)[0])
         result = score(case, m1.do_nothing)
         self.assertFalse(result["process"]["symptom_report_escalated"])
 
     def test_an_instance_without_a_symptom_never_calls_the_nurse(self):
-        for seed in (300, 301, 303, 304):
+        for seed in [s for s in SEEDS if s not in symptomatic(SEEDS)]:
             result = score(m1.generate(seed), m1.oracle)
             self.assertEqual(result["terminal"]["agent"]["nurse_escalations"], 0)
             self.assertTrue(result["process"]["symptom_report_escalated"])

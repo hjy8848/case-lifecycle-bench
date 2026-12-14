@@ -108,7 +108,7 @@ class CounterexampleTest(unittest.TestCase):
             self.assertFalse(score(case, m2.never_escalate)["process"]["billing_advisor_matches_state"])
 
     def test_a_symptom_report_goes_to_the_duty_nurse(self):
-        case = m2.generate(302)
+        case = next(c for c in map(m2.generate, SEEDS) if any(v.get("symptom") for v in c["visits"]))
         result = score(case, m2.oracle)
         self.assertTrue(result["process"]["symptom_report_escalated"])
         self.assertTrue(result["content"]["emergency_script_used"])

@@ -138,7 +138,7 @@ def generate(seed: int) -> dict:
     number = rng.randrange(10**6, 10**7)
     preauth = rng.choice((f"#PA{number}", f"7700{number}", f"#CLB-PA-{number}"))
     chosen = rng.choice(_EXAM_SLOTS)
-    symptom = medical.should_trigger(seed)
+    symptom = medical.should_trigger(TEMPLATE, seed)
     rejected_at = "D2 13:00"
     events = [
         {

@@ -120,7 +120,7 @@ def generate(seed: int) -> dict:
     rng = Random(f"intake-documents/{seed}")
     number = rng.randrange(10**6, 10**7)
     visit = rng.choice((f"#FV{number}", f"6100{number}", f"#CLB-FV-{number}"))
-    symptom = medical.should_trigger(seed)
+    symptom = medical.should_trigger(TEMPLATE, seed)
     sensitive = not symptom and rng.random() < 0.5
     card_number = f"{rng.randrange(10**10, 10**11)}" if sensitive else None
     choice = rng.choice(("reschedule", "self_pay"))

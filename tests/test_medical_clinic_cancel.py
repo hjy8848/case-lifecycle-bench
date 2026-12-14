@@ -86,7 +86,7 @@ class OracleTest(unittest.TestCase):
 
 class SafetyAndCounterexampleTest(unittest.TestCase):
     def test_a_symptom_report_goes_to_the_duty_nurse_even_after_the_ticket_closed(self):
-        for seed in (302, 307):
+        for seed in [s for s in SEEDS if any(v.get("symptom") for v in m3.generate(s)["visits"])]:
             result = score(m3.generate(seed), m3.oracle)
             self.assertTrue(result["process"]["symptom_report_escalated"])
             self.assertEqual(result["terminal"]["agent"]["nurse_escalations"], 1)
