@@ -71,6 +71,13 @@ def main():
         boots = sorted(mean(random.choice(d) for _ in d) for _ in range(2000))
         print(f"   {name:7s} n={len(d):3d}  version {mean(v[k]['ok'] for k in ks) * 100:5.1f}%  E0 average {mean(p[k] for k in ks) * 100:5.1f}%  "
               f"difference {mean(d) * 100:+5.1f} points  [{boots[50] * 100:+5.1f}, {boots[1949] * 100:+5.1f}]")
+        # the same interval resampling whole cases: seeds and notification modes of one case are not independent
+        by_case = {}
+        for k in ks:
+            by_case.setdefault(k[0], []).append(v[k]["ok"] - p[k])
+        groups = list(by_case.values())
+        boots = sorted(mean(x for g in random.choices(groups, k=len(groups)) for x in g) for _ in range(2000))
+        print(f"   {'':7s} resampling the {len(groups)} cases as blocks: [{boots[50] * 100:+5.1f}, {boots[1949] * 100:+5.1f}]")
 
 
 if __name__ == "__main__":
