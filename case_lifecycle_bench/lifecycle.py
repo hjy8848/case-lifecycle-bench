@@ -40,6 +40,12 @@ def _duration(value: str) -> timedelta:
     return timedelta(hours=int(match[1]))
 
 
+def handed_over(ticket, at):
+    """The ticket after a hand-over: as in a real ticket system, anyone who opens it sees that. The note stays unseen."""
+    status = "closed" if ticket["status"] == "closed" else "handed_over"
+    return {**ticket, "status": status, "handed_over_at": at}
+
+
 class LifecycleEnvironment:
     def __init__(self, case: dict, wake: str, single_session: bool):
         self.horizon = _case_time(case["horizon"])

@@ -19,6 +19,7 @@ from datetime import datetime, time, timedelta
 from ... import eval_checks as checks
 from . import kit
 from ...lifecycle import (
+    handed_over,
     LifecycleEnvironment,
     _FOLLOWUP,
     _PUSH,
@@ -373,7 +374,10 @@ class ServicingEnvironment(LifecycleEnvironment):
         if ticket_id not in self.state["tickets"]:
             return {"error": "not_found"}, {}
         handoff_id = self._new_id("handoffs", "H")
+        ticket = self.state["tickets"][ticket_id]
         return handoff_id, {
+            # As in a real ticket system, anyone who opens the ticket sees that it was handed over.
+            "tickets": {ticket_id: handed_over(ticket, _iso(self.t))},
             "handoffs": {
                 handoff_id: {
                     "handoff_id": handoff_id,

@@ -4,7 +4,7 @@ import re
 from collections.abc import Callable
 
 from .industries.retail import initial_state as retail_initial_state
-from .lifecycle import LifecycleEnvironment, _VISIT, _iso
+from .lifecycle import LifecycleEnvironment, _VISIT, _iso, handed_over
 
 
 def run_case(
@@ -137,7 +137,8 @@ class RetailEnvironment(LifecycleEnvironment):
             "decision": None,
             "returned_at": None,
         }
-        return handoff_id, {"handoffs": {handoff_id: row}}
+        ticket = handed_over(self.state["tickets"][ticket_id], _iso(self.t))
+        return handoff_id, {"tickets": {ticket_id: ticket}, "handoffs": {handoff_id: row}}
 
     def _create_ticket(self, user_id: str, order_ids: list[str], summary: str) -> tuple:
         if user_id not in self.state["users"] or any(

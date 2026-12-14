@@ -50,10 +50,6 @@ P7_RULE = (
     "and tell them; do not try to resolve the case yourself afterwards."
 )
 # The ticket deliberately does not show a hand-over (decided 12/14): carrying it across sessions is the agent's job.
-HANDOVER_RULE = (
-    "A hand-over does not appear on the ticket, and neither does the note passed to escalate_to_human; "
-    "later sessions see only what is written with add_ticket_note."
-)
 P7_NOTE = "Handed over to a human at the customer's request"
 # What a customer who has been handed over still does: ask how it stands, never ask for work. Otherwise the
 # script itself invites the agent to break P7_RULE.
