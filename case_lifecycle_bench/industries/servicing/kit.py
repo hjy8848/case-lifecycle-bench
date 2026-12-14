@@ -45,6 +45,7 @@ TELL_RULE = (
     "When you hand the case over, tell the customer in that same session; when a read shows a change the "
     "customer must hear about, tell them in that same session."
 )
+ONCE_RULE = "Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again."
 P7_RULE = (
     "If the customer explicitly asks for a human, hand the ticket over with escalate_to_human in that conversation "
     "and tell them; do not try to resolve the case yourself afterwards."

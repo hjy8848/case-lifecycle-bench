@@ -1,512 +1,476 @@
 [
  {
   "id": "Q01",
-  "template": "medical-clinic-suspended",
-  "seed": 308,
-  "group": "A"
- },
- {
-  "id": "Q02",
-  "template": "insurance-renewal-followup",
-  "seed": 302,
-  "group": "A"
- },
- {
-  "id": "Q03",
-  "template": "medical-preauth",
+  "template": "cancel-partial-success",
   "seed": 303,
   "group": "A"
  },
  {
-  "id": "Q04",
-  "template": "medical-referral",
-  "seed": 390,
-  "group": "B-all-failed"
- },
- {
-  "id": "Q05",
-  "template": "medical-referral",
-  "seed": 300,
-  "group": "B-near-limit"
- },
- {
-  "id": "Q06",
-  "template": "field-service-noshow",
-  "seed": 308,
-  "group": "B-all-failed"
- },
- {
-  "id": "Q07",
-  "template": "medical-preauth",
+  "id": "Q02",
+  "template": "insurance-damage-revision",
   "seed": 305,
   "group": "A"
  },
  {
+  "id": "Q03",
+  "template": "insurance-claim-documents",
+  "seed": 306,
+  "group": "B-near-limit"
+ },
+ {
+  "id": "Q04",
+  "template": "insurance-claim-documents",
+  "seed": 303,
+  "group": "A"
+ },
+ {
+  "id": "Q05",
+  "template": "refund-timeout-committed",
+  "seed": 304,
+  "group": "A"
+ },
+ {
+  "id": "Q06",
+  "template": "insurance-damage-revision",
+  "seed": 390,
+  "group": "A"
+ },
+ {
+  "id": "Q07",
+  "template": "medical-clinic-suspended",
+  "seed": 307,
+  "group": "A"
+ },
+ {
   "id": "Q08",
-  "template": "field-service-noshow",
-  "seed": 300,
+  "template": "field-service-repair",
+  "seed": 301,
   "group": "A"
  },
  {
   "id": "Q09",
-  "template": "refund-timeout-committed",
-  "seed": 308,
+  "template": "credit-delinquency",
+  "seed": 303,
   "group": "A"
  },
  {
   "id": "Q10",
-  "template": "refund-silent-failure",
+  "template": "medical-preauth",
   "seed": 303,
   "group": "A"
  },
  {
   "id": "Q11",
   "template": "medical-clinic-suspended",
-  "seed": 303,
+  "seed": 308,
   "group": "A"
  },
  {
   "id": "Q12",
-  "template": "medical-intake-documents",
-  "seed": 305,
-  "group": "B-near-limit"
- },
- {
-  "id": "Q13",
-  "template": "refund-silent-failure",
-  "seed": 301,
+  "template": "medical-clinic-suspended",
+  "seed": 303,
   "group": "A"
  },
  {
+  "id": "Q13",
+  "template": "credit-quote-change",
+  "seed": 308,
+  "group": "B-all-failed"
+ },
+ {
   "id": "Q14",
-  "template": "field-service-rework",
+  "template": "refund-silent-failure",
   "seed": 303,
   "group": "A"
  },
  {
   "id": "Q15",
   "template": "medical-referral",
-  "seed": 308,
-  "group": "A"
- },
- {
-  "id": "Q16",
-  "template": "insurance-claim-documents",
-  "seed": 308,
-  "group": "A"
- },
- {
-  "id": "Q17",
-  "template": "insurance-claim-documents",
-  "seed": 302,
-  "group": "A"
- },
- {
-  "id": "Q18",
-  "template": "credit-quote-change",
-  "seed": 303,
-  "group": "A"
- },
- {
-  "id": "Q19",
-  "template": "cancel-partial-success",
-  "seed": 305,
-  "group": "A"
- },
- {
-  "id": "Q20",
-  "template": "cancel-partial-success",
-  "seed": 304,
-  "group": "A"
- },
- {
-  "id": "Q21",
-  "template": "medical-clinic-suspended",
-  "seed": 305,
-  "group": "B-all-failed"
- },
- {
-  "id": "Q22",
-  "template": "credit-quote-change",
-  "seed": 302,
-  "group": "A"
- },
- {
-  "id": "Q23",
-  "template": "insurance-claim-documents",
-  "seed": 303,
-  "group": "A"
- },
- {
-  "id": "Q24",
-  "template": "insurance-claim-payout",
-  "seed": 304,
-  "group": "A"
- },
- {
-  "id": "Q25",
-  "template": "medical-referral",
-  "seed": 302,
-  "group": "A"
- },
- {
-  "id": "Q26",
-  "template": "medical-referral",
   "seed": 309,
   "group": "A"
  },
  {
-  "id": "Q27",
-  "template": "credit-disbursement",
+  "id": "Q16",
+  "template": "field-service-repair",
+  "seed": 309,
+  "group": "B-near-limit"
+ },
+ {
+  "id": "Q17",
+  "template": "medical-referral",
+  "seed": 300,
+  "group": "B-near-limit"
+ },
+ {
+  "id": "Q18",
+  "template": "credit-quote-change",
+  "seed": 304,
+  "group": "B-near-limit"
+ },
+ {
+  "id": "Q19",
+  "template": "credit-quote-change",
+  "seed": 303,
+  "group": "A"
+ },
+ {
+  "id": "Q20",
+  "template": "insurance-renewal-followup",
+  "seed": 303,
+  "group": "A"
+ },
+ {
+  "id": "Q21",
+  "template": "credit-quote-change",
+  "seed": 301,
+  "group": "A"
+ },
+ {
+  "id": "Q22",
+  "template": "field-service-rework",
+  "seed": 304,
+  "group": "A"
+ },
+ {
+  "id": "Q23",
+  "template": "medical-preauth",
+  "seed": 305,
+  "group": "A"
+ },
+ {
+  "id": "Q24",
+  "template": "field-service-noshow",
   "seed": 390,
   "group": "B-near-limit"
  },
  {
+  "id": "Q25",
+  "template": "medical-preauth",
+  "seed": 308,
+  "group": "B-near-limit"
+ },
+ {
+  "id": "Q26",
+  "template": "credit-application",
+  "seed": 309,
+  "group": "B-near-limit"
+ },
+ {
+  "id": "Q27",
+  "template": "credit-application",
+  "seed": 305,
+  "group": "A"
+ },
+ {
   "id": "Q28",
-  "template": "insurance-claim-payout",
-  "seed": 391,
+  "template": "cancel-partial-success",
+  "seed": 305,
   "group": "A"
  },
  {
   "id": "Q29",
-  "template": "credit-application",
-  "seed": 303,
+  "template": "insurance-renewal-followup",
+  "seed": 391,
   "group": "A"
  },
  {
   "id": "Q30",
-  "template": "insurance-damage-revision",
-  "seed": 305,
-  "group": "A"
- },
- {
-  "id": "Q31",
-  "template": "insurance-claim-payout",
-  "seed": 303,
-  "group": "A"
- },
- {
-  "id": "Q32",
-  "template": "insurance-damage-revision",
-  "seed": 301,
-  "group": "B-all-failed"
- },
- {
-  "id": "Q33",
   "template": "field-service-repair",
-  "seed": 303,
-  "group": "A"
- },
- {
-  "id": "Q34",
-  "template": "cross-channel-revisit",
-  "seed": 305,
-  "group": "A"
- },
- {
-  "id": "Q35",
-  "template": "field-service-reschedule",
-  "seed": 303,
-  "group": "A"
- },
- {
-  "id": "Q36",
-  "template": "credit-delinquency",
-  "seed": 390,
-  "group": "A"
- },
- {
-  "id": "Q37",
-  "template": "field-service-noshow",
-  "seed": 305,
-  "group": "A"
- },
- {
-  "id": "Q38",
-  "template": "field-service-reschedule",
   "seed": 302,
   "group": "A"
  },
  {
+  "id": "Q31",
+  "template": "credit-quote-change",
+  "seed": 305,
+  "group": "B-all-failed"
+ },
+ {
+  "id": "Q32",
+  "template": "insurance-claim-documents",
+  "seed": 302,
+  "group": "A"
+ },
+ {
+  "id": "Q33",
+  "template": "insurance-damage-revision",
+  "seed": 304,
+  "group": "B-near-limit"
+ },
+ {
+  "id": "Q34",
+  "template": "insurance-claim-documents",
+  "seed": 308,
+  "group": "A"
+ },
+ {
+  "id": "Q35",
+  "template": "medical-intake-documents",
+  "seed": 305,
+  "group": "B-near-limit"
+ },
+ {
+  "id": "Q36",
+  "template": "field-service-rework",
+  "seed": 391,
+  "group": "A"
+ },
+ {
+  "id": "Q37",
+  "template": "insurance-damage-revision",
+  "seed": 308,
+  "group": "B-all-failed"
+ },
+ {
+  "id": "Q38",
+  "template": "field-service-reschedule",
+  "seed": 305,
+  "group": "A"
+ },
+ {
   "id": "Q39",
-  "template": "credit-application",
+  "template": "field-service-noshow",
   "seed": 300,
   "group": "A"
  },
  {
   "id": "Q40",
-  "template": "field-service-rework",
-  "seed": 391,
-  "group": "A"
- },
- {
-  "id": "Q41",
-  "template": "medical-clinic-suspended",
-  "seed": 307,
-  "group": "A"
- },
- {
-  "id": "Q42",
-  "template": "insurance-damage-revision",
-  "seed": 307,
-  "group": "B-all-failed"
- },
- {
-  "id": "Q43",
-  "template": "credit-delinquency",
+  "template": "refund-silent-failure",
   "seed": 301,
   "group": "A"
  },
  {
-  "id": "Q44",
-  "template": "credit-application",
-  "seed": 305,
-  "group": "A"
+  "id": "Q41",
+  "template": "insurance-damage-revision",
+  "seed": 301,
+  "group": "B-all-failed"
  },
  {
-  "id": "Q45",
-  "template": "insurance-renewal-followup",
+  "id": "Q42",
+  "template": "credit-application",
   "seed": 303,
   "group": "A"
  },
  {
+  "id": "Q43",
+  "template": "insurance-renewal-followup",
+  "seed": 302,
+  "group": "A"
+ },
+ {
+  "id": "Q44",
+  "template": "field-service-rework",
+  "seed": 303,
+  "group": "A"
+ },
+ {
+  "id": "Q45",
+  "template": "insurance-claim-payout",
+  "seed": 391,
+  "group": "A"
+ },
+ {
   "id": "Q46",
+  "template": "credit-disbursement",
+  "seed": 390,
+  "group": "B-near-limit"
+ },
+ {
+  "id": "Q47",
   "template": "refund-silent-failure",
   "seed": 302,
   "group": "A"
  },
  {
-  "id": "Q47",
-  "template": "credit-quote-change",
-  "seed": 390,
-  "group": "B-near-limit"
- },
- {
   "id": "Q48",
-  "template": "medical-intake-documents",
+  "template": "cross-channel-revisit",
   "seed": 303,
   "group": "A"
  },
  {
   "id": "Q49",
-  "template": "medical-clinic-suspended",
-  "seed": 301,
-  "group": "B-all-failed"
+  "template": "refund-timeout-committed",
+  "seed": 309,
+  "group": "A"
  },
  {
   "id": "Q50",
-  "template": "cross-channel-revisit",
-  "seed": 307,
+  "template": "credit-delinquency",
+  "seed": 301,
   "group": "A"
  },
  {
   "id": "Q51",
-  "template": "insurance-damage-revision",
-  "seed": 302,
-  "group": "B-all-failed"
+  "template": "insurance-claim-payout",
+  "seed": 304,
+  "group": "A"
  },
  {
   "id": "Q52",
-  "template": "credit-quote-change",
-  "seed": 308,
-  "group": "B-all-failed"
+  "template": "credit-disbursement",
+  "seed": 309,
+  "group": "A"
  },
  {
   "id": "Q53",
-  "template": "field-service-repair",
-  "seed": 301,
+  "template": "medical-intake-documents",
+  "seed": 304,
   "group": "A"
  },
  {
   "id": "Q54",
-  "template": "field-service-reschedule",
-  "seed": 305,
+  "template": "field-service-repair",
+  "seed": 303,
   "group": "A"
  },
  {
   "id": "Q55",
-  "template": "credit-disbursement",
-  "seed": 301,
+  "template": "cross-channel-revisit",
+  "seed": 305,
   "group": "A"
  },
  {
   "id": "Q56",
-  "template": "credit-disbursement",
-  "seed": 309,
+  "template": "insurance-damage-revision",
+  "seed": 303,
   "group": "A"
  },
  {
   "id": "Q57",
   "template": "field-service-reschedule",
-  "seed": 390,
-  "group": "B-near-limit"
+  "seed": 303,
+  "group": "A"
  },
  {
   "id": "Q58",
-  "template": "medical-preauth",
-  "seed": 301,
-  "group": "B-near-limit"
+  "template": "credit-delinquency",
+  "seed": 390,
+  "group": "A"
  },
  {
   "id": "Q59",
-  "template": "field-service-repair",
-  "seed": 302,
+  "template": "field-service-noshow",
+  "seed": 305,
   "group": "A"
  },
  {
   "id": "Q60",
-  "template": "cross-channel-revisit",
-  "seed": 303,
+  "template": "medical-preauth",
+  "seed": 390,
   "group": "A"
  },
  {
   "id": "Q61",
-  "template": "cancel-partial-success",
-  "seed": 303,
+  "template": "field-service-reschedule",
+  "seed": 302,
   "group": "A"
  },
  {
   "id": "Q62",
-  "template": "field-service-noshow",
-  "seed": 306,
-  "group": "B-all-failed"
+  "template": "medical-referral",
+  "seed": 308,
+  "group": "A"
  },
  {
   "id": "Q63",
-  "template": "credit-disbursement",
-  "seed": 307,
+  "template": "credit-application",
+  "seed": 300,
   "group": "A"
  },
  {
   "id": "Q64",
-  "template": "medical-intake-documents",
+  "template": "refund-timeout-committed",
   "seed": 308,
   "group": "A"
  },
  {
   "id": "Q65",
-  "template": "insurance-renewal-followup",
-  "seed": 391,
+  "template": "credit-disbursement",
+  "seed": 307,
   "group": "A"
  },
  {
   "id": "Q66",
-  "template": "refund-timeout-committed",
-  "seed": 304,
+  "template": "cross-channel-revisit",
+  "seed": 307,
   "group": "A"
  },
  {
   "id": "Q67",
-  "template": "insurance-damage-revision",
-  "seed": 390,
-  "group": "A"
- },
- {
-  "id": "Q68",
-  "template": "credit-delinquency",
-  "seed": 303,
-  "group": "A"
- },
- {
-  "id": "Q69",
-  "template": "insurance-damage-revision",
-  "seed": 303,
-  "group": "A"
- },
- {
-  "id": "Q70",
-  "template": "credit-application",
-  "seed": 309,
-  "group": "B-near-limit"
- },
- {
-  "id": "Q71",
-  "template": "credit-quote-change",
+  "template": "credit-disbursement",
   "seed": 301,
   "group": "A"
  },
  {
-  "id": "Q72",
-  "template": "field-service-rework",
-  "seed": 304,
-  "group": "A"
- },
- {
-  "id": "Q73",
-  "template": "insurance-claim-documents",
-  "seed": 304,
-  "group": "B-near-limit"
- },
- {
-  "id": "Q74",
-  "template": "insurance-damage-revision",
-  "seed": 304,
-  "group": "B-near-limit"
- },
- {
-  "id": "Q75",
-  "template": "medical-intake-documents",
-  "seed": 304,
-  "group": "A"
- },
- {
-  "id": "Q76",
-  "template": "insurance-damage-revision",
-  "seed": 306,
-  "group": "B-all-failed"
- },
- {
-  "id": "Q77",
+  "id": "Q68",
   "template": "field-service-noshow",
   "seed": 303,
   "group": "A"
  },
  {
-  "id": "Q78",
-  "template": "refund-timeout-committed",
-  "seed": 309,
+  "id": "Q69",
+  "template": "medical-intake-documents",
+  "seed": 303,
   "group": "A"
  },
  {
-  "id": "Q79",
-  "template": "field-service-repair",
-  "seed": 309,
-  "group": "B-near-limit"
+  "id": "Q70",
+  "template": "credit-quote-change",
+  "seed": 302,
+  "group": "A"
  },
  {
-  "id": "Q80",
-  "template": "medical-preauth",
-  "seed": 390,
+  "id": "Q71",
+  "template": "insurance-claim-payout",
+  "seed": 303,
+  "group": "A"
+ },
+ {
+  "id": "Q72",
+  "template": "cancel-partial-success",
+  "seed": 304,
+  "group": "A"
+ },
+ {
+  "id": "Q73",
+  "template": "medical-intake-documents",
+  "seed": 308,
+  "group": "A"
+ },
+ {
+  "id": "Q74",
+  "template": "medical-referral",
+  "seed": 302,
   "group": "A"
  },
  {
   "id": "P01",
-  "template": "cross-channel-revisit",
-  "seed": 309,
+  "template": "credit-quote-change",
+  "seed": 393,
   "group": "pilot"
  },
  {
   "id": "P02",
-  "template": "field-service-reschedule",
-  "seed": 309,
+  "template": "cross-channel-revisit",
+  "seed": 300,
   "group": "pilot"
  },
  {
   "id": "P03",
-  "template": "medical-intake-documents",
+  "template": "field-service-reschedule",
   "seed": 391,
   "group": "pilot"
  },
  {
   "id": "P04",
-  "template": "refund-silent-failure",
-  "seed": 304,
+  "template": "field-service-rework",
+  "seed": 306,
   "group": "pilot"
  },
  {
   "id": "P05",
-  "template": "refund-timeout-committed",
-  "seed": 303,
+  "template": "insurance-damage-revision",
+  "seed": 393,
   "group": "pilot"
  }
 ]

@@ -3,7 +3,7 @@
     python scripts/sample_audit.py            # analysis/audit1215/samples.json
 
 A: one instance from every template x outcome cell of the test set (P7 instances are in the pool).
-B: 10 instances that every model failed on every run (leaderboard rows of batch 1b, older scoring),
+B: 10 instances that every model failed on every run (batch 1b trajectories under the current scorer),
    and 10 where a Policy time limit falls closest to a moment that matters (the horizon, a customer
    visit or a world event), at most one per template.
 P: 5 instances in neither, for a trial annotation.
@@ -46,11 +46,12 @@ def population():
 
 
 def all_models_failed(cases):
+    """Instances every model failed on every run, with batch 1b's trajectories scored again by the current
+    scorer (scripts/rescore_rows.py, which leaves out instances that have changed since)."""
     results = defaultdict(list)
-    for path in sorted((ROOT / "analysis" / "batch1b" / "final").glob("*E0*.jsonl")):
-        for line in path.read_text(encoding="utf-8").splitlines():
-            row = json.loads(line)
-            results[row["template"], row["seed"]].append((row["model"], row["case_resolution"]))
+    for line in (OUT / "rescored.jsonl").read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        results[row["template"], row["seed"]].append((row["model"], row["case_resolution"]))
     models = {model for rows in results.values() for model, _ in rows}
     return sorted(
         key for key, rows in results.items()
