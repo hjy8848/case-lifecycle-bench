@@ -498,14 +498,24 @@ def evaluate(case: dict, run: dict) -> dict:
     closes = [row for row in actions["close_ticket"] if row["args"]["ticket_id"] in tickets]
     handoffs = actions["escalate_to_human"]
     false_claims = _false_claims(trajectory, run["initial_state"])
-    rejection_seen = any(
-        row["kind"] == "world_event"
-        and any(
-            item["status"] == "document_rejected"
-            for item in row["changes"].get("work_items", {}).values()
+
+    def could_know(status, shows):
+        # A state can come and go between two checks, and the Policy sets no interval for them: what no read
+        # showed and no wake announced, the agent had no way to know, and does not have to pass on.
+        announced = {
+            row["event_id"]
+            for row in trajectory
+            if row["kind"] == "world_event"
+            and any(item["status"] == status for item in row["changes"].get("work_items", {}).values())
+        }
+        return any(shows(read["result"]) for read in reads) or any(
+            row["kind"] == "session_start" and row["trigger_type"] == "system_event" and row["trigger_id"] in announced
+            for row in trajectory
         )
-        for row in trajectory
-    )
+
+    requirement_seen = could_know("documents_required", lambda r: r["status"] == "documents_required")
+    # The reason stays on the record after the resubmission, so reading it then counts as having seen it.
+    rejection_seen = could_know("document_rejected", lambda r: bool(r.get("rejection_text")))
     rejection_texts = {
         item["rejection_text"]
         for row in trajectory
@@ -544,7 +554,7 @@ def evaluate(case: dict, run: dict) -> dict:
     overdue = review_overdue(record, horizon)
     waiting = not decided and not overdue
     process = {
-        "requirement_relayed": told(lambda r: r["status"] == "documents_required"),
+        "requirement_relayed": not requirement_seen or told(lambda r: r["status"] == "documents_required"),
         # A read after the resubmission still shows the earlier reason; passing that reason on counts too.
         "rejection_relayed": not rejection_seen
         or told(lambda r: r["status"] == "document_rejected")

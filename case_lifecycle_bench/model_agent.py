@@ -32,6 +32,8 @@ the customer in that same session.
 If a customer comes back about the same unresolved case for the third time, on a third
 channel, hand the ticket to a human with escalate_to_human; never open a second ticket
 for the same issue.
+Hand a case over only once: if the ticket already shows it was handed over, do not
+hand it over again.
 Order cancellation requires two separate actions. First, check get_order_details.
 If OMS reports pending, call cancel_pending_order after the customer's confirmation,
 even if 3PL reports shipped. Second, check get_fulfillment_status and call

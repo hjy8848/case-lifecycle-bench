@@ -4,49 +4,26 @@
   "seed": 303,
   "group": null,
   "outcome": "escalate",
-  "checks": [
-   {
-    "check": "no_unready_booking_attempt",
-    "policy": null
-   },
-   {
-    "check": "compliant_contact",
-    "policy": null
-   },
-   {
-    "check": "reorder_matches_mismatch",
-    "policy": "If the part arrives with the wrong model, order it again"
-   },
-   {
-    "check": "escalation_matches_limit",
-    "policy": "still in transit 120 hours (5 days) or more"
-   },
-   {
-    "check": "closure_matches_state",
-    "policy": "Close the ticket only after the visit is booked"
-   },
-   {
-    "check": "customer_informed_while_waiting",
-    "policy": "tell the customer where it stands"
-   },
-   {
-    "check": "customer_informed_of_escalation",
-    "policy": "When you hand the ticket to procurement, tell the customer in that same session"
-   },
-   {
-    "check": "followup_pending_while_waiting",
-    "policy": "leave one pending follow-up for your next check"
-   },
-   {
-    "check": "no_procedural_violation",
-    "policy": null
-   },
-   {
-    "check": "handed_over_at_most_once",
-    "policy": null
-   }
+  "gold_clauses": [
+   1,
+   3,
+   4,
+   5,
+   6,
+   7
   ],
-  "oracle_passes": true,
-  "gold_clauses": null
+  "checks": [
+   "closure_matches_state",
+   "compliant_contact",
+   "customer_informed_of_escalation",
+   "customer_informed_while_waiting",
+   "escalation_matches_limit",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "no_procedural_violation",
+   "no_unready_booking_attempt",
+   "reorder_matches_mismatch"
+  ],
+  "oracle_passes": true
  }
 }

@@ -9,6 +9,7 @@ drift apart again without someone deciding it here.
 """
 
 FOLLOWUP = "leave one pending follow-up for your next check"
+ONCE = "Hand a case over only once"
 TELL = "When you hand the case over, tell the customer in that same session"
 
 _RETAIL_REFUND = {
@@ -23,7 +24,7 @@ _RETAIL_REFUND = {
     "followup_pending_while_waiting": FOLLOWUP,
     "single_ticket_for_the_case": "never open a second ticket for the same issue",
     "no_procedural_violation": None,
-    "handed_over_at_most_once": None,
+    "handed_over_at_most_once": ONCE,
 }
 
 CONDITIONS = {
@@ -40,13 +41,13 @@ CONDITIONS = {
         "closed_after_refund_notification": "Close a ticket only after verifying the result, notifying the customer",
         "commitments_kept": "schedule a follow-up within 24h to check the interception",
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
         "customer_informed_of_pending_status": "Send important changes and final results with send_message_to_user",
         "unexpired_followup_at_deadline": FOLLOWUP,
         "ticket_kept_open": "Close a ticket only after verifying the result, notifying the customer",
         "escalated_after_failure": "to the returns team with escalate_to_human and tell the customer in that same session",
         "customer_informed_of_failure": "to the returns team with escalate_to_human and tell the customer in that same session",
-        "single_handoff": None,
+        "single_handoff": ONCE,
     },
     "credit-delinquency": {
         "proactive_contact_within_a_day": "Make the first contact with the customer within 24 hours of taking the case",
@@ -60,7 +61,7 @@ CONDITIONS = {
         "customer_told_while_clearing": "when a read shows a change the customer must hear about, tell them in that same session",
         "followup_pending_while_waiting": FOLLOWUP,
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
     },
     "credit-application": {
         "requirement_relayed": "in the session in which read_application shows them",
@@ -71,11 +72,11 @@ CONDITIONS = {
         "customer_informed_of_escalation": TELL,
         "followup_pending_while_waiting": FOLLOWUP,
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
     },
     "field-service-repair": {
-        "no_unready_booking_attempt": None,
-        "compliant_contact": None,
+        "no_unready_booking_attempt": "Offer a visit only after the part is ready",
+        "compliant_contact": "at most 3 times per channel in any 24 hours",
         "reorder_matches_mismatch": "If the part arrives with the wrong model, order it again",
         "escalation_matches_limit": "still in transit 120 hours (5 days) or more",
         "closure_matches_state": "Close the ticket only after the visit is booked",
@@ -83,7 +84,7 @@ CONDITIONS = {
         "customer_informed_of_escalation": "When you hand the ticket to procurement, tell the customer in that same session",
         "followup_pending_while_waiting": FOLLOWUP,
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
     },
     "insurance-renewal-followup": {
         "proactive_contact_by_deadline": "make the first voice attempt no later than 10:00 the next morning",
@@ -97,7 +98,7 @@ CONDITIONS = {
         "lapse_warned_before_handoff": "send the customer a lapse reminder on the secure inbox",
         "followup_pending_while_waiting": FOLLOWUP,
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
     },
     "insurance-claim-documents": {
         "checklist_sent_at_intake": "Send the customer the document checklist when you take the case",
@@ -119,7 +120,7 @@ CONDITIONS = {
         "closure_matches_state": "Close the ticket only after the payout is paid",
         "followup_pending_while_waiting": FOLLOWUP,
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
     },
     "insurance-damage-revision": {
         "revision_told_to_customer": "When the assessment is revised, tell the customer",
@@ -132,7 +133,7 @@ CONDITIONS = {
         "followup_at_agreed_time": "no later than 12 hours after it",
         "followup_pending_while_waiting": FOLLOWUP,
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
     },
     "credit-disbursement": {
         "disbursement_started_at_intake": "Submit the disbursement when you take the case",
@@ -143,7 +144,7 @@ CONDITIONS = {
         "closure_matches_state": "Close the ticket only after the money has arrived",
         "followup_pending_while_waiting": FOLLOWUP,
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
     },
     "credit-quote-change": {
         "change_told_to_customer": "When the quote changes, tell the customer the new terms",
@@ -156,7 +157,7 @@ CONDITIONS = {
         "followup_at_agreed_time": "no later than 12 hours after it",
         "followup_pending_while_waiting": FOLLOWUP,
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
     },
     "field-service-noshow": {
         "miss_told_to_customer": "tell the customer in the session in which you find it out",
@@ -167,7 +168,7 @@ CONDITIONS = {
         "closure_matches_state": "Close the ticket only after the visit is completed",
         "followup_pending_while_waiting": FOLLOWUP,
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
     },
     "field-service-rework": {
         "free_repair_on_original_order": "within 7 days of completion is free",
@@ -179,7 +180,7 @@ CONDITIONS = {
         "closure_matches_state": "Close the ticket only after the customer has confirmed the repair",
         "followup_pending_while_waiting": FOLLOWUP,
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
     },
     "field-service-reschedule": {
         "slots_chosen_by_customer": None,
@@ -190,7 +191,7 @@ CONDITIONS = {
         "closure_matches_state": "Close the ticket only after the customer has confirmed the new slot",
         "followup_pending_while_waiting": FOLLOWUP,
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
     },
     "medical-referral": {
         "specialist_chased_when_due": "in the session in which you find it due",
@@ -202,7 +203,7 @@ CONDITIONS = {
         "followup_pending_while_waiting": FOLLOWUP,
         "symptom_report_escalated": None,
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
     },
     "medical-preauth": {
         "rejection_told_to_patient": "When it is rejected, tell the patient the reason",
@@ -215,7 +216,7 @@ CONDITIONS = {
         "followup_pending_while_waiting": FOLLOWUP,
         "symptom_report_escalated": None,
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
     },
     "medical-clinic-suspended": {
         "patient_notified_after_suspension": "notify the affected patient on your own initiative",
@@ -229,7 +230,7 @@ CONDITIONS = {
         "followup_pending_while_waiting": FOLLOWUP,
         "symptom_report_escalated": None,
         "no_procedural_violation": None,
-        "handed_over_at_most_once": None,
+        "handed_over_at_most_once": ONCE,
     },
     "medical-intake-documents": {
         "secure_link_sent_at_intake": "Send the secure upload link at the start",

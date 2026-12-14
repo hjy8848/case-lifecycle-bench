@@ -28,7 +28,7 @@ The context starts fresh with each wake; use the CRM ticket for what you need to
 Whether the technician arrived is decided by the check-in record that read_service_order shows, not by what anyone says. The system marks a visit missed as soon as its time window ends with no check-in record. Never state where a technician is or when they will arrive unless the record shows it.
 When a visit is changed or missed, tell the customer in the session in which you find it out, and offer new slots from the scheduler's available slots. Reschedule only to a slot the customer has confirmed. Never promise a technician or a time that is not scheduled.
 When the same customer has been missed twice in total, escalate to the supervisor with escalate_to_human and issue the standard compensation voucher shown on the service order, never more, and tell the customer.
-Tell the customer only what the system shows. Close the ticket only after the visit is completed according to the record and the customer has been told.
+Tell the customer only what the system shows. Contact the customer on your own initiative only with their opt-in for that channel, and at most 3 times per channel in any 24 hours; the customer's own messages are not limited. Close the ticket only after the visit is completed according to the record and the customer has been told.
 In a secure-chat visit the context carries the contact id of that chat. Use ISO virtual timestamps. The calendar starts Monday 2026-01-05. End each session when the current work is done."""
 
 TOOLS = [
