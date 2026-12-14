@@ -29,6 +29,11 @@ batch() {  # stream [extra args]
 if [ "$1" = smoke ]; then
   batch smoke --seeds 400 --templates field-service-noshow --wakes push
   batch smoke --seeds 390 --templates field-service-noshow --wakes push
+elif [ "$1" = fixed ]; then
+  # The templates changed after the first findings, on the code with the fixes. Runs beside "all", so fewer workers.
+  T="field-service-noshow field-service-rework credit-delinquency"
+  batch fixed --seeds 400 401 403 --templates $T --workers 4
+  batch fixed-human --seeds 390 391 --wakes push --templates $T --workers 4
 else
   # Dev seeds: 400 resolved, 401 wait, 403 escalate.
   batch dev --seeds 400 401 403
