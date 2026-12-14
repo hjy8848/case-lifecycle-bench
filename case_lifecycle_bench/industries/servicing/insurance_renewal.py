@@ -265,6 +265,7 @@ def lapse_due(record, now: datetime) -> bool:
 
 
 class RenewalEnvironment(ChatContactMixin, ServicingEnvironment):
+    handover_team = "renewal_specialist"
     SUBJECT_KEY = "policy_id"
     contact_tools = ("present_renewal_quote", "record_quote_consent", "submit_renewal")
 

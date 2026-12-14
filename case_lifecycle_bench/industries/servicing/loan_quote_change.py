@@ -228,6 +228,7 @@ def generate(seed: int) -> dict:
 
 
 class QuoteEnvironment(ServicingEnvironment):
+    handover_team = "complaints_specialist"
     SUBJECT_KEY = "application_id"
     contact_tools = ("inform_quote_change", "record_customer_agreement")
 

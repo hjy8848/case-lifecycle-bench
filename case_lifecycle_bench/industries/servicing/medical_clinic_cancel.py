@@ -204,6 +204,7 @@ def deadline_passed(record, now: datetime) -> bool:
 
 
 class ClinicEnvironment(medical.MedicalEnvironment):
+    handover_team = "scheduling_supervisor"
     SUBJECT_KEY = "appointment_id"
     contact_tools = ("offer_alternative_slots", "rebook_appointment")
 

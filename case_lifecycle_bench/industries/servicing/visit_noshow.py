@@ -209,6 +209,7 @@ def generate(seed: int) -> dict:
 
 
 class NoShowEnvironment(ChatContactMixin, ServicingEnvironment):
+    handover_team = "supervisor"
     SUBJECT_KEY = "service_order_id"
     contact_tools = ("offer_available_slots", "reschedule_appointment")
 

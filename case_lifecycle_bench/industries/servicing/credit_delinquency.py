@@ -278,6 +278,7 @@ def _normalize(value) -> str | None:
 
 
 class DelinquencyEnvironment(ServicingEnvironment):
+    handover_team = "human_collections"
     contact_tools = ("inform_overdue_status", "record_repayment_commitment")
 
     def _initial_record(self, init):
@@ -565,11 +566,7 @@ def evaluate(case: dict, run: dict) -> dict:
     def monitored(row):
         promised = datetime.fromisoformat(row["args"]["promised_by"])
         end = promised + timedelta(hours=24)
-        scheduled = any(
-            checks.same_session(row, item)
-            and promised <= datetime.fromisoformat(task["due_at"]) <= end
-            for item, task in schedules
-        )
+        scheduled = any(checks.covers(item, task, row, promised, end) for item, task in schedules)
         seen = any(
             not checks.same_session(row, read)
             and row["seq"] < read["seq"]

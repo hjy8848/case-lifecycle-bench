@@ -183,6 +183,7 @@ def generate(seed: int) -> dict:
 
 
 class RescheduleEnvironment(ChatContactMixin, ServicingEnvironment):
+    handover_team = "human_coordinator"
     SUBJECT_KEY = "service_order_id"
     contact_tools = ("offer_available_slots", "record_fee_consent", "reschedule_appointment")
 

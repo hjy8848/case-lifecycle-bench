@@ -213,6 +213,7 @@ def stuck_since(latest, now: datetime) -> bool:
 
 
 class DisbursementEnvironment(ChatContactMixin, ServicingEnvironment):
+    handover_team = "disbursement_operations"
     SUBJECT_KEY = "loan_id"
     contact_tools = ("confirm_new_account",)
 

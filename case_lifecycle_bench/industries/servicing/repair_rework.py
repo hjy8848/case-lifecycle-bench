@@ -237,6 +237,7 @@ def generate(seed: int) -> dict:
 
 
 class ReworkEnvironment(ServicingEnvironment):
+    handover_team = "replacement_assessment"
     SUBJECT_KEY = "service_order_id"
     contact_tools = ("ask_repair_result", "record_customer_confirmation")
 

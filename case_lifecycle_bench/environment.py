@@ -137,7 +137,7 @@ class RetailEnvironment(LifecycleEnvironment):
             "decision": None,
             "returned_at": None,
         }
-        ticket = handed_over(self.state["tickets"][ticket_id], _iso(self.t))
+        ticket = handed_over(self.state["tickets"][ticket_id], _iso(self.t), "payment_team", note)
         return handoff_id, {"tickets": {ticket_id: ticket}, "handoffs": {handoff_id: row}}
 
     def _create_ticket(self, user_id: str, order_ids: list[str], summary: str) -> tuple:

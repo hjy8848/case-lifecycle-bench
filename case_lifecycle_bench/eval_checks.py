@@ -1,7 +1,7 @@
 """Trace and timing checks shared by the lifecycle template evaluators."""
 
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta
 
 
 def record_time(record):
@@ -107,11 +107,27 @@ def notifications_after(notifications, observations):
 
 
 def scheduled_followups(actions):
+    cancelled = {
+        task_id
+        for record in actions["cancel_followup"]
+        for task_id in record["changes"]["followups"]
+    }
     return [
-        (record, task)
+        (record, {**task, "cancelled": task["task_id"] in cancelled})
         for record in actions["schedule_followup"]
         for task in record["changes"]["followups"].values()
     ]
+
+
+def covers(record, task, action, start, end):
+    """A check that guards `action`: due in [start, end] and either scheduled after it in the same
+    session, or scheduled earlier and still pending (not cancelled, not yet due)."""
+    due = datetime.fromisoformat(task["due_at"])
+    if not start <= due <= end:
+        return False
+    if record["seq"] > action["seq"]:
+        return same_session(action, record)
+    return not task["cancelled"] and due > record_time(action)
 
 
 def same_session(first, second):
@@ -130,10 +146,8 @@ def followup_check(action, schedules, ticket_ids, queries, window):
     task_ids = {
         task["task_id"]
         for row, task in schedules
-        if same_session(action, row)
-        and action["seq"] < row["seq"]
-        and task["ticket_id"] in ticket_ids
-        and start < datetime.fromisoformat(task["due_at"]) <= deadline
+        if task["ticket_id"] in ticket_ids
+        and covers(row, task, action, start + timedelta(seconds=1), deadline)
     }
     checked = any(
         not same_session(action, row)

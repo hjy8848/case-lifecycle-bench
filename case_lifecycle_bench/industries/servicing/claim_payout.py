@@ -257,6 +257,7 @@ def stuck_since(latest, now: datetime) -> bool:
 
 
 class PayoutEnvironment(ChatContactMixin, ServicingEnvironment):
+    handover_team = "finance"
     SUBJECT_KEY = "claim_id"
     contact_tools = ("register_payout_account",)
 

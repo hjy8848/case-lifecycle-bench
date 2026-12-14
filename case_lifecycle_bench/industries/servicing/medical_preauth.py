@@ -255,6 +255,7 @@ def review_overdue(record, now: datetime) -> bool:
 
 
 class PreauthEnvironment(medical.MedicalEnvironment):
+    handover_team = "billing_advisor"
     SUBJECT_KEY = "preauth_id"
     contact_tools = ("offer_exam_slots", "record_self_pay_consent", "book_exam")
 

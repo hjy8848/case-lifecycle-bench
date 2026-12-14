@@ -207,7 +207,7 @@ class SimulatedCustomerTest(unittest.TestCase):
         run_case(case, agent, customer=customer)
 
         # Before E1 the quote is not ready, so presenting it is refused rather than voiced.
-        self.assertEqual(seen["present"], {"error": "quote_not_current"})
+        self.assertEqual(seen["present"]["error"], "quote_not_current")
         self.assertEqual(asked, [])
 
     def test_a_simulated_caller_answers_a_presented_quote_in_the_result_not_as_a_hidden_flag(self):

@@ -265,6 +265,7 @@ def sla_exceeded(record, now: datetime) -> bool:
 
 
 class RepairEnvironment(ServicingEnvironment):
+    handover_team = "procurement"
     contact_tools = ("offer_available_slots", "book_appointment")
 
     def _initial_record(self, init):

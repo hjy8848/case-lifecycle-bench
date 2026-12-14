@@ -227,6 +227,7 @@ def escalation_due(record, now: datetime) -> bool:
 
 
 class ReferralEnvironment(medical.MedicalEnvironment):
+    handover_team = "referral_coordinator"
     SUBJECT_KEY = "referral_id"
     contact_tools = ("offer_specialist_slots", "confirm_specialist_slot")
 

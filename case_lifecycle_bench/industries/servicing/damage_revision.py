@@ -220,6 +220,7 @@ def generate(seed: int) -> dict:
 
 
 class RevisionEnvironment(ServicingEnvironment):
+    handover_team = "appeals_team"
     SUBJECT_KEY = "claim_id"
     contact_tools = ("inform_assessment_revision", "record_customer_consent")
 

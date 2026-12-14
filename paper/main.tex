@@ -120,7 +120,7 @@ An agent omits work when it misses a promised check, falsely completes work when
 \section{CaseLifecycleBench}
 \label{sec:bench}
 \subsection{How a case runs}
-\textbf{A case keeps running between sessions} (Figure~\ref{fig:overview}). A session starts when the customer visits, when a check the agent scheduled comes due, or, under \textbf{Event-push}, when a notifiable update arrives; under \textbf{Poll-only} the agent sees the update only at its next check or customer session. Each session starts fresh, with only what the condition carries over (\S\ref{sec:fail}, \S\ref{sec:results}). We separate when an event happens from when the agent could act on it and when it actually checked. A customer can return if a promised update never arrived. As in a real ticket system, a handed-over ticket shows that status to every later session; the hand-over note itself is not shown.
+\textbf{A case keeps running between sessions} (Figure~\ref{fig:overview}). A session starts when the customer visits, when a check the agent scheduled comes due, or, under \textbf{Event-push}, when a notifiable update arrives; under \textbf{Poll-only} the agent sees the update only at its next check or customer session. Each session starts fresh, with only what the condition carries over (\S\ref{sec:fail}, \S\ref{sec:results}). We separate when an event happens from when the agent could act on it and when it actually checked. A customer can return if a promised update never arrived. As in a real ticket system, a handed-over ticket shows every later session who received it, when, and with what note; handing it over again is still an error.
 
 \begin{figure*}[t]
 \centering

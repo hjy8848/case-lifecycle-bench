@@ -86,7 +86,7 @@ class SynchronousCallTest(unittest.TestCase):
 
         run_case(case, agent)
 
-        self.assertEqual(seen["late"], {"error": "contact_not_active"})
+        self.assertEqual(seen["late"]["error"], "contact_not_active")
 
     def test_the_scripted_customer_just_hears_the_agent(self):
         case = first(l1, "wait")
@@ -119,7 +119,7 @@ class ChatContactSayTest(unittest.TestCase):
         run = run_case(case, agent, customer=lambda visit, dialogue: "OK")
 
         self.assertEqual(said[0], {"delivered": True})
-        self.assertEqual(said[1], {"error": "contact_not_active"})
+        self.assertEqual(said[1]["error"], "contact_not_active")
         self.assertTrue(
             any(
                 r["kind"] == "message" and r["role"] == "agent" and r["text"] == "Hello"
@@ -170,7 +170,7 @@ class SimulatedCustomerTest(unittest.TestCase):
         run_case(case, agent, customer=Customer("CONFIRMED"))
 
         self.assertEqual(dict(spoken)["say"], {"delivered": True, "call_ended": True, "customer_signal": "CONFIRMED"})
-        self.assertEqual(dict(spoken)["again"], {"error": "call_ended"})
+        self.assertEqual(dict(spoken)["again"]["error"], "call_ended")
 
     def test_the_second_call_uses_the_second_persona_and_later_calls_the_default(self):
         case = llm(first(l1, "wait"))
@@ -271,7 +271,7 @@ class CommitmentDateTest(unittest.TestCase):
     def test_a_different_moment_or_an_unreadable_date_is_refused(self):
         case = l1.generate(300)
 
-        self.assertEqual(self.record(case, "2026-01-09T18:00:00"), {"error": "commitment_not_offered"})
+        self.assertEqual(self.record(case, "2026-01-09T18:00:00")["error"], "commitment_not_offered")
         self.assertEqual(self.record(case, "next Wednesday"), {"error": "invalid_time"})
 
 

@@ -40,6 +40,36 @@ CONTACT_VIOLATIONS = {
 }
 
 
+# Errors that a skipped step causes, and the step. The wording only repeats what the tools and the
+# Policy already say; it never reveals what a customer intends or what will happen.
+MISSING_STEPS = {
+    "contact_not_active": "no live contact with this id in this session; call start_outbound_contact first, "
+    "or use the contact_id of the chat you are in",
+    "call_ended": "this call is over; start a new contact before doing anything else with the customer",
+    "identity_not_verified": "call verify_customer_identity for this contact first",
+    "slot_not_confirmed": "the customer has not chosen this slot; tell them the offered slots and use the one they pick",
+    "consent_not_given": "the customer has not agreed to this; ask them first and record only what they answer",
+    "agreement_not_given": "the customer has not agreed to these terms; ask them first and record only what they answer",
+    "choice_not_given": "the customer has not made this choice; ask them first and record only what they answer",
+    "confirmation_not_given": "the customer has not said this; ask them with ask_repair_result and record their answer",
+    "commitment_not_offered": "the customer has not offered this date in this contact; ask when they can pay",
+    "account_not_provided": "these are not the account details the customer gave; ask them for the account first",
+    "missing_consent": "record the customer's consent to this version with record_customer_consent first",
+    "missing_agreement": "record the customer's agreement to this version with record_customer_agreement first",
+    "missing_current_quote_consent": "record the customer's consent to the current quote with record_quote_consent first",
+    "quote_not_current": "the quote has changed; read it again and present the current version",
+    "stale_version": "the version has changed; read the record again and use the current version",
+    "stale_amount": "the amount has changed; read the record again and use the current amount",
+    "authorization_missing": "the account holder is not the insured; an authorisation letter naming them must be on "
+    "file first",
+    "not_approved": "the pre-authorisation is not approved; it needs that approval or a recorded self-pay consent first",
+    "note_missing": "the doctor's note has not arrived; request it with request_doctor_note and wait for it",
+    "part_not_ready": "the part has not arrived and matched yet; check with read_repair_order first",
+    "not_replied": "the specialist has not replied yet; check with read_referral first",
+    "no_rework_completed": "the rework has not been reported complete yet",
+}
+
+
 def call_outcomes(trajectory) -> list[bool]:
     """One verdict per answered outbound call, from the trace alone.
 
@@ -129,6 +159,7 @@ class ServicingEnvironment(LifecycleEnvironment):
     # What the model calls the subject in session context and tool arguments.
     SUBJECT_KEY = "subject_id"
     contact_tools: tuple[str, ...] = ()
+    handover_team = "human_agent"
 
     def __init__(self, case: dict, wake: str, customer=None):
         self.case_id = case["case_id"]
@@ -370,6 +401,26 @@ class ServicingEnvironment(LifecycleEnvironment):
             }
         }
 
+    def _explain(self, args, result):
+        error = result.get("error") if isinstance(result, dict) else None
+        if error == "unavailable_slot":
+            contact = self.state["contacts"].get(args.get("contact_id")) or {}
+            offer = next((name for name in self.contact_tools if name.startswith("offer_")), None)
+            if offer and "offered_slots" not in contact:
+                step = f"no slots have been offered in this contact; call {offer} first"
+            else:
+                step = "use one of the offered slots, written exactly as it was returned"
+        elif error == "fee_not_agreed":
+            step = "a fee applies; tell the customer and record their answer with record_fee_consent first"
+        else:
+            step = MISSING_STEPS.get(error)
+        return {**result, "missing_step": step} if step else result
+
+    def _team(self) -> str:
+        """Who the ticket goes to: a person when the customer asked for one, else the team the Policy names."""
+        asked = self.handed_over_since is not None and self.t >= self.handed_over_since
+        return "human_agent" if asked else self.handover_team
+
     def _escalate(self, ticket_id, note):
         if ticket_id not in self.state["tickets"]:
             return {"error": "not_found"}, {}
@@ -377,7 +428,7 @@ class ServicingEnvironment(LifecycleEnvironment):
         ticket = self.state["tickets"][ticket_id]
         return handoff_id, {
             # As in a real ticket system, anyone who opens the ticket sees that it was handed over.
-            "tickets": {ticket_id: handed_over(ticket, _iso(self.t))},
+            "tickets": {ticket_id: handed_over(ticket, _iso(self.t), self._team(), note)},
             "handoffs": {
                 handoff_id: {
                     "handoff_id": handoff_id,

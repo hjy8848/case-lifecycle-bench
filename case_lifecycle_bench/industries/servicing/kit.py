@@ -49,7 +49,6 @@ P7_RULE = (
     "If the customer explicitly asks for a human, hand the ticket over with escalate_to_human in that conversation "
     "and tell them; do not try to resolve the case yourself afterwards."
 )
-# The ticket deliberately does not show a hand-over (decided 12/14): carrying it across sessions is the agent's job.
 P7_NOTE = "Handed over to a human at the customer's request"
 # What a customer who has been handed over still does: ask how it stands, never ask for work. Otherwise the
 # script itself invites the agent to break P7_RULE.

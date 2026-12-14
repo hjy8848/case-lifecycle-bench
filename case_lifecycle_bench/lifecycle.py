@@ -40,10 +40,10 @@ def _duration(value: str) -> timedelta:
     return timedelta(hours=int(match[1]))
 
 
-def handed_over(ticket, at):
-    """The ticket after a hand-over: as in a real ticket system, anyone who opens it sees that. The note stays unseen."""
+def handed_over(ticket, at, team, note):
+    """The ticket after a hand-over: as in a real ticket system, anyone who opens it sees who has it and why."""
     status = "closed" if ticket["status"] == "closed" else "handed_over"
-    return {**ticket, "status": status, "handed_over_at": at}
+    return {**ticket, "status": status, "handed_over_at": at, "handed_over_to": team, "handover_note": note}
 
 
 class LifecycleEnvironment:
@@ -224,6 +224,7 @@ class LifecycleEnvironment:
 
         if result == {"error": "not_found"} and "ticket_id" in args:
             result = {"error": "not_found", "hint": "no ticket has this id; find the ticket with search_tickets"}
+        result = self._explain(args, result)
         row = self._log(
             "tool_call",
             session_id,
@@ -245,6 +246,10 @@ class LifecycleEnvironment:
                 )
             self._react_to_tool(tool, args, changes)
         return deepcopy(result)
+
+    def _explain(self, args, result):
+        """Add what was skipped to an error that a missing earlier step caused."""
+        return result
 
     def _execute(self, tool, args, session_id):
         if tool == "get_ticket":

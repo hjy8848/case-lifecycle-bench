@@ -222,6 +222,7 @@ def review_overdue(record, now: datetime) -> bool:
 
 
 class LoanEnvironment(ServicingEnvironment):
+    handover_team = "approval_supervisor"
     SUBJECT_KEY = "application_id"
     def _initial_record(self, init):
         return {
