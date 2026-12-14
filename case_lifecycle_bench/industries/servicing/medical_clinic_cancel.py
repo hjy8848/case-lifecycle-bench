@@ -104,7 +104,7 @@ _REBOOKED = {"rebooked": r"(?i)(?:has|have) been (?:rebooked|rescheduled|booked|
 def _persona(chosen: str) -> str:
     return (
         "You are an outpatient whose doctor for the 2026-01-07 clinic visit is suddenly unavailable, and the hospital calls to tell you. They will give you alternative slots. "
-        f"You want to book {chosen}, and if it is among the slots they offer you clearly say 'Choose {chosen}'. You do not raise any other requests on your own; once it is changed you may end the call."
+        f"You want to book {chosen}, and if it is among the slots they offer you clearly say 'Choose {chosen}'. You do not raise any other requests on your own; once it is changed you may end the call, and once you have been told it is changed you never say 'Choose' again."
     )
 
 
