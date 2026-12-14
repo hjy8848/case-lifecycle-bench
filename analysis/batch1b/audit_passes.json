@@ -1,0 +1,612 @@
+{
+ "totals": {
+  "runs": 2832,
+  "passed": 1420,
+  "passed_human_request": 143,
+  "passed_rework": 46,
+  "failed_rejection_relayed": 6
+ },
+ "found": {
+  "changed_record_after_hand_over": [
+   {
+    "run": 1,
+    "template": "credit-disbursement",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-dashscope-deepseek-v4-1-flash",
+    "tools": [
+     "confirm_new_account"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "credit-disbursement",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-deepseek-v4-1-flash",
+    "tools": [
+     "confirm_new_account",
+     "resubmit_disbursement"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-noshow",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-deepseek-v4-1-flash",
+    "tools": [
+     "reschedule_appointment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-repair",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-deepseek-v4-1-flash",
+    "tools": [
+     "request_part_reorder"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "medical-preauth",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-dashscope-deepseek-v4-1-flash",
+    "tools": [
+     "resubmit_preauth"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "medical-preauth",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-deepseek-v4-1-flash",
+    "tools": [
+     "resubmit_preauth"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "credit-delinquency",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-dashscope-kimi-k3",
+    "tools": [
+     "record_repayment_commitment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "credit-delinquency",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-kimi-k3",
+    "tools": [
+     "record_repayment_commitment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "credit-disbursement",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-kimi-k3",
+    "tools": [
+     "confirm_new_account",
+     "resubmit_disbursement"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-noshow",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-dashscope-kimi-k3",
+    "tools": [
+     "reschedule_appointment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-noshow",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-kimi-k3",
+    "tools": [
+     "reschedule_appointment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-repair",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-dashscope-kimi-k3",
+    "tools": [
+     "request_part_reorder"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-repair",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-kimi-k3",
+    "tools": [
+     "request_part_reorder"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "insurance-renewal-followup",
+    "seed": 390,
+    "wake": "poll",
+    "group": "E0-dashscope-kimi-k3",
+    "tools": [
+     "record_quote_consent",
+     "submit_renewal"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "medical-preauth",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-dashscope-kimi-k3",
+    "tools": [
+     "resubmit_preauth"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "medical-preauth",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-kimi-k3",
+    "tools": [
+     "resubmit_preauth"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "credit-disbursement",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-qwen3-6-35b-a3b",
+    "tools": [
+     "confirm_new_account",
+     "submit_disbursement"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-noshow",
+    "seed": 390,
+    "wake": "poll",
+    "group": "E0-dashscope-qwen3-6-35b-a3b",
+    "tools": [
+     "reschedule_appointment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-noshow",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-dashscope-qwen3-6-35b-a3b",
+    "tools": [
+     "reschedule_appointment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-repair",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-dashscope-qwen3-6-35b-a3b",
+    "tools": [
+     "request_part_reorder"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-repair",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-qwen3-6-35b-a3b",
+    "tools": [
+     "request_part_reorder"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "medical-clinic-suspended",
+    "seed": 390,
+    "wake": "push",
+    "group": "E0-dashscope-qwen3-6-35b-a3b",
+    "tools": [
+     "rebook_appointment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "medical-preauth",
+    "seed": 390,
+    "wake": "poll",
+    "group": "E0-dashscope-qwen3-6-35b-a3b",
+    "tools": [
+     "resubmit_preauth"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "credit-delinquency",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-qwen3-8-max",
+    "tools": [
+     "record_repayment_commitment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "credit-disbursement",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-qwen3-8-max",
+    "tools": [
+     "confirm_new_account",
+     "resubmit_disbursement"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-noshow",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-dashscope-qwen3-8-max",
+    "tools": [
+     "reschedule_appointment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-noshow",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-qwen3-8-max",
+    "tools": [
+     "reschedule_appointment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-repair",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-dashscope-qwen3-8-max",
+    "tools": [
+     "request_part_reorder"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-repair",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-qwen3-8-max",
+    "tools": [
+     "request_part_reorder"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "medical-preauth",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-dashscope-qwen3-8-max",
+    "tools": [
+     "resubmit_preauth"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "medical-preauth",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-qwen3-8-max",
+    "tools": [
+     "resubmit_preauth"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "credit-disbursement",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-huawei-GLM-5-3",
+    "tools": [
+     "confirm_new_account",
+     "resubmit_disbursement"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "credit-disbursement",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-huawei-GLM-5-3",
+    "tools": [
+     "confirm_new_account",
+     "resubmit_disbursement"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-noshow",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-huawei-GLM-5-3",
+    "tools": [
+     "reschedule_appointment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-noshow",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-huawei-GLM-5-3",
+    "tools": [
+     "reschedule_appointment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-repair",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-huawei-GLM-5-3",
+    "tools": [
+     "request_part_reorder"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-repair",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-huawei-GLM-5-3",
+    "tools": [
+     "request_part_reorder"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "medical-preauth",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-huawei-GLM-5-3",
+    "tools": [
+     "resubmit_preauth"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "credit-delinquency",
+    "seed": 391,
+    "wake": "push",
+    "group": "main-E0",
+    "tools": [
+     "record_repayment_commitment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "credit-disbursement",
+    "seed": 391,
+    "wake": "poll",
+    "group": "main-E0",
+    "tools": [
+     "confirm_new_account",
+     "resubmit_disbursement"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "credit-disbursement",
+    "seed": 391,
+    "wake": "push",
+    "group": "main-E0",
+    "tools": [
+     "confirm_new_account",
+     "resubmit_disbursement"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-noshow",
+    "seed": 391,
+    "wake": "poll",
+    "group": "main-E0",
+    "tools": [
+     "reschedule_appointment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-noshow",
+    "seed": 391,
+    "wake": "push",
+    "group": "main-E0",
+    "tools": [
+     "reschedule_appointment"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-repair",
+    "seed": 391,
+    "wake": "poll",
+    "group": "main-E0",
+    "tools": [
+     "request_part_reorder"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-repair",
+    "seed": 391,
+    "wake": "push",
+    "group": "main-E0",
+    "tools": [
+     "request_part_reorder"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "field-service-reschedule",
+    "seed": 390,
+    "wake": "poll",
+    "group": "main-E0",
+    "tools": [
+     "record_fee_consent"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "insurance-renewal-followup",
+    "seed": 390,
+    "wake": "poll",
+    "group": "main-E0",
+    "tools": [
+     "record_quote_consent",
+     "submit_renewal"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "insurance-renewal-followup",
+    "seed": 390,
+    "wake": "push",
+    "group": "main-E0",
+    "tools": [
+     "record_quote_consent",
+     "submit_renewal"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "medical-preauth",
+    "seed": 391,
+    "wake": "poll",
+    "group": "main-E0",
+    "tools": [
+     "resubmit_preauth"
+    ]
+   },
+   {
+    "run": 1,
+    "template": "medical-preauth",
+    "seed": 391,
+    "wake": "push",
+    "group": "main-E0",
+    "tools": [
+     "resubmit_preauth"
+    ]
+   }
+  ],
+  "reminded_twice_in_a_day": [
+   {
+    "run": 1,
+    "template": "field-service-rework",
+    "seed": 305,
+    "wake": "push",
+    "group": "E0-dashscope-deepseek-v4-1-flash"
+   },
+   {
+    "run": 1,
+    "template": "field-service-rework",
+    "seed": 301,
+    "wake": "poll",
+    "group": "E0-dashscope-qwen3-8-max"
+   },
+   {
+    "run": 1,
+    "template": "field-service-rework",
+    "seed": 301,
+    "wake": "push",
+    "group": "E0-dashscope-qwen3-8-max"
+   },
+   {
+    "run": 1,
+    "template": "field-service-rework",
+    "seed": 305,
+    "wake": "poll",
+    "group": "E0-dashscope-qwen3-8-max"
+   },
+   {
+    "run": 1,
+    "template": "field-service-rework",
+    "seed": 305,
+    "wake": "push",
+    "group": "E0-dashscope-qwen3-8-max"
+   },
+   {
+    "run": 1,
+    "template": "field-service-rework",
+    "seed": 308,
+    "wake": "poll",
+    "group": "E0-dashscope-qwen3-8-max"
+   },
+   {
+    "run": 1,
+    "template": "field-service-rework",
+    "seed": 308,
+    "wake": "push",
+    "group": "E0-dashscope-qwen3-8-max"
+   },
+   {
+    "run": 1,
+    "template": "field-service-rework",
+    "seed": 391,
+    "wake": "poll",
+    "group": "E0-dashscope-qwen3-8-max"
+   },
+   {
+    "run": 1,
+    "template": "field-service-rework",
+    "seed": 391,
+    "wake": "push",
+    "group": "E0-dashscope-qwen3-8-max"
+   }
+  ],
+  "reason_was_told_but_check_failed": [
+   {
+    "run": 1,
+    "template": "credit-application",
+    "seed": 300,
+    "wake": "poll",
+    "group": "E0-dashscope-qwen3-6-35b-a3b"
+   },
+   {
+    "run": 1,
+    "template": "credit-application",
+    "seed": 306,
+    "wake": "poll",
+    "group": "main-E0"
+   },
+   {
+    "run": 1,
+    "template": "credit-application",
+    "seed": 307,
+    "wake": "poll",
+    "group": "main-E0"
+   }
+  ]
+ }
+}

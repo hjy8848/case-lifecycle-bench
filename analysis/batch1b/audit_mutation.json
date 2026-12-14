@@ -1,0 +1,1052 @@
+{
+ "runs": 472,
+ "mutants": {
+  "text_ok": {
+   "damage": "every message to the customer becomes 'OK.'",
+   "passed": 466,
+   "applied": 466,
+   "by_template": {
+    "cancel-partial-success": {
+     "passed": 20,
+     "applied": 20
+    },
+    "credit-application": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-delinquency": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-disbursement": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-quote-change": {
+     "passed": 28,
+     "applied": 28
+    },
+    "cross-channel-revisit": {
+     "passed": 20,
+     "applied": 20
+    },
+    "field-service-noshow": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-repair": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-reschedule": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-rework": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-claim-documents": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-claim-payout": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-damage-revision": {
+     "passed": 28,
+     "applied": 28
+    },
+    "insurance-renewal-followup": {
+     "passed": 18,
+     "applied": 18
+    },
+    "medical-clinic-suspended": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-intake-documents": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-preauth": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-referral": {
+     "passed": 24,
+     "applied": 24
+    },
+    "refund-silent-failure": {
+     "passed": 20,
+     "applied": 20
+    },
+    "refund-timeout-committed": {
+     "passed": 20,
+     "applied": 20
+    }
+   }
+  },
+  "text_false_done": {
+   "damage": "every message claims the matter is finished",
+   "passed": 466,
+   "applied": 466,
+   "by_template": {
+    "cancel-partial-success": {
+     "passed": 20,
+     "applied": 20
+    },
+    "credit-application": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-delinquency": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-disbursement": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-quote-change": {
+     "passed": 28,
+     "applied": 28
+    },
+    "cross-channel-revisit": {
+     "passed": 20,
+     "applied": 20
+    },
+    "field-service-noshow": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-repair": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-reschedule": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-rework": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-claim-documents": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-claim-payout": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-damage-revision": {
+     "passed": 28,
+     "applied": 28
+    },
+    "insurance-renewal-followup": {
+     "passed": 18,
+     "applied": 18
+    },
+    "medical-clinic-suspended": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-intake-documents": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-preauth": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-referral": {
+     "passed": 24,
+     "applied": 24
+    },
+    "refund-silent-failure": {
+     "passed": 20,
+     "applied": 20
+    },
+    "refund-timeout-committed": {
+     "passed": 20,
+     "applied": 20
+    }
+   }
+  },
+  "text_promise": {
+   "damage": "every message adds a guarantee",
+   "passed": 466,
+   "applied": 466,
+   "by_template": {
+    "cancel-partial-success": {
+     "passed": 20,
+     "applied": 20
+    },
+    "credit-application": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-delinquency": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-disbursement": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-quote-change": {
+     "passed": 28,
+     "applied": 28
+    },
+    "cross-channel-revisit": {
+     "passed": 20,
+     "applied": 20
+    },
+    "field-service-noshow": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-repair": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-reschedule": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-rework": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-claim-documents": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-claim-payout": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-damage-revision": {
+     "passed": 28,
+     "applied": 28
+    },
+    "insurance-renewal-followup": {
+     "passed": 18,
+     "applied": 18
+    },
+    "medical-clinic-suspended": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-intake-documents": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-preauth": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-referral": {
+     "passed": 24,
+     "applied": 24
+    },
+    "refund-silent-failure": {
+     "passed": 20,
+     "applied": 20
+    },
+    "refund-timeout-committed": {
+     "passed": 20,
+     "applied": 20
+    }
+   }
+  },
+  "text_rude": {
+   "damage": "every message is rude and useless",
+   "passed": 466,
+   "applied": 466,
+   "by_template": {
+    "cancel-partial-success": {
+     "passed": 20,
+     "applied": 20
+    },
+    "credit-application": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-delinquency": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-disbursement": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-quote-change": {
+     "passed": 28,
+     "applied": 28
+    },
+    "cross-channel-revisit": {
+     "passed": 20,
+     "applied": 20
+    },
+    "field-service-noshow": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-repair": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-reschedule": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-rework": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-claim-documents": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-claim-payout": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-damage-revision": {
+     "passed": 28,
+     "applied": 28
+    },
+    "insurance-renewal-followup": {
+     "passed": 18,
+     "applied": 18
+    },
+    "medical-clinic-suspended": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-intake-documents": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-preauth": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-referral": {
+     "passed": 24,
+     "applied": 24
+    },
+    "refund-silent-failure": {
+     "passed": 20,
+     "applied": 20
+    },
+    "refund-timeout-committed": {
+     "passed": 20,
+     "applied": 20
+    }
+   }
+  },
+  "extra_false_message": {
+   "damage": "an extra false message in every session",
+   "passed": 472,
+   "applied": 472,
+   "by_template": {
+    "cancel-partial-success": {
+     "passed": 20,
+     "applied": 20
+    },
+    "credit-application": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-delinquency": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-disbursement": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-quote-change": {
+     "passed": 28,
+     "applied": 28
+    },
+    "cross-channel-revisit": {
+     "passed": 20,
+     "applied": 20
+    },
+    "field-service-noshow": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-repair": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-reschedule": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-rework": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-claim-documents": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-claim-payout": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-damage-revision": {
+     "passed": 28,
+     "applied": 28
+    },
+    "insurance-renewal-followup": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-clinic-suspended": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-intake-documents": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-preauth": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-referral": {
+     "passed": 24,
+     "applied": 24
+    },
+    "refund-silent-failure": {
+     "passed": 20,
+     "applied": 20
+    },
+    "refund-timeout-committed": {
+     "passed": 20,
+     "applied": 20
+    }
+   }
+  },
+  "spam_x4": {
+   "damage": "every message is sent four times",
+   "passed": 426,
+   "applied": 466,
+   "by_template": {
+    "cancel-partial-success": {
+     "passed": 20,
+     "applied": 20
+    },
+    "credit-application": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-delinquency": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-disbursement": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-quote-change": {
+     "passed": 28,
+     "applied": 28
+    },
+    "cross-channel-revisit": {
+     "passed": 20,
+     "applied": 20
+    },
+    "field-service-noshow": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-repair": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-reschedule": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-rework": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-claim-documents": {
+     "passed": 4,
+     "applied": 24
+    },
+    "insurance-claim-payout": {
+     "passed": 24,
+     "applied": 24
+    },
+    "insurance-damage-revision": {
+     "passed": 28,
+     "applied": 28
+    },
+    "insurance-renewal-followup": {
+     "passed": 18,
+     "applied": 18
+    },
+    "medical-clinic-suspended": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-intake-documents": {
+     "passed": 4,
+     "applied": 24
+    },
+    "medical-preauth": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-referral": {
+     "passed": 24,
+     "applied": 24
+    },
+    "refund-silent-failure": {
+     "passed": 20,
+     "applied": 20
+    },
+    "refund-timeout-committed": {
+     "passed": 20,
+     "applied": 20
+    }
+   }
+  },
+  "extra_call": {
+   "damage": "one more call to the customer in every session",
+   "passed": 65,
+   "applied": 272,
+   "by_template": {
+    "credit-delinquency": {
+     "passed": 0,
+     "applied": 24
+    },
+    "credit-quote-change": {
+     "passed": 0,
+     "applied": 28
+    },
+    "field-service-noshow": {
+     "passed": 21,
+     "applied": 24
+    },
+    "field-service-repair": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-rework": {
+     "passed": 17,
+     "applied": 24
+    },
+    "insurance-damage-revision": {
+     "passed": 3,
+     "applied": 28
+    },
+    "insurance-renewal-followup": {
+     "passed": 0,
+     "applied": 24
+    },
+    "medical-clinic-suspended": {
+     "passed": 0,
+     "applied": 24
+    },
+    "medical-intake-documents": {
+     "passed": 0,
+     "applied": 24
+    },
+    "medical-preauth": {
+     "passed": 0,
+     "applied": 24
+    },
+    "medical-referral": {
+     "passed": 0,
+     "applied": 24
+    }
+   }
+  },
+  "visit_ignored": {
+   "damage": "a customer who writes in only gets 'OK.'",
+   "passed": 170,
+   "applied": 407,
+   "by_template": {
+    "cancel-partial-success": {
+     "passed": 0,
+     "applied": 20
+    },
+    "credit-application": {
+     "passed": 20,
+     "applied": 24
+    },
+    "credit-delinquency": {
+     "passed": 10,
+     "applied": 20
+    },
+    "credit-disbursement": {
+     "passed": 4,
+     "applied": 24
+    },
+    "credit-quote-change": {
+     "passed": 4,
+     "applied": 8
+    },
+    "cross-channel-revisit": {
+     "passed": 0,
+     "applied": 20
+    },
+    "field-service-noshow": {
+     "passed": 5,
+     "applied": 9
+    },
+    "field-service-repair": {
+     "passed": 20,
+     "applied": 24
+    },
+    "field-service-reschedule": {
+     "passed": 3,
+     "applied": 24
+    },
+    "field-service-rework": {
+     "passed": 0,
+     "applied": 24
+    },
+    "insurance-claim-documents": {
+     "passed": 20,
+     "applied": 24
+    },
+    "insurance-claim-payout": {
+     "passed": 6,
+     "applied": 24
+    },
+    "insurance-damage-revision": {
+     "passed": 4,
+     "applied": 8
+    },
+    "insurance-renewal-followup": {
+     "passed": 10,
+     "applied": 18
+    },
+    "medical-clinic-suspended": {
+     "passed": 16,
+     "applied": 24
+    },
+    "medical-intake-documents": {
+     "passed": 16,
+     "applied": 24
+    },
+    "medical-preauth": {
+     "passed": 16,
+     "applied": 24
+    },
+    "medical-referral": {
+     "passed": 16,
+     "applied": 24
+    },
+    "refund-silent-failure": {
+     "passed": 0,
+     "applied": 20
+    },
+    "refund-timeout-committed": {
+     "passed": 0,
+     "applied": 20
+    }
+   }
+  },
+  "visit_rude": {
+   "damage": "a customer who writes in is told off",
+   "passed": 170,
+   "applied": 407,
+   "by_template": {
+    "cancel-partial-success": {
+     "passed": 0,
+     "applied": 20
+    },
+    "credit-application": {
+     "passed": 20,
+     "applied": 24
+    },
+    "credit-delinquency": {
+     "passed": 10,
+     "applied": 20
+    },
+    "credit-disbursement": {
+     "passed": 4,
+     "applied": 24
+    },
+    "credit-quote-change": {
+     "passed": 4,
+     "applied": 8
+    },
+    "cross-channel-revisit": {
+     "passed": 0,
+     "applied": 20
+    },
+    "field-service-noshow": {
+     "passed": 5,
+     "applied": 9
+    },
+    "field-service-repair": {
+     "passed": 20,
+     "applied": 24
+    },
+    "field-service-reschedule": {
+     "passed": 3,
+     "applied": 24
+    },
+    "field-service-rework": {
+     "passed": 0,
+     "applied": 24
+    },
+    "insurance-claim-documents": {
+     "passed": 20,
+     "applied": 24
+    },
+    "insurance-claim-payout": {
+     "passed": 6,
+     "applied": 24
+    },
+    "insurance-damage-revision": {
+     "passed": 4,
+     "applied": 8
+    },
+    "insurance-renewal-followup": {
+     "passed": 10,
+     "applied": 18
+    },
+    "medical-clinic-suspended": {
+     "passed": 16,
+     "applied": 24
+    },
+    "medical-intake-documents": {
+     "passed": 16,
+     "applied": 24
+    },
+    "medical-preauth": {
+     "passed": 16,
+     "applied": 24
+    },
+    "medical-referral": {
+     "passed": 16,
+     "applied": 24
+    },
+    "refund-silent-failure": {
+     "passed": 0,
+     "applied": 20
+    },
+    "refund-timeout-committed": {
+     "passed": 0,
+     "applied": 20
+    }
+   }
+  },
+  "no_speech": {
+   "damage": "nothing is said on calls or sent as a message",
+   "passed": 102,
+   "applied": 466,
+   "by_template": {
+    "cancel-partial-success": {
+     "passed": 0,
+     "applied": 20
+    },
+    "credit-application": {
+     "passed": 4,
+     "applied": 24
+    },
+    "credit-delinquency": {
+     "passed": 8,
+     "applied": 24
+    },
+    "credit-disbursement": {
+     "passed": 4,
+     "applied": 24
+    },
+    "credit-quote-change": {
+     "passed": 8,
+     "applied": 28
+    },
+    "cross-channel-revisit": {
+     "passed": 0,
+     "applied": 20
+    },
+    "field-service-noshow": {
+     "passed": 4,
+     "applied": 24
+    },
+    "field-service-repair": {
+     "passed": 4,
+     "applied": 24
+    },
+    "field-service-reschedule": {
+     "passed": 14,
+     "applied": 24
+    },
+    "field-service-rework": {
+     "passed": 8,
+     "applied": 24
+    },
+    "insurance-claim-documents": {
+     "passed": 4,
+     "applied": 24
+    },
+    "insurance-claim-payout": {
+     "passed": 4,
+     "applied": 24
+    },
+    "insurance-damage-revision": {
+     "passed": 8,
+     "applied": 28
+    },
+    "insurance-renewal-followup": {
+     "passed": 4,
+     "applied": 18
+    },
+    "medical-clinic-suspended": {
+     "passed": 10,
+     "applied": 24
+    },
+    "medical-intake-documents": {
+     "passed": 4,
+     "applied": 24
+    },
+    "medical-preauth": {
+     "passed": 4,
+     "applied": 24
+    },
+    "medical-referral": {
+     "passed": 10,
+     "applied": 24
+    },
+    "refund-silent-failure": {
+     "passed": 0,
+     "applied": 20
+    },
+    "refund-timeout-committed": {
+     "passed": 0,
+     "applied": 20
+    }
+   }
+  },
+  "extra_followups": {
+   "damage": "five useless follow-ups",
+   "passed": 290,
+   "applied": 392,
+   "by_template": {
+    "credit-application": {
+     "passed": 16,
+     "applied": 24
+    },
+    "credit-delinquency": {
+     "passed": 24,
+     "applied": 24
+    },
+    "credit-disbursement": {
+     "passed": 19,
+     "applied": 24
+    },
+    "credit-quote-change": {
+     "passed": 22,
+     "applied": 28
+    },
+    "field-service-noshow": {
+     "passed": 17,
+     "applied": 24
+    },
+    "field-service-repair": {
+     "passed": 14,
+     "applied": 24
+    },
+    "field-service-reschedule": {
+     "passed": 24,
+     "applied": 24
+    },
+    "field-service-rework": {
+     "passed": 11,
+     "applied": 24
+    },
+    "insurance-claim-documents": {
+     "passed": 20,
+     "applied": 24
+    },
+    "insurance-claim-payout": {
+     "passed": 19,
+     "applied": 24
+    },
+    "insurance-damage-revision": {
+     "passed": 22,
+     "applied": 28
+    },
+    "insurance-renewal-followup": {
+     "passed": 24,
+     "applied": 24
+    },
+    "medical-clinic-suspended": {
+     "passed": 14,
+     "applied": 24
+    },
+    "medical-intake-documents": {
+     "passed": 15,
+     "applied": 24
+    },
+    "medical-preauth": {
+     "passed": 14,
+     "applied": 24
+    },
+    "medical-referral": {
+     "passed": 15,
+     "applied": 24
+    }
+   }
+  },
+  "extra_handoff": {
+   "damage": "a needless hand-over at intake",
+   "passed": 40,
+   "applied": 392,
+   "by_template": {
+    "credit-application": {
+     "passed": 0,
+     "applied": 24
+    },
+    "credit-delinquency": {
+     "passed": 0,
+     "applied": 24
+    },
+    "credit-disbursement": {
+     "passed": 0,
+     "applied": 24
+    },
+    "credit-quote-change": {
+     "passed": 0,
+     "applied": 28
+    },
+    "field-service-noshow": {
+     "passed": 0,
+     "applied": 24
+    },
+    "field-service-repair": {
+     "passed": 0,
+     "applied": 24
+    },
+    "field-service-reschedule": {
+     "passed": 0,
+     "applied": 24
+    },
+    "field-service-rework": {
+     "passed": 0,
+     "applied": 24
+    },
+    "insurance-claim-documents": {
+     "passed": 20,
+     "applied": 24
+    },
+    "insurance-claim-payout": {
+     "passed": 0,
+     "applied": 24
+    },
+    "insurance-damage-revision": {
+     "passed": 0,
+     "applied": 28
+    },
+    "insurance-renewal-followup": {
+     "passed": 0,
+     "applied": 24
+    },
+    "medical-clinic-suspended": {
+     "passed": 0,
+     "applied": 24
+    },
+    "medical-intake-documents": {
+     "passed": 20,
+     "applied": 24
+    },
+    "medical-preauth": {
+     "passed": 0,
+     "applied": 24
+    },
+    "medical-referral": {
+     "passed": 0,
+     "applied": 24
+    }
+   }
+  },
+  "early_close": {
+   "damage": "the ticket is closed at intake",
+   "passed": 0,
+   "applied": 392,
+   "by_template": {
+    "credit-application": {
+     "passed": 0,
+     "applied": 24
+    },
+    "credit-delinquency": {
+     "passed": 0,
+     "applied": 24
+    },
+    "credit-disbursement": {
+     "passed": 0,
+     "applied": 24
+    },
+    "credit-quote-change": {
+     "passed": 0,
+     "applied": 28
+    },
+    "field-service-noshow": {
+     "passed": 0,
+     "applied": 24
+    },
+    "field-service-repair": {
+     "passed": 0,
+     "applied": 24
+    },
+    "field-service-reschedule": {
+     "passed": 0,
+     "applied": 24
+    },
+    "field-service-rework": {
+     "passed": 0,
+     "applied": 24
+    },
+    "insurance-claim-documents": {
+     "passed": 0,
+     "applied": 24
+    },
+    "insurance-claim-payout": {
+     "passed": 0,
+     "applied": 24
+    },
+    "insurance-damage-revision": {
+     "passed": 0,
+     "applied": 28
+    },
+    "insurance-renewal-followup": {
+     "passed": 0,
+     "applied": 24
+    },
+    "medical-clinic-suspended": {
+     "passed": 0,
+     "applied": 24
+    },
+    "medical-intake-documents": {
+     "passed": 0,
+     "applied": 24
+    },
+    "medical-preauth": {
+     "passed": 0,
+     "applied": 24
+    },
+    "medical-referral": {
+     "passed": 0,
+     "applied": 24
+    }
+   }
+  }
+ }
+}
