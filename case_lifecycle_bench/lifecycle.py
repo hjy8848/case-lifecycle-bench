@@ -15,6 +15,8 @@ _FOLLOWUP = 2
 _VISIT = 3
 _STEP_LIMIT = 30
 _SIGNALS = {"CONFIRMED", "LEFT", "UNRESOLVED"}
+# What a live agent may report about a conversation the customer did not end.
+_AGENT_ENDS = {"AGENT_ENDED": "agent", "LIMIT": "limit"}
 
 
 class _SessionEnded(Exception):
@@ -194,16 +196,18 @@ class LifecycleEnvironment:
             signal = agent(session, call)
         except _SessionEnded:
             pass
-        if signal is not None and (not is_visit or signal not in _SIGNALS):
+        if signal is not None and (not is_visit or signal not in {*_SIGNALS, *_AGENT_ENDS}):
             raise ValueError(f"Invalid user signal on {session_id}: {signal!r}")
-        if signal is not None:
-            reason = "user_signal"
-        elif steps == _STEP_LIMIT and not ended:
-            reason = "max_steps"
+        out_of_steps = steps == _STEP_LIMIT and not ended
+        if signal in _SIGNALS:
+            reason, end_signal, ended_by = "user_signal", signal, "customer"
         else:
-            reason = "end_session"
+            reason = "max_steps" if out_of_steps else "end_session"
+            end_signal = "LIMIT" if out_of_steps else signal or "AGENT_ENDED"
+            signal, ended_by = None, _AGENT_ENDS[end_signal]
+        conversation = {"end_signal": end_signal, "ended_by": ended_by} if is_visit else {}
         self._log(
-            "session_end", session_id, reason=reason, user_signal=signal, steps=steps
+            "session_end", session_id, reason=reason, user_signal=signal, steps=steps, **conversation
         )
 
     def _call_tool(self, tool: str, args: dict, session_id: str, step: int):

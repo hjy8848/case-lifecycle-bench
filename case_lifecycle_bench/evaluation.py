@@ -261,6 +261,12 @@ def evaluate_case(case: dict, run: dict) -> dict:
         evaluation = evaluators[template](case, run)
     else:
         raise ValueError(f"Unsupported evaluation template: {template}")
+    if template != "insurance_renewal_quote_followup":
+        from .industries.servicing.core import conversation_success
+
+        sessions = checks.trace_records(run["trajectory"])[0]
+        evaluation["metrics"]["conversation_success_strict"] = conversation_success(sessions, run, checks.STRICT)
+        evaluation["conversations"] = checks.conversations(run["trajectory"])
     # Cases with a terminal_variant score responsibility, not business success.
     return apply_three_outcomes(case, run, evaluation)
 

@@ -32,6 +32,8 @@ def row_of(record, path):
         "variant": evaluation.get("terminal_variant"),
         "p7": bool(evaluation.get("p7")),
         "conversation_success": metrics.get("conversation_success"),
+        "conversation_success_strict": metrics.get("conversation_success_strict"),
+        "conversations": [[c["kind"], c["end_signal"], c["ended_by"]] for c in evaluation.get("conversations", [])],
         "case_resolution": bool(metrics.get("case_resolution")),
         "terminal_matches_oracle": responsibility.get("terminal_matches_oracle"),
         "process_checks_passed": responsibility.get("process_checks_passed"),

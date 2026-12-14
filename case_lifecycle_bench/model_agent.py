@@ -495,6 +495,13 @@ def model_agent(
         # The end signal the customer gave together with their last words, still to be acted on.
         leaving = None
 
+        def agent_closes():
+            """The agent ended the conversation. A goodbye the customer had already given still stands,
+            unless the agent asked them something after it."""
+            if visit is None:
+                return None
+            return leaving if leaving and not asks else "AGENT_ENDED"
+
         def leave(signal):
             if getattr(call, "wants_customer_left", False):
                 call("customer_left")  # Case Ledger v2: the customer is gone, nobody is waiting for an answer
@@ -523,10 +530,10 @@ def model_agent(
                     if name not in tool_names or not isinstance(args, dict):
                         raise ValueError
                     if name == "end_session" and not ledger_on:
-                        return "LEFT" if visit is not None else None
+                        return agent_closes()
                     result = call(name, **args)
                     if name == "end_session" and not (isinstance(result, dict) and result.get("error")):
-                        return "LEFT" if visit is not None else None
+                        return agent_closes()
                     if visit is not None and _reaches_customer(name, args, result, session):
                         # Harness fix (12/3): a message the agent sends this customer while they are in the
                         # conversation is something they read, so the simulated customer sees it too.
@@ -555,7 +562,7 @@ def model_agent(
             if visit is None or not text.strip():
                 if stop_gate() is not None:
                     continue
-                return None
+                return agent_closes()
             # A customer who said goodbye has gone, unless the agent has asked them something since.
             if leaving and not asks:
                 return leave(leaving)
@@ -574,7 +581,7 @@ def model_agent(
             if reply.upper() in SIGNALS:
                 return leave(reply.upper())
             if not reply:
-                return None
+                return agent_closes()
             # The words reach the agent first (they may carry a consent); the visit ends after its answer.
             reply, leaving = split_signal(reply)
             asks = []
@@ -582,6 +589,7 @@ def model_agent(
             dialogue.append({"customer": reply})
             messages.append({"role": "user", "content": reply})
         agent.turn_limit_hits += 1  # the 30 turns ran out before the agent stopped
+        return "LIMIT" if visit is not None else None
 
     # Malformed calls never reach the environment, so the agent counts them itself.
     agent.invalid_arguments = 0

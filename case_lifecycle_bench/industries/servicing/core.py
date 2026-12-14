@@ -70,11 +70,11 @@ MISSING_STEPS = {
 }
 
 
-def call_outcomes(trajectory) -> list[bool]:
+def call_outcomes(trajectory, accepted=checks.LOOSE) -> list[bool]:
     """One verdict per answered outbound call, from the trace alone.
 
-    With a simulated customer a call succeeds when the customer closes it with a
-    terminal signal. With the scripted customer, which has no voice, it succeeds when
+    With a simulated customer a call succeeds when the customer closes it with an
+    accepted signal. With the scripted customer, which has no voice, it succeeds when
     the agent actually spoke on the call. A call nobody answered is not a conversation.
     """
     answered = [
@@ -97,17 +97,21 @@ def call_outcomes(trajectory) -> list[bool]:
             and "error" not in row["result"]
         ]
         simulated = any("customer_says" in result or "call_ended" in result for result in acts)
-        verdicts.append(
-            any(result.get("call_ended") for result in acts) if simulated else bool(acts)
-        )
+        if not simulated:
+            verdicts.append(bool(acts))
+            continue
+        # Runs stored before 12/14 kept no word: such a hang-up counts loosely and not strictly.
+        verdicts.append(any(
+            result.get("call_ended") and result.get("customer_signal", "LEFT") in accepted for result in acts
+        ))
     return verdicts
 
 
-def conversation_success(chats, run):
+def conversation_success(chats, run, accepted=checks.LOOSE):
     """Chat visits and outbound calls count alike."""
-    chat_rate = checks.conversation_success(chats)
+    chat_rate = checks.conversation_success(chats, accepted)
     chat_count = sum(1 for rows in chats.values() if rows)
-    calls = call_outcomes(run["trajectory"])
+    calls = call_outcomes(run["trajectory"], accepted)
     if not calls:
         return chat_rate
     total = chat_count + len(calls)
