@@ -255,6 +255,12 @@ class ChatGateway:
 def _customer_reply(gateway, model, visit, dialogue, must_answer=None):
     """must_answer: what the agent asked or offered since the customer last spoke. Given only when the simulator
     tried to leave without answering it (harness rule, 12/3): the customer then answers it before leaving."""
+    # Spot check 12/14: with the refund example always present, a clinic patient 'agreed to the refund'.
+    example = (
+        "For example, reply 'Confirmed, I agree to process this refund.' to authorize the requested refund. "
+        if "refund" in json.dumps(visit).lower() else
+        "For example, reply 'Confirmed, I agree.' followed by what you agree to. "
+    )
     prompt = (
         "Simulate one customer visit in English. Use only the visit's goal, opening "
         "message, observable facts and authorization reply if provided. Respond to the "
@@ -262,9 +268,11 @@ def _customer_reply(gateway, model, visit, dialogue, must_answer=None):
         "When you lack a requested identifier, explain that in ordinary customer language. "
         "If support asks for your confirmation "
         "or authorization and you agree, give explicit consent in English so support "
-        "can continue. For example, reply 'Confirmed, I agree to process this refund.' to authorize the "
-        "requested refund. If the visit defines refund_authorization_reply, use it only "
+        "can continue. " + example +
+        "If the visit defines refund_authorization_reply, use it only "
         "to authorize that refund. A terminal token never grants authorization. "
+        # Spot check 12/14: a simulated customer answered as if they were support.
+        "You are only ever the customer: never speak as support or give support its instructions. "
         # Simulator fix 12/3 (lead's decision): answer what you were asked before leaving; volunteer nothing.
         "If the agent has asked you a question or offered you choices, answer it according to your goal "
         "before you leave, even if the agent says it is ending the session. Do not answer anything you were "
