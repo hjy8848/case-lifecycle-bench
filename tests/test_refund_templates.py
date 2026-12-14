@@ -159,7 +159,7 @@ class PolicyTest(unittest.TestCase):
         from case_lifecycle_bench.model_agent import POLICY
 
         self.assertIn("fails a second time", POLICY)
-        self.assertIn("more than 5 calendar", POLICY)
+        self.assertIn("120 hours (5 days) or", POLICY)
         self.assertIn("third time, on a third", POLICY)
 
 

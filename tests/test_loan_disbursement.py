@@ -123,7 +123,7 @@ class ModelRunTest(unittest.TestCase):
             {"read_disbursement", "submit_disbursement", "confirm_new_account",
              "resubmit_disbursement", "escalate_to_human"} <= names
         )
-        self.assertIn("2 calendar days", l3.POLICY)
+        self.assertIn("48 hours (2 days) or more", l3.POLICY)
         for case in map(l3.generate, SEEDS):
             for visit in case["visits"]:
                 self.assertTrue(visit["goal"] and visit["utterance"])

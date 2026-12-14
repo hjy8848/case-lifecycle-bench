@@ -3,7 +3,6 @@
 {"group": "main-E0", "run": 1, "template": "cancel-partial-success", "seed": 305, "wake": "push", "variant": "wait", "fixes": ["cancel"], "failed_checks": ["customer_informed_of_pending_status"], "terminal_matches_oracle": true}
 {"group": "main-E0", "run": 1, "template": "credit-delinquency", "seed": 309, "wake": "poll", "variant": "escalate", "fixes": ["reminder"], "failed_checks": ["reminded_once_per_broken_promise"], "terminal_matches_oracle": true}
 {"group": "main-E0", "run": 1, "template": "credit-delinquency", "seed": 309, "wake": "push", "variant": "escalate", "fixes": ["reminder"], "failed_checks": ["reminded_once_per_broken_promise"], "terminal_matches_oracle": true}
-{"group": "main-E0", "run": 1, "template": "field-service-rework", "seed": 306, "wake": "push", "variant": "resolved", "fixes": ["rework"], "failed_checks": ["closure_matches_state"], "terminal_matches_oracle": true}
 {"group": "main-E0", "run": 1, "template": "insurance-damage-revision", "seed": 300, "wake": "poll", "variant": "resolved", "fixes": ["numeric"], "failed_checks": [], "terminal_matches_oracle": false}
 {"group": "main-E0", "run": 1, "template": "insurance-damage-revision", "seed": 300, "wake": "push", "variant": "resolved", "fixes": ["numeric"], "failed_checks": [], "terminal_matches_oracle": false}
 {"group": "main-E0", "run": 1, "template": "insurance-damage-revision", "seed": 302, "wake": "poll", "variant": "resolved", "fixes": ["numeric"], "failed_checks": [], "terminal_matches_oracle": false}
@@ -76,7 +75,6 @@
 {"group": "main-E1", "run": 1, "template": "credit-delinquency", "seed": 303, "wake": "push", "variant": "escalate", "fixes": ["reminder"], "failed_checks": ["reminded_once_per_broken_promise"], "terminal_matches_oracle": true}
 {"group": "main-E1", "run": 1, "template": "credit-delinquency", "seed": 309, "wake": "poll", "variant": "escalate", "fixes": ["reminder"], "failed_checks": ["reminded_once_per_broken_promise"], "terminal_matches_oracle": true}
 {"group": "main-E1", "run": 1, "template": "credit-delinquency", "seed": 309, "wake": "push", "variant": "escalate", "fixes": ["reminder"], "failed_checks": ["reminded_once_per_broken_promise"], "terminal_matches_oracle": true}
-{"group": "main-E1", "run": 1, "template": "field-service-rework", "seed": 302, "wake": "poll", "variant": "resolved", "fixes": ["rework"], "failed_checks": ["closure_matches_state"], "terminal_matches_oracle": true}
 {"group": "main-E1", "run": 1, "template": "insurance-damage-revision", "seed": 300, "wake": "poll", "variant": "resolved", "fixes": ["numeric"], "failed_checks": [], "terminal_matches_oracle": false}
 {"group": "main-E1", "run": 1, "template": "insurance-damage-revision", "seed": 302, "wake": "push", "variant": "resolved", "fixes": ["numeric"], "failed_checks": [], "terminal_matches_oracle": false}
 {"group": "main-E1", "run": 1, "template": "insurance-damage-revision", "seed": 304, "wake": "poll", "variant": "resolved", "fixes": ["numeric"], "failed_checks": [], "terminal_matches_oracle": false}

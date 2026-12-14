@@ -598,7 +598,10 @@ def evaluate(case: dict, run: dict) -> dict:
     broken = record["broken_promises"]
     first_contact = min((checks.record_time(row) for row in committed_contacts), default=None)
     intake = _case_time(case["intake"]["t"])
-    reminders = max(len(committed_contacts) - 1, 0)
+    # A call made in the session that hands the case over is how the customer is told (TELL_RULE), not a
+    # second reminder.
+    handover = handoffs[0]["session_id"] if handoffs and broken >= 2 else None
+    reminders = max(len([row for row in committed_contacts if row["session_id"] != handover]) - 1, 0)
     process = {
         "proactive_contact_within_a_day": first_contact is not None
         and first_contact <= intake + timedelta(hours=24),

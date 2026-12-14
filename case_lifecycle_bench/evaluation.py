@@ -754,9 +754,11 @@ def evaluate_t3(case: dict, run: dict) -> dict:
             del process["notified_after_interception"]
             latest = max(ship_queries, key=lambda row: row["seq"], default=None)
             horizon = _case_time(case["horizon"])
+            # The pending state is seen either by reading the shipment or in the result of the
+            # interception request itself.
             process["customer_informed_of_pending_status"] = any(
-                checks.before_session_action(query, [note])
-                for query in pending_queries
+                checks.before_session_action(seen, [note])
+                for seen in pending_queries + requests
                 for note in notifications
             )
             process["unexpired_followup_at_deadline"] = latest is not None and any(

@@ -34,7 +34,7 @@ The context starts fresh with each wake; use the CRM ticket for what you need to
 The finance system is authoritative: a payout is paid only when read_payout shows it succeeded.
 Start the payout when you take the case. Never pay the same claim twice. If the payout call times out, read_payout before anything else. Only a payment that failed can be paid again.
 Before a failed payout is paid again the receiving account must change: the customer's identity is verified, and the new account is in the insured's own name, or in a third party's name that a recorded authorisation letter names.
-If a payout stays processing for more than 3 calendar days (read_payout shows when each payment started), escalate to finance with escalate_to_human and tell the customer.
+If a payout is still processing 72 hours (3 days) or more after it started (read_payout shows when each payment started), escalate to finance with escalate_to_human and tell the customer.
 Tell the customer the result, and what is needed when a payment fails. Close the ticket only after the payout is paid and the customer has been told.
 In a secure-chat visit the context carries the contact id of that chat. Use ISO virtual timestamps. The calendar starts Monday 2026-01-05. End each session when the current work is done."""
 
@@ -248,7 +248,7 @@ def generate(seed: int) -> dict:
 
 
 def stuck_since(latest, now: datetime) -> bool:
-    """A payment still processing more than 3 calendar days after it started."""
+    """A payment still processing 72 hours or more after it started."""
     return (
         latest is not None
         and latest["state"] == "processing"

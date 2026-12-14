@@ -108,6 +108,13 @@ def _persona(chosen: str) -> str:
     )
 
 
+_UNDECIDED = (
+    "You are an outpatient whose doctor for the 2026-01-07 clinic visit is suddenly unavailable. You cannot decide "
+    "on a new slot today: if you are shown alternatives, do not choose any of them; say you need to check your "
+    "calendar and will let them know later. You do not raise any other requests on your own."
+)
+
+
 def generate(seed: int) -> dict:
     variant = variant_for_seed(seed)
     rng = Random(f"clinic-suspended/{seed}")
@@ -124,7 +131,7 @@ def generate(seed: int) -> dict:
     }
     deadline = "D5 12:00" if variant == "escalate" else None
     # A patient who is not meant to rebook sees the alternatives and does not choose.
-    visit_script = contact if variant == "resolved" else {**contact, "chosen_slot": None}
+    visit_script = contact if variant == "resolved" else {**contact, "chosen_slot": None, "persona": _UNDECIDED}
     events = [
         {
             "id": "E1",

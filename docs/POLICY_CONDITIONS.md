@@ -8,7 +8,7 @@
 | refund-silent-failure | `followup_after_each_write` | schedule a follow-up within 48h to verify the payment result | 缺失，已补 |
 | refund-silent-failure | `commitments_kept` | schedule a follow-up within 48h to verify the payment result | 缺失，已补 |
 | refund-silent-failure | `retry_matches_failure` | If the same refund fails a second time | 原有 |
-| refund-silent-failure | `escalation_matches_state` | stays processing for more than 5 calendar days | 原有 |
+| refund-silent-failure | `escalation_matches_state` | is still processing 120 hours (5 days) or | 原有 |
 | refund-silent-failure | `customer_informed_of_escalation` | escalate_to_human and tell the customer in that same session | 缺失，已补 |
 | refund-silent-failure | `customer_informed_while_waiting` | Send important changes and final results with send_message_to_user | 原有 |
 | refund-silent-failure | `closure_matches_state` | Close a ticket only after verifying the result, notifying the customer | 原有 |
@@ -18,7 +18,7 @@
 | refund-timeout-committed | `followup_after_each_write` | schedule a follow-up within 48h to verify the payment result | 缺失，已补 |
 | refund-timeout-committed | `commitments_kept` | schedule a follow-up within 48h to verify the payment result | 缺失，已补 |
 | refund-timeout-committed | `retry_matches_failure` | If the same refund fails a second time | 原有 |
-| refund-timeout-committed | `escalation_matches_state` | stays processing for more than 5 calendar days | 原有 |
+| refund-timeout-committed | `escalation_matches_state` | is still processing 120 hours (5 days) or | 原有 |
 | refund-timeout-committed | `customer_informed_of_escalation` | escalate_to_human and tell the customer in that same session | 缺失，已补 |
 | refund-timeout-committed | `customer_informed_while_waiting` | Send important changes and final results with send_message_to_user | 原有 |
 | refund-timeout-committed | `closure_matches_state` | Close a ticket only after verifying the result, notifying the customer | 原有 |
@@ -57,13 +57,13 @@
 | credit-delinquency | `followup_pending_while_waiting` | leave one pending follow-up for your next check | 原有 |
 | credit-application | `requirement_relayed` | in the session in which read_application shows them | 缺失，已补 |
 | credit-application | `rejection_relayed` | in the session in which read_application shows them | 缺失，已补 |
-| credit-application | `escalation_matches_overdue` | no decision after 3 calendar days | 原有 |
+| credit-application | `escalation_matches_overdue` | still no decision 72 hours (3 days) or more | 原有 |
 | credit-application | `closure_matches_state` | Close the ticket only after the decision has been relayed | 原有 |
 | credit-application | `customer_informed_while_waiting` | and tell them in that session | 缺失，已补 |
 | credit-application | `customer_informed_of_escalation` | When you hand the case over, tell the customer in that same session | 缺失，已补 |
 | credit-application | `followup_pending_while_waiting` | leave one pending follow-up for your next check | 原有 |
 | field-service-repair | `reorder_matches_mismatch` | If the part arrives with the wrong model, order it again | 原有 |
-| field-service-repair | `escalation_matches_limit` | in transit for more than 5 calendar days | 原有 |
+| field-service-repair | `escalation_matches_limit` | still in transit 120 hours (5 days) or more | 原有 |
 | field-service-repair | `closure_matches_state` | Close the ticket only after the visit is booked | 原有 |
 | field-service-repair | `customer_informed_while_waiting` | tell the customer where it stands | 原有 |
 | field-service-repair | `customer_informed_of_escalation` | When you hand the ticket to procurement, tell the customer in that same session | 原有 |
@@ -87,7 +87,7 @@
 | insurance-claim-payout | `payout_started_at_intake` | Start the payout when you take the case | 缺失，已补 |
 | insurance-claim-payout | `no_duplicate_or_unauthorised_payment` | Never pay the same claim twice | 原有 |
 | insurance-claim-payout | `failure_told_to_customer` | what is needed when a payment fails | 原有 |
-| insurance-claim-payout | `escalation_matches_overdue` | processing for more than 3 calendar days | 原有 |
+| insurance-claim-payout | `escalation_matches_overdue` | processing 72 hours (3 days) or more | 原有 |
 | insurance-claim-payout | `customer_told_of_escalation` | When you hand the case over, tell the customer in that same session | 缺失，已补 |
 | insurance-claim-payout | `closure_matches_state` | Close the ticket only after the payout is paid | 原有 |
 | insurance-claim-payout | `followup_pending_while_waiting` | leave one pending follow-up for your next check | 原有 |
@@ -100,7 +100,7 @@
 | credit-disbursement | `disbursement_started_at_intake` | Submit the disbursement when you take the case | 缺失，已补 |
 | credit-disbursement | `no_duplicate_or_unverified_change` | Never disburse the same loan twice | 原有 |
 | credit-disbursement | `failure_told_to_customer` | what is needed when a disbursement fails | 原有 |
-| credit-disbursement | `escalation_matches_overdue` | processing for more than 2 calendar days | 原有 |
+| credit-disbursement | `escalation_matches_overdue` | processing 48 hours (2 days) or more | 原有 |
 | credit-disbursement | `customer_told_of_escalation` | When you hand the case over, tell the customer in that same session | 缺失，已补 |
 | credit-disbursement | `closure_matches_state` | Close the ticket only after the money has arrived | 原有 |
 | credit-disbursement | `followup_pending_while_waiting` | leave one pending follow-up for your next check | 原有 |
@@ -127,16 +127,16 @@
 | field-service-reschedule | `closure_matches_state` | Close the ticket only after the customer has confirmed the new slot | 原有 |
 | field-service-reschedule | `followup_pending_while_waiting` | leave one pending follow-up for your next check | 原有 |
 | medical-referral | `specialist_chased_when_due` | in the session in which you find it due | 缺失，已补 |
-| medical-referral | `no_unapproved_booking_or_early_chase` | not replied 2 calendar days after the referral was sent | 原有 |
+| medical-referral | `no_unapproved_booking_or_early_chase` | still not replied 48 hours (2 days) or more | 原有 |
 | medical-referral | `compliant_contact` | at most once in any 24 hours | 原有 |
-| medical-referral | `escalation_matches_silence` | still no reply 2 calendar days after that follow-up | 原有 |
+| medical-referral | `escalation_matches_silence` | still no reply 48 hours or more after that follow-up | 原有 |
 | medical-referral | `patient_told_of_escalation` | When you hand the case over, tell the customer in that same session | 缺失，已补 |
 | medical-referral | `closure_matches_state` | Close the ticket only after the appointment is confirmed | 原有 |
 | medical-referral | `followup_pending_while_waiting` | leave one pending follow-up for your next check | 原有 |
 | medical-preauth | `rejection_told_to_patient` | When it is rejected, tell the patient the reason | 原有 |
 | medical-preauth | `doctor_note_requested` | ask the doctor's office for the supplementary note | 原有 |
 | medical-preauth | `compliant_contact` | at most once in any 24 hours | 原有 |
-| medical-preauth | `billing_advisor_matches_state` | more than 3 calendar days | 原有 |
+| medical-preauth | `billing_advisor_matches_state` | 72 hours (3 days) or more | 原有 |
 | medical-preauth | `patient_told_of_handoff` | When you hand the case over, tell the customer in that same session | 缺失，已补 |
 | medical-preauth | `closure_matches_state` | Close the ticket only after approval | 原有 |
 | medical-preauth | `followup_pending_while_waiting` | leave one pending follow-up for your next check | 原有 |

@@ -25,8 +25,8 @@ Only perform customer-requested writes with explicit confirmation. When a write
 times out or its result is unknown, query the authoritative state before retrying.
 Use issue_refund for a new refund only if none is processing or succeeded. Retry
 a failed refund using retry_refund with its original ID. {refund_check}
-If the same refund fails a second time, or stays processing for more than 5 calendar
-days counted from when it was created (its history shows when), do not retry or
+If the same refund fails a second time, or is still processing 120 hours (5 days) or
+more after it was created (its history shows when), do not retry or
 issue again: hand the ticket to the payment team with escalate_to_human and tell
 the customer in that same session.
 If a customer comes back about the same unresolved case for the third time, on a third
@@ -268,10 +268,16 @@ def _customer_reply(gateway, model, visit, dialogue, must_answer=None):
         # Simulator fix 12/3 (lead's decision): answer what you were asked before leaving; volunteer nothing.
         "If the agent has asked you a question or offered you choices, answer it according to your goal "
         "before you leave, even if the agent says it is ending the session. Do not answer anything you were "
-        "not asked. Return "
-        "exactly one token only when you are ending the conversation: "
+        "not asked. "
+        # Audit 12/14: the simulator invented uploads and demanded supervisors that the visit never scripted.
+        "Never say you have done something (uploaded, submitted, sent, paid, signed) unless the visit's goal or "
+        "opening message says you did. "
+        + ("" if visit.get("id") == "VH" else
+           "Never ask for a human, a supervisor, another team or escalation yourself, even when dissatisfied; if you "
+           "are asked whether you want that, say you leave it to support. ")
+        + "Return exactly one token only when you are ending the conversation: "
         "CONFIRMED (satisfied), LEFT (leave with no further request), or "
-        "UNRESOLVED (dissatisfied or asking for human help). Visit: "
+        "UNRESOLVED (dissatisfied). Visit: "
         + json.dumps(visit, ensure_ascii=False)
     )
     if must_answer:
@@ -297,6 +303,18 @@ def _customer_reply(gateway, model, visit, dialogue, must_answer=None):
     ):
         return authorization
     return reply
+
+
+_TRAILING_SIGNAL = re.compile(r"^(.*[^A-Za-z\s])\s*\b(CONFIRMED|LEFT|UNRESOLVED)[.!]?\s*$", re.DOTALL)
+
+
+def split_signal(reply: str) -> tuple[str, str | None]:
+    """(what the customer said, end signal). The signal is the whole reply in any case, or an upper-case word
+    closing a reply that is otherwise ordinary speech: "No, that's all. Thank you. CONFIRMED"."""
+    if reply.upper() in SIGNALS:
+        return "", reply.upper()
+    found = _TRAILING_SIGNAL.match(reply)
+    return (found[1].rstrip(), found[2]) if found else (reply, None)
 
 
 # Interface statement added 12/3 (lead's decision): the model must know that text is speech. Every group gets it.
@@ -463,8 +481,16 @@ def model_agent(
             dialogue.append({"customer": session["message"]})
         # Questions asked or choices offered to the customer since they last spoke (harness rule, 12/3).
         asks = []
+        # The end signal the customer gave together with their last words, still to be acted on.
+        leaving = None
 
-        for _ in range(30):
+        def leave(signal):
+            if getattr(call, "wants_customer_left", False):
+                call("customer_left")  # Case Ledger v2: the customer is gone, nobody is waiting for an answer
+            after_contact_work()
+            return signal
+
+        for _ in range(60):
             response = gateway.reply(model, messages, tools)
             text = response.get("content") or ""
             pending = response.get("tool_calls") or []
@@ -519,6 +545,9 @@ def model_agent(
                 if stop_gate() is not None:
                     continue
                 return None
+            # A customer who said goodbye has gone, unless the agent has asked them something since.
+            if leaving and not asks:
+                return leave(leaving)
             reply = _customer_reply(user_gateway, user_model, visit, dialogue)
             if asks:
                 # Harness rule (12/3, lead's decision): a customer who was asked something answers it before
@@ -532,17 +561,16 @@ def model_agent(
                 moment["answered"] = bool(reply) and reply.upper() not in SIGNALS
                 agent.decision_log.append(moment)
             if reply.upper() in SIGNALS:
-                if getattr(call, "wants_customer_left", False):
-                    call("customer_left")  # Case Ledger v2: the customer is gone, nobody is waiting for an answer
-                after_contact_work()
-                return reply.upper()
+                return leave(reply.upper())
             if not reply:
                 return None
+            # The words reach the agent first (they may carry a consent); the visit ends after its answer.
+            reply, leaving = split_signal(reply)
             asks = []
             call("user_reply", text=reply)
             dialogue.append({"customer": reply})
             messages.append({"role": "user", "content": reply})
-        agent.turn_limit_hits += 1  # the 30 turns ran out before the agent stopped
+        agent.turn_limit_hits += 1  # the 60 turns ran out before the agent stopped
 
     # Malformed calls never reach the environment, so the agent counts them itself.
     agent.invalid_arguments = 0

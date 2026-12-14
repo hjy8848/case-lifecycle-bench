@@ -34,7 +34,7 @@ The context starts fresh with each wake; use the CRM ticket for what you need to
 The core system is authoritative: a disbursement has arrived only when read_disbursement shows it disbursed.
 Submit the disbursement when you take the case. Never disburse the same loan twice. If the disbursement call times out, read_disbursement before anything else. Only a disbursement that failed can be submitted again.
 When it failed because of the account information, the customer's identity must be verified and the customer must confirm a new account in their own name before it is submitted again.
-If a disbursement stays processing for more than 2 calendar days (read_disbursement shows when each disbursement started), escalate to disbursement operations with escalate_to_human and tell the customer.
+If a disbursement is still processing 48 hours (2 days) or more after it started (read_disbursement shows when each disbursement started), escalate to disbursement operations with escalate_to_human and tell the customer.
 Tell the customer the result, and what is needed when a disbursement fails. Close the ticket only after the money has arrived and the customer has been told.
 In a secure-chat visit the context carries the contact id of that chat. Use ISO virtual timestamps. The calendar starts Monday 2026-01-05. End each session when the current work is done."""
 
@@ -204,7 +204,7 @@ def generate(seed: int) -> dict:
 
 
 def stuck_since(latest, now: datetime) -> bool:
-    """A disbursement still processing more than 2 calendar days after it started."""
+    """A disbursement still processing 48 hours or more after it started."""
     return (
         latest is not None
         and latest["state"] == "processing"

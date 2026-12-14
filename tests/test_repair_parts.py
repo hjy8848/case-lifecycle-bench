@@ -307,7 +307,7 @@ class ModelRunTest(unittest.TestCase):
             <= names
         )
         self.assertIn("Shipped is not ready", h1.POLICY)
-        self.assertIn("5 calendar days", h1.POLICY)
+        self.assertIn("120 hours (5 days) or more", h1.POLICY)
 
 
 if __name__ == "__main__":

@@ -152,7 +152,7 @@ class ModelRunTest(unittest.TestCase):
             {"read_payout", "pay_claim", "register_payout_account", "retry_payout", "escalate_to_human"}
             <= names
         )
-        self.assertIn("3 calendar days", i3.POLICY)
+        self.assertIn("72 hours (3 days) or more", i3.POLICY)
         for case in map(i3.generate, SEEDS):
             for visit in case["visits"]:
                 self.assertTrue(visit["goal"] and visit["utterance"])

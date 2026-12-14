@@ -281,7 +281,7 @@ class ModelRunTest(unittest.TestCase):
             <= names
         )
         self.assertIn("never promise a result or a time", l2.POLICY)
-        self.assertIn("3 calendar days", l2.POLICY)
+        self.assertIn("72 hours (3 days) or more", l2.POLICY)
         # The model sees the domain name, in the tools and in the session context.
         properties = {
             key

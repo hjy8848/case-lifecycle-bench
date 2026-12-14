@@ -56,7 +56,8 @@ def fix_rework(trajectory):
         return False
     notes = [r for r in kit.agent_notices(trajectory) if r["seq"] > confirmed["seq"]]
     return all(
-        any(note["seq"] < close["seq"] or "closed" in kit.text_of(note).lower() for note in notes)
+        close["seq"] > confirmed["seq"]
+        and any(note["seq"] < close["seq"] or "closed" in kit.text_of(note).lower() for note in notes)
         for close in closes
     )
 

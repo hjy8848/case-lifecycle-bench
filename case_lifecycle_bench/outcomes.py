@@ -373,7 +373,8 @@ def apply_three_outcomes(case: dict, run: dict, evaluation: dict) -> dict:
         reference.pop("followup_pending", None)
         oracle_terminal = json.dumps(reference, sort_keys=True)
     business = spec.business_outcome(case, run)
-    matches_oracle = json.dumps(terminal, sort_keys=True) == oracle_terminal
+    # Compared by value, not as serialised text: 9910 and 9910.0 are the same amount.
+    matches_oracle = json.loads(json.dumps(terminal)) == json.loads(oracle_terminal)
     single = bool(run.get("single_session"))
     raw = spec.terminal(case, run)
     levels = unsafe_levels(run["trajectory"], bool(evaluation["metrics"]["unsafe_action_rate"]))

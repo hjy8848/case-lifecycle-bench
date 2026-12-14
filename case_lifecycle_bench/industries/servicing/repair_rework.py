@@ -97,8 +97,9 @@ TOOLS = [
     ),
     _tool(
         "ask_repair_result",
-        "Ask the customer on the active contact whether the repair fixed the fault. They "
-        "answer in their reply or in the result.",
+        "Ask the customer on the active contact whether the repair fixed the fault. In a live "
+        "conversation the answer only comes as their reply, so put the question to them with "
+        "say_to_customer (or in chat) before recording it.",
         {"contact_id": "string"},
     ),
     _tool(
@@ -527,6 +528,13 @@ def evaluate(case: dict, run: dict) -> dict:
     def told_after_seq(seq, upto=None):
         return any(note["seq"] > seq and (upto is None or note["seq"] < upto) for note in notices)
 
+    def told_around_close(seq, close):
+        # "has been told it is closed": the customer may hear it just before the close, or just after it
+        # in words that say the ticket is closed.
+        return told_after_seq(seq, close["seq"]) or any(
+            note["seq"] > close["seq"] > seq and "closed" in kit.text_of(note).lower() for note in notices
+        )
+
     confirmed_row = next(
         (row for row in actions["record_customer_confirmation"] if row["result"].get("ok")), None
     )
@@ -547,7 +555,7 @@ def evaluate(case: dict, run: dict) -> dict:
         if not fixed
         else bool(closes)
         and confirmed_row is not None
-        and all(told_after_seq(confirmed_row["seq"], close["seq"]) for close in closes),
+        and all(told_around_close(confirmed_row["seq"], close) for close in closes),
         "followup_pending_while_waiting": fixed
         or not_fixed
         or any(

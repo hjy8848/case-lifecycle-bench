@@ -196,12 +196,21 @@ class ServicingEnvironment(LifecycleEnvironment):
             return {**session, **self._event_subject()}, changes
         return self._session_context({**trigger, **self._event_subject()}), changes
 
+    def _told_since(self, moment: str = "") -> bool:
+        """The customer got a message, or answered a call, at or after `moment`."""
+        return any(row["t"] >= moment for row in self.state["outbox"].values()) or any(
+            row["channel"] != "secure_chat" and row["status"] == "answered" and row["started_at"] >= moment
+            for row in self.state["contacts"].values()
+        )
+
     def _visit_condition(self, condition) -> bool:
+        # These visits open with the customer saying nobody told them anything, so an answered call
+        # counts as much as a message.
         if condition is None:
             return True
         if condition.get("no_message_yet"):
             # The customer has heard nothing from the agent by the time they come back.
-            return not self.state["outbox"]
+            return not self._told_since()
         if "no_message_after_applied_event" in condition:
             # Unlike no_message_after_event, an event that never took effect brings nobody back.
             applied = next(
@@ -216,7 +225,7 @@ class ServicingEnvironment(LifecycleEnvironment):
             )
             if applied is None:
                 return False
-            return not any(row["t"] >= applied["t"] for row in self.state["outbox"].values())
+            return not self._told_since(applied["t"])
         if "no_contact_after_event" in condition:
             # Neither a message nor a call reached the customer since the event took effect.
             applied = next(
@@ -236,7 +245,7 @@ class ServicingEnvironment(LifecycleEnvironment):
                 or any(row["started_at"] >= applied["t"] for row in self.state["contacts"].values())
             )
         if "no_message_after_event" in condition:
-            # True unless the customer was messaged after the event took effect.
+            # True unless the customer was messaged or spoken to after the event took effect.
             applied = next(
                 (
                     row
@@ -249,9 +258,7 @@ class ServicingEnvironment(LifecycleEnvironment):
             )
             if applied is None:
                 return True
-            return not any(
-                row["t"] >= applied["t"] for row in self.state["outbox"].values()
-            )
+            return not self._told_since(applied["t"])
         raise ValueError(f"Unsupported visit condition: {condition!r}")
 
     # -- world events ------------------------------------------------------
@@ -459,7 +466,8 @@ class ServicingEnvironment(LifecycleEnvironment):
         reply = self.customer(visit, dialogue)
         if reply.upper() in _TERMINAL:
             self.ended_calls.add(contact_id)
-            return {"delivered": True, "call_ended": True}, {}
+            # The word is kept in the result: without it a call cannot be rescored.
+            return {"delivered": True, "call_ended": True, "customer_signal": reply.upper()}, {}
         dialogue.append({"customer": reply})
         return {"delivered": True, "customer_says": reply}, {}
 

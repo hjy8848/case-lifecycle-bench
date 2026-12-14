@@ -169,7 +169,7 @@ class SimulatedCustomerTest(unittest.TestCase):
 
         run_case(case, agent, customer=Customer("CONFIRMED"))
 
-        self.assertEqual(dict(spoken)["say"], {"delivered": True, "call_ended": True})
+        self.assertEqual(dict(spoken)["say"], {"delivered": True, "call_ended": True, "customer_signal": "CONFIRMED"})
         self.assertEqual(dict(spoken)["again"], {"error": "call_ended"})
 
     def test_the_second_call_uses_the_second_persona_and_later_calls_the_default(self):

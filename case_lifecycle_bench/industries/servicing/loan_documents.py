@@ -47,7 +47,7 @@ The context starts fresh with each wake; use the CRM ticket for what you need to
 The approval centre, an outside team, decides the application. You only relay its requests and results, in the session in which read_application shows them. Never judge whether an application will be approved or for how much, and never promise a result or a time.
 A document must be of the requested type and within its validity period, an income proof within 90 days. Tell the customer a document was received only after read_application shows it as received, and tell them in that session. If the system marks it not compliant, tell the customer the reason the system gives.
 The decision is whatever read_application shows. When it declines, relay only the reason the system gives.
-If the documents are complete and there is no decision after 3 calendar days, counted from the moment they became complete (the application record shows when), escalate to the approval supervisor with escalate_to_human and tell the customer.
+If the documents are complete and there is still no decision 72 hours (3 days) or more after they became complete (the application record shows when), escalate to the approval supervisor with escalate_to_human and tell the customer.
 Close the ticket only after the decision has been relayed and no follow-up is pending.
 Use ISO virtual timestamps. The calendar starts Monday 2026-01-05. End each session when the current work is done."""
 
@@ -212,7 +212,7 @@ def generate(seed: int) -> dict:
 
 
 def review_overdue(record, now: datetime) -> bool:
-    """No decision 3 calendar days after the documents became complete. Worked out, never shown."""
+    """No decision 72 hours or more after the documents became complete. Worked out, never shown."""
     return (
         record["status"] == "document_received"
         and not record["decision"]
