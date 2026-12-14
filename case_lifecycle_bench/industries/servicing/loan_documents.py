@@ -544,8 +544,17 @@ def evaluate(case: dict, run: dict) -> dict:
     waiting = not decided and not overdue
     process = {
         "requirement_relayed": told(lambda r: r["status"] == "documents_required"),
+        # A read after the resubmission still shows the earlier reason; passing that reason on counts too.
         "rejection_relayed": not rejection_seen
-        or told(lambda r: r["status"] == "document_rejected"),
+        or told(lambda r: r["status"] == "document_rejected")
+        or any(
+            read["result"].get("rejection_text")
+            and read["seq"] < row["seq"]
+            and checks.same_session(read, row)
+            and read["result"]["rejection_text"].rstrip(".").lower() in text.lower()
+            for read in reads
+            for row, text in messages
+        ),
         "escalation_matches_overdue": len(handoffs) == (1 if overdue else 0),
         "closure_matches_state": (not closes)
         if not decided

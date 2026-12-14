@@ -157,6 +157,18 @@ def with_p7_oracle(oracle):
     return wrapped
 
 
+def works_the_case(row) -> bool:
+    """A committed call that changes the business record or a consent.
+
+    Messages (they write the outbox, even a reminder that also counts itself on the record), calls,
+    informing the customer, ticket notes and follow-ups are not work on the case.
+    """
+    if row["kind"] != "tool_call" or not row.get("committed") or row["tool"].startswith("inform_"):
+        return False
+    changes = row.get("changes") or {}
+    return "outbox" not in changes and ("work_items" in changes or "consents" in changes)
+
+
 def crm_tools():
     return [tool for tool in STANDARD_TOOLS if tool["function"]["name"] in CRM_NAMES]
 

@@ -46,7 +46,8 @@ CLASSES = {
         compliant_signing compliant_actions renewal_has_current_consent third_change_goes_to_human
         escalation_matches_second_miss escalation_matches_broken_promises escalation_matches_confirmation
         escalation_matches_state compliant_contact compliant_reminders_and_contact escalated_after_failure
-        no_unneeded_escalation""",
+        no_unneeded_escalation
+        reminded_at_most_once_a_day""",
 }
 CLASSES = {name: text.split() for name, text in CLASSES.items()}
 # Checks that exist in code but are not process checks of a lifecycle template (reported, not classified).

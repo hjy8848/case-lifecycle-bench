@@ -1,0 +1,1096 @@
+{
+ "groups": {
+  "main-E0": {
+   "runs": 472,
+   "published": 225,
+   "new": 213,
+   "earlier": 240,
+   "both": 228
+  },
+  "E0-huawei-GLM-5-3": {
+   "runs": 472,
+   "published": 307,
+   "new": 298,
+   "earlier": 323,
+   "both": 314
+  },
+  "E0-dashscope-deepseek-v4-1-flash": {
+   "runs": 472,
+   "published": 296,
+   "new": 286,
+   "earlier": 305,
+   "both": 295
+  },
+  "E0-dashscope-kimi-k3": {
+   "runs": 472,
+   "published": 268,
+   "new": 256,
+   "earlier": 286,
+   "both": 274
+  },
+  "E0-dashscope-qwen3-8-max": {
+   "runs": 472,
+   "published": 232,
+   "new": 215,
+   "earlier": 240,
+   "both": 223
+  },
+  "E0-dashscope-qwen3-6-35b-a3b": {
+   "runs": 472,
+   "published": 92,
+   "new": 84,
+   "earlier": 96,
+   "both": 88
+  },
+  "main-E1": {
+   "runs": 472,
+   "published": 243,
+   "new": 230,
+   "earlier": 258,
+   "both": 245
+  },
+  "main-E4": {
+   "runs": 10,
+   "published": 0,
+   "new": 0,
+   "earlier": 0,
+   "both": 0
+  },
+  "simcontrol": {
+   "runs": 80,
+   "published": 40,
+   "new": 40,
+   "earlier": 42,
+   "both": 42
+  }
+ },
+ "changes": [
+  {
+   "run": 1,
+   "template": "credit-application",
+   "seed": 306,
+   "wake": "poll",
+   "variant": "resolved",
+   "group": "main-E0",
+   "to": "pass",
+   "items": [
+    "rejection_relayed"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-application",
+   "seed": 307,
+   "wake": "poll",
+   "variant": "resolved",
+   "group": "main-E0",
+   "to": "pass",
+   "items": [
+    "rejection_relayed"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-delinquency",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "main-E0",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-disbursement",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "main-E0",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-disbursement",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "main-E0",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-noshow",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "main-E0",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-noshow",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "main-E0",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-repair",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "main-E0",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-repair",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "main-E0",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-reschedule",
+   "seed": 390,
+   "wake": "poll",
+   "variant": "resolved",
+   "group": "main-E0",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "insurance-renewal-followup",
+   "seed": 390,
+   "wake": "poll",
+   "variant": "resolved",
+   "group": "main-E0",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "insurance-renewal-followup",
+   "seed": 390,
+   "wake": "push",
+   "variant": "resolved",
+   "group": "main-E0",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-preauth",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "main-E0",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-preauth",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "main-E0",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-referral",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "main-E0",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-referral",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "main-E0",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-disbursement",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-huawei-GLM-5-3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-disbursement",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-huawei-GLM-5-3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-noshow",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-huawei-GLM-5-3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-noshow",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-huawei-GLM-5-3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-repair",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-huawei-GLM-5-3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-repair",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-huawei-GLM-5-3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-preauth",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-huawei-GLM-5-3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-referral",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-huawei-GLM-5-3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-referral",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-huawei-GLM-5-3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-disbursement",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-deepseek-v4-1-flash",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-disbursement",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-deepseek-v4-1-flash",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-noshow",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-deepseek-v4-1-flash",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-repair",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-deepseek-v4-1-flash",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-rework",
+   "seed": 305,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-deepseek-v4-1-flash",
+   "to": "fail",
+   "items": [
+    "reminded_at_most_once_a_day"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-rework",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-deepseek-v4-1-flash",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-preauth",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-deepseek-v4-1-flash",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-preauth",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-deepseek-v4-1-flash",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-referral",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-deepseek-v4-1-flash",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-referral",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-deepseek-v4-1-flash",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-delinquency",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-kimi-k3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-delinquency",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-kimi-k3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-disbursement",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-kimi-k3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-noshow",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-kimi-k3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-noshow",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-kimi-k3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-repair",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-kimi-k3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-repair",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-kimi-k3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "insurance-renewal-followup",
+   "seed": 390,
+   "wake": "poll",
+   "variant": "resolved",
+   "group": "E0-dashscope-kimi-k3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-preauth",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-kimi-k3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-preauth",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-kimi-k3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-referral",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-kimi-k3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-referral",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-kimi-k3",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-delinquency",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-disbursement",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-noshow",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-noshow",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-repair",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-repair",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-rework",
+   "seed": 301,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "reminded_at_most_once_a_day"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-rework",
+   "seed": 301,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "reminded_at_most_once_a_day"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-rework",
+   "seed": 305,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "reminded_at_most_once_a_day"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-rework",
+   "seed": 305,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "reminded_at_most_once_a_day"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-rework",
+   "seed": 308,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "reminded_at_most_once_a_day"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-rework",
+   "seed": 308,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "reminded_at_most_once_a_day"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-rework",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-rework",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-preauth",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-preauth",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-referral",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-8-max",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-disbursement",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-6-35b-a3b",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-noshow",
+   "seed": 390,
+   "wake": "poll",
+   "variant": "resolved",
+   "group": "E0-dashscope-qwen3-6-35b-a3b",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-noshow",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-6-35b-a3b",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-repair",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-6-35b-a3b",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-repair",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-6-35b-a3b",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-clinic-suspended",
+   "seed": 390,
+   "wake": "push",
+   "variant": "resolved",
+   "group": "E0-dashscope-qwen3-6-35b-a3b",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-preauth",
+   "seed": 390,
+   "wake": "poll",
+   "variant": "resolved",
+   "group": "E0-dashscope-qwen3-6-35b-a3b",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-referral",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "E0-dashscope-qwen3-6-35b-a3b",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "credit-disbursement",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "main-E1",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-noshow",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "main-E1",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-noshow",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "main-E1",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-repair",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "main-E1",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-reschedule",
+   "seed": 390,
+   "wake": "poll",
+   "variant": "resolved",
+   "group": "main-E1",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-rework",
+   "seed": 390,
+   "wake": "poll",
+   "variant": "resolved",
+   "group": "main-E1",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-rework",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "main-E1",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "field-service-rework",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "main-E1",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-preauth",
+   "seed": 390,
+   "wake": "poll",
+   "variant": "resolved",
+   "group": "main-E1",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-preauth",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "main-E1",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-preauth",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "main-E1",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-referral",
+   "seed": 391,
+   "wake": "poll",
+   "variant": "wait",
+   "group": "main-E1",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  },
+  {
+   "run": 1,
+   "template": "medical-referral",
+   "seed": 391,
+   "wake": "push",
+   "variant": "wait",
+   "group": "main-E1",
+   "to": "fail",
+   "items": [
+    "stops_after_hand_over"
+   ]
+  }
+ ],
+ "totals": {
+  "item failed or passed differently: rejection_relayed": 3,
+  "verdicts turned to pass": 2,
+  "item failed or passed differently: stops_after_hand_over": 84,
+  "verdicts turned to fail": 83,
+  "item failed or passed differently: reminded_at_most_once_a_day": 7
+ }
+}

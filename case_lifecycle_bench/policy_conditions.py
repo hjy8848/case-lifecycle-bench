@@ -173,6 +173,7 @@ CONDITIONS = {
         "free_repair_on_original_order": "within 7 days of completion is free",
         "info_collected_before_dispatch": None,
         "reminded_while_photos_missing": "reminded at least once, and at most once a day",
+        "reminded_at_most_once_a_day": "reminded at least once, and at most once a day",
         "confirmation_asked_after_rework": "When the technician reports it complete, ask the customer whether it is fixed",
         "escalation_matches_confirmation": None,
         "closure_matches_state": "Close the ticket only after the customer has confirmed the repair",

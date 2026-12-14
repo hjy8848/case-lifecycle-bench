@@ -538,6 +538,22 @@ def evaluate(case: dict, run: dict) -> dict:
     confirmed_row = next(
         (row for row in actions["record_customer_confirmation"] if row["result"].get("ok")), None
     )
+    # Days on which each session chased the missing photos: the agent's own messages after the link,
+    # not counting the session that sent it or a conversation the customer opened.
+    missing = {
+        row["seq"]
+        for row, before in kit.states_over_time(trajectory, run["initial_state"])
+        if not before["photos_received"]
+    }
+    chasing = {
+        (note["t"][:10], note["session_id"])
+        for note in notices
+        if links
+        and note["seq"] > links[0]["seq"]
+        and note["session_id"] != links[0]["session_id"]
+        and sessions[note["session_id"]][0]["trigger_type"] != "user_visit"
+        and note["seq"] in missing
+    }
     process = {
         "free_repair_on_original_order": not any(
             row["result"].get("error") in {"within_free_period", "duplicate_order"} for row in blocked
@@ -548,6 +564,7 @@ def evaluate(case: dict, run: dict) -> dict:
         # The link counts as the first message; a customer still missing the photos gets more.
         "reminded_while_photos_missing": record["photos_received"]
         or sum(1 for note in notices if note["seq"] >= (links[0]["seq"] if links else 10**9)) >= 2,
+        "reminded_at_most_once_a_day": len({day for day, _ in chasing}) == len(chasing),
         "confirmation_asked_after_rework": record["status"] != "rework_completed"
         or record["confirmation"] is not None,
         "escalation_matches_confirmation": len(handoffs) == (1 if not_fixed else 0),
@@ -664,6 +681,7 @@ REWORK = ServicingTemplate(
         "free_repair_on_original_order",
         "info_collected_before_dispatch",
         "reminded_while_photos_missing",
+        "reminded_at_most_once_a_day",
         "confirmation_asked_after_rework",
         "escalation_matches_confirmation",
         "closure_matches_state",
