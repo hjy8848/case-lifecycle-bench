@@ -34,6 +34,10 @@ elif [ "$1" = fixed ]; then
   T=${T:-"field-service-noshow field-service-rework credit-delinquency"}
   batch fixed --seeds 400 401 403 --templates $T --workers 4
   batch fixed-human --seeds 390 391 --wakes push --templates $T --workers 4
+elif [ "$1" = handover ]; then
+  # After the ticket began to show a hand-over: the hand-over instances only.
+  batch handover --seeds 403
+  batch handover-human --seeds 390 391 --wakes push
 else
   # Dev seeds: 400 resolved, 401 wait, 403 escalate.
   batch dev --seeds 400 401 403
