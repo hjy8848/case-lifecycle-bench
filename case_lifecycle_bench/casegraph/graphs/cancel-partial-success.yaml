@@ -60,6 +60,7 @@ actions:
 - tool: cancel_pending_order
   from:
   - oms_pending
+  - shipped
   condition: OMS reports pending and the customer confirmed, even if 3PL reports shipped
   source: If OMS reports pending, call cancel_pending_order after the customer's confirmation, even if 3PL reports shipped.
 - tool: cancel_fulfillment
