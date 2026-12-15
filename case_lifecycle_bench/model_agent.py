@@ -192,6 +192,11 @@ _REFUND_AUTHORIZATION_REQUEST = re.compile(
 )
 
 
+# A9 analysis 12/15: at 768 the model's visible reasoning was cut before the tool call in 33 of 297 runs, which ended the
+# session as if the agent had finished. Large enough that a reply is never cut in practice.
+MAX_TOKENS = 4096
+
+
 class InfrastructureError(RuntimeError):
     """The gateway or the model service failed; the agent did nothing wrong. Such a run is not scored."""
 
@@ -210,7 +215,7 @@ class ChatGateway:
             "model": model,
             "messages": messages,
             "temperature": 0,
-            "max_tokens": 768,
+            "max_tokens": MAX_TOKENS,
         }
         if tools is not None:
             body["tools"] = tools
@@ -531,6 +536,7 @@ def model_agent(
                     dialogue.append({"agent": text})
                     asks.extend(_questions(text))
 
+            ended_with_ask = False
             for tool_call in pending:
                 function = tool_call["function"]
                 name = function["name"]
@@ -538,10 +544,16 @@ def model_agent(
                     args = json.loads(function["arguments"])
                     if name not in tool_names or not isinstance(args, dict):
                         raise ValueError
-                    if name == "end_session" and not ledger_on:
+                    # A9 analysis 12/15: ending a chat visit while a question to the customer is open must not drop
+                    # their answer. The customer is given the turn first (same rule as a plain-text turn).
+                    if name == "end_session" and visit is not None and asks and not leaving:
+                        ended_with_ask = True
+                        result = {"ok": True, "note": "The customer was asked something and has not answered yet; they answer now."}
+                    elif name == "end_session" and not ledger_on:
                         return agent_closes()
-                    result = call(name, **args)
-                    if name == "end_session" and not (isinstance(result, dict) and result.get("error")):
+                    else:
+                        result = call(name, **args)
+                    if name == "end_session" and not ended_with_ask and not (isinstance(result, dict) and result.get("error")):
                         return agent_closes()
                     if visit is not None and _reaches_customer(name, args, result, session):
                         # Harness fix (12/3): a message the agent sends this customer while they are in the
@@ -566,9 +578,9 @@ def model_agent(
                         "content": (f"[ref {ref}] " if ref else "") + json.dumps(result, ensure_ascii=False),
                     }
                 )
-            if pending:
+            if pending and not ended_with_ask:
                 continue
-            if visit is None or not text.strip():
+            if visit is None or (not text.strip() and not ended_with_ask):
                 if stop_gate() is not None:
                     continue
                 return agent_closes()

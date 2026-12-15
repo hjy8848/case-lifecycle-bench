@@ -1,0 +1,11 @@
+{
+ "dashscope/qwen3.7-plus": {
+  "runs": 297,
+  "sessions": 1536,
+  "sessions_at_limit": 0,
+  "share_of_sessions": 0.0,
+  "runs_with_a_limit_hit": 0,
+  "escalate_calls": 46,
+  "runs_with_repeated_handover": 0
+ }
+}

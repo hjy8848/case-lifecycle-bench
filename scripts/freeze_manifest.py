@@ -92,7 +92,7 @@ def main():
             "main_model": "dashscope/qwen3.7-plus via the lab LiteLLM gateway",
             "customer_simulator_model": "dashscope/qwen3.7-plus (the one used on the development seeds), fixed for every model and group",
             "temperature": 0,
-            "max_tokens": 768,
+            "max_tokens": model_agent.MAX_TOKENS,
             "thinking": "disabled (chat_template_kwargs enable_thinking=false)",
             "harness": {
                 "agent_loop_sha256": sha(inspect.getsource(model_agent.model_agent)),
