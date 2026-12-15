@@ -8,6 +8,7 @@ object:
   label: claim
   id_arg: claim_id
 states:
+  closed: ticket closed
   open: documents still missing, no reminder sent yet
   reminded_once: documents still missing, one reminder sent
   reminded_twice: documents still missing, two reminders sent
@@ -17,6 +18,9 @@ states:
 reads:
 - read_claim
 state_map:
+- tool: close_ticket
+  state: closed
+  source: Close the ticket only after the claim is accepted and the customer has been told.
 - tool: read_claim
   state: reminded_twice
   source: A customer with documents still missing is reminded

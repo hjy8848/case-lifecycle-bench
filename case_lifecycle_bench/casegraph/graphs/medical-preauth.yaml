@@ -8,6 +8,8 @@ object:
   label: pre-authorisation
   id_arg: preauth_id
 states:
+  approved: pre-authorisation approved
+  closed: ticket closed
   open: pre-authorisation not yet decided
   rejected: rejected by the insurer
   rejected_twice: rejected a second time
@@ -17,6 +19,14 @@ states:
 reads:
 - read_preauth
 state_map:
+- tool: read_preauth
+  state: approved
+  source: Close the ticket only after approval, the exam is confirmed and the patient has been told.
+  when:
+    status: approved
+- tool: close_ticket
+  state: closed
+  source: Close the ticket only after approval, the exam is confirmed and the patient has been told.
 - tool: read_preauth
   state: rejected_twice
   source: or the pre-authorisation is rejected a second time

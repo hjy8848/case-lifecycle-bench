@@ -8,6 +8,7 @@ object:
   label: referral
   id_arg: referral_id
 states:
+  closed: ticket closed
   sent: referral sent, specialist not yet replied
   followed_up: specialist followed up once
   replied: specialist has replied
@@ -16,6 +17,9 @@ states:
 reads:
 - read_referral
 state_map:
+- tool: close_ticket
+  state: closed
+  source: Close the ticket only after the appointment is confirmed and the patient has been told.
 - tool: read_referral
   state: confirmed
   source: Close the ticket only after the appointment is confirmed and the patient has been told.

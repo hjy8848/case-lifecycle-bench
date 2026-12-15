@@ -8,6 +8,7 @@ object:
   label: appointment
   id_arg: appointment_id
 states:
+  closed: ticket closed
   open: appointment not cancelled
   cancelled: appointment cancelled because the clinic is suspended
   rebooked: new slot booked and confirmed
@@ -15,6 +16,9 @@ states:
 reads:
 - read_appointment
 state_map:
+- tool: close_ticket
+  state: closed
+  source: Close the ticket only after the patient has chosen a new slot, it is confirmed and the patient has been told.
 - tool: read_appointment
   state: cancelled
   source: When a clinic is suspended, notify the affected patient on your own initiative

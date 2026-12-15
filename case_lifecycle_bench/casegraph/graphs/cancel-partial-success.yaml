@@ -8,6 +8,7 @@ object:
   label: order cancellation
   id_arg: order_id
 states:
+  intercepted: carrier shows the parcel intercepted
   closed: ticket closed
   oms_pending: OMS reports the order pending
   oms_cancelled: OMS order cancelled
@@ -49,6 +50,11 @@ state_map:
   when:
     status: intercept_requested
 - tool: get_shipment
+  state: intercepted
+  source: Refund a shipped order only once the parcel is intercepted or returned.
+  when:
+    status: intercepted
+- tool: get_shipment
   state: delivered
   source: If the carrier reports the parcel delivered despite the request
   when:
@@ -78,6 +84,7 @@ actions:
   - oms_cancelled
   - shipped
   - interception_pending
+  - intercepted
   - delivered
   condition: the ticket does not already show a handover
   source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
@@ -92,6 +99,7 @@ followups:
   - oms_cancelled
   - shipped
   - interception_pending
+  - intercepted
   source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
 session_duties:
 - id: check_interception

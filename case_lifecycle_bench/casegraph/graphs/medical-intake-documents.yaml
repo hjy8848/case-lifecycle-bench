@@ -8,6 +8,7 @@ object:
   label: first visit intake
   id_arg: visit_id
 states:
+  closed: ticket closed
   open: paperwork incomplete
   complete: paperwork complete (all documents verified)
   choice_recorded: patient's self-pay or reschedule choice recorded
@@ -15,6 +16,9 @@ states:
 reads:
 - read_intake
 state_map:
+- tool: close_ticket
+  state: closed
+  source: Close the ticket only after the paperwork is verified, the first visit is confirmed and the patient has been told.
 - tool: read_intake
   state: open
   source: When documents are missing, remind the patient

@@ -8,6 +8,7 @@ object:
   label: loan disbursement
   id_arg: loan_id
 states:
+  closed: ticket closed
   open: approved loan not yet submitted
   processing: disbursement processing
   failed: disbursement failed
@@ -16,6 +17,9 @@ states:
 reads:
 - read_disbursement
 state_map:
+- tool: close_ticket
+  state: closed
+  source: Close the ticket only after the money has arrived and the customer has been told.
 - tool: read_disbursement
   state: disbursed
   source: a disbursement has arrived only when read_disbursement shows it disbursed.

@@ -8,6 +8,7 @@ object:
   label: loan application
   id_arg: application_id
 states:
+  doc_rejected: the system marks the document not compliant
   open: application open, no decision seen
   doc_received: document shown as received (documents complete, no decision yet)
   decided: the application shows a decision
@@ -16,6 +17,11 @@ states:
 reads:
 - read_application
 state_map:
+- tool: read_application
+  state: doc_rejected
+  source: If the system marks it not compliant, tell the customer the reason the system gives.
+  when:
+    status: document_rejected
 - tool: read_application
   state: decided
   source: If the documents are complete and there is still no decision 72 hours (3 days) or more after they became complete
@@ -60,6 +66,13 @@ timers:
   - escalate_to_human
   source: If the documents are complete and there is still no decision 72 hours (3 days) or more after they became complete
 session_duties:
+- id: tell_doc_rejected
+  state: doc_rejected
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer the reason the system gives.
+  source: If the system marks it not compliant, tell the customer the reason the system gives.
 - id: tell_doc_received
   state: doc_received
   trigger: enter

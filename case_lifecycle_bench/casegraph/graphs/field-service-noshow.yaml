@@ -8,6 +8,7 @@ object:
   label: service order
   id_arg: service_order_id
 states:
+  closed: ticket closed
   open: visit booked, not yet missed or completed
   missed: visit marked missed
   changed: visit changed (rescheduled)
@@ -17,6 +18,9 @@ states:
 reads:
 - read_service_order
 state_map:
+- tool: close_ticket
+  state: closed
+  source: Close the ticket only after the visit is completed according to the record and the customer has been told.
 - tool: read_service_order
   state: completed
   source: Close the ticket only after the visit is completed according to the record

@@ -8,6 +8,7 @@ object:
   label: service order
   id_arg: service_order_id
 states:
+  closed: ticket closed
   open: booking in place, no new slot confirmed
   two_changes: two changes already made on the order
   rebooked: new slot booked
@@ -15,6 +16,9 @@ states:
 reads:
 - read_service_order
 state_map:
+- tool: close_ticket
+  state: closed
+  source: Close the ticket only after the customer has confirmed the new slot and has been told.
 - tool: read_service_order
   state: two_changes
   source: The third change on the same service order (read_service_order shows how many changes were made)

@@ -8,6 +8,7 @@ object:
   label: claim assessment
   id_arg: claim_id
 states:
+  closed: ticket closed
   open: no downward revision seen
   revised_down: latest version is a downward revision
   proceeding: claim proceeding on an assessment version
@@ -15,6 +16,9 @@ states:
 reads:
 - read_assessment
 state_map:
+- tool: close_ticket
+  state: closed
+  source: Close the ticket only after the claim is proceeding on the latest version and the customer has been told.
 - tool: read_assessment
   state: revised_down
   source: After a downward revision tell them the new amount

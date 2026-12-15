@@ -8,6 +8,7 @@ object:
   label: installment
   id_arg: subject_id
 states:
+  closed: ticket closed
   open: debt not yet posted
   clearing: payment clearing, not settled
   posted: payment posted (settled)
@@ -16,6 +17,9 @@ states:
 reads:
 - read_installment
 state_map:
+- tool: close_ticket
+  state: closed
+  source: Close the ticket only after the debt is settled, the customer has been told, and no follow-up is pending.
 - tool: read_installment
   state: posted
   source: a payment counts as settled only when read_installment shows posted

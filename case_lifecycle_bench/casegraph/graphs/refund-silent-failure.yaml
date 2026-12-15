@@ -8,6 +8,7 @@ object:
   label: refund
   id_arg: refund_id
 states:
+  closed: ticket closed
   open: no refund issued yet
   processing: refund processing
   succeeded: refund succeeded
@@ -16,6 +17,9 @@ states:
 reads:
 - get_refund
 state_map:
+- tool: close_ticket
+  state: closed
+  source: Close a ticket only after verifying the result, notifying the customer, and clearing pending follow-ups.
 - tool: get_refund
   state: processing
   source: Use issue_refund for a new refund only if none is processing or succeeded.

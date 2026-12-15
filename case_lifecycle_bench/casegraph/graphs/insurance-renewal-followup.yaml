@@ -17,6 +17,11 @@ reads:
 - read_renewal_quote
 - read_policy
 state_map:
+- tool: read_renewal_quote
+  state: open
+  source: The renewal quote is current only when read_renewal_quote shows it ready
+  when:
+    status: under_review
 - tool: read_policy
   state: confirmed
   source: Confirm the renewal to the customer, naming the quote version, only after read_policy shows it confirmed.
