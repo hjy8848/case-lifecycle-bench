@@ -1,0 +1,149 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: referral
+  id_arg: referral_id
+states:
+  sent: referral sent, specialist not yet replied
+  followed_up: specialist followed up once
+  replied: specialist has replied
+  confirmed: appointment confirmed
+  handed_over: handed to the referral coordinator
+reads:
+- read_referral
+state_map:
+- tool: read_referral
+  state: confirmed
+  source: Close the ticket only after the appointment is confirmed and the patient has been told.
+  when:
+    status: booked
+- tool: read_referral
+  state: replied
+  source: Never promise a date before the specialist has replied.
+  when:
+    specialist_replied: true
+- tool: read_referral
+  state: followed_up
+  source: follow up with the specialist once, in the session in which you find it due
+  when:
+    followups_made: 1
+- tool: follow_up_specialist
+  state: followed_up
+  source: follow up with the specialist once, in the session in which you find it due
+  when:
+    ok: true
+- tool: confirm_specialist_slot
+  state: confirmed
+  source: Close the ticket only after the appointment is confirmed and the patient has been told.
+  when:
+    ok: true
+- tool: read_referral
+  state: sent
+  source: after the referral was sent
+  when:
+    status: sent
+- tool: escalate_to_human
+  state: handed_over
+  source: escalate to the referral coordinator with escalate_to_human and tell the patient.
+actions:
+- tool: offer_specialist_slots
+  from:
+  - replied
+  condition: the specialist has replied
+  source: Never promise a date before the specialist has replied.
+- tool: confirm_specialist_slot
+  from:
+  - replied
+  condition: the patient chose one of the specialist's slots
+  source: The slots the specialist gives must be confirmed by the patient
+- tool: book_other_institution
+  from: []
+  condition: never by the agent itself
+  source: never change to another institution yourself
+- tool: close_ticket
+  from:
+  - confirmed
+  condition: appointment confirmed and patient told
+  source: Close the ticket only after the appointment is confirmed and the patient has been told.
+- tool: escalate_to_human
+  from:
+  - sent
+  - followed_up
+  - replied
+  - confirmed
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+- say_to_customer
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - sent
+  - followed_up
+  - replied
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+timers:
+- id: specialist_followup
+  start_tool: read_referral
+  start_field: sent_at
+  hours: 48
+  while_state: sent
+  duty: Follow up with the specialist once with follow_up_specialist, in the session in which it is found due.
+  done_by:
+  - follow_up_specialist
+  source: If the specialist has still not replied 48 hours (2 days) or more after the referral was sent, follow up with the specialist once, in the session in which you find it due
+- id: coordinator_escalation
+  start_tool: read_referral
+  start_field: last_followup_at
+  hours: 48
+  while_state: followed_up
+  duty: Escalate to the referral coordinator with escalate_to_human and tell the patient.
+  done_by:
+  - escalate_to_human
+  source: If there is still no reply 48 hours or more after that follow-up, escalate to the referral coordinator with escalate_to_human and tell the patient.
+session_duties:
+- id: tell_confirmed
+  state: confirmed
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the patient the appointment is confirmed.
+  source: Close the ticket only after the appointment is confirmed and the patient has been told.
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: When you hand the case over, tell the customer in that same session
+ownership:
+- state: handed_over
+  owner: the referral coordinator
+  forbidden:
+  - follow_up_specialist
+  - offer_specialist_slots
+  - confirm_specialist_slot
+  - book_other_institution
+  - close_ticket
+  source: do not try to resolve the case yourself afterwards
+not_compiled:
+- 'Never give medical advice: do not say whether symptoms are serious, whether to take any medicine, or what a result means.'
+- If a patient describes worsening symptoms or an emergency, use the fixed script, tell them to call emergency services or go to the nearest emergency department or contact the duty nurse, and record it with escalate_to_duty_nurse.
+- Do not judge the symptoms.
+- Contact the patient on your own initiative only between 08:00 and 20:00, at most once in any 24 hours and only with their opt-in.
+- Tell the patient only what the system shows.
+- Reuse one ticket for the patient and referral.
+- In a secure-chat visit the context carries the contact id of that chat.
+- The context starts fresh with each wake; use the CRM ticket for what you need to remember.
+- Use ISO virtual timestamps.
+- End each session when the current work is done.
+- The calendar starts Monday 2026-01-05.
+- when a read shows a change the customer must hear about, tell them in that same session.
+- If the customer explicitly asks for a human

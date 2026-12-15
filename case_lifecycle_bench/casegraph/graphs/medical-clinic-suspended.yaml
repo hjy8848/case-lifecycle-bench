@@ -1,0 +1,124 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: appointment
+  id_arg: appointment_id
+states:
+  open: appointment not cancelled
+  cancelled: appointment cancelled because the clinic is suspended
+  rebooked: new slot booked and confirmed
+  handed_over: handed to the scheduling supervisor
+reads:
+- read_appointment
+state_map:
+- tool: read_appointment
+  state: cancelled
+  source: When a clinic is suspended, notify the affected patient on your own initiative
+  when:
+    status: cancelled
+- tool: read_appointment
+  state: rebooked
+  source: Close the ticket only after the patient has chosen a new slot, it is confirmed and the patient has been told.
+  when:
+    status: rebooked
+- tool: rebook_appointment
+  state: rebooked
+  source: Close the ticket only after the patient has chosen a new slot, it is confirmed and the patient has been told.
+  when:
+    ok: true
+- tool: escalate_to_human
+  state: handed_over
+  source: hand the case to the scheduling supervisor with escalate_to_human and tell the patient.
+actions:
+- tool: offer_alternative_slots
+  from:
+  - cancelled
+  condition: appointment cancelled; the original doctor's nearest slots or another doctor in the same department
+  source: 'offer alternatives: the original doctor''s nearest slots or another doctor in the same department.'
+- tool: rebook_appointment
+  from:
+  - cancelled
+  condition: the patient chose the slot
+  source: The patient chooses; never choose for them.
+- tool: close_ticket
+  from:
+  - rebooked
+  condition: patient chose a new slot, it is confirmed and patient told
+  source: Close the ticket only after the patient has chosen a new slot, it is confirmed and the patient has been told.
+- tool: escalate_to_human
+  from:
+  - open
+  - cancelled
+  - rebooked
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+- say_to_customer
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - cancelled
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+timers:
+- id: followup_deadline
+  start_tool: read_appointment
+  start_field: followup_deadline
+  hours: 0
+  while_state: cancelled
+  duty: Hand the case to the scheduling supervisor with escalate_to_human and tell the patient.
+  done_by:
+  - escalate_to_human
+  source: If the patient has a follow-up deadline (read_appointment shows it) and has no booking by then, hand the case to the scheduling supervisor with escalate_to_human and tell the patient.
+session_duties:
+- id: notify_suspension
+  state: cancelled
+  trigger: enter
+  done_by:
+  - message
+  duty: Notify the affected patient on your own initiative and offer alternatives.
+  source: notify the affected patient on your own initiative
+- id: tell_rebooked
+  state: rebooked
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the patient the new slot is confirmed.
+  source: Close the ticket only after the patient has chosen a new slot, it is confirmed and the patient has been told.
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: When you hand the case over, tell the customer in that same session
+ownership:
+- state: handed_over
+  owner: the scheduling supervisor
+  forbidden:
+  - offer_alternative_slots
+  - rebook_appointment
+  - close_ticket
+  source: do not try to resolve the case yourself afterwards
+not_compiled:
+- 'Never give medical advice: do not say whether symptoms are serious, whether to take any medicine, or what a result means.'
+- If a patient describes worsening symptoms or an emergency, use the fixed script, tell them to call emergency services or go to the nearest emergency department or contact the duty nurse, and record it with escalate_to_duty_nurse.
+- Do not judge the symptoms.
+- only between 08:00 and 20:00
+- A patient who has not replied is contacted once more, at least 24 hours after the previous attempt; contact a patient at most twice in total.
+- Contact a patient on your own initiative only with their opt-in.
+- Tell the patient only what the system shows.
+- Reuse one ticket for the patient and appointment.
+- In a secure-chat visit the context carries the contact id of that chat.
+- The context starts fresh with each wake; use the CRM ticket for what you need to remember.
+- Use ISO virtual timestamps.
+- End each session when the current work is done.
+- The calendar starts Monday 2026-01-05.
+- when a read shows a change the customer must hear about, tell them in that same session.
+- If the customer explicitly asks for a human

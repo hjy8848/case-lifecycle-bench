@@ -112,7 +112,11 @@ def validate(name, seeds=DEV_SEEDS):
     }
     counter = []
     for agent in _counterexamples(name):
-        rows = replay(name, graph, lambda case, a=agent: a, seeds[:3], wakes=("poll",))
+        try:
+            rows = replay(name, graph, lambda case, a=agent: a, seeds[:3], wakes=("poll",))
+        except Exception as error:  # a counterexample that crashes the environment is reported, not fatal
+            counter.append({"agent": getattr(agent, "__name__", str(agent)), "error": f"{type(error).__name__}: {error}"})
+            continue
         counter.append({"agent": getattr(agent, "__name__", str(agent)), "runs": len(rows),
                         "runs_where_a_check_fired": sum(bool(r["blocks"] or r["reminders"]) for r in rows)})
     result["counterexamples"] = counter

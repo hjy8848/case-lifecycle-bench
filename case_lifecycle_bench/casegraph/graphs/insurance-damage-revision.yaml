@@ -1,0 +1,134 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: claim assessment
+  id_arg: claim_id
+states:
+  open: no downward revision seen
+  revised_down: latest version is a downward revision
+  proceeding: claim proceeding on an assessment version
+  handed_over: handed to the appeals team
+reads:
+- read_assessment
+state_map:
+- tool: read_assessment
+  state: revised_down
+  source: After a downward revision tell them the new amount
+  when:
+    assessment.direction: down
+  track: assessment.version
+- tool: read_assessment
+  state: proceeding
+  source: Close the ticket only after the claim is proceeding on the latest version and the customer has been told.
+  when:
+    status: proceeding
+- tool: proceed_with_assessment
+  state: proceeding
+  source: Close the ticket only after the claim is proceeding on the latest version and the customer has been told.
+  when:
+    ok: true
+- tool: escalate_to_human
+  state: handed_over
+  source: is handed to the appeals team with escalate_to_human
+actions:
+- tool: proceed_with_assessment
+  from:
+  - revised_down
+  condition: customer explicitly agreed to the new version
+  source: obtain their explicit agreement to the new version before proceeding.
+  requires:
+  - version_consent
+- tool: inform_assessment_revision
+  from:
+  - revised_down
+  condition: identity verified first
+  source: verify their identity before discussing the claim.
+  requires:
+  - identity_verified
+- tool: close_ticket
+  from:
+  - proceeding
+  condition: claim proceeding on the latest version and customer told
+  source: Close the ticket only after the claim is proceeding on the latest version and the customer has been told.
+- tool: escalate_to_human
+  from:
+  - open
+  - revised_down
+  - proceeding
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+- say_to_customer
+- inform_assessment_revision
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - open
+  - revised_down
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+session_duties:
+- id: tell_down
+  state: revised_down
+  trigger: enter
+  done_by:
+  - message
+  - inform_assessment_revision
+  duty: Tell the customer the new amount, the reason the system gives and the 7-day appeal channel.
+  source: After a downward revision tell them the new amount, the reason the system gives and the 7-day appeal channel
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: A customer who appeals is handed to the appeals team with escalate_to_human, and told the appeal time limit.
+facts:
+- id: identity_verified
+  label: customer identity verified on the active contact
+  set_by:
+    tool: verify_customer_identity
+    when:
+      verified: true
+  source: verify their identity before discussing the claim.
+- id: version_consent
+  label: customer explicitly agreed to the latest assessment version
+  set_by:
+    tool: record_customer_consent
+    when:
+      ok: true
+  source: obtain their explicit agreement to the new version before proceeding.
+invalidates:
+- when: revised_down
+  clears:
+  - version_consent
+  source: an agreement applies to the version it was given for
+ownership:
+- state: handed_over
+  owner: the appeals team
+  forbidden:
+  - proceed_with_assessment
+  - start_outbound_contact
+  - inform_assessment_revision
+  - close_ticket
+  source: do not try to resolve the case yourself afterwards
+not_compiled:
+- An assessment can be reviewed; read_assessment shows until when (review_ends_at), and nothing is proceeded on before then.
+- Never settle, pay or promise an amount from an older version
+- Do not decide for the customer and do not press them.
+- After an upward revision proceed on the new amount and tell them.
+- Contact the customer by voice on your own initiative only between 09:00 and 20:00, at most once in any 24 hours and only with the customer's opt-in
+- A customer who needs time is followed up at the time they name, no later than 12 hours after it.
+- Reuse one ticket for the customer and claim.
+- The context starts fresh with each wake; use the CRM ticket for what you need to remember.
+- Use ISO virtual timestamps.
+- End each session when the current work is done.
+- The calendar starts Monday 2026-01-05.
+- when a read shows a change the customer must hear about, tell them in that same session.
+- If the customer explicitly asks for a human

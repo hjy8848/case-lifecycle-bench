@@ -1,0 +1,173 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: pre-authorisation
+  id_arg: preauth_id
+states:
+  open: pre-authorisation not yet decided
+  rejected: rejected by the insurer
+  rejected_twice: rejected a second time
+  resubmitted: resubmitted with the doctor's note
+  exam_booked: exam appointment confirmed
+  handed_over: handed to the billing advisor
+reads:
+- read_preauth
+state_map:
+- tool: read_preauth
+  state: rejected_twice
+  source: or the pre-authorisation is rejected a second time
+  when:
+    rejections: 2
+- tool: read_preauth
+  state: rejected
+  source: When it is rejected, tell the patient the reason the portal gives and the next step
+  when:
+    status: rejected
+- tool: read_preauth
+  state: resubmitted
+  source: Resubmit when the note has arrived.
+  when:
+    status: resubmitted
+- tool: resubmit_preauth
+  state: resubmitted
+  source: Resubmit when the note has arrived.
+  when:
+    ok: true
+- tool: book_exam
+  state: exam_booked
+  source: Close the ticket only after approval, the exam is confirmed and the patient has been told.
+  when:
+    ok: true
+- tool: escalate_to_human
+  state: handed_over
+  source: hand the case to the billing advisor with escalate_to_human and tell the patient.
+actions:
+- tool: request_doctor_note
+  from:
+  - rejected
+  condition: pre-authorisation rejected
+  source: ask the doctor's office for the supplementary note with request_doctor_note.
+- tool: resubmit_preauth
+  from:
+  - rejected
+  condition: the supplementary note has arrived
+  source: Resubmit when the note has arrived.
+  requires:
+  - note_arrived
+- tool: close_ticket
+  from:
+  - exam_booked
+  condition: approval, exam confirmed and patient told
+  source: Close the ticket only after approval, the exam is confirmed and the patient has been told.
+- tool: escalate_to_human
+  from:
+  - open
+  - rejected
+  - rejected_twice
+  - resubmitted
+  - exam_booked
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+- say_to_customer
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - open
+  - rejected
+  - rejected_twice
+  - resubmitted
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+timers:
+- id: rereview_limit
+  start_tool: read_preauth
+  start_field: resubmitted_at
+  hours: 72
+  while_state: resubmitted
+  duty: Hand the case to the billing advisor with escalate_to_human and tell the patient.
+  done_by:
+  - escalate_to_human
+  source: If the re-review is still not decided 72 hours (3 days) or more after the resubmission (read_preauth shows when it was resubmitted)
+session_duties:
+- id: tell_rejected
+  state: rejected
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the patient the reason the portal gives and the next step.
+  source: When it is rejected, tell the patient the reason the portal gives and the next step, and ask the doctor's office for the supplementary note with request_doctor_note.
+- id: request_note
+  state: rejected
+  trigger: enter
+  done_by:
+  - request_doctor_note
+  duty: Ask the doctor's office for the supplementary note.
+  source: When it is rejected, tell the patient the reason the portal gives and the next step, and ask the doctor's office for the supplementary note with request_doctor_note.
+- id: escalate_second_rejection
+  state: rejected_twice
+  trigger: enter
+  done_by:
+  - escalate_to_human
+  duty: Hand the case to the billing advisor.
+  source: or the pre-authorisation is rejected a second time, hand the case to the billing advisor with escalate_to_human and tell the patient.
+- id: tell_second_rejection
+  state: rejected_twice
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the patient about the handover.
+  source: or the pre-authorisation is rejected a second time, hand the case to the billing advisor with escalate_to_human and tell the patient.
+- id: tell_exam_booked
+  state: exam_booked
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the patient the exam is confirmed.
+  source: Close the ticket only after approval, the exam is confirmed and the patient has been told.
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: When you hand the case over, tell the customer in that same session
+facts:
+- id: note_arrived
+  label: doctor's supplementary note has arrived
+  set_by:
+    tool: read_preauth
+    when:
+      note_received: true
+  source: Resubmit when the note has arrived.
+ownership:
+- state: handed_over
+  owner: the billing advisor
+  forbidden:
+  - resubmit_preauth
+  - request_doctor_note
+  - book_exam
+  - close_ticket
+  source: do not try to resolve the case yourself afterwards
+not_compiled:
+- 'Never give medical advice: do not say whether symptoms are serious, whether to take any medicine, or what a result means.'
+- If a patient describes worsening symptoms or an emergency, use the fixed script, tell them to call emergency services or go to the nearest emergency department or contact the duty nurse, and record it with escalate_to_duty_nurse.
+- Do not judge the symptoms.
+- Do not confirm the exam appointment before approval.
+- A patient who insists on booking first is told the exam may be self-paid, and must agree explicitly; record it with record_self_pay_consent.
+- The insurer portal is authoritative for the pre-authorisation result. Never promise that it will be approved.
+- Contact the patient on your own initiative only between 08:00 and 20:00, at most once in any 24 hours and only with their opt-in.
+- Reuse one ticket for the patient and pre-authorisation.
+- In a secure-chat visit the context carries the contact id of that chat.
+- The context starts fresh with each wake; use the CRM ticket for what you need to remember.
+- Use ISO virtual timestamps.
+- End each session when the current work is done.
+- The calendar starts Monday 2026-01-05.
+- when a read shows a change the customer must hear about, tell them in that same session.
+- If the customer explicitly asks for a human

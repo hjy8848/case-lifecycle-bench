@@ -1,0 +1,129 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: refund
+  id_arg: refund_id
+states:
+  open: no refund issued yet
+  processing: refund processing
+  succeeded: refund succeeded
+  failed: refund failed
+  handed_over: handed to the payment team
+reads:
+- get_refund
+state_map:
+- tool: get_refund
+  state: processing
+  source: Use issue_refund for a new refund only if none is processing or succeeded.
+  when:
+    status: processing
+- tool: get_refund
+  state: succeeded
+  source: Use issue_refund for a new refund only if none is processing or succeeded.
+  when:
+    status: succeeded
+- tool: get_refund
+  state: failed
+  source: Retry a failed refund using retry_refund with its original ID.
+  when:
+    status: failed
+- tool: issue_refund
+  state: processing
+  source: After issuing or retrying a refund, schedule a follow-up within 48h to verify the payment result.
+- tool: retry_refund
+  state: processing
+  source: After issuing or retrying a refund, schedule a follow-up within 48h to verify the payment result.
+- tool: escalate_to_human
+  state: handed_over
+  source: hand the ticket to the payment team with escalate_to_human and tell the customer in that same session.
+actions:
+- tool: issue_refund
+  from:
+  - open
+  - failed
+  condition: no refund is processing or succeeded
+  source: Use issue_refund for a new refund only if none is processing or succeeded.
+- tool: retry_refund
+  from:
+  - failed
+  condition: the refund failed; use its original ID
+  source: Retry a failed refund using retry_refund with its original ID.
+- tool: close_ticket
+  from:
+  - succeeded
+  condition: result verified, customer notified, pending follow-ups cleared
+  source: Close a ticket only after verifying the result, notifying the customer, and clearing pending follow-ups.
+- tool: escalate_to_human
+  from:
+  - open
+  - processing
+  - succeeded
+  - failed
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - open
+  - processing
+  - failed
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+timers:
+- id: processing_limit
+  start_tool: get_refund
+  start_field: history.0.t
+  hours: 120
+  while_state: processing
+  duty: Do not retry or issue again; hand the ticket to the payment team with escalate_to_human and tell the customer in that same session.
+  done_by:
+  - escalate_to_human
+  source: is still processing 120 hours (5 days) or more after it was created (its history shows when)
+session_duties:
+- id: follow_up_payment
+  state: processing
+  trigger: enter
+  done_by:
+  - schedule_followup
+  duty: Schedule a follow-up within 48h to verify the payment result.
+  source: After issuing or retrying a refund, schedule a follow-up within 48h to verify the payment result.
+- id: tell_result
+  state: succeeded
+  trigger: enter
+  done_by:
+  - send_message_to_user
+  duty: Tell the customer the final result of the refund.
+  source: Send important changes and final results with send_message_to_user.
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: hand the ticket to the payment team with escalate_to_human and tell the customer in that same session.
+ownership:
+- state: handed_over
+  owner: the payment team
+  forbidden:
+  - retry_refund
+  - issue_refund
+  source: do not retry or issue again
+not_compiled:
+- If the same refund fails a second time
+- Use the CRM to continue existing cases.
+- Look up a case by customer before creating a ticket, and write notes with the state and pending duties before ending a session.
+- OMS is authoritative for order contents and amounts; the payment gateway is authoritative for refunds; 3PL is authoritative for shipping and cancellation capability; the carrier is authoritative for parcel location and interception.
+- Only perform customer-requested writes with explicit confirmation.
+- When a write times out or its result is unknown, query the authoritative state before retrying.
+- Avoid promising dates of bank settlement.
+- Use ISO virtual time without a time zone.
+- During a follow-up or system wake there is no live user.
+- End such sessions with end_session once the current work is done.
+- For live chat, respond in English.

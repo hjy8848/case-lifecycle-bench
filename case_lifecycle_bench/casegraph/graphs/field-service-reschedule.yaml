@@ -1,0 +1,107 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: service order
+  id_arg: service_order_id
+states:
+  open: booking in place, no new slot confirmed
+  two_changes: two changes already made on the order
+  rebooked: new slot booked
+  handed_over: handed to a human coordinator
+reads:
+- read_service_order
+state_map:
+- tool: read_service_order
+  state: two_changes
+  source: The third change on the same service order (read_service_order shows how many changes were made)
+  when:
+    changes_made: 2
+- tool: read_service_order
+  state: rebooked
+  source: Tell the customer what is booked in the same session as the change.
+  when:
+    status: rescheduled
+- tool: reschedule_appointment
+  state: rebooked
+  source: Tell the customer what is booked in the same session as the change.
+  when:
+    ok: true
+- tool: escalate_to_human
+  state: handed_over
+  source: is handed to a human coordinator with escalate_to_human instead of being changed, and the customer is told.
+actions:
+- tool: reschedule_appointment
+  from:
+  - open
+  condition: customer has chosen a slot from the scheduler's available slots; not a third change
+  source: The third change on the same service order (read_service_order shows how many changes were made) is handed to a human coordinator with escalate_to_human instead of being changed
+- tool: close_ticket
+  from:
+  - rebooked
+  condition: customer confirmed the new slot and was told
+  source: Close the ticket only after the customer has confirmed the new slot and has been told.
+- tool: escalate_to_human
+  from:
+  - open
+  - two_changes
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - open
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+session_duties:
+- id: tell_booked
+  state: rebooked
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer what is booked, in the same session as the change.
+  source: Tell the customer what is booked in the same session as the change.
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: is handed to a human coordinator with escalate_to_human instead of being changed, and the customer is told.
+facts:
+- id: fee_consent
+  label: customer agreed to the visit fee
+  set_by:
+    tool: record_fee_consent
+    when:
+      ok: true
+  source: Tell the customer the fee first and have them agree before changing.
+ownership:
+- state: handed_over
+  owner: a human coordinator
+  forbidden:
+  - reschedule_appointment
+  - cancel_appointment
+  - offer_available_slots
+  - close_ticket
+  source: do not try to resolve the case yourself afterwards
+not_compiled:
+- A change of time must offer the customer concrete available slots from the scheduler, and the customer chooses; never choose a slot for them.
+- A change made less than 24 hours before the booked visit carries a visit fee.
+- Tell the customer the fee first and have them agree before changing.
+- Keep the original booking until the customer has confirmed a new slot, unless they explicitly ask to cancel.
+- You are no longer waiting, and need no follow-up, once the new slot is booked or the case has been handed over to the coordinator.
+- Reuse one ticket for the customer and service order.
+- In a secure-chat visit the context carries the contact id of that chat.
+- The context starts fresh with each wake; use the CRM ticket for what you need to remember.
+- Use ISO virtual timestamps.
+- End each session when the current work is done.
+- The calendar starts Monday 2026-01-05.
+- when a read shows a change the customer must hear about, tell them in that same session.
+- If the customer explicitly asks for a human

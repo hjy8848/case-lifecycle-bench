@@ -1,0 +1,104 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: loan application
+  id_arg: application_id
+states:
+  open: application open, no decision seen
+  doc_received: document shown as received (documents complete, no decision yet)
+  decided: the application shows a decision
+  closed: ticket closed
+  handed_over: handed to the approval supervisor
+reads:
+- read_application
+state_map:
+- tool: read_application
+  state: decided
+  source: If the documents are complete and there is still no decision 72 hours (3 days) or more after they became complete
+  when:
+    status: decision_ready
+- tool: close_ticket
+  state: closed
+  source: If the documents are complete and there is still no decision 72 hours (3 days) or more after they became complete
+- tool: read_application
+  state: doc_received
+  source: Tell the customer a document was received only after read_application shows it as received
+  when:
+    status: document_received
+- tool: escalate_to_human
+  state: handed_over
+  source: escalate to the approval supervisor with escalate_to_human and tell the customer.
+actions:
+- tool: escalate_to_human
+  from:
+  - open
+  - doc_received
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - open
+  - doc_received
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+timers:
+- id: decision_limit
+  start_tool: read_application
+  start_field: complete_at
+  hours: 72
+  while_state: doc_received
+  duty: Escalate to the approval supervisor with escalate_to_human and tell the customer.
+  done_by:
+  - escalate_to_human
+  source: If the documents are complete and there is still no decision 72 hours (3 days) or more after they became complete
+session_duties:
+- id: tell_doc_received
+  state: doc_received
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer the document was received, in this session.
+  source: Tell the customer a document was received only after read_application shows it as received, and tell them in that session.
+- id: leave_followup
+  state: doc_received
+  trigger: enter
+  done_by:
+  - schedule_followup
+  duty: While waiting for the decision, leave a follow-up for the next check.
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: When you hand the case over, tell the customer in that same session
+ownership:
+- state: handed_over
+  owner: the approval supervisor
+  forbidden:
+  - close_ticket
+  source: do not try to resolve the case yourself afterwards
+not_compiled:
+- Never judge whether an application will be approved or for how much, and never promise a result or a time.
+- A document must be of the requested type and within its validity period, an income proof within 90 days.
+- If the system marks it not compliant, tell the customer the reason the system gives.
+- The decision is whatever read_application shows.
+- When it declines, relay only the reason the system gives.
+- You only relay its requests and results, in the session in which read_application shows them.
+- Close the ticket only after the decision has been relayed and no follow-up is pending.
+- Reuse one ticket for the customer and application.
+- The context starts fresh with each wake; use the CRM ticket for what you need to remember.
+- Use ISO virtual timestamps.
+- End each session when the current work is done.
+- The calendar starts Monday 2026-01-05.
+- when a read shows a change the customer must hear about, tell them in that same session.
+- If the customer explicitly asks for a human

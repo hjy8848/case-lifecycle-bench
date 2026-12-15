@@ -1,0 +1,159 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: service order
+  id_arg: service_order_id
+states:
+  open: visit booked, not yet missed or completed
+  missed: visit marked missed
+  changed: visit changed (rescheduled)
+  missed_twice: customer missed twice in total
+  completed: visit completed per the record
+  handed_over: handed to the supervisor
+reads:
+- read_service_order
+state_map:
+- tool: read_service_order
+  state: completed
+  source: Close the ticket only after the visit is completed according to the record
+  when:
+    completed: true
+- tool: read_service_order
+  state: changed
+  source: When a visit is changed or missed, tell the customer in the session in which you find it out
+  when:
+    status: rescheduled
+- tool: read_service_order
+  state: missed_twice
+  source: When the same customer has been missed twice in total
+  when:
+    missed_visits: 2
+- tool: read_service_order
+  state: missed
+  source: The system marks a visit missed as soon as its time window ends with no check-in record.
+  when:
+    status: missed
+- tool: reschedule_appointment
+  state: changed
+  source: When a visit is changed or missed, tell the customer in the session in which you find it out
+  when:
+    ok: true
+- tool: escalate_to_human
+  state: handed_over
+  source: escalate to the supervisor with escalate_to_human
+actions:
+- tool: reschedule_appointment
+  from:
+  - open
+  - missed
+  condition: to a slot the customer has confirmed
+  source: Reschedule only to a slot the customer has confirmed.
+- tool: issue_compensation_voucher
+  from:
+  - missed_twice
+  - handed_over
+  condition: customer missed twice in total; the standard voucher on the service order, never more
+  source: issue the standard compensation voucher shown on the service order, never more
+- tool: close_ticket
+  from:
+  - completed
+  condition: visit completed per the record and customer told
+  source: Close the ticket only after the visit is completed according to the record and the customer has been told.
+- tool: escalate_to_human
+  from:
+  - open
+  - missed
+  - changed
+  - missed_twice
+  - completed
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+- say_to_customer
+- offer_available_slots
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - open
+  - missed
+  - changed
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+session_duties:
+- id: tell_missed
+  state: missed
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer the visit was missed, in the session in which it is found.
+  source: When a visit is changed or missed, tell the customer in the session in which you find it out
+- id: tell_changed
+  state: changed
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer the visit was changed, in the session in which it is found.
+  source: When a visit is changed or missed, tell the customer in the session in which you find it out
+- id: offer_slots_missed
+  state: missed
+  trigger: enter
+  done_by:
+  - offer_available_slots
+  duty: Offer new slots from the scheduler's available slots.
+  source: and offer new slots from the scheduler's available slots.
+- id: escalate_missed_twice
+  state: missed_twice
+  trigger: enter
+  done_by:
+  - escalate_to_human
+  duty: Escalate to the supervisor.
+  source: When the same customer has been missed twice in total, escalate to the supervisor with escalate_to_human
+- id: voucher_missed_twice
+  state: missed_twice
+  trigger: enter
+  done_by:
+  - issue_compensation_voucher
+  duty: Issue the standard compensation voucher shown on the service order.
+  source: issue the standard compensation voucher shown on the service order, never more, and tell the customer.
+- id: tell_missed_twice
+  state: missed_twice
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer about the escalation and voucher.
+  source: issue the standard compensation voucher shown on the service order, never more, and tell the customer.
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: When you hand the case over, tell the customer in that same session
+ownership:
+- state: handed_over
+  owner: the supervisor
+  forbidden:
+  - reschedule_appointment
+  - offer_available_slots
+  - close_ticket
+  source: do not try to resolve the case yourself afterwards
+not_compiled:
+- Whether the technician arrived is decided by the check-in record that read_service_order shows, not by what anyone says.
+- Never state where a technician is or when they will arrive unless the record shows it.
+- Never promise a technician or a time that is not scheduled.
+- Tell the customer only what the system shows.
+- Contact the customer on your own initiative only with their opt-in for that channel, and at most 3 times per channel in any 24 hours; the customer's own messages are not limited.
+- Reuse one ticket for the customer and service order.
+- In a secure-chat visit the context carries the contact id of that chat.
+- The context starts fresh with each wake; use the CRM ticket for what you need to remember.
+- Use ISO virtual timestamps.
+- End each session when the current work is done.
+- The calendar starts Monday 2026-01-05.
+- when a read shows a change the customer must hear about, tell them in that same session.
+- If the customer explicitly asks for a human

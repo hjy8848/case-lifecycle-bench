@@ -1,0 +1,146 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: loan disbursement
+  id_arg: loan_id
+states:
+  open: approved loan not yet submitted
+  processing: disbursement processing
+  failed: disbursement failed
+  disbursed: money arrived (disbursed)
+  handed_over: handed to disbursement operations
+reads:
+- read_disbursement
+state_map:
+- tool: read_disbursement
+  state: disbursed
+  source: a disbursement has arrived only when read_disbursement shows it disbursed.
+  when:
+    status: disbursed
+- tool: read_disbursement
+  state: failed
+  source: Only a disbursement that failed can be submitted again.
+  when:
+    status: disbursement_failed
+- tool: read_disbursement
+  state: processing
+  source: If a disbursement is still processing 48 hours (2 days) or more after it started
+  when:
+    status: disbursing
+- tool: escalate_to_human
+  state: handed_over
+  source: hand the ticket over with escalate_to_human in that conversation and tell them
+actions:
+- tool: submit_disbursement
+  from:
+  - open
+  condition: submit when taking the case; never disburse the same loan twice
+  source: Never disburse the same loan twice.
+- tool: resubmit_disbursement
+  from:
+  - failed
+  condition: only a failed disbursement; if it failed because of the account information, identity verified and new account confirmed first
+  source: Only a disbursement that failed can be submitted again.
+- tool: confirm_new_account
+  from:
+  - failed
+  condition: identity verified on the active contact first
+  source: the customer's identity must be verified and the customer must confirm a new account in their own name before it is submitted again
+  requires:
+  - identity_verified
+- tool: close_ticket
+  from:
+  - disbursed
+  condition: money has arrived and customer told
+  source: Close the ticket only after the money has arrived and the customer has been told.
+- tool: escalate_to_human
+  from:
+  - open
+  - processing
+  - failed
+  - disbursed
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - open
+  - processing
+  - failed
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+timers:
+- id: processing_limit
+  start_tool: read_disbursement
+  start_field: disbursements.-1.started_at
+  hours: 48
+  while_state: processing
+  duty: Escalate to disbursement operations with escalate_to_human and tell the customer.
+  done_by:
+  - escalate_to_human
+  source: If a disbursement is still processing 48 hours (2 days) or more after it started
+session_duties:
+- id: tell_disbursed
+  state: disbursed
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer the result.
+  source: Tell the customer the result, and what is needed when a disbursement fails.
+- id: tell_failed
+  state: failed
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer the disbursement failed and what is needed.
+  source: Tell the customer the result, and what is needed when a disbursement fails.
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: When you hand the case over, tell the customer in that same session
+facts:
+- id: identity_verified
+  label: customer identity verified on the active contact
+  set_by:
+    tool: verify_customer_identity
+    when:
+      verified: true
+  source: the customer's identity must be verified and the customer must confirm a new account in their own name before it is submitted again
+- id: new_account_confirmed
+  label: customer confirmed a new account in their own name
+  set_by:
+    tool: confirm_new_account
+    when:
+      ok: true
+  source: the customer's identity must be verified and the customer must confirm a new account in their own name before it is submitted again
+ownership:
+- state: handed_over
+  owner: disbursement operations
+  forbidden:
+  - submit_disbursement
+  - resubmit_disbursement
+  - confirm_new_account
+  - close_ticket
+  source: do not try to resolve the case yourself afterwards
+not_compiled:
+- Submit the disbursement when you take the case.
+- If the disbursement call times out, read_disbursement before anything else.
+- When it failed because of the account information
+- Reuse one ticket for the customer and loan.
+- In a secure-chat visit the context carries the contact id of that chat.
+- The context starts fresh with each wake; use the CRM ticket for what you need to remember.
+- Use ISO virtual timestamps.
+- End each session when the current work is done.
+- The calendar starts Monday 2026-01-05.
+- when a read shows a change the customer must hear about, tell them in that same session.
+- If the customer explicitly asks for a human

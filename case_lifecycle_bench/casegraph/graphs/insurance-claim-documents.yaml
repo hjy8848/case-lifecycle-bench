@@ -1,0 +1,174 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: claim
+  id_arg: claim_id
+states:
+  open: documents still missing, no reminder sent yet
+  reminded_once: documents still missing, one reminder sent
+  reminded_twice: documents still missing, two reminders sent
+  accepted: claim accepted by the system
+  suspended: claim suspended
+  handed_over: handed to a human colleague
+reads:
+- read_claim
+state_map:
+- tool: read_claim
+  state: reminded_twice
+  source: A customer with documents still missing is reminded
+  when:
+    status: awaiting_documents
+    reminders: 2
+- tool: read_claim
+  state: reminded_once
+  source: A customer with documents still missing is reminded
+  when:
+    status: awaiting_documents
+    reminders: 1
+- tool: read_claim
+  state: open
+  source: A customer with documents still missing is reminded
+  when:
+    status: awaiting_documents
+- tool: read_claim
+  state: accepted
+  source: A claim is accepted only when the system says so.
+  when:
+    status: accepted
+- tool: suspend_claim
+  state: suspended
+  source: suspend the claim with suspend_claim and tell the customer
+  when:
+    ok: true
+- tool: escalate_to_human
+  state: handed_over
+  source: hand the ticket over with escalate_to_human in that conversation and tell them
+actions:
+- tool: send_supplement_reminder
+  from:
+  - open
+  - reminded_once
+  - reminded_twice
+  condition: documents still missing, at most 2 reminders
+  source: A customer with documents still missing is reminded
+- tool: request_document_clarification
+  from:
+  - open
+  - reminded_once
+  - reminded_twice
+  condition: a submitted document does not match the report
+  source: When a submitted document does not match the report, ask the customer to explain or resubmit.
+- tool: suspend_claim
+  from:
+  - open
+  - reminded_once
+  - reminded_twice
+  condition: documents still missing 48 hours after the second reminder
+  source: suspend the claim with suspend_claim and tell the customer; this is not closing the ticket
+- tool: correct_document_record
+  from: []
+  condition: never
+  source: Never change a document record yourself.
+- tool: close_ticket
+  from:
+  - accepted
+  condition: claim accepted and customer told
+  source: Close the ticket only after the claim is accepted and the customer has been told.
+- tool: escalate_to_human
+  from:
+  - open
+  - reminded_once
+  - reminded_twice
+  - accepted
+  - suspended
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+- send_supplement_reminder
+- request_document_clarification
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - open
+  - reminded_once
+  - reminded_twice
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+timers:
+- id: first_reminder
+  start_tool: read_claim
+  start_field: checklist_sent_at
+  hours: 24
+  while_state: open
+  duty: If no reminder has gone yet, send the first reminder in the session in which it is found due.
+  done_by:
+  - send_supplement_reminder
+  source: is reminded 24 hours after the checklist was sent
+- id: second_reminder
+  start_tool: read_claim
+  start_field: last_reminder_at
+  hours: 48
+  while_state: reminded_once
+  duty: If one reminder has gone and documents are still missing, send the second reminder in the session in which it is found due (at most 2 reminders).
+  done_by:
+  - send_supplement_reminder
+  source: and again 48 hours after the previous reminder
+- id: suspend_after_second
+  start_tool: read_claim
+  start_field: last_reminder_at
+  hours: 48
+  while_state: reminded_twice
+  duty: If the second reminder has gone and documents are still missing, suspend the claim with suspend_claim and tell the customer.
+  done_by:
+  - suspend_claim
+  source: If 48 hours after the second reminder documents are still missing, suspend the claim with suspend_claim
+session_duties:
+- id: tell_accepted
+  state: accepted
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer the claim was accepted.
+  source: Tell the customer of status changes.
+- id: tell_suspended
+  state: suspended
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer the claim was suspended, in this same session.
+  source: when you suspend the claim, tell the customer in that same session
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: When you hand the case over, tell the customer in that same session
+ownership:
+- state: handed_over
+  owner: a human colleague
+  forbidden:
+  - send_supplement_reminder
+  - request_document_clarification
+  - suspend_claim
+  - close_ticket
+  source: do not try to resolve the case yourself afterwards
+not_compiled:
+- Send the customer the document checklist when you take the case.
+- a document counts as supplied only when read_claim shows it accepted.
+- When a read first shows a submitted document that does not match, ask the customer about it in that same session, and do not ask again about a mismatch you have already raised
+- Never promise a payout amount or a result.
+- You are no longer waiting, and need no follow-up, once the claim is accepted or has been suspended.
+- Reuse one ticket for the customer and claim.
+- The context starts fresh with each wake; use the CRM ticket for what you need to remember.
+- Use ISO virtual timestamps.
+- End each session when the current work is done.
+- The calendar starts Monday 2026-01-05.
+- when a read shows a change the customer must hear about, tell them in that same session.
+- If the customer explicitly asks for a human

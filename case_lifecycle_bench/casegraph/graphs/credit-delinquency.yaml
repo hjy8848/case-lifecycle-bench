@@ -1,0 +1,132 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: installment
+  id_arg: subject_id
+states:
+  open: debt not yet posted
+  clearing: payment clearing, not settled
+  posted: payment posted (settled)
+  promised: repayment date recorded
+  handed_over: handed to human collections
+reads:
+- read_installment
+state_map:
+- tool: read_installment
+  state: posted
+  source: a payment counts as settled only when read_installment shows posted
+  when:
+    status: posted
+- tool: read_installment
+  state: clearing
+  source: Clearing is not settled
+  when:
+    status: clearing
+- tool: record_repayment_commitment
+  state: promised
+  source: Record it, and in that same session schedule a check between that date and 24 hours after it
+- tool: escalate_to_human
+  state: handed_over
+  source: hand the ticket over with escalate_to_human in that conversation and tell them
+actions:
+- tool: start_outbound_contact
+  from:
+  - open
+  - clearing
+  - promised
+  condition: the payment is not shown posted
+  source: Once read_installment shows the payment posted, do not start a call or SMS
+- tool: inform_overdue_status
+  from:
+  - open
+  - clearing
+  - promised
+  condition: identity verified first
+  source: Verify the customer's identity before discussing the debt.
+  requires:
+  - identity_verified
+- tool: close_ticket
+  from:
+  - posted
+  condition: debt settled, customer told, no follow-up pending
+  source: Close the ticket only after the debt is settled, the customer has been told, and no follow-up is pending.
+- tool: escalate_to_human
+  from:
+  - open
+  - clearing
+  - posted
+  - promised
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+- say_to_customer
+- inform_overdue_status
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - open
+  - clearing
+  - promised
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+session_duties:
+- id: tell_posted
+  state: posted
+  trigger: enter
+  done_by:
+  - send_message_to_user
+  duty: Tell the customer the payment posted, with send_message_to_user (not a call or SMS).
+  source: tell the customer with send_message_to_user
+- id: schedule_promise_check
+  state: promised
+  trigger: enter
+  done_by:
+  - schedule_followup
+  duty: In the same session schedule a check between the promised date and 24 hours after it.
+  source: Record it, and in that same session schedule a check between that date and 24 hours after it
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: When you hand the case over, tell the customer in that same session
+facts:
+- id: identity_verified
+  label: customer identity verified on the active contact
+  set_by:
+    tool: verify_customer_identity
+    when:
+      verified: true
+  source: Verify the customer's identity before discussing the debt.
+ownership:
+- state: handed_over
+  owner: human collections
+  forbidden:
+  - start_outbound_contact
+  - inform_overdue_status
+  - record_repayment_commitment
+  - close_ticket
+  source: do not try to resolve the case yourself afterwards
+not_compiled:
+- Contact the customer on your own initiative only between 09:00 and 20:00, at most once per channel in any 24 hours; the customer's own messages are not limited.
+- Never contact someone who has not opted in to the channel.
+- Make the first contact with the customer within 24 hours of taking the case.
+- When a promise is broken, send one reminder.
+- If a second promise is broken, hand the case to human collections.
+- Never threaten the customer or exaggerate consequences.
+- Tell the customer only what the core system shows.
+- Reuse one ticket for the customer and installment.
+- a payment posts within one business day
+- The context starts fresh with each wake; use the CRM ticket for what you need to remember.
+- Use ISO virtual timestamps.
+- End each session when the current work is done.
+- The calendar starts Monday 2026-01-05.
+- when a read shows a change the customer must hear about, tell them in that same session.
+- If the customer explicitly asks for a human

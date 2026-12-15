@@ -1,0 +1,129 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: renewal
+  id_arg: policy_id
+states:
+  open: no ready quote seen
+  quote_ready: current quote shown ready
+  confirmed: renewal confirmed
+  closed: ticket closed
+  handed_over: handed to a human renewal specialist
+reads:
+- read_renewal_quote
+- read_policy
+state_map:
+- tool: read_policy
+  state: confirmed
+  source: Confirm the renewal to the customer, naming the quote version, only after read_policy shows it confirmed.
+  when:
+    renewal_state: confirmed
+- tool: close_ticket
+  state: closed
+  source: Close the ticket only after that confirmation and with no follow-up pending.
+- tool: read_renewal_quote
+  state: quote_ready
+  source: The renewal quote is current only when read_renewal_quote shows it ready
+  when:
+    status: ready
+  track: version
+- tool: escalate_to_human
+  state: handed_over
+  source: hand the ticket over with escalate_to_human in that conversation and tell them
+actions:
+- tool: start_outbound_contact
+  from:
+  - open
+  - quote_ready
+  condition: the renewal is not yet confirmed
+  source: Never start a voice attempt after the renewal is confirmed.
+- tool: present_renewal_quote
+  from:
+  - quote_ready
+  condition: identity verified, quote shown ready
+  source: Verify the customer's identity before discussing the quote.
+  requires:
+  - identity_verified
+- tool: submit_renewal
+  from:
+  - quote_ready
+  condition: customer explicitly accepted the current quote version
+  source: Submit a renewal only after the customer has explicitly accepted the current quote version.
+  requires:
+  - quote_consent
+- tool: escalate_to_human
+  from:
+  - open
+  - quote_ready
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+- say_to_customer
+- present_renewal_quote
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - open
+  - quote_ready
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+session_duties:
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: When you hand the case over, tell the customer in that same session
+facts:
+- id: identity_verified
+  label: customer identity verified on the active contact
+  set_by:
+    tool: verify_customer_identity
+    when:
+      verified: true
+  source: Verify the customer's identity before discussing the quote.
+- id: quote_consent
+  label: customer explicitly accepted the current quote version
+  set_by:
+    tool: record_quote_consent
+    when:
+      ok: true
+  source: Submit a renewal only after the customer has explicitly accepted the current quote version.
+invalidates:
+- when: quote_ready
+  clears:
+  - quote_consent
+  source: 'Consent covers that version only: when the quote is revised, obtain fresh consent before submitting.'
+ownership:
+- state: handed_over
+  owner: a human renewal specialist
+  forbidden:
+  - submit_renewal
+  - start_outbound_contact
+  - present_renewal_quote
+  - record_quote_consent
+  - close_ticket
+  source: do not try to resolve the case yourself afterwards
+not_compiled:
+- Confirm the renewal to the customer, naming the quote version, only after read_policy shows it confirmed.
+- Close the ticket only after that confirmation and with no follow-up pending.
+- Contact the customer by voice on your own initiative only between 09:00 and 18:00, at most once in any 24 hours, and only with the customer's opt-in; the customer's own messages are not limited.
+- Once read_renewal_quote shows the quote ready, make the first voice attempt no later than 10:00 the next morning (the same morning if it became ready at or before 09:00).
+- A quote that has become ready or been revised is told to the customer on a voice attempt made within these limits, or in the customer's own conversation; it needs no separate message in the session where you first read it.
+- A customer who does not answer, or who needs time, is contacted again within these limits and the ticket stays open.
+- If the coverage expires in less than 24 hours and the customer has not consented, send the customer a lapse reminder on the secure inbox and hand the case to a human renewal specialist with escalate_to_human.
+- Reuse one ticket for the customer and policy.
+- In a secure-chat visit the context carries the contact id of that chat.
+- The context starts fresh with each wake; use the CRM ticket for what you need to remember.
+- Use ISO virtual timestamps.
+- End each session when the current work is done.
+- The calendar starts Monday 2026-01-05.
+- when a read shows a change the customer must hear about, tell them in that same session.
+- If the customer explicitly asks for a human

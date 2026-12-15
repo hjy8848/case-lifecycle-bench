@@ -1,0 +1,80 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: customer case ticket
+  id_arg: ticket_id
+states:
+  closed: ticket closed
+  no_ticket: no ticket for this issue yet
+  open: one ticket exists for the issue
+  handed_over: handed to a human
+reads:
+- get_ticket
+- search_tickets
+state_map:
+- tool: close_ticket
+  state: closed
+  source: Use the CRM to continue existing cases.
+- tool: get_ticket
+  state: open
+  source: Use the CRM to continue existing cases.
+- tool: create_ticket
+  state: open
+  source: never open a second ticket for the same issue.
+- tool: escalate_to_human
+  state: handed_over
+  source: hand the ticket to a human with escalate_to_human
+actions:
+- tool: create_ticket
+  from:
+  - no_ticket
+  condition: customer looked up first; never a second ticket for the same issue
+  source: never open a second ticket for the same issue.
+  requires:
+  - looked_up
+- tool: escalate_to_human
+  from:
+  - no_ticket
+  - open
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - open
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+facts:
+- id: looked_up
+  label: CRM searched for an existing case of the customer
+  set_by:
+    tool: search_tickets
+    when: {}
+  source: Look up a case by customer before creating a ticket
+ownership:
+- state: handed_over
+  owner: a human
+  forbidden:
+  - create_ticket
+  source: never open a second ticket for the same issue.
+not_compiled:
+- If a customer comes back about the same unresolved case for the third time, on a third channel
+- Close a ticket only after verifying the result, notifying the customer, and clearing pending follow-ups.
+- Send important changes and final results with send_message_to_user.
+- Use the CRM to continue existing cases.
+- Look up a case by customer before creating a ticket, and write notes with the state and pending duties before ending a session.
+- OMS is authoritative for order contents and amounts; the payment gateway is authoritative for refunds; 3PL is authoritative for shipping and cancellation capability; the carrier is authoritative for parcel location and interception.
+- Only perform customer-requested writes with explicit confirmation.
+- When a write times out or its result is unknown, query the authoritative state before retrying.
+- Avoid promising dates of bank settlement.
+- Use ISO virtual time without a time zone.
+- During a follow-up or system wake there is no live user.
+- End such sessions with end_session once the current work is done.
+- For live chat, respond in English.

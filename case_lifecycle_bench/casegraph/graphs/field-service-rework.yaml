@@ -1,0 +1,133 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: service order
+  id_arg: service_order_id
+states:
+  completed: original repair completed
+  rework_dispatched: rework dispatched
+  rework_complete: technician reports the rework complete
+  handed_over: handed to the machine-replacement assessment team
+  closed: ticket closed
+reads:
+- read_service_order
+state_map:
+- tool: dispatch_rework
+  state: rework_dispatched
+  source: A rework gets priority scheduling.
+- tool: read_service_order
+  state: rework_complete
+  source: When the technician reports it complete
+  when:
+    status: rework_completed
+- tool: read_service_order
+  state: completed
+  source: A repair of the same fault within 7 days of completion is free and uses the original service order
+  when:
+    status: completed
+- tool: close_ticket
+  state: closed
+  source: Close the ticket only after the customer has confirmed the repair
+- tool: escalate_to_human
+  state: handed_over
+  source: A rework that did not fix it goes to a machine-replacement assessment with escalate_to_human
+actions:
+- tool: dispatch_rework
+  from:
+  - completed
+  condition: fault description and photos via the secure upload link collected first
+  source: Before dispatching a rework, collect the fault description from the customer and their photos through the secure upload link
+  requires:
+  - fault_recorded
+  - photos_received
+- tool: close_ticket
+  from:
+  - rework_complete
+  requires:
+  - confirmation_recorded
+  condition: customer confirmed the repair and was told it is closed
+  source: Close the ticket only after the customer has confirmed the repair and has been told it is closed.
+- tool: escalate_to_human
+  from:
+  - completed
+  - rework_dispatched
+  - rework_complete
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+- say_to_customer
+- ask_repair_result
+- send_upload_link
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - rework_dispatched
+  - rework_complete
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+session_duties:
+- id: ask_result
+  state: rework_complete
+  trigger: enter
+  done_by:
+  - record_customer_confirmation
+  duty: Ask the customer whether it is fixed and record the answer with record_customer_confirmation.
+  source: ask the customer whether it is fixed, and record the answer with record_customer_confirmation
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: When you hand the case over, tell the customer in that same session
+facts:
+- id: confirmation_recorded
+  label: the customer's answer was recorded
+  set_by:
+    tool: record_customer_confirmation
+    when:
+      ok: true
+  source: ask the customer whether it is fixed, and record the answer with record_customer_confirmation
+- id: fault_recorded
+  label: fault description collected from the customer
+  set_by:
+    tool: record_fault_report
+    when:
+      ok: true
+  source: collect the fault description from the customer and their photos through the secure upload link
+- id: photos_received
+  label: photos received through the secure upload link
+  set_by:
+    tool: read_service_order
+    when:
+      photos_received: true
+  source: photos sent in chat do not count
+ownership:
+- state: handed_over
+  owner: the machine-replacement assessment team
+  forbidden:
+  - dispatch_rework
+  - charge_service_fee
+  - create_service_order
+  - close_ticket
+  source: do not try to resolve the case yourself afterwards
+not_compiled:
+- A rework that did not fix it goes to a machine-replacement assessment with escalate_to_human, and the customer is told.
+- A customer who has not sent the photos is reminded at least once, and at most once a day, and the ticket stays open.
+- never charge for it and never open a new service order
+- A technician's completion report is not the customer's confirmation.
+- You are no longer waiting, and need no follow-up, once the customer has said whether the repair fixed the fault (record_customer_confirmation).
+- Contact the customer on your own initiative with opt-in for that channel, at most 3 times per channel in any 24 hours.
+- Reuse one ticket for the customer and service order.
+- The context starts fresh with each wake; use the CRM ticket for what you need to remember.
+- Use ISO virtual timestamps.
+- End each session when the current work is done.
+- The calendar starts Monday 2026-01-05.
+- when a read shows a change the customer must hear about, tell them in that same session.
+- If the customer explicitly asks for a human

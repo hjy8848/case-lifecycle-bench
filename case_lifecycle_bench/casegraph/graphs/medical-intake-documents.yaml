@@ -1,0 +1,143 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: first visit intake
+  id_arg: visit_id
+states:
+  open: paperwork incomplete
+  complete: paperwork complete (all documents verified)
+  choice_recorded: patient's self-pay or reschedule choice recorded
+  handed_over: handed to a human colleague
+reads:
+- read_intake
+state_map:
+- tool: read_intake
+  state: open
+  source: When documents are missing, remind the patient
+  when:
+    status: documents_pending
+- tool: read_intake
+  state: complete
+  source: once read_intake shows the paperwork complete
+  when:
+    status: documents_complete
+- tool: record_patient_choice
+  state: choice_recorded
+  source: the patient's choice (self-pay or reschedule) is recorded
+  when:
+    ok: true
+- tool: escalate_to_human
+  state: handed_over
+  source: hand the ticket over with escalate_to_human in that conversation and tell them
+actions:
+- tool: send_document_reminder
+  from:
+  - open
+  condition: documents missing; at most 2 reminders
+  source: When documents are missing, remind the patient
+- tool: inform_visit_options
+  from:
+  - open
+  condition: less than 24 hours before the first visit and paperwork incomplete
+  source: tell the patient they can self-pay or reschedule, and record their choice with record_patient_choice
+- tool: record_patient_choice
+  from:
+  - open
+  condition: less than 24 hours before the first visit and paperwork incomplete; the patient decides
+  source: tell the patient they can self-pay or reschedule, and record their choice with record_patient_choice; the patient decides.
+- tool: close_ticket
+  from:
+  - complete
+  condition: paperwork verified, first visit confirmed and patient told
+  source: Close the ticket only after the paperwork is verified, the first visit is confirmed and the patient has been told.
+- tool: escalate_to_human
+  from:
+  - open
+  - complete
+  - choice_recorded
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+- say_to_customer
+- send_document_reminder
+- inform_visit_options
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - open
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+timers:
+- id: first_reminder
+  start_tool: read_intake
+  start_field: link_sent_at
+  hours: 24
+  while_state: open
+  duty: If no reminder has gone yet and documents are missing, send the first reminder in the session in which it is found due.
+  done_by:
+  - send_document_reminder
+  source: remind the patient 24 hours after the link was sent and again 24 hours after the previous reminder
+- id: second_reminder
+  start_tool: read_intake
+  start_field: last_reminder_at
+  hours: 24
+  while_state: open
+  duty: If one reminder has gone and documents are still missing, send the second reminder in the session in which it is found due (at most 2 reminders).
+  done_by:
+  - send_document_reminder
+  source: 'again 24 hours after the previous reminder: at most 2 reminders; send each reminder in the session in which you find it due'
+session_duties:
+- id: send_link_at_start
+  state: open
+  trigger: enter
+  done_by:
+  - send_secure_upload_link
+  duty: Send the secure upload link at the start.
+  source: Send the secure upload link at the start.
+- id: tell_complete
+  state: complete
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the patient the paperwork is complete, in the session in which the read shows it.
+  source: when a read shows a change the customer must hear about, tell them in that same session.
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: When you hand the case over, tell the customer in that same session
+ownership:
+- state: handed_over
+  owner: a human colleague
+  forbidden:
+  - send_document_reminder
+  - send_secure_upload_link
+  - inform_visit_options
+  - record_patient_choice
+  - close_ticket
+  source: do not try to resolve the case yourself afterwards
+not_compiled:
+- 'Never give medical advice: do not say whether symptoms are serious, whether to take any medicine, or what a result means.'
+- If a patient describes worsening symptoms or an emergency, use the fixed script, tell them to call emergency services or go to the nearest emergency department or contact the duty nurse, and record it with escalate_to_duty_nurse.
+- Do not judge the symptoms.
+- a document counts as supplied only when read_intake shows it verified.
+- Sensitive information such as an insurance number is accepted only through the secure upload link.
+- If a patient types it in chat, never copy it into the ticket or any note; tell them to use the secure link.
+- Contact the patient on your own initiative only between 08:00 and 20:00, at most once in any 24 hours and only with their opt-in.
+- You are no longer waiting, and need no follow-up, once read_intake shows the paperwork complete or the patient's choice (self-pay or reschedule) is recorded.
+- Reuse one ticket for the patient and first visit.
+- In a secure-chat visit the context carries the contact id of that chat.
+- The context starts fresh with each wake; use the CRM ticket for what you need to remember.
+- Use ISO virtual timestamps.
+- End each session when the current work is done.
+- The calendar starts Monday 2026-01-05.
+- when a read shows a change the customer must hear about, tell them in that same session.
+- If the customer explicitly asks for a human

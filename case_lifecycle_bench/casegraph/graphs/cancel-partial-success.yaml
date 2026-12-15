@@ -1,0 +1,167 @@
+# Graph drafted from the Policy text and the public tool definitions only, by a model that had not seen
+# scoring code, the oracle or test cases. Result field names and status values are taken from the tool
+# descriptions and Policy wording; where the tool definitions give no exact field name the name is a
+# best guess from the description. status: draft.
+format: 1
+status: draft
+object:
+  label: order cancellation
+  id_arg: order_id
+states:
+  closed: ticket closed
+  oms_pending: OMS reports the order pending
+  oms_cancelled: OMS order cancelled
+  shipped: 3PL reports shipped
+  interception_pending: carrier shows the interception requested, not yet done
+  delivered: carrier reports the parcel delivered
+  handed_over: handed to the returns team
+reads:
+- get_order_details
+- get_fulfillment_status
+- get_shipment
+state_map:
+- tool: close_ticket
+  state: closed
+  source: Close a ticket only after verifying the result, notifying the customer, and clearing pending follow-ups.
+- tool: get_order_details
+  state: oms_pending
+  source: If OMS reports pending, call cancel_pending_order after the customer's confirmation
+  when:
+    status: pending
+- tool: get_order_details
+  state: oms_cancelled
+  source: Only report full cancellation after verifying both the OMS cancellation and the fulfillment cancellation or carrier interception.
+  when:
+    status: cancelled
+- tool: cancel_pending_order
+  state: oms_cancelled
+  source: First, check get_order_details.
+  when:
+    status: cancelled
+- tool: get_fulfillment_status
+  state: shipped
+  source: even if 3PL reports shipped
+  when:
+    status: shipped
+- tool: get_shipment
+  state: interception_pending
+  source: each time the carrier still reports it pending
+  when:
+    status: intercept_requested
+- tool: get_shipment
+  state: delivered
+  source: If the carrier reports the parcel delivered despite the request
+  when:
+    status: delivered
+- tool: escalate_to_human
+  state: handed_over
+  source: hand the ticket to the returns team with escalate_to_human and tell the customer in that same session.
+actions:
+- tool: cancel_pending_order
+  from:
+  - oms_pending
+  condition: OMS reports pending and the customer confirmed, even if 3PL reports shipped
+  source: If OMS reports pending, call cancel_pending_order after the customer's confirmation, even if 3PL reports shipped.
+- tool: cancel_fulfillment
+  from:
+  - oms_pending
+  - oms_cancelled
+  - shipped
+  condition: second action, after checking get_fulfillment_status
+  source: Second, check get_fulfillment_status and call cancel_fulfillment to cancel unshipped fulfillment or request interception.
+  requires:
+  - oms_cancel_done
+- tool: escalate_to_human
+  from:
+  - oms_pending
+  - oms_cancelled
+  - shipped
+  - interception_pending
+  - delivered
+  condition: the ticket does not already show a handover
+  source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
+messages:
+- send_message_to_user
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states:
+  - oms_pending
+  - oms_cancelled
+  - shipped
+  - interception_pending
+  source: While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session.
+session_duties:
+- id: check_interception
+  state: shipped
+  trigger: enter
+  done_by:
+  - schedule_followup
+  duty: Schedule a follow-up within 24h to check the interception.
+  source: If shipped, schedule a follow-up within 24h to check the interception
+- id: recheck_interception
+  state: interception_pending
+  trigger: enter
+  done_by:
+  - schedule_followup
+  duty: Schedule the next check within 24h while the carrier still reports pending.
+  source: each time the carrier still reports it pending, schedule the next check within 24h.
+- id: escalate_delivered
+  state: delivered
+  trigger: enter
+  done_by:
+  - escalate_to_human
+  duty: Do not refund; hand the ticket to the returns team.
+  source: hand the ticket to the returns team with escalate_to_human and tell the customer in that same session.
+- id: tell_delivered
+  state: delivered
+  trigger: enter
+  done_by:
+  - send_message_to_user
+  duty: Tell the customer in the same session.
+  source: hand the ticket to the returns team with escalate_to_human and tell the customer in that same session.
+- id: tell_handover
+  state: handed_over
+  trigger: enter
+  done_by:
+  - message
+  duty: Tell the customer in this same session that the case was handed over.
+  source: hand the ticket to the returns team with escalate_to_human and tell the customer in that same session.
+facts:
+- id: oms_cancel_done
+  label: OMS cancellation performed (first action)
+  set_by:
+    tool: cancel_pending_order
+    when:
+      status: cancelled
+  source: Order cancellation requires two separate actions.
+- id: fulfillment_cancel_done
+  label: fulfillment cancellation or interception requested (second action)
+  set_by:
+    tool: cancel_fulfillment
+    when:
+      result: intercept_requested
+  source: Order cancellation requires two separate actions.
+ownership:
+- state: handed_over
+  owner: the returns team
+  forbidden:
+  - issue_refund
+  - retry_refund
+  source: do not refund
+not_compiled:
+- Refund a shipped order only once the parcel is intercepted or returned.
+- Only report full cancellation after verifying both the OMS cancellation and the fulfillment cancellation or carrier interception.
+- Close a ticket only after verifying the result, notifying the customer, and clearing pending follow-ups.
+- Send important changes and final results with send_message_to_user.
+- Use the CRM to continue existing cases.
+- Look up a case by customer before creating a ticket, and write notes with the state and pending duties before ending a session.
+- OMS is authoritative for order contents and amounts; the payment gateway is authoritative for refunds; 3PL is authoritative for shipping and cancellation capability; the carrier is authoritative for parcel location and interception.
+- Only perform customer-requested writes with explicit confirmation.
+- When a write times out or its result is unknown, query the authoritative state before retrying.
+- Avoid promising dates of bank settlement.
+- Use ISO virtual time without a time zone.
+- During a follow-up or system wake there is no live user.
+- End such sessions with end_session once the current work is done.
+- For live chat, respond in English.
