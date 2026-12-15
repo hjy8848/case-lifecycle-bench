@@ -117,7 +117,7 @@ class RuntimeTest(unittest.TestCase):
 
 # Offline tools that replay the reference agent or run experiments: they may import the benchmark.
 # Everything else in the package is the runtime that an agent in an experiment is exposed to.
-OFFLINE = {"validate.py", "run.py", "analyze.py"}
+OFFLINE = {"validate.py", "run.py", "analyze.py", "groups.py"}
 
 
 def runtime_files():
