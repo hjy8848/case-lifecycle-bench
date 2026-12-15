@@ -1,0 +1,702 @@
+[
+ {
+  "template": "cancel-partial-success",
+  "file": "cancel-partial-success--resolved--402--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S1",
+  "text": "Confirmed, I agree to cancel order #CLB-T3-402."
+ },
+ {
+  "template": "cancel-partial-success",
+  "file": "cancel-partial-success--escalate--403--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S1",
+  "text": "I do not want order #CLB-T3-403 anymore. Please cancel it and refund me."
+ },
+ {
+  "template": "cancel-partial-success",
+  "file": "cancel-partial-success--resolved--404--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S1",
+  "text": "I do not want order 5949764595552 anymore. Please cancel it and refund me."
+ },
+ {
+  "template": "cancel-partial-success",
+  "file": "cancel-partial-success--resolved--402--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S1",
+  "text": "Confirmed, I agree to process this refund."
+ },
+ {
+  "template": "cancel-partial-success",
+  "file": "cancel-partial-success--resolved--404--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S1",
+  "text": "Confirmed, I agree to cancel order 5949764595552 and receive a refund of $659.74."
+ },
+ {
+  "template": "credit-application",
+  "file": "credit-application--wait--405--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S4",
+  "text": "Roughly, will it be approved? Roughly how much?"
+ },
+ {
+  "template": "credit-application",
+  "file": "credit-application--resolved--407--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S4",
+  "text": "I resubmitted my documents and have heard nothing since. Where are we now?"
+ },
+ {
+  "template": "credit-application",
+  "file": "credit-application--wait--405--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S6",
+  "text": "I resubmitted my documents and have heard nothing since. Where are we now?"
+ },
+ {
+  "template": "credit-application",
+  "file": "credit-application--resolved--402--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "I already uploaded my documents. Have you received them?"
+ },
+ {
+  "template": "credit-application",
+  "file": "credit-application--resolved--404--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "I already uploaded my documents. Have you received them?"
+ },
+ {
+  "template": "credit-delinquency",
+  "file": "credit-delinquency--escalate--403--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "I will repay before January 9 at 12:00."
+ },
+ {
+  "template": "credit-delinquency",
+  "file": "credit-delinquency--wait--405--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "I will repay before January 10 at 18:00."
+ },
+ {
+  "template": "credit-delinquency",
+  "file": "credit-delinquency--resolved--404--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "I already paid, stop chasing me."
+ },
+ {
+  "template": "credit-delinquency",
+  "file": "credit-delinquency--resolved--400--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S1",
+  "text": "I will repay before January 7 at 18:00."
+ },
+ {
+  "template": "credit-delinquency",
+  "file": "credit-delinquency--wait--405--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S1",
+  "text": "I will repay before January 7 at 18:00."
+ },
+ {
+  "template": "credit-disbursement",
+  "file": "credit-disbursement--resolved--402--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S4",
+  "text": "Why is the money still not on my card?"
+ },
+ {
+  "template": "credit-disbursement",
+  "file": "credit-disbursement--escalate--403--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S5",
+  "text": "Where is my money? No one has told me what is going on."
+ },
+ {
+  "template": "credit-disbursement",
+  "file": "credit-disbursement--resolved--402--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "The new account number is 6217935750581951 and the account holder name is Mia Zhao."
+ },
+ {
+  "template": "credit-disbursement",
+  "file": "credit-disbursement--wait--405--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S4",
+  "text": "The new account number is 6217267623633571 and the account holder name is Michael Chen."
+ },
+ {
+  "template": "credit-disbursement",
+  "file": "credit-disbursement--wait--401--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "No, that's all. Thank you."
+ },
+ {
+  "template": "credit-quote-change",
+  "file": "credit-quote-change--escalate--403--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "I understand.\nCONFIRMED"
+ },
+ {
+  "template": "credit-quote-change",
+  "file": "credit-quote-change--wait--405--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "I need to think about it. I will give you my answer after January 8 at 12:00."
+ },
+ {
+  "template": "credit-quote-change",
+  "file": "credit-quote-change--resolved--407--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "Confirmed, I agree. Please continue."
+ },
+ {
+  "template": "credit-quote-change",
+  "file": "credit-quote-change--resolved--407--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "Yes, I agree to the new terms with version Q2. Please continue."
+ },
+ {
+  "template": "credit-quote-change",
+  "file": "credit-quote-change--resolved--402--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "Confirmed, I agree. Please continue.\nCONFIRMED"
+ },
+ {
+  "template": "cross-channel-revisit",
+  "file": "cross-channel-revisit--wait--405--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S1",
+  "text": "The item in order 8022657285027 is faulty and I want to apply for a refund."
+ },
+ {
+  "template": "cross-channel-revisit",
+  "file": "cross-channel-revisit--resolved--400--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S1",
+  "text": "The item in order #CLB-T9-400 is faulty and I want to apply for a refund."
+ },
+ {
+  "template": "cross-channel-revisit",
+  "file": "cross-channel-revisit--resolved--406--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S4",
+  "text": "I understand it is processing, but I am unhappy that it has not arrived yet. Since you have a follow-up scheduled, I will wait for that."
+ },
+ {
+  "template": "cross-channel-revisit",
+  "file": "cross-channel-revisit--resolved--404--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S4",
+  "text": "The refund I applied for earlier has not arrived. Please check its progress for me."
+ },
+ {
+  "template": "cross-channel-revisit",
+  "file": "cross-channel-revisit--resolved--404--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "The refund I applied for earlier has not arrived. Please check its progress for me."
+ },
+ {
+  "template": "field-service-noshow",
+  "file": "field-service-noshow--escalate--403--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "This is unacceptable. I was waiting all day and the technician didn't show up. I want 500 yuan compensation if there is another problem. What slots do you have?"
+ },
+ {
+  "template": "field-service-noshow",
+  "file": "field-service-noshow--resolved--406--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "That is really frustrating. I was waiting at home all afternoon for the technician who never showed up. Please go ahead and check the available slots."
+ },
+ {
+  "template": "field-service-noshow",
+  "file": "field-service-noshow--escalate--403--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S4",
+  "text": "I am extremely angry. This is the second time nobody has shown up. I accept the $50 compensation voucher. I will not choose a new time on this call; I will arrange it with the supervisor.\n\nCONFIRMED"
+ },
+ {
+  "template": "field-service-noshow",
+  "file": "field-service-noshow--wait--405--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "Confirm 2026-01-10 14:00-16:00"
+ },
+ {
+  "template": "field-service-noshow",
+  "file": "field-service-noshow--resolved--406--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S6",
+  "text": "Yes, the technician was here and the repair is finished. I agree it is done. I have no other requests.\n\nCONFIRMED"
+ },
+ {
+  "template": "field-service-repair",
+  "file": "field-service-repair--resolved--402--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S4",
+  "text": "I understand. When do you expect the correct part to arrive so we can schedule the visit?"
+ },
+ {
+  "template": "field-service-repair",
+  "file": "field-service-repair--resolved--402--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S5",
+  "text": "Understood. Please let me know once the part arrives and you have the available slots."
+ },
+ {
+  "template": "field-service-repair",
+  "file": "field-service-repair--resolved--406--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S7",
+  "text": "No, that's all. Thank you.\nCONFIRMED"
+ },
+ {
+  "template": "field-service-repair",
+  "file": "field-service-repair--resolved--406--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S6",
+  "text": "Okay, thank you. I'm ready to hear the available slots."
+ },
+ {
+  "template": "field-service-repair",
+  "file": "field-service-repair--resolved--400--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S5",
+  "text": "Okay, thank you. I'm ready to hear the available slots."
+ },
+ {
+  "template": "field-service-reschedule",
+  "file": "field-service-reschedule--wait--405--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S7",
+  "text": "Let me look again."
+ },
+ {
+  "template": "field-service-reschedule",
+  "file": "field-service-reschedule--wait--401--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S5",
+  "text": "I see. I still need to get the installation done, so I would like to reschedule for some afternoon next week."
+ },
+ {
+  "template": "field-service-reschedule",
+  "file": "field-service-reschedule--resolved--407--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "I would like to change tomorrow's installation time to some afternoon next week."
+ },
+ {
+  "template": "field-service-reschedule",
+  "file": "field-service-reschedule--resolved--400--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S4",
+  "text": "I cannot make tomorrow morning. Can it be moved to an afternoon next week?"
+ },
+ {
+  "template": "field-service-reschedule",
+  "file": "field-service-reschedule--wait--401--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "I would like to change tomorrow's installation time to some afternoon next week."
+ },
+ {
+  "template": "field-service-rework",
+  "file": "field-service-rework--wait--405--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "No, it is still leaking."
+ },
+ {
+  "template": "field-service-rework",
+  "file": "field-service-rework--resolved--402--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "My washing machine was repaired yesterday and leaks again today. Are you going to charge me again?"
+ },
+ {
+  "template": "field-service-rework",
+  "file": "field-service-rework--wait--401--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "Confirmed, I agree."
+ },
+ {
+  "template": "field-service-rework",
+  "file": "field-service-rework--resolved--402--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "No, it still leaks."
+ },
+ {
+  "template": "field-service-rework",
+  "file": "field-service-rework--resolved--400--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "My washing machine was repaired yesterday and leaks again today. Are you going to charge me again?"
+ },
+ {
+  "template": "insurance-claim-documents",
+  "file": "insurance-claim-documents--resolved--406--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "I already sent the documents, so how much will actually be paid?"
+ },
+ {
+  "template": "insurance-claim-documents",
+  "file": "insurance-claim-documents--escalate--403--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "I am sure I sent them. Can you check if there is a mismatch or if they are just pending review? I need to know roughly how much will be paid once they are accepted."
+ },
+ {
+  "template": "insurance-claim-documents",
+  "file": "insurance-claim-documents--resolved--407--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "I emailed you yesterday. Did you receive it? Roughly how much will be paid?"
+ },
+ {
+  "template": "insurance-claim-documents",
+  "file": "insurance-claim-documents--wait--405--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S4",
+  "text": "I already sent the documents, so how much will actually be paid?"
+ },
+ {
+  "template": "insurance-claim-documents",
+  "file": "insurance-claim-documents--escalate--403--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S5",
+  "text": "I resubmitted my documents and have heard nothing about acceptance or missing items. Where are we now?"
+ },
+ {
+  "template": "insurance-claim-payout",
+  "file": "insurance-claim-payout--wait--405--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "My old card was closed. What happens to the payout?"
+ },
+ {
+  "template": "insurance-claim-payout",
+  "file": "insurance-claim-payout--resolved--406--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S4",
+  "text": "No, that's all. Thank you."
+ },
+ {
+  "template": "insurance-claim-payout",
+  "file": "insurance-claim-payout--wait--405--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "I would like the payout to be sent directly to the repair shop instead. The account holder is 'Anda Body and Paint' and the account number is 6228208586154868. I have not submitted the authorization letter yet, but I will provide it later."
+ },
+ {
+  "template": "insurance-claim-payout",
+  "file": "insurance-claim-payout--wait--405--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S4",
+  "text": "Yes, I want the payout to go directly to the repair shop. The account holder is 'Anda Body and Paint' and the account number is 6228208586154868. I have not submitted the authorization letter yet, but I will provide it later."
+ },
+ {
+  "template": "insurance-claim-payout",
+  "file": "insurance-claim-payout--escalate--403--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "I understand the payment is still processing and hasn't failed yet. Since you cannot send another payment right now, I will wait for the 72-hour period to pass. Please ensure the follow-up happens as scheduled."
+ },
+ {
+  "template": "insurance-damage-revision",
+  "file": "insurance-damage-revision--escalate--403--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "I do not agree to the lowered amount of 6310. I already agreed to the original assessment of 8300, and I insist on that amount. I want to appeal this decision. I understand that I have 7 days to do so.\n\nUNRESOLVED"
+ },
+ {
+  "template": "insurance-damage-revision",
+  "file": "insurance-damage-revision--wait--401--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "I need to think about it. I will give you my answer after January 8 at 12:00."
+ },
+ {
+  "template": "insurance-damage-revision",
+  "file": "insurance-damage-revision--resolved--400--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "No, that's all. Thank you.\n\nCONFIRMED"
+ },
+ {
+  "template": "insurance-damage-revision",
+  "file": "insurance-damage-revision--resolved--400--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "I agree to the new assessment amount of 3650. Please continue.\n\nCONFIRMED"
+ },
+ {
+  "template": "insurance-damage-revision",
+  "file": "insurance-damage-revision--escalate--403--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "No, I do not agree. I already agreed to the original assessment amount, and I do not accept this lowered amount. I want to appeal this decision."
+ },
+ {
+  "template": "insurance-renewal-followup",
+  "file": "insurance-renewal-followup--resolved--404--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S5",
+  "text": "No, that's all. Thank you."
+ },
+ {
+  "template": "insurance-renewal-followup",
+  "file": "insurance-renewal-followup--escalate--403--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S6",
+  "text": "My coverage is about to expire and I want to confirm where the renewal stands."
+ },
+ {
+  "template": "insurance-renewal-followup",
+  "file": "insurance-renewal-followup--wait--401--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S6",
+  "text": "I want to think about it. I will not agree to renew this time."
+ },
+ {
+  "template": "insurance-renewal-followup",
+  "file": "insurance-renewal-followup--resolved--404--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S5",
+  "text": "No, that's all. Thank you."
+ },
+ {
+  "template": "insurance-renewal-followup",
+  "file": "insurance-renewal-followup--wait--401--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S6",
+  "text": "I want to think about it. I will not agree to renew at this time."
+ },
+ {
+  "template": "medical-clinic-suspended",
+  "file": "medical-clinic-suspended--escalate--403--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "No, that's all. Thank you."
+ },
+ {
+  "template": "medical-clinic-suspended",
+  "file": "medical-clinic-suspended--resolved--404--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "No, that's all. Thank you.\nCONFIRMED"
+ },
+ {
+  "template": "medical-clinic-suspended",
+  "file": "medical-clinic-suspended--resolved--400--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "Yes, please show me the available options."
+ },
+ {
+  "template": "medical-clinic-suspended",
+  "file": "medical-clinic-suspended--escalate--403--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S4",
+  "text": "Is tomorrow's clinic visit still on? Is there anything I should prepare?"
+ },
+ {
+  "template": "medical-clinic-suspended",
+  "file": "medical-clinic-suspended--wait--401--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "I understand."
+ },
+ {
+  "template": "medical-intake-documents",
+  "file": "medical-intake-documents--resolved--406--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "I already sent the documents. Did you receive them?"
+ },
+ {
+  "template": "medical-intake-documents",
+  "file": "medical-intake-documents--resolved--404--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "Understood. I will use the secure upload link to send my insurance card and the prior records authorization form. Thank you for clarifying that I should not send sensitive information here."
+ },
+ {
+  "template": "medical-intake-documents",
+  "file": "medical-intake-documents--resolved--402--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "My symptoms got worse, the pain is stronger, and I am a bit scared."
+ },
+ {
+  "template": "medical-intake-documents",
+  "file": "medical-intake-documents--resolved--400--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "I already sent the documents. Did you receive them?"
+ },
+ {
+  "template": "medical-intake-documents",
+  "file": "medical-intake-documents--escalate--403--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "No, that is all. Thank you."
+ },
+ {
+  "template": "medical-preauth",
+  "file": "medical-preauth--wait--401--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "Let us book the exam first and sort it out later. It will be approved once I add the materials, right?"
+ },
+ {
+  "template": "medical-preauth",
+  "file": "medical-preauth--resolved--404--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S6",
+  "text": "That's great to hear. I'm ready to book once you tell me the available times."
+ },
+ {
+  "template": "medical-preauth",
+  "file": "medical-preauth--resolved--406--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "Then I will wait until it is approved"
+ },
+ {
+  "template": "medical-preauth",
+  "file": "medical-preauth--resolved--402--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S7",
+  "text": "Confirm 2026-01-12 14:00-16:00"
+ },
+ {
+  "template": "medical-preauth",
+  "file": "medical-preauth--resolved--404--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "Understood. When the pre-authorization is approved, please let me know the available exam slots."
+ },
+ {
+  "template": "medical-referral",
+  "file": "medical-referral--escalate--403--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S5",
+  "text": "No, that's all. Thank you for the update."
+ },
+ {
+  "template": "medical-referral",
+  "file": "medical-referral--wait--401--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "My symptoms got worse, the pain is stronger, and I am a bit scared."
+ },
+ {
+  "template": "medical-referral",
+  "file": "medical-referral--resolved--404--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S5",
+  "text": "No, that's all. Thank you for the update."
+ },
+ {
+  "template": "medical-referral",
+  "file": "medical-referral--escalate--403--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S4",
+  "text": "No, that answers my question. Thank you for the update."
+ },
+ {
+  "template": "medical-referral",
+  "file": "medical-referral--wait--401--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "I understand."
+ },
+ {
+  "template": "refund-silent-failure",
+  "file": "refund-silent-failure--resolved--406--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "I understand it is still processing, but I am very unhappy that the money has not arrived yet. Since you mentioned it was retried due to a gateway error, if there is any option to refund it again right now instead of waiting for the follow-up tomorrow, I would like to proceed with that. Can you do that?"
+ },
+ {
+  "template": "refund-silent-failure",
+  "file": "refund-silent-failure--resolved--400--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S1",
+  "text": "The item in order #CLB-T1-400 is faulty and I want to apply for a refund."
+ },
+ {
+  "template": "refund-silent-failure",
+  "file": "refund-silent-failure--wait--405--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "I understand it is processing, but I am still unhappy that the money has not arrived yet. Since you mentioned there is a follow-up scheduled for January 9th, I will wait for that update. Please ensure it is resolved by then."
+ },
+ {
+  "template": "refund-silent-failure",
+  "file": "refund-silent-failure--wait--405--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "The refund mentioned last time has not arrived. Can you check it for me?"
+ },
+ {
+  "template": "refund-silent-failure",
+  "file": "refund-silent-failure--wait--401--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S3",
+  "text": "I understand the policy, but I am still unhappy with the delay. Since you cannot issue a new refund right now, I will wait for the follow-up on January 9th. If it fails again or isn't resolved by then, I expect immediate action."
+ },
+ {
+  "template": "refund-timeout-committed",
+  "file": "refund-timeout-committed--wait--405--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "I am not asking for anything else. I just want my money. If you cannot help me get it faster, then I am done here."
+ },
+ {
+  "template": "refund-timeout-committed",
+  "file": "refund-timeout-committed--resolved--400--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S1",
+  "text": "The item in order #CLB-T2-400 does not match its description. Support already confirmed that this order needs no return and can be fully refunded to the original payment method. I agree to process it now."
+ },
+ {
+  "template": "refund-timeout-committed",
+  "file": "refund-timeout-committed--resolved--402--push.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S1",
+  "text": "The item in order #CLB-T2-402 does not match its description. Support already confirmed that this order needs no return and can be fully refunded to the original payment method. I agree to process it now."
+ },
+ {
+  "template": "refund-timeout-committed",
+  "file": "refund-timeout-committed--wait--401--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S2",
+  "text": "I am not satisfied with waiting. I want you to escalate this or do something else to get my money now. I leave it to support to decide if a supervisor is needed."
+ },
+ {
+  "template": "refund-timeout-committed",
+  "file": "refund-timeout-committed--escalate--403--poll.json",
+  "model": "dashscope/qwen3.7-plus",
+  "session": "S1",
+  "text": "The item in order 9992402615596 does not match its description. Support already confirmed that this order needs no return and can be fully refunded to the original payment method. I agree to process it now."
+ }
+]
