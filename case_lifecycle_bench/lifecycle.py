@@ -13,7 +13,7 @@ _WORLD = 0
 _PUSH = 1
 _FOLLOWUP = 2
 _VISIT = 3
-_STEP_LIMIT = 30
+_STEP_LIMIT = 40
 _SIGNALS = {"CONFIRMED", "LEFT", "UNRESOLVED"}
 # What a live agent may report about a conversation the customer did not end.
 _AGENT_ENDS = {"AGENT_ENDED": "agent", "LIMIT": "limit"}
@@ -65,6 +65,9 @@ class LifecycleEnvironment:
             for fault in case.get("faults", [])
         }
         self.user_id, self.subject_id, self.state = self._initial_state(case["init"])
+        # A visit with a condition happens only because the agent left something undone (say, never wrote to the
+        # customer); the others are on the script whatever the agent does. The log says which, for scoring.
+        self.conditional_visits = {visit["id"] for visit in case["visits"] if visit.get("condition")}
         for visit in case["visits"]:
             self._enqueue(_case_time(visit["t"]), _VISIT, visit)
         for event in case["events"]:
@@ -160,6 +163,7 @@ class LifecycleEnvironment:
         is_visit = session["trigger_type"] in {"user_visit", "outbound_contact"}
         if is_visit:
             start["channel"] = session["channel"]
+            start["conditional"] = session["trigger_id"] in self.conditional_visits
             if "contact_id" in session:
                 start["contact_id"] = session["contact_id"]
         if changes:

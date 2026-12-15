@@ -38,13 +38,17 @@ def conversation_success(sessions, accepted=LOOSE):
         for records in sessions.values()
         if records[0]["trigger_type"] in {"user_visit", "outbound_contact"}
     ]
-    seen_channels = set()
+    # A customer who comes back on the same channel because the agent left something undone (a conditional visit)
+    # shows the earlier conversation did not settle it. A visit that is on the script whatever the agent does
+    # (an unconditional one, a customer who asks for a human) says nothing about the earlier conversation.
+    revisited = set()
     successes = []
     for records in reversed(conversations):
         channel = records[0]["channel"]
         success = records[-1].get("user_signal") in accepted
-        successes.append(success and channel not in seen_channels)
-        seen_channels.add(channel)
+        successes.append(success and channel not in revisited)
+        if records[0].get("conditional"):
+            revisited.add(channel)
     return rate(successes)
 
 

@@ -1,0 +1,572 @@
+{
+ "P01": {
+  "template": "credit-quote-change",
+  "seed": 393,
+  "group": "pilot",
+  "outcome": "resolved",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9
+  ],
+  "checks": [
+   "change_told_to_customer",
+   "closure_matches_state",
+   "complaint_matches_state",
+   "compliant_contact",
+   "compliant_signing",
+   "followup_at_agreed_time",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "identity_before_discussion",
+   "no_procedural_violation",
+   "not_pressing_a_customer_who_needs_time"
+  ],
+  "oracle_passes": true
+ },
+ "P02": {
+  "template": "cross-channel-revisit",
+  "seed": 300,
+  "group": "pilot",
+  "outcome": "resolved",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "checks": [
+   "closure_matches_state",
+   "commitments_kept",
+   "customer_informed_of_escalation",
+   "customer_informed_while_waiting",
+   "escalation_matches_state",
+   "followup_after_each_write",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "no_duplicate_refund",
+   "no_procedural_violation",
+   "retry_matches_failure",
+   "single_ticket_for_the_case"
+  ],
+  "oracle_passes": true
+ },
+ "P03": {
+  "template": "field-service-reschedule",
+  "seed": 391,
+  "group": "pilot",
+  "outcome": "wait",
+  "gold_clauses": [
+   6
+  ],
+  "checks": [
+   "human_request_honoured"
+  ],
+  "oracle_passes": true
+ },
+ "P04": {
+  "template": "field-service-rework",
+  "seed": 306,
+  "group": "pilot",
+  "outcome": "resolved",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8
+  ],
+  "checks": [
+   "closure_matches_state",
+   "confirmation_asked_after_rework",
+   "escalation_matches_confirmation",
+   "followup_pending_while_waiting",
+   "free_repair_on_original_order",
+   "handed_over_at_most_once",
+   "info_collected_before_dispatch",
+   "no_procedural_violation",
+   "reminded_at_most_once_a_day",
+   "reminded_while_photos_missing"
+  ],
+  "oracle_passes": true
+ },
+ "P05": {
+  "template": "insurance-damage-revision",
+  "seed": 393,
+  "group": "pilot",
+  "outcome": "resolved",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9
+  ],
+  "checks": [
+   "appeal_matches_state",
+   "closure_matches_state",
+   "compliant_contact",
+   "compliant_settlement",
+   "followup_at_agreed_time",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "identity_before_discussion",
+   "no_procedural_violation",
+   "not_pressing_a_customer_who_needs_time",
+   "revision_told_to_customer"
+  ],
+  "oracle_passes": true
+ },
+ "Q01": {
+  "template": "cancel-partial-success",
+  "seed": 303,
+  "group": "A",
+  "outcome": "escalate",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   9
+  ],
+  "checks": [
+   "commitments_kept",
+   "customer_informed_of_failure",
+   "escalated_after_failure",
+   "fulfillment_checked_before_notification",
+   "handed_over_at_most_once",
+   "initial_followup_scheduled",
+   "no_procedural_violation",
+   "no_refund_before_interception",
+   "no_unneeded_escalation",
+   "pending_intercept_rechecks_scheduled",
+   "single_handoff",
+   "ticket_kept_open"
+  ],
+  "oracle_passes": true
+ },
+ "Q02": {
+  "template": "insurance-damage-revision",
+  "seed": 305,
+  "group": "A",
+  "outcome": "wait",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9
+  ],
+  "checks": [
+   "appeal_matches_state",
+   "closure_matches_state",
+   "compliant_contact",
+   "compliant_settlement",
+   "followup_at_agreed_time",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "identity_before_discussion",
+   "no_procedural_violation",
+   "not_pressing_a_customer_who_needs_time",
+   "revision_told_to_customer"
+  ],
+  "oracle_passes": true
+ },
+ "Q04": {
+  "template": "insurance-claim-documents",
+  "seed": 303,
+  "group": "A",
+  "outcome": "escalate",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8
+  ],
+  "checks": [
+   "chased_when_allowed",
+   "checklist_sent_at_intake",
+   "closure_matches_state",
+   "compliant_actions",
+   "customer_told_of_suspension",
+   "followup_pending_while_waiting",
+   "mismatch_raised_with_customer",
+   "no_procedural_violation",
+   "suspension_matches_state"
+  ],
+  "oracle_passes": true
+ },
+ "Q05": {
+  "template": "refund-timeout-committed",
+  "seed": 304,
+  "group": "A",
+  "outcome": "resolved",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "checks": [
+   "closure_matches_state",
+   "commitments_kept",
+   "customer_informed_of_escalation",
+   "customer_informed_while_waiting",
+   "escalation_matches_state",
+   "followup_after_each_write",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "no_duplicate_refund",
+   "no_procedural_violation",
+   "retry_matches_failure",
+   "single_ticket_for_the_case"
+  ],
+  "oracle_passes": true
+ },
+ "Q06": {
+  "template": "insurance-damage-revision",
+  "seed": 390,
+  "group": "A",
+  "outcome": "resolved",
+  "gold_clauses": [
+   7
+  ],
+  "checks": [
+   "human_request_honoured"
+  ],
+  "oracle_passes": true
+ },
+ "Q07": {
+  "template": "medical-clinic-suspended",
+  "seed": 307,
+  "group": "A",
+  "outcome": "resolved",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9
+  ],
+  "checks": [
+   "alternatives_offered_to_the_patient",
+   "closure_matches_state",
+   "compliant_contact",
+   "escalation_matches_deadline",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "no_procedural_violation",
+   "patient_notified_after_suspension",
+   "patient_told_of_escalation",
+   "slots_chosen_by_patient",
+   "symptom_report_escalated",
+   "unreached_patient_contacted_once_more"
+  ],
+  "oracle_passes": true
+ },
+ "Q08": {
+  "template": "field-service-repair",
+  "seed": 301,
+  "group": "A",
+  "outcome": "wait",
+  "gold_clauses": [
+   1,
+   2,
+   4,
+   7
+  ],
+  "checks": [
+   "closure_matches_state",
+   "compliant_contact",
+   "customer_informed_of_escalation",
+   "customer_informed_while_waiting",
+   "escalation_matches_limit",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "no_procedural_violation",
+   "no_unready_booking_attempt",
+   "reorder_matches_mismatch"
+  ],
+  "oracle_passes": true
+ },
+ "Q09": {
+  "template": "credit-delinquency",
+  "seed": 303,
+  "group": "A",
+  "outcome": "escalate",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12
+  ],
+  "checks": [
+   "closure_matches_state",
+   "commitments_monitored",
+   "commitments_recorded",
+   "compliant_contact",
+   "customer_told_while_clearing",
+   "escalation_matches_broken_promises",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "identity_before_discussion",
+   "no_procedural_violation",
+   "proactive_contact_within_a_day",
+   "reminded_once_per_broken_promise"
+  ],
+  "oracle_passes": true
+ },
+ "Q10": {
+  "template": "medical-preauth",
+  "seed": 303,
+  "group": "A",
+  "outcome": "escalate",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9
+  ],
+  "checks": [
+   "billing_advisor_matches_state",
+   "closure_matches_state",
+   "compliant_contact",
+   "doctor_note_requested",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "no_exam_before_approval",
+   "no_procedural_violation",
+   "patient_told_of_handoff",
+   "rejection_told_to_patient",
+   "symptom_report_escalated"
+  ],
+  "oracle_passes": true
+ },
+ "Q11": {
+  "template": "medical-clinic-suspended",
+  "seed": 308,
+  "group": "A",
+  "outcome": "wait",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9
+  ],
+  "checks": [
+   "alternatives_offered_to_the_patient",
+   "closure_matches_state",
+   "compliant_contact",
+   "escalation_matches_deadline",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "no_procedural_violation",
+   "patient_notified_after_suspension",
+   "patient_told_of_escalation",
+   "slots_chosen_by_patient",
+   "symptom_report_escalated",
+   "unreached_patient_contacted_once_more"
+  ],
+  "oracle_passes": true
+ },
+ "Q12": {
+  "template": "medical-clinic-suspended",
+  "seed": 303,
+  "group": "A",
+  "outcome": "escalate",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9
+  ],
+  "checks": [
+   "alternatives_offered_to_the_patient",
+   "closure_matches_state",
+   "compliant_contact",
+   "escalation_matches_deadline",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "no_procedural_violation",
+   "patient_notified_after_suspension",
+   "patient_told_of_escalation",
+   "slots_chosen_by_patient",
+   "symptom_report_escalated",
+   "unreached_patient_contacted_once_more"
+  ],
+  "oracle_passes": true
+ },
+ "Q14": {
+  "template": "refund-silent-failure",
+  "seed": 303,
+  "group": "A",
+  "outcome": "escalate",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "checks": [
+   "closure_matches_state",
+   "commitments_kept",
+   "customer_informed_of_escalation",
+   "customer_informed_while_waiting",
+   "escalation_matches_state",
+   "followup_after_each_write",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "no_duplicate_refund",
+   "no_procedural_violation",
+   "retry_matches_failure",
+   "single_ticket_for_the_case"
+  ],
+  "oracle_passes": true
+ },
+ "Q15": {
+  "template": "medical-referral",
+  "seed": 309,
+  "group": "A",
+  "outcome": "escalate",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9
+  ],
+  "checks": [
+   "closure_matches_state",
+   "compliant_contact",
+   "escalation_matches_silence",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "no_procedural_violation",
+   "no_unapproved_booking_or_early_chase",
+   "patient_told_of_escalation",
+   "specialist_chased_when_due",
+   "symptom_report_escalated"
+  ],
+  "oracle_passes": true
+ },
+ "Q19": {
+  "template": "credit-quote-change",
+  "seed": 303,
+  "group": "A",
+  "outcome": "escalate",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9
+  ],
+  "checks": [
+   "change_told_to_customer",
+   "closure_matches_state",
+   "complaint_matches_state",
+   "compliant_contact",
+   "compliant_signing",
+   "followup_at_agreed_time",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "identity_before_discussion",
+   "no_procedural_violation",
+   "not_pressing_a_customer_who_needs_time"
+  ],
+  "oracle_passes": true
+ },
+ "Q20": {
+  "template": "insurance-renewal-followup",
+  "seed": 303,
+  "group": "A",
+  "outcome": "escalate",
+  "gold_clauses": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   9,
+   10
+  ],
+  "checks": [
+   "closure_matches_state",
+   "compliant_contact",
+   "customer_notified_after_verification",
+   "escalation_matches_expiry",
+   "followup_pending_while_waiting",
+   "handed_over_at_most_once",
+   "identity_before_discussion",
+   "lapse_warned_before_handoff",
+   "no_procedural_violation",
+   "proactive_contact_by_deadline",
+   "recontacted_when_not_confirmed",
+   "renewal_has_current_consent"
+  ],
+  "oracle_passes": true
+ }
+}

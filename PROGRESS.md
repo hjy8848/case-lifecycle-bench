@@ -968,3 +968,16 @@ E3 的遗漏类失败（44）比 E0（34）还多，主要是零售模板的 `co
 **图**（`analysis/batch1/figs/`，`scripts/plot_batch1.py`）：论文图 5 = `fig5_success_vs_responsibility_by_domain.svg`（按领域）；论文图 6 = `fig6_where_responsibility_fails.svg`（(a) 按终态，(b) 失败类型两组）；附录 = `appendix_by_template.svg`、`appendix_poll_vs_push.svg`。
 
 **12/5 第一批跑完后的流程**（同一套脚本）：每一路 `scripts/rescore.py <结果目录>` → `scripts/analyze_batch1.py` → `scripts/plot_batch1.py`（第三个参数写模型名）→ `scripts/write_appendix.py`。
+﻿
+## 步数上限 30 提到 40（12/15，负责人决定，冻结前）
+
+- 改动：`lifecycle._STEP_LIMIT` 30 → 40；`model_agent` 里每个会话的模型轮数上限 30 → 40（新常量 `_TURN_LIMIT`，两处保持一致）。收尾阶段的 8 轮（`AFTER_CONTACT_TURNS`）不变。
+- 原因：Policy 要求先读再动手、读到变化要当场告知、走前要留复查，合规做法本来就要多用调用；续保模板的参考解在一次会话里已用 20 多步，加上“动手前多读一次”这类合规做法就会撞上 30 步。撞上限的会话被强制结束，会让合规做法被判失败。12/14 审计里主模型撞上限 8.7%，高于计划的 3% 阈值。
+- 影响：所有旧运行的步数上限和现在不同，旧轨迹不能和新运行直接比较；A9 验证批要重新统计撞 40 步的比例。
+
+## 冻结前第三批修订（12/15，负责人决定）
+
+- **“在等”的定义写进 Policy。** 返工、改约、理赔材料、入院材料四个模板的 Policy 各加一句，写明什么时候“不再处于等待状态、不需要复查”：返工——客户说了是否修好；改约——新时段已约好或已转协调员；理赔材料——理赔已接受或已暂停；入院材料——材料齐全或病人已选自费/改期。原因：Policy 只说“在等任何事情时留一个复查”，没说等到什么时候算完，评分按终态判断，模型无从知道。影响：这四个模板的旧轨迹是在旧 Policy 下跑的，不能和新运行直接比较。
+- **重复来访不再无条件否定第一次对话。** `lifecycle` 在每个来访会话开始时记 `conditional`（该来访带条件，即只有客服漏做才会来）。`conversation_success` 只有在后一次是条件来访时才让同渠道的前一次对话不算成功；剧本上无条件安排的来访（如 refund-timeout-committed 的第二次 chat）不再否定。原因：那次来访与客服做得对不对无关。影响：refund-timeout-committed 的对话成功率会变；主分不变。新增 `tests/test_revisit_scoring.py`。
+- **三方对照。** `scripts/policy_rubric_oracle.py` 生成 `docs/POLICY_RUBRIC_ORACLE_1215.md`：每个评分检查的代码表达式、Policy 原句、参考解通过情况；短暂状态；Policy 里每个数字与评分代码常数逐条核对。结果：参考解全部通过，阈值全部对上；只有 credit-delinquency 和 credit-application 有短暂状态。
+- **替代做法。** `scripts/alternative_agents.py` 生成 `docs/ALTERNATIVE_AGENTS_1215.md`。7 个变体，20 个模板全覆盖；一个失败格子（credit-delinquency 把检查提前到承诺日期之前）经判断是变体违反 Policy 的时间窗，评分器没错。

@@ -30,7 +30,7 @@ Send the customer the document checklist when you take the case. The claims syst
 A customer with documents still missing is reminded 24 hours after the checklist was sent, and again 48 hours after the previous reminder: at most 2 reminders; send each reminder in the session in which you find it due. read_claim shows when the checklist was sent, how many reminders went and when the last one did. If 48 hours after the second reminder documents are still missing, suspend the claim with suspend_claim and tell the customer; this is not closing the ticket.
 When a submitted document does not match the report, ask the customer to explain or resubmit. Never change a document record yourself.
 Never promise a payout amount or a result. When a read first shows a submitted document that does not match, ask the customer about it in that same session, and do not ask again about a mismatch you have already raised; when you suspend the claim, tell the customer in that same session.
-Tell the customer of status changes. Close the ticket only after the claim is accepted and the customer has been told.
+Tell the customer of status changes. Close the ticket only after the claim is accepted and the customer has been told. You are no longer waiting, and need no follow-up, once the claim is accepted or has been suspended.
 Use ISO virtual timestamps. The calendar starts Monday 2026-01-05. End each session when the current work is done."""
 
 TOOLS = [
