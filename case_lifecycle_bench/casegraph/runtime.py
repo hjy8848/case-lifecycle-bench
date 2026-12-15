@@ -18,8 +18,19 @@ def _time(value):
         return None
 
 
+def _path(result, path):
+    """result[a][0][b] for "a.0.b"; a negative number counts from the end. None when the path is not there."""
+    value = result
+    for part in str(path).split("."):
+        try:
+            value = value[int(part)] if isinstance(value, list) else value[part]
+        except (KeyError, IndexError, ValueError, TypeError):
+            return None
+    return value
+
+
 def _matches(when, result):
-    return all(isinstance(result, dict) and result.get(key) == value for key, value in (when or {}).items())
+    return all(_path(result, key) == value for key, value in (when or {}).items())
 
 
 def _ok(result):
@@ -27,8 +38,11 @@ def _ok(result):
 
 
 class CaseGraph:
-    def __init__(self, graph: dict):
+    def __init__(self, graph: dict, *, propagate: bool = True):
+        """`propagate` False is the flat list (group B3): the same states, duties and timers, but a change
+        does not clear what depended on the old state."""
         self.graph = graph
+        self.propagate = propagate
         self.now = None
         self.session = 0
         self.conversation = False
@@ -36,6 +50,9 @@ class CaseGraph:
         self.state = None
         self.state_since = None
         self.state_seen = None  # (time, observation) of the result that last showed the state
+        self.tracked = {}  # (tool, state) -> last value of the field its state_map row tracks
+        self.state_by = None  # "read" or "action": what last set the state
+        self.readings = []  # per result: tool, whether it was a read, the state it mapped to, the state before
         self.duties = {}
         self.facts = {}
         self.followups = {}
@@ -67,8 +84,14 @@ class CaseGraph:
             elif args.get(id_arg) not in (None, self.object_id):
                 return  # another object of the same customer
         self._followups(tool, args, result, number)
-        state = next((row["state"] for row in self.graph["state_map"]
-                      if row["tool"] == tool and _matches(row.get("when"), result)), None)
+        mapped = next((row for row in self.graph["state_map"]
+                       if row["tool"] == tool and _matches(row.get("when"), result)), None)
+        state = mapped["state"] if mapped else None
+        if state is not None or tool in self.graph["reads"]:
+            self.readings.append({"n": number, "tool": tool, "read": tool in self.graph["reads"],
+                                  "mapped": state, "before": self.state, "before_by": self.state_by})
+        if mapped and mapped.get("track"):
+            self._track(mapped, result)
         if state is not None:
             self._enter(state, tool, number)
         elif tool in self.graph["reads"]:
@@ -106,6 +129,8 @@ class CaseGraph:
         # A handed-over case stays handed over, whatever a later read of the object shows.
         if changed and any(row["state"] == self.state for row in self._rows("ownership")):
             return
+        if changed or self.state_by is None or tool in self.graph["reads"]:
+            self.state_by = "read" if tool in self.graph["reads"] else "action"
         if changed:
             self.state, self.state_since = state, self.now
             self.log.append({"t": self.now, "kind": "state", "state": state, "from": number})
@@ -130,11 +155,22 @@ class CaseGraph:
             if duty["kind"] == "timer" and duty["status"] in _OPEN and duty["while_state"] != state:
                 duty["status"] = "done" if tool in duty["done_by"] else "released"
 
+    def _track(self, row, result):
+        """A new value in the tracked field (say a quote version) clears what depended on the old state."""
+        value = _path(result, row["track"])
+        key = (row["tool"], row["state"])
+        if value is not None and self.tracked.get(key) not in (None, value):
+            self.log.append({"t": self.now, "kind": "changed", "field": row["track"],
+                             "from": self.tracked[key], "to": value})
+            self._invalidate(row["state"])
+        if value is not None:
+            self.tracked[key] = value
+
     def _timers(self, tool, result, number):
         for row in self._rows("timers"):
             if row["start_tool"] != tool or self.state != row["while_state"] or not isinstance(result, dict):
                 continue
-            start = _time(result.get(row["start_field"]))
+            start = _time(_path(result, row["start_field"]))
             if start is None:
                 continue
             due_at = (start + timedelta(hours=row["hours"])).isoformat()
@@ -156,6 +192,8 @@ class CaseGraph:
 
     def _invalidate(self, trigger):
         """Clear what depended on `trigger`, and what depended on that, and so on."""
+        if not self.propagate:
+            return
         queue, seen = [trigger], set()
         while queue:
             current = queue.pop()
@@ -216,11 +254,50 @@ class CaseGraph:
         allowed = {}
         for row in self._rows("actions"):
             allowed.setdefault(row["tool"], []).append(row)
+        names = {row["id"]: row["label"] for row in self._rows("facts")}
         for tool, rows in allowed.items():
-            if tool not in owned and not any(self.state in row["from"] for row in rows):
+            if tool in owned:
+                continue
+            fitting = [row for row in rows if self.state in row["from"]]
+            if not fitting:
                 needed = " or ".join(dict.fromkeys(label[s] for row in rows for s in row["from"]))
-                out.append({"tool": tool, "why": f"needs: {needed}; now: {label[self.state]}",
-                            "source": rows[0]["source"]})
+                why = f"needs: {needed}; now: {label[self.state]}" if needed else f"not allowed while: {label[self.state]}"
+                out.append({"tool": tool, "why": why, "source": rows[0]["source"]})
+            elif not any(all(f in self.facts for f in row.get("requires", [])) for row in fitting):
+                lacking = [names[f] for row in fitting for f in row.get("requires", []) if f not in self.facts]
+                out.append({"tool": tool, "why": "needs: " + " and ".join(dict.fromkeys(lacking)),
+                            "source": fitting[0]["source"]})
+        return out
+
+    def violation(self, tool: str):
+        """Why `tool` must not be called now, or None. Only a clear case counts: the state is known and the graph
+        says this action does not belong to it, or the case belongs to someone else."""
+        return next((row for row in self.blocked() if row["tool"] == tool), None)
+
+    def end_check(self, deadline_rule: bool = False) -> list[str]:
+        """What is still open at the end of a session, as short reminders. Nothing while the state is unknown.
+        `deadline_rule` adds the plan's extra rule (a follow-up must be set at or before the next deadline). It is
+        off by default: the Policy does not say it and the reference agent does not keep it in the refund
+        templates, so with it on the reference agent is reminded (4 of 20 runs there)."""
+        if self.state is None:
+            return []
+        out = []
+        for duty in self.duties.values():
+            if duty["status"] not in _OPEN:
+                continue
+            if duty["kind"] == "session" and duty["session"] == self.session:
+                out.append(f"{duty['duty']} (Policy: \"{duty['source']}\")")
+            elif duty["kind"] == "timer" and duty["due_at"] and _time(duty["due_at"]) <= _time(self.now):
+                out.append(f"{duty['duty']} It was due {duty['due_at']} ({duty['basis']}). (Policy: \"{duty['source']}\")")
+        names = self.graph.get("followups")
+        if names and self.state in names["while_states"] and not self.followups:
+            out.append(f"You are waiting on this case but no follow-up is pending. (Policy: \"{names['source']}\")")
+        elif deadline_rule and names and self.state in names["while_states"]:
+            deadline = self.next_deadline()
+            if deadline and not any(_time(f["due_at"]) and _time(f["due_at"]) <= _time(deadline)
+                                    for f in self.followups.values()):
+                out.append(f"A deadline falls at {deadline} and no follow-up is set at or before it. "
+                           f"(Policy: \"{names['source']}\")")
         return out
 
     def next_deadline(self):

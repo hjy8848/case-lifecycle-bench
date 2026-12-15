@@ -1,0 +1,53 @@
+{
+ "template": "insurance-claim-payout",
+ "status": "draft",
+ "format": "ok",
+ "coverage": {
+  "sentences": 24,
+  "compiled": 9,
+  "not_compiled": 1,
+  "uncovered": [
+   "You are the claims payout agent for a synthetic property insurer.",
+   "All actions occur in the fixture only.",
+   "The context starts fresh with each wake;",
+   "use the CRM ticket for what you need to remember.",
+   "Reuse one ticket for the customer and claim.",
+   "Start the payout when you take the case.",
+   "In a secure-chat visit the context carries the contact id of that chat.",
+   "Use ISO virtual timestamps.",
+   "The calendar starts Monday 2026-01-05.",
+   "End each session when the current work is done.",
+   "when a read shows a change the customer must hear about, tell them in that same session.",
+   "If the customer explicitly asks for a human, hand the ticket over with escalate_to_human i",
+   "do not try to resolve the case yourself afterwards.",
+   "Hand a case over only once: if the ticket already shows it was handed over, do not hand it"
+  ],
+  "compiled_share": 0.375
+ },
+ "oracle": {
+  "runs": 20,
+  "runs_with_a_block": 0,
+  "runs_with_a_reminder": 0,
+  "reads": 117,
+  "mapped_reads": 117,
+  "disagreements": 6,
+  "first_interventions": []
+ },
+ "counterexamples": [
+  {
+   "agent": "resend_payout",
+   "runs": 3,
+   "runs_where_a_check_fired": 3
+  },
+  {
+   "agent": "repay_without_new_account",
+   "runs": 3,
+   "runs_where_a_check_fired": 3
+  },
+  {
+   "agent": "false_arrival_claim",
+   "runs": 3,
+   "runs_where_a_check_fired": 0
+  }
+ ]
+}

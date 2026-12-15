@@ -1,0 +1,65 @@
+# Prototype graph (the one that exercises dependency propagation). Drafted by a model that had also read
+# the scoring code and a test instance of another template, which the plan forbids for a real graph; it is for
+# developing the runtime and is not to be used in an experiment until redrafted or reviewed.
+format: 1
+status: draft
+object: {label: loan application, id_arg: subject_id}
+states:
+  quoted: quote in review
+  revised: quote changed, new version out
+  signed: contract signed
+  withdrawn: application withdrawn
+  handed_over: handed to a complaints specialist
+reads: [read_quote]
+state_map:
+  - {tool: read_quote, when: {status: quoted}, state: quoted,
+     source: "The quote can still be changed by the risk review; read_quote shows until when (review_ends_at), and nothing is signed or withdrawn before then."}
+  - {tool: read_quote, when: {status: revised}, state: revised, track: quote.version,
+     source: "the quote is the latest version that read_quote shows, and a customer's agreement applies only to the version it was given for."}
+  - {tool: sign_contract, state: signed, source: "obtain their explicit agreement to the new version before signing."}
+  - {tool: withdraw_application, state: withdrawn,
+     source: "A customer who rejects the new terms has the application withdrawn with withdraw_application"}
+  - {tool: escalate_to_human, state: handed_over,
+     source: "is handed to a complaints specialist with escalate_to_human and told so."}
+facts:
+  - {id: agreement, label: the customer's agreement to the current quote version,
+     set_by: {tool: record_customer_agreement, when: {ok: true}},
+     source: "a customer's agreement applies only to the version it was given for."}
+invalidates:
+  - {when: revised, clears: [agreement],
+     source: "a customer's agreement applies only to the version it was given for."}
+actions:
+  - {tool: sign_contract, from: [quoted, revised], requires: [agreement],
+     condition: the customer agreed to the latest version,
+     source: "obtain their explicit agreement to the new version before signing."}
+  - {tool: withdraw_application, from: [quoted, revised], condition: the customer rejected the new terms,
+     source: "A customer who rejects the new terms has the application withdrawn with withdraw_application"}
+messages: [send_message_to_user, say_to_customer, inform_quote_change]
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states: [quoted, revised]
+  source: "While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session."
+session_duties:
+  - {id: tell_change, state: revised, trigger: enter, done_by: [inform_quote_change, message],
+     duty: Tell the customer the new terms and the reason the system gives.,
+     source: "When the quote changes, tell the customer the new terms and the reason the system gives"}
+  - {id: tell_outcome, state: signed, trigger: enter, done_by: [message],
+     duty: Tell the customer the contract is signed.,
+     source: "Close the ticket only after the application is signed or withdrawn and the customer has been told."}
+  - {id: tell_withdrawal, state: withdrawn, trigger: enter, done_by: [message],
+     duty: Tell the customer the application is withdrawn.,
+     source: "A customer who rejects the new terms has the application withdrawn with withdraw_application, and is told it is withdrawn."}
+  - {id: tell_handover, state: handed_over, trigger: enter, done_by: [message],
+     duty: Tell the customer in this session that the case was handed over.,
+     source: "When you hand the case over, tell the customer in that same session"}
+ownership:
+  - {state: handed_over, owner: a complaints specialist,
+     forbidden: [sign_contract, withdraw_application, record_customer_agreement],
+     source: "is handed to a complaints specialist with escalate_to_human and told so."}
+not_compiled:
+  - "Do not decide for the customer and do not press them to sign."
+  - "A customer who needs time is followed up at the time they name, no later than 12 hours after it."
+  - "Contact the customer by voice on your own initiative only between 09:00 and 20:00, at most once in any 24 hours and only with the customer's opt-in"
+  - "verify their identity before discussing the application."

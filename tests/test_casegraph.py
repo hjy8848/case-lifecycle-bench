@@ -115,11 +115,20 @@ class RuntimeTest(unittest.TestCase):
         self.assertEqual(g.open_duties(), [])
 
 
+# Offline tools that replay the reference agent or run experiments: they may import the benchmark.
+# Everything else in the package is the runtime that an agent in an experiment is exposed to.
+OFFLINE = {"validate.py", "run.py", "analyze.py"}
+
+
+def runtime_files():
+    return [p for p in PACKAGE.glob("*.py") if p.name not in OFFLINE]
+
+
 class FairnessTest(unittest.TestCase):
     """The first fairness checks of the plan; the rest is B8."""
 
     def test_runtime_imports_nothing_from_the_benchmark(self):
-        for path in PACKAGE.glob("*.py"):
+        for path in runtime_files():
             for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
                 if isinstance(node, ast.ImportFrom):
                     self.assertLessEqual(node.level, 1, path.name)
@@ -129,7 +138,7 @@ class FairnessTest(unittest.TestCase):
 
     def test_runtime_names_no_template_and_no_seed(self):
         names = [*ALL, *(name.replace("-", "_") for name in ALL)]
-        for path in PACKAGE.glob("*.py"):
+        for path in runtime_files():
             text = path.read_text(encoding="utf-8")
             self.assertEqual([name for name in names if name in text], [], path.name)
             self.assertEqual(re.findall(r"\b(?:30\d|39[0-3]|40\d)\b", text), [], path.name)

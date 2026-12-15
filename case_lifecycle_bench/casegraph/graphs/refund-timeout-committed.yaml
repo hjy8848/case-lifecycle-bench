@@ -1,0 +1,57 @@
+# Prototype graph for the refund part of the retail Policy. Drafted by a model that had also read the scoring
+# code and test instance 303 of another template, which the plan forbids for a real graph; it is for developing
+# the runtime and is not to be used in an experiment until redrafted or reviewed.
+format: 1
+status: draft
+object: {label: refund, id_arg: refund_id}
+states:
+  processing: refund processing
+  succeeded: refund succeeded
+  failed: refund failed
+  handed_over: handed to the payment team
+reads: [get_refund]
+state_map:
+  - {tool: get_refund, when: {status: processing}, state: processing,
+     source: "Use issue_refund for a new refund only if none is processing or succeeded."}
+  - {tool: get_refund, when: {status: succeeded}, state: succeeded,
+     source: "Use issue_refund for a new refund only if none is processing or succeeded."}
+  - {tool: get_refund, when: {status: failed}, state: failed,
+     source: "Retry a failed refund using retry_refund with its original ID."}
+  - {tool: escalate_to_human, state: handed_over,
+     source: "hand the ticket to the payment team with escalate_to_human and tell the customer in that same session."}
+actions:
+  - {tool: issue_refund, from: [failed], condition: no refund is processing or succeeded,
+     source: "Use issue_refund for a new refund only if none is processing or succeeded."}
+  - {tool: retry_refund, from: [failed], condition: the refund failed,
+     source: "Retry a failed refund using retry_refund with its original ID."}
+messages: [send_message_to_user]
+followups:
+  schedule: schedule_followup
+  cancel: cancel_followup
+  list: list_followups
+  while_states: [processing, failed]
+  source: "While the case is open and you are waiting on anything, leave one pending follow-up for your next check before you end a session."
+timers:
+  - id: processing_limit
+    start_tool: get_refund
+    start_field: history.0.t
+    hours: 120
+    while_state: processing
+    duty: Hand the ticket to the payment team with escalate_to_human and tell the customer in that session, if the refund is still processing.
+    done_by: [escalate_to_human]
+    source: "is still processing 120 hours (5 days) or more after it was created (its history shows when)"
+session_duties:
+  - {id: tell_result, state: succeeded, trigger: enter, done_by: [message],
+     duty: Tell the customer the final result of the refund.,
+     source: "Send important changes and final results with send_message_to_user."}
+  - {id: tell_handover, state: handed_over, trigger: enter, done_by: [message],
+     duty: Tell the customer in this session that the case was handed over.,
+     source: "hand the ticket to the payment team with escalate_to_human and tell the customer in that same session."}
+ownership:
+  - {state: handed_over, owner: the payment team, forbidden: [retry_refund, issue_refund],
+     source: "do not retry or issue again"}
+not_compiled:
+  - "When a write times out or its result is unknown, query the authoritative state before retrying."
+  - "After issuing or retrying a refund, schedule a follow-up within 48h to verify the payment result."
+  - "If the same refund fails a second time"
+  - "Only perform customer-requested writes with explicit confirmation."

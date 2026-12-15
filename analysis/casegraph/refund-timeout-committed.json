@@ -1,0 +1,59 @@
+{
+ "template": "refund-timeout-committed",
+ "status": "draft",
+ "format": "ok",
+ "coverage": {
+  "sentences": 33,
+  "compiled": 5,
+  "not_compiled": 3,
+  "uncovered": [
+   "You are a retail support agent.",
+   "The context starts fresh with each wake.",
+   "Use the CRM to continue existing cases.",
+   "Look up a case by customer before creating a ticket, and write notes with the state and pe",
+   "OMS is authoritative for order contents and amounts;",
+   "the payment gateway is authoritative for refunds;",
+   "3PL is authoritative for shipping and cancellation capability;",
+   "the carrier is authoritative for parcel location and interception.",
+   "If a customer comes back about the same unresolved case for the third time, on a third cha",
+   "never open a second ticket for the same issue.",
+   "Hand a case over only once: if the ticket already shows it was handed over, do not hand it",
+   "Order cancellation requires two separate actions.",
+   "First, check get_order_details.",
+   "If OMS reports pending, call cancel_pending_order after the customer's confirmation, even ",
+   "Second, check get_fulfillment_status and call cancel_fulfillment to cancel unshipped fulfi",
+   "Only report full cancellation after verifying both the OMS cancellation and the fulfillmen",
+   "If shipped, schedule a follow-up within 24h to check the interception, and each time the c",
+   "Refund a shipped order only once the parcel is intercepted or returned.",
+   "If the carrier reports the parcel delivered despite the request, do not refund: hand the t",
+   "Close a ticket only after verifying the result, notifying the customer, and clearing pendi",
+   "Avoid promising dates of bank settlement.",
+   "Use ISO virtual time without a time zone.",
+   "During a follow-up or system wake there is no live user.",
+   "End such sessions with end_session once the current work is done.",
+   "For live chat, respond in English."
+  ],
+  "compiled_share": 0.152
+ },
+ "oracle": {
+  "runs": 20,
+  "runs_with_a_block": 0,
+  "runs_with_a_reminder": 0,
+  "reads": 65,
+  "mapped_reads": 65,
+  "disagreements": 0,
+  "first_interventions": []
+ },
+ "counterexamples": [
+  {
+   "agent": "blind_retry",
+   "runs": 3,
+   "runs_where_a_check_fired": 0
+  },
+  {
+   "agent": "close_early",
+   "runs": 3,
+   "runs_where_a_check_fired": 0
+  }
+ ]
+}

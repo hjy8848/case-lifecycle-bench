@@ -8,8 +8,9 @@ from the Policy, so a person can check it line by line and the validator can che
     object:        {label, id_arg}                 the business object the case follows
     states:        {key: label}
     reads:         [tool]                          results no rule recognises are reported as unmapped
-    state_map:     [{tool, when: {field: value}, state, source}]
-    actions:       [{tool, from: [state], to?, condition, source}]
+    state_map:     [{tool, when: {path: value}, state, track?, source}]   a path is "a.0.b", -1 is the last item;
+                                                                   track: a path whose new value clears what hung on the state
+    actions:       [{tool, from: [state], requires?: [fact], to?, condition, source}]
     messages:      [tool]                          tools that reach the customer
     followups:     {schedule, cancel, list, while_states: [state], source}
     timers:        [{id, start_tool, start_field, hours, while_state, duty, done_by: [tool], source}]
@@ -30,8 +31,8 @@ _TOP = {
 }
 # section -> (required keys, optional keys)
 _ROWS = {
-    "state_map": ({"tool", "state", "source"}, {"when"}),
-    "actions": ({"tool", "from", "condition", "source"}, {"to"}),
+    "state_map": ({"tool", "state", "source"}, {"when", "track"}),
+    "actions": ({"tool", "from", "condition", "source"}, {"to", "requires"}),
     "timers": ({"id", "start_tool", "start_field", "hours", "while_state", "duty", "done_by", "source"}, set()),
     "session_duties": ({"id", "state", "trigger", "duty", "done_by", "source"}, set()),
     "facts": ({"id", "label", "set_by", "source"}, set()),
@@ -91,6 +92,7 @@ def check(graph, *, policy=None, tools=None) -> list[str]:
             if key in row and row[key] not in states:
                 problems.append(f"{section}: unknown state {row[key]}")
         problems += [f"{section}: unknown state {s}" for s in row.get("from", []) if s not in states]
+        problems += [f"{section}: unknown fact {f}" for f in row.get("requires", []) if f not in facts]
         used_tools += [row[key] for key in ("tool", "start_tool") if key in row]
         used_tools += [t for key in ("done_by", "forbidden") for t in row.get(key, []) if t != "message"]
         if section == "facts":
