@@ -344,7 +344,12 @@ AFTER_CONTACT_TURNS = 8
 
 
 # Tools that deliver text to the customer (retail and service templates).
-CUSTOMER_MESSAGE_TOOLS = {"send_message_to_user", "send_supplement_reminder", "request_document_clarification"}
+CUSTOMER_MESSAGE_TOOLS = {
+    "send_message_to_user",
+    "send_supplement_reminder",
+    "send_document_reminder",
+    "request_document_clarification",
+}
 
 
 def _reaches_customer(name, args, result, session):
