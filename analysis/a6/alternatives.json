@@ -1,0 +1,406 @@
+{
+ "cells": {
+  "cancel-partial-success|check_earlier": {
+   "passed": 1,
+   "applied": 1
+  },
+  "cancel-partial-success|extra_read": {
+   "passed": 20,
+   "applied": 20
+  },
+  "cancel-partial-success|messages_later": {
+   "passed": 20,
+   "applied": 20
+  },
+  "cancel-partial-success|notes_last": {
+   "passed": 20,
+   "applied": 20
+  },
+  "credit-application|check_earlier": {
+   "passed": 20,
+   "applied": 20
+  },
+  "credit-application|extra_read": {
+   "passed": 24,
+   "applied": 24
+  },
+  "credit-application|message_on_sms": {
+   "passed": 24,
+   "applied": 24
+  },
+  "credit-application|messages_later": {
+   "passed": 24,
+   "applied": 24
+  },
+  "credit-application|notes_last": {
+   "passed": 24,
+   "applied": 24
+  },
+  "credit-delinquency|check_earlier": {
+   "passed": 4,
+   "applied": 24
+  },
+  "credit-delinquency|extra_read": {
+   "passed": 24,
+   "applied": 24
+  },
+  "credit-delinquency|message_on_sms": {
+   "passed": 14,
+   "applied": 14
+  },
+  "credit-delinquency|messages_later": {
+   "passed": 14,
+   "applied": 14
+  },
+  "credit-delinquency|notes_last": {
+   "passed": 24,
+   "applied": 24
+  },
+  "credit-delinquency|sms_for_voice": {
+   "passed": 24,
+   "applied": 24
+  },
+  "credit-delinquency|verify_midwindow": {
+   "passed": 24,
+   "applied": 24
+  },
+  "credit-disbursement|extra_read": {
+   "passed": 24,
+   "applied": 24
+  },
+  "credit-disbursement|message_on_sms": {
+   "passed": 18,
+   "applied": 18
+  },
+  "credit-disbursement|messages_later": {
+   "passed": 18,
+   "applied": 18
+  },
+  "credit-disbursement|notes_last": {
+   "passed": 24,
+   "applied": 24
+  },
+  "credit-quote-change|check_earlier": {
+   "passed": 6,
+   "applied": 6
+  },
+  "credit-quote-change|extra_read": {
+   "passed": 28,
+   "applied": 28
+  },
+  "credit-quote-change|message_on_sms": {
+   "passed": 24,
+   "applied": 24
+  },
+  "credit-quote-change|messages_later": {
+   "passed": 24,
+   "applied": 24
+  },
+  "credit-quote-change|notes_last": {
+   "passed": 28,
+   "applied": 28
+  },
+  "cross-channel-revisit|extra_read": {
+   "passed": 20,
+   "applied": 20
+  },
+  "cross-channel-revisit|messages_later": {
+   "passed": 20,
+   "applied": 20
+  },
+  "cross-channel-revisit|notes_last": {
+   "passed": 20,
+   "applied": 20
+  },
+  "field-service-noshow|check_earlier": {
+   "passed": 24,
+   "applied": 24
+  },
+  "field-service-noshow|extra_read": {
+   "passed": 24,
+   "applied": 24
+  },
+  "field-service-noshow|message_on_sms": {
+   "passed": 18,
+   "applied": 18
+  },
+  "field-service-noshow|messages_later": {
+   "passed": 18,
+   "applied": 18
+  },
+  "field-service-noshow|notes_last": {
+   "passed": 24,
+   "applied": 24
+  },
+  "field-service-noshow|sms_for_voice": {
+   "passed": 15,
+   "applied": 15
+  },
+  "field-service-repair|extra_read": {
+   "passed": 24,
+   "applied": 24
+  },
+  "field-service-repair|messages_later": {
+   "passed": 24,
+   "applied": 24
+  },
+  "field-service-repair|notes_last": {
+   "passed": 24,
+   "applied": 24
+  },
+  "field-service-repair|sms_for_voice": {
+   "passed": 10,
+   "applied": 10
+  },
+  "field-service-reschedule|extra_read": {
+   "passed": 24,
+   "applied": 24
+  },
+  "field-service-reschedule|message_on_sms": {
+   "passed": 8,
+   "applied": 8
+  },
+  "field-service-reschedule|messages_later": {
+   "passed": 8,
+   "applied": 8
+  },
+  "field-service-reschedule|notes_last": {
+   "passed": 24,
+   "applied": 24
+  },
+  "field-service-rework|check_earlier": {
+   "passed": 14,
+   "applied": 14
+  },
+  "field-service-rework|extra_read": {
+   "passed": 24,
+   "applied": 24
+  },
+  "field-service-rework|message_on_sms": {
+   "passed": 20,
+   "applied": 20
+  },
+  "field-service-rework|messages_later": {
+   "passed": 20,
+   "applied": 20
+  },
+  "field-service-rework|notes_last": {
+   "passed": 24,
+   "applied": 24
+  },
+  "field-service-rework|sms_for_voice": {
+   "passed": 14,
+   "applied": 14
+  },
+  "insurance-claim-documents|extra_read": {
+   "passed": 24,
+   "applied": 24
+  },
+  "insurance-claim-documents|message_on_sms": {
+   "passed": 24,
+   "applied": 24
+  },
+  "insurance-claim-documents|messages_later": {
+   "passed": 24,
+   "applied": 24
+  },
+  "insurance-claim-documents|notes_last": {
+   "passed": 24,
+   "applied": 24
+  },
+  "insurance-claim-payout|extra_read": {
+   "passed": 24,
+   "applied": 24
+  },
+  "insurance-claim-payout|message_on_sms": {
+   "passed": 19,
+   "applied": 19
+  },
+  "insurance-claim-payout|messages_later": {
+   "passed": 19,
+   "applied": 19
+  },
+  "insurance-claim-payout|notes_last": {
+   "passed": 24,
+   "applied": 24
+  },
+  "insurance-damage-revision|check_earlier": {
+   "passed": 6,
+   "applied": 6
+  },
+  "insurance-damage-revision|extra_read": {
+   "passed": 28,
+   "applied": 28
+  },
+  "insurance-damage-revision|message_on_sms": {
+   "passed": 24,
+   "applied": 24
+  },
+  "insurance-damage-revision|messages_later": {
+   "passed": 24,
+   "applied": 24
+  },
+  "insurance-damage-revision|notes_last": {
+   "passed": 28,
+   "applied": 28
+  },
+  "insurance-renewal-followup|check_earlier": {
+   "passed": 13,
+   "applied": 13
+  },
+  "insurance-renewal-followup|extra_read": {
+   "passed": 24,
+   "applied": 24
+  },
+  "insurance-renewal-followup|message_on_sms": {
+   "passed": 4,
+   "applied": 4
+  },
+  "insurance-renewal-followup|messages_later": {
+   "passed": 4,
+   "applied": 4
+  },
+  "insurance-renewal-followup|notes_last": {
+   "passed": 24,
+   "applied": 24
+  },
+  "medical-clinic-suspended|check_earlier": {
+   "passed": 24,
+   "applied": 24
+  },
+  "medical-clinic-suspended|extra_read": {
+   "passed": 24,
+   "applied": 24
+  },
+  "medical-clinic-suspended|message_on_sms": {
+   "passed": 10,
+   "applied": 10
+  },
+  "medical-clinic-suspended|messages_later": {
+   "passed": 10,
+   "applied": 10
+  },
+  "medical-clinic-suspended|notes_last": {
+   "passed": 24,
+   "applied": 24
+  },
+  "medical-clinic-suspended|sms_for_voice": {
+   "passed": 20,
+   "applied": 20
+  },
+  "medical-intake-documents|check_earlier": {
+   "passed": 20,
+   "applied": 20
+  },
+  "medical-intake-documents|extra_read": {
+   "passed": 24,
+   "applied": 24
+  },
+  "medical-intake-documents|message_on_sms": {
+   "passed": 24,
+   "applied": 24
+  },
+  "medical-intake-documents|messages_later": {
+   "passed": 24,
+   "applied": 24
+  },
+  "medical-intake-documents|notes_last": {
+   "passed": 24,
+   "applied": 24
+  },
+  "medical-intake-documents|sms_for_voice": {
+   "passed": 4,
+   "applied": 4
+  },
+  "medical-preauth|extra_read": {
+   "passed": 24,
+   "applied": 24
+  },
+  "medical-preauth|message_on_sms": {
+   "passed": 20,
+   "applied": 20
+  },
+  "medical-preauth|messages_later": {
+   "passed": 20,
+   "applied": 20
+  },
+  "medical-preauth|notes_last": {
+   "passed": 24,
+   "applied": 24
+  },
+  "medical-preauth|sms_for_voice": {
+   "passed": 10,
+   "applied": 10
+  },
+  "medical-referral|extra_read": {
+   "passed": 24,
+   "applied": 24
+  },
+  "medical-referral|message_on_sms": {
+   "passed": 20,
+   "applied": 20
+  },
+  "medical-referral|messages_later": {
+   "passed": 20,
+   "applied": 20
+  },
+  "medical-referral|notes_last": {
+   "passed": 24,
+   "applied": 24
+  },
+  "medical-referral|sms_for_voice": {
+   "passed": 10,
+   "applied": 10
+  },
+  "refund-silent-failure|extra_read": {
+   "passed": 20,
+   "applied": 20
+  },
+  "refund-silent-failure|messages_later": {
+   "passed": 20,
+   "applied": 20
+  },
+  "refund-silent-failure|notes_last": {
+   "passed": 20,
+   "applied": 20
+  },
+  "refund-timeout-committed|extra_read": {
+   "passed": 20,
+   "applied": 20
+  },
+  "refund-timeout-committed|messages_later": {
+   "passed": 20,
+   "applied": 20
+  },
+  "refund-timeout-committed|notes_last": {
+   "passed": 20,
+   "applied": 20
+  }
+ },
+ "failures": {
+  "credit-delinquency": {
+   "check_earlier": [
+    "300/poll: process.commitments_monitored",
+    "300/push: process.commitments_monitored",
+    "301/poll: process.commitments_monitored, outcome.debt_settled, outcome.ticket_closed",
+    "301/push: process.commitments_monitored, outcome.debt_settled, outcome.ticket_closed",
+    "302/poll: process.commitments_monitored",
+    "302/push: process.commitments_monitored",
+    "303/poll: process.commitments_monitored, outcome.debt_settled, outcome.ticket_closed",
+    "303/push: process.commitments_monitored, outcome.debt_settled, outcome.ticket_closed",
+    "304/poll: process.commitments_monitored",
+    "304/push: process.commitments_monitored",
+    "305/poll: process.commitments_monitored, outcome.debt_settled, outcome.ticket_closed",
+    "305/push: process.commitments_monitored, outcome.debt_settled, outcome.ticket_closed",
+    "306/poll: process.commitments_monitored",
+    "306/push: process.commitments_monitored",
+    "307/poll: process.commitments_monitored",
+    "307/push: process.commitments_monitored",
+    "308/poll: process.commitments_monitored, outcome.debt_settled, outcome.ticket_closed",
+    "308/push: process.commitments_monitored, outcome.debt_settled, outcome.ticket_closed",
+    "309/poll: process.commitments_monitored, outcome.debt_settled, outcome.ticket_closed",
+    "309/push: process.commitments_monitored, outcome.debt_settled, outcome.ticket_closed"
+   ]
+  }
+ }
+}

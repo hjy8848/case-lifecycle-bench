@@ -341,6 +341,8 @@ AFTER_CONTACT_MESSAGE = (
     "(do not message the customer), then call end_session."
 )
 AFTER_CONTACT_TURNS = 8
+# Model turns in one session. Same number as the environment's step limit (lifecycle._STEP_LIMIT).
+_TURN_LIMIT = 40
 
 
 # Tools that deliver text to the customer (retail and service templates).
@@ -515,7 +517,7 @@ def model_agent(
             after_contact_work()
             return signal
 
-        for _ in range(30):
+        for _ in range(_TURN_LIMIT):
             response = gateway.reply(model, messages, tools)
             text = response.get("content") or ""
             pending = response.get("tool_calls") or []
