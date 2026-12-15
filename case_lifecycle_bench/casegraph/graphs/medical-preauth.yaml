@@ -75,6 +75,7 @@ actions:
   source: Close the ticket only after approval, the exam is confirmed and the patient has been told.
 - tool: escalate_to_human
   from:
+  - approved
   - open
   - rejected
   - rejected_twice

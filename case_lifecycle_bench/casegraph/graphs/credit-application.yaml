@@ -41,8 +41,10 @@ state_map:
 actions:
 - tool: escalate_to_human
   from:
+  - doc_rejected
   - open
   - doc_received
+  - decided
   condition: the ticket does not already show a handover
   source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
 messages:

@@ -41,6 +41,7 @@ actions:
 - tool: reschedule_appointment
   from:
   - open
+  - rebooked
   condition: customer has chosen a slot from the scheduler's available slots; not a third change
   source: The third change on the same service order (read_service_order shows how many changes were made) is handed to a human coordinator with escalate_to_human instead of being changed
 - tool: close_ticket
@@ -52,6 +53,7 @@ actions:
   from:
   - open
   - two_changes
+  - rebooked
   condition: the ticket does not already show a handover
   source: 'Hand a case over only once: if the ticket already shows it was handed over, do not hand it over again.'
 messages:
