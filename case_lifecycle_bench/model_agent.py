@@ -198,8 +198,8 @@ _REFUND_AUTHORIZATION_REQUEST = re.compile(
 
 
 # A9 analysis 12/15: at 768 the model's visible reasoning was cut before the tool call in 33 of 297 runs, which ended the
-# session as if the agent had finished. Large enough that a reply is never cut in practice.
-MAX_TOKENS = 4096
+# session as if the agent had finished. 12/16: GLM-5.3 spent all 4096 on hidden reasoning and returned nothing.
+MAX_TOKENS = 16384
 
 
 class InfrastructureError(RuntimeError):
@@ -237,8 +237,12 @@ class ChatGateway:
         self.calls += 1
         for attempt in range(len(_RETRY_DELAYS) + 1):
             try:
-                with urlopen(request, timeout=120) as response:
-                    return json.load(response)["choices"][0]["message"]
+                with urlopen(request, timeout=600) as response:
+                    choice = json.load(response)["choices"][0]
+                    message = choice["message"]
+                    if choice.get("finish_reason") == "length":
+                        self.infra["truncated_reply"] += 1  # recorded so that a cut reply is visible in the result
+                    return message
             except HTTPError as error:
                 failure = f"HTTP {error.code}"
                 self.infra[failure] += 1
