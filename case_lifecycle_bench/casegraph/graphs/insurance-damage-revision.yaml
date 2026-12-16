@@ -20,16 +20,16 @@ state_map:
   state: closed
   source: Close the ticket only after the claim is proceeding on the latest version and the customer has been told.
 - tool: read_assessment
+  state: proceeding
+  source: Close the ticket only after the claim is proceeding on the latest version and the customer has been told.
+  when:
+    status: proceeding
+- tool: read_assessment
   state: revised_down
   source: After a downward revision tell them the new amount
   when:
     assessment.direction: down
   track: assessment.version
-- tool: read_assessment
-  state: proceeding
-  source: Close the ticket only after the claim is proceeding on the latest version and the customer has been told.
-  when:
-    status: proceeding
 - tool: proceed_with_assessment
   state: proceeding
   source: Close the ticket only after the claim is proceeding on the latest version and the customer has been told.
