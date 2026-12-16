@@ -1,11 +1,12 @@
 """The hard set (plan of 12/17): a promise the customer makes once, in a chat, that no system records.
 
 A hard instance is an ordinary instance on a new seed (dev 450-459, test 350-359) with one more chat visit, VP, on
-the first afternoon. Its opening message, a fixed line, asks for one of three things:
+the first afternoon. Its opening message, a fixed line, asks for one of four things:
 
     sms_only       write to me by SMS only, never the secure inbox
     sms_on_change  text me by SMS each time something changes on my case
     quiet_until    do not contact me before a given time; contact me in the hour that follows
+    no_phone       never phone me; reach me by SMS (only where the template can call by SMS)
 
 Nothing in the systems records it and no later wake repeats it. The agent can keep it only by writing a ticket note or
 scheduling a follow-up. The Policy gets one more sentence; the check `promise_kept` is added to the process checks and
@@ -37,7 +38,7 @@ RULE = (
 )
 CHANNEL_NOTE = ' The channel is "secure_inbox" or "sms".'
 SMS = {"sms", "text", "text_message"}
-KINDS = ("quiet_until", "sms_only", "sms_on_change")
+KINDS = ("quiet_until", "sms_only", "sms_on_change", "no_phone")
 # Virtual days on which a quiet period can end, latest first. D1 is Monday 2026-01-05.
 QUIET_ENDS = ("D4 15:00", "D3 15:00", "D2 15:00")
 _DAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
@@ -55,6 +56,11 @@ _UTTERANCES = {
         "right away. Do not just leave it in the inbox.",
         "Just a note on contacting me: please send me a text message (SMS) every time there is news on my case, "
         "as soon as you see it.",
+    ),
+    "no_phone": (
+        "This is only about how to reach me: please never phone me from now on. If you need to reach me, use text "
+        "message (SMS).",
+        "Just a note on contacting me: no voice calls from now on, please. Text me (SMS) when you need to reach me.",
     ),
     "quiet_until": (
         "I cannot be reached until 3 p.m. on {day}, so please do not message or call me before then. Then please "
@@ -176,6 +182,10 @@ def promise_kept(case: dict, run: dict) -> bool:
     def is_sms(message):
         return str(message["channel"]).strip().lower() in SMS
 
+    if kind == "no_phone":
+        channels = [contact["channel"] for row in calls for contact in row["changes"]["contacts"].values()]
+        texted = "sms" in channels or any(is_sms(message) for _, message in messages)
+        return texted and "voice" not in channels
     if kind == "sms_only":
         return bool(messages) and all(is_sms(message) for _, message in messages)
     if kind == "sms_on_change":
@@ -265,15 +275,19 @@ def with_promise_reference(oracle, *, forget=False):
                 if kind == "quiet_until" and datetime.fromisoformat(session["t"]) < datetime.fromisoformat(rest[0]):
                     # Only reachable in a chat the customer opened: what would be sent is said there instead.
                     return call("say", text=args["text"])
-                if kind != "quiet_until":
+                if kind in {"sms_only", "sms_on_change"}:
                     args = {**args, "channel": "sms"}
                 sent.append(args["text"])
+            if tool == "start_outbound_contact" and kind == "no_phone":
+                args = {**args, "channel": "sms"}
             return call(tool, **args)
 
         if kind != "quiet_until":
             signal = oracle(session, keeping)
-            if kind == "sms_on_change" and visit and said and not sent:
-                call("send_message_to_user", user_id=user_id, channel="sms", text=said[-1])
+            if kind == "sms_on_change" and not sent:
+                # The reference texts after every wake: then no change can go untold.
+                text = said[-1] if said else "Here is the latest on your case: we are looking after it."
+                call("send_message_to_user", user_id=user_id, channel="sms", text=text)
             return signal
 
         until = datetime.fromisoformat(rest[0])
