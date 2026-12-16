@@ -268,7 +268,9 @@ def evaluate_case(case: dict, run: dict) -> dict:
         evaluation["metrics"]["conversation_success_strict"] = conversation_success(sessions, run, checks.STRICT)
         evaluation["conversations"] = checks.conversations(run["trajectory"])
     # Cases with a terminal_variant score responsibility, not business success.
-    return apply_three_outcomes(case, run, evaluation)
+    from .promises import score as score_promise
+
+    return apply_three_outcomes(case, run, score_promise(case, run, evaluation))
 
 
 def _evaluation_result(

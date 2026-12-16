@@ -3,6 +3,7 @@
 from dataclasses import replace
 
 from ..model_agent import _tool
+from ..promises import with_promise
 from .servicing import kit
 from .servicing.claim_documents import CLAIM_DOCUMENTS
 from .servicing.claim_payout import CLAIM_PAYOUT
@@ -21,7 +22,7 @@ from .servicing.visit_reschedule import RESCHEDULE
 from .servicing.repair_rework import REWORK
 from .servicing.visit_noshow import NOSHOW
 
-def _with_p7(workflow):
+def _with_p7(name, workflow):
     """Add spec rule P7 to a template: the Policy sentence, the tool and the test instances."""
     tools = list(workflow.tools)
     if not any(tool["function"]["name"] == "escalate_to_human" for tool in tools):
@@ -35,7 +36,7 @@ def _with_p7(workflow):
     agents = {**workflow.agents, "oracle": kit.with_p7_oracle(workflow.agents["oracle"])}
     return replace(
         workflow,
-        generate=kit.with_p7(workflow.generate),
+        generate=with_promise(kit.with_p7(workflow.generate), name),
         policy=f"{workflow.policy}\n{kit.FOLLOWUP_RULE}\n{kit.CLOSE_RULE}\n{kit.TELL_RULE}\n{kit.P7_RULE}\n{kit.ONCE_RULE}",
         tools=tools,
         agents=agents,
@@ -44,7 +45,7 @@ def _with_p7(workflow):
 
 
 WORKFLOWS = {
-    name: _with_p7(workflow)
+    name: _with_p7(name, workflow)
     for name, workflow in {
         "credit-delinquency": DELINQUENCY,
         "credit-application": APPLICATION,

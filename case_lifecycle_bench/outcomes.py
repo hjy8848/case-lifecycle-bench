@@ -278,7 +278,9 @@ def _reference(case_json: str, wake: str) -> tuple[str, str]:
     # The Oracle is scripted: it reads the customer's intent from tool results.
     case.pop("customer_mode", None)
     spec = _spec(case["template"])
-    run = run_case(case, spec.oracle, wake=wake)
+    from .promises import oracle_for
+
+    run = run_case(case, oracle_for(case, spec.oracle), wake=wake)
     return (
         json.dumps(_signature(spec, case, run), sort_keys=True),
         spec.business_outcome(case, run),

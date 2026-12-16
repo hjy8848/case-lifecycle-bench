@@ -16,7 +16,7 @@ and the scripted intent rides on the tool results.
 from copy import deepcopy
 from datetime import datetime, time, timedelta
 
-from ... import eval_checks as checks
+from ... import eval_checks as checks, promises
 from . import kit
 from ...lifecycle import (
     handed_over,
@@ -130,6 +130,8 @@ class ChatContactMixin:
         if session is not None and session["trigger_type"] == "user_visit":
             contact_id = self._new_id("contacts", "C")
             self.contact_scripts[contact_id] = payload.get("script", {})
+            if payload["id"] == promises.VISIT_ID:
+                self.unscripted_contacts.add(contact_id)
             changes = {
                 **changes,
                 "contacts": {
@@ -179,6 +181,7 @@ class ServicingEnvironment(LifecycleEnvironment):
         )
         self.script = deepcopy(case["init"].get("script", {}))
         self.contact_scripts = {}
+        self.unscripted_contacts = set()
         self.dialogues = {}
         self.ended_calls = set()
         super().__init__(case, wake, single_session=False)
@@ -475,7 +478,7 @@ class ServicingEnvironment(LifecycleEnvironment):
                 and self.t - datetime.fromisoformat(row["started_at"]) < timedelta(hours=24)
             )
             return {"error": "rolling_attempt_limit", "earliest_at": _iso(oldest + timedelta(hours=24))}, {}
-        index = len(self.state["contacts"])
+        index = len(self.state["contacts"]) - len(self.unscripted_contacts)
         scripts = self.script.get("contacts", [])
         # Once the scripted calls are used up, the customer keeps answering the
         # way the instance defines. One wasted call must not doom the case.

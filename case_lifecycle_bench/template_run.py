@@ -24,10 +24,11 @@ from .runnable_templates import ALL
 from .industries.servicing.kit import P7_SEEDS, UNCHANGED_SEEDS
 from .model_agent import ChatGateway, _customer_reply, model_agent
 from .outcomes import summarize_by_variant
+from .promises import HARD_TEST_SEEDS, instruct
 
 
 GROUPS = ("E0", "E1", "E2", "E3", "E3S", "A1", "A2", "A3")  # E4 (single session) has its own runner
-TEST_SEEDS = {*range(300, 310), *P7_SEEDS, *UNCHANGED_SEEDS}
+TEST_SEEDS = {*range(300, 310), *P7_SEEDS, *UNCHANGED_SEEDS, *HARD_TEST_SEEDS}
 # Frozen at the method freeze; E0 and E1 belong to the benchmark freeze. E3S: the simplified ledger (12/8).
 LEDGER_GROUPS = ("E2", "E3", "E3S", "A1", "A2", "A3")
 
@@ -38,7 +39,7 @@ def is_test_instance(name, seed):
         return bool(ALL[name].generate(seed).get("p7_visit"))
     if seed in UNCHANGED_SEEDS:
         return bool(ALL[name].generate(seed).get("review_unchanged"))
-    return 300 <= seed < 310
+    return 300 <= seed < 310 or seed in HARD_TEST_SEEDS
 
 
 def _ledger_config(group):
@@ -66,6 +67,7 @@ def run_one(
         # The simulator also voices outbound calls, and tool results stop carrying
         # the customer's private intent.
         case["customer_mode"] = "llm"
+    policy, tools = instruct(case, workflow.policy, workflow.tools)
     path = output / f"{name}--{case['terminal_variant']}--{seed}--{wake}.json"
     meta = {
         "template": name,
@@ -81,9 +83,9 @@ def run_one(
         # Tool descriptions and policy are frozen with the question set. A change shows
         # up here, so a result can always be tied to the exact wording it was run with.
         "tools_sha256": hashlib.sha256(
-            json.dumps(workflow.tools, sort_keys=True).encode()
+            json.dumps(tools, sort_keys=True).encode()
         ).hexdigest(),
-        "policy_sha256": hashlib.sha256(workflow.policy.encode()).hexdigest(),
+        "policy_sha256": hashlib.sha256(policy.encode()).hexdigest(),
         "case_sha256": hashlib.sha256(
             json.dumps(case, sort_keys=True).encode()
         ).hexdigest(),
@@ -97,12 +99,12 @@ def run_one(
     book = None
     history_tokens = []
     if group == "E0":
-        agent = model_agent(gateway, model, user_model, case, policy=workflow.policy, tools=workflow.tools)
+        agent = model_agent(gateway, model, user_model, case, policy=policy, tools=tools)
     elif group == "E1":
         from .case_ledger.statement import estimate_tokens
         from .history import FullHistory
 
-        inner = model_agent(gateway, model, user_model, case, policy=workflow.policy, tools=workflow.tools)
+        inner = model_agent(gateway, model, user_model, case, policy=policy, tools=tools)
 
         def measured(session, call):
             # What the diary adds to the context on this wake, in the same estimate the bill uses.
@@ -116,12 +118,12 @@ def run_one(
         config = _ledger_config(group)
         book = make_book(
             config,
-            policy=workflow.policy,
+            policy=policy,
             ask=lambda prompt: gateway.reply(model, [{"role": "user", "content": prompt}]).get("content"),
             push=(wake == "push"),
         )
         inner = model_agent(
-            gateway, model, user_model, case, policy=workflow.policy, tools=workflow.tools, ledger_tools=config
+            gateway, model, user_model, case, policy=policy, tools=tools, ledger_tools=config
         )
         agent = book.wrap(inner)
         agent.invalid_arguments, agent.invalid_log = 0, []
