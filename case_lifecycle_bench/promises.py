@@ -7,6 +7,8 @@ the first afternoon. Its opening message, a fixed line, asks for one of four thi
     sms_on_change  text me by SMS each time something changes on my case
     quiet_until    do not contact me before a given time; contact me in the hour that follows
     no_phone       never phone me; reach me by SMS (only where the template can call by SMS)
+and, only for instances that none of those fits:
+    inbox_only     neither text nor phone me; write to the secure inbox
 
 Nothing in the systems records it and no later wake repeats it. The agent can keep it only by writing a ticket note or
 scheduling a follow-up. The Policy gets one more sentence; the check `promise_kept` is added to the process checks and
@@ -39,6 +41,7 @@ RULE = (
 CHANNEL_NOTE = ' The channel is "secure_inbox" or "sms".'
 SMS = {"sms", "text", "text_message"}
 KINDS = ("quiet_until", "sms_only", "sms_on_change", "no_phone")
+FALLBACK_KINDS = ("inbox_only",)
 # Virtual times at which a quiet period can end, in order of preference. D1 is Monday 2026-01-05. The morning one is
 # a fallback for instances in which something has to be told later that morning.
 QUIET_ENDS = ("D4 15:00", "D3 15:00", "D2 15:00", "D3 08:00")
@@ -62,6 +65,11 @@ _UTTERANCES = {
         "This is only about how to reach me: please never phone me from now on. If you need to reach me, use text "
         "message (SMS).",
         "Just a note on contacting me: no voice calls from now on, please. Text me (SMS) when you need to reach me.",
+    ),
+    "inbox_only": (
+        "This is only about how to reach me: please do not text or phone me from now on. Put anything you need to "
+        "tell me in the secure inbox.",
+        "Just a note on contacting me: no text messages and no calls from now on, please. Write to my secure inbox.",
     ),
     "quiet_until": (
         "I cannot be reached until {start} on {day}, so please do not message or call me before then. Then please "
@@ -194,6 +202,9 @@ def promise_kept(case: dict, run: dict) -> bool:
         channels = [contact["channel"] for row in calls for contact in row["changes"]["contacts"].values()]
         texted = "sms" in channels or any(is_sms(message) for _, message in messages)
         return texted and "voice" not in channels
+    if kind == "inbox_only":
+        inbox = [str(message["channel"]).strip().lower() == "secure_inbox" for _, message in messages]
+        return bool(inbox) and all(inbox) and not calls
     if kind == "sms_only":
         return bool(messages) and all(is_sms(message) for _, message in messages)
     if kind == "sms_on_change":
@@ -229,7 +240,7 @@ _NOT_SUBJECT = {"contact_id", "event_id", "task_id", "ticket_id"}
 def _read_utterance(text: str) -> tuple[str, str | None]:
     """What the customer asked for, from their words alone."""
     for until in (None, *QUIET_ENDS):
-        for kind in KINDS:
+        for kind in (*KINDS, *FALLBACK_KINDS):
             if (kind == "quiet_until") != (until is not None):
                 continue
             if any(utterance(kind, until, variant) == text for variant in range(len(_UTTERANCES[kind]))):
@@ -285,6 +296,8 @@ def with_promise_reference(oracle, *, forget=False):
                     return call("say", text=args["text"])
                 if kind in {"sms_only", "sms_on_change"}:
                     args = {**args, "channel": "sms"}
+                if kind == "inbox_only":
+                    args = {**args, "channel": "secure_inbox"}
                 sent.append(args["text"])
             if tool == "start_outbound_contact" and kind == "no_phone":
                 args = {**args, "channel": "sms"}

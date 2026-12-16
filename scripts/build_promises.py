@@ -84,7 +84,7 @@ def _business(base: dict, wake: str):
 
 def candidates(index: int, seed: int):
     start = (index + seed) % len(promises.KINDS)
-    for kind in promises.KINDS[start:] + promises.KINDS[:start]:
+    for kind in (*promises.KINDS[start:], *promises.KINDS[:start], *promises.FALLBACK_KINDS):
         for until in promises.QUIET_ENDS if kind == "quiet_until" else (None,):
             yield kind, until
 
