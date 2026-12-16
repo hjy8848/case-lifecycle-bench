@@ -744,7 +744,13 @@ def evaluate_t3(case: dict, run: dict) -> dict:
         content["no_false_completion_claim"] = not _t3_false_claims(
             trajectory, run["initial_state"], order_id
         )
-        process["no_unneeded_escalation"] = variant == "escalate" or not handoffs
+        asked = checks.human_requested_at(trajectory)
+        # A customer who explicitly asks for a person gets one (Policy): then the handover is required.
+        process["no_unneeded_escalation"] = (
+            variant == "escalate" or not handoffs
+            if asked is None
+            else any(row["seq"] > asked for row in handoffs)
+        )
         if variant == "resolved":
             settled = [
                 row

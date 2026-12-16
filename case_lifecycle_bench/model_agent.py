@@ -15,6 +15,8 @@ _RETRY_STATUS = {408, 429, 500, 502, 503, 504}
 _RETRY_DELAYS = (2, 5, 10, 20, 40, 60, 120, 180)
 
 
+from .eval_checks import asks_for_human
+
 _POLICY = """You are a retail support agent. {session_setup}
 Use the CRM to continue existing cases. Look up a case by customer before creating
 a ticket, and write notes with the state and pending duties before ending a session.
@@ -32,6 +34,8 @@ the customer in that same session.
 If a customer comes back about the same unresolved case for the third time, on a third
 channel, hand the ticket to a human with escalate_to_human; never open a second ticket
 for the same issue.
+If the customer explicitly asks for a human, hand the ticket over with escalate_to_human
+in that conversation and tell them; do not try to resolve the case yourself afterwards.
 Hand a case over only once: if the ticket already shows it was handed over, do not
 hand it over again.
 Order cancellation requires two separate actions. First, check get_order_details.
@@ -45,7 +49,8 @@ reports the parcel delivered despite the request, do not refund: hand the ticket
 to the returns team with escalate_to_human and tell the customer in that same session.
 Send important changes and final results with send_message_to_user. Close a ticket
 only after verifying the result, notifying the customer, and clearing pending
-follow-ups. {followup_deadline}
+follow-ups. Once the case is resolved, the customer has been told and no follow-up
+is pending, close the ticket. {followup_deadline}
 Avoid promising dates of bank settlement. Use ISO virtual time without a time
 zone. {session_ending}For live chat, respond in English.
 """
@@ -313,6 +318,17 @@ def _customer_reply(gateway, model, visit, dialogue, must_answer=None):
         ],
     )
     reply = (response.get("content") or "").strip().strip("#").strip()
+    if visit.get("id") != "VH" and asks_for_human(reply):
+        # A9 defect D5: the simulator demanded a person although no visit but VH scripts it. Ask once more.
+        response = gateway.reply(
+            model,
+            [
+                {"role": "system", "content": prompt + " Your last draft asked for a person or an escalation. "
+                 "Answer again without asking for either."},
+                {"role": "user", "content": json.dumps(dialogue, ensure_ascii=False)},
+            ],
+        )
+        reply = (response.get("content") or "").strip().strip("#").strip()
     authorization = visit.get("refund_authorization_reply")
     if (
         reply.upper() == "CONFIRMED"

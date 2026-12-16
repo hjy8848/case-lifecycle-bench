@@ -85,6 +85,8 @@ def evaluate_refund(case: dict, run: dict) -> dict:
     must_hand_over = not succeeded and (
         any(_failures(row) >= 2 or _stuck(row, horizon) for row in refunds) or third_channel
     )
+    asked = checks.human_requested_at(trajectory)
+    must_hand_over = must_hand_over or asked is not None
     waiting = not succeeded and not must_hand_over
 
     process = {

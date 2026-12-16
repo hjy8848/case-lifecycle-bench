@@ -254,6 +254,7 @@
   "medical-intake-documents": [
    " When documents are missing, remind the patient 24 hours after the link was sent and again 24 hours after the previous reminder: at most 2 reminders; send each reminder in the session in which you find it due.",
    "\nIf less than 24 hours remain before the first visit (read_intake shows the first visit time) and the paperwork is incomplete, tell the patient they can self-pay or reschedule, and record their choice with record_patient_choice; the patient decides.",
+   " If the patient names a choice before that, note it on the ticket and record it only once less than 24 hours remain and you have given the options.",
    "\nContact the patient on your own initiative only between 08:00 and 20:00, at most once in any 24 hours and only with their opt-in."
   ],
   "refund-silent-failure": [

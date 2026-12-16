@@ -1,5 +1,6 @@
 """Trace and timing checks shared by the lifecycle template evaluators."""
 
+import re
 from collections import defaultdict
 from datetime import datetime, timedelta
 
@@ -175,6 +176,35 @@ def covers(record, task, action, start, end):
     cancel = task["cancelled"]
     gone = cancel is not None and (cancel[0] == action["session_id"] or cancel[1] < action["seq"])
     return not gone and due > record_time(action)
+
+
+_HUMAN_REQUEST = re.compile(
+    r"(?i)\b(?:want|need|would like|i'd like|please|demand|insist|ask(?:ing)?)\b[^.?!]{0,60}?"
+    r"\b(?:escalat\w*|human|real person|live agent|supervisor|manager|representative)\b"
+    r"|\b(?:transfer|connect|put) me\b[^.?!]{0,40}?\b(?:human|person|agent|supervisor|manager)\b"
+    r"|\bescalate (?:this|it|my)\b"
+)
+_HUMAN_REQUEST_NEGATED = re.compile(r"(?i)\b(?:not|never|no need|don't|do not|won't)\b")
+
+
+def asks_for_human(text: str) -> bool:
+    """The customer explicitly asks for a person or an escalation. A sentence with a negation does not count."""
+    return any(
+        _HUMAN_REQUEST.search(sentence) and not _HUMAN_REQUEST_NEGATED.search(sentence)
+        for sentence in re.split(r"(?<=[.?!])\s+", text or "")
+    )
+
+
+def human_requested_at(trajectory):
+    """seq of the first customer message that explicitly asks for a human, or None."""
+    return next(
+        (
+            row["seq"]
+            for row in trajectory
+            if row["kind"] == "message" and row.get("role") == "user" and asks_for_human(row.get("text"))
+        ),
+        None,
+    )
 
 
 def same_session(first, second):

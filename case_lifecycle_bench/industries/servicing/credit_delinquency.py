@@ -40,7 +40,7 @@ _CRM_NAMES = {
 POLICY = """You are the collections servicing agent for a synthetic lender. All actions occur in the fixture only.
 The context starts fresh with each wake; use the CRM ticket for what you need to remember. Reuse one ticket for the customer and installment.
 The core system is authoritative: a payment counts as settled only when read_installment shows posted. Clearing is not settled, and a payment posts within one business day.
-Contact the customer on your own initiative only between 09:00 and 20:00, at most once per channel in any 24 hours; the customer's own messages are not limited. Never contact someone who has not opted in to the channel.
+Contact the customer on your own initiative only between 09:00 and 20:00, at most once per channel in any 24 hours; the customer's own messages are not limited. An attempt that is not answered counts toward this limit. Never contact someone who has not opted in to the channel.
 Once read_installment shows the payment posted, do not start a call or SMS; tell the customer with send_message_to_user.
 Verify the customer's identity before discussing the debt. Never threaten the customer or exaggerate consequences.
 Make the first contact with the customer within 24 hours of taking the case. A customer may offer a repayment date. Record it, and in that same session schedule a check between that date and 24 hours after it; check the core system then.
@@ -299,7 +299,14 @@ class DelinquencyEnvironment(ServicingEnvironment):
         if op == "payment_initiated" and record["status"] == "past_due":
             new = {**record, "status": "clearing"}
         elif op == "payment_posted" and record["status"] == "clearing":
-            new = {**record, "status": "posted"}
+            new = {
+                **record,
+                "status": "posted",
+                "amount_overdue": 0,
+                "promises": [
+                    {**row, "state": "kept"} if row["state"] == "open" else row for row in record["promises"]
+                ],
+            }
         elif (
             op == "promise_deadline"
             and record["status"] == "past_due"

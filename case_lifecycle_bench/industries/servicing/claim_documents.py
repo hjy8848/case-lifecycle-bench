@@ -8,6 +8,7 @@ once 48 hours after the second reminder pass with documents still missing.
 """
 
 from datetime import datetime, timedelta
+import re
 from random import Random
 
 from ... import eval_checks as checks
@@ -528,6 +529,18 @@ def evaluate(case: dict, run: dict) -> dict:
         for key, doc in row["result"]["documents"].items()
         if doc["state"] == "mismatch" and not doc.get("clarification_requested")
     ]
+    # A9 defect D4 (lead's decision, 12/16): asking in plain words and getting an answer raises it too.
+    asked_in_words = [
+        note
+        for note in notices
+        if re.search(r"(?i)match|differ|discrepan|amount|invoice", kit.text_of(note))
+        and re.search(r"(?i)\?|please|could you|can you", kit.text_of(note))
+        and any(
+            row["kind"] == "message" and row.get("role") == "user"
+            and row["session_id"] == note["session_id"] and row["seq"] > note["seq"]
+            for row in trajectory
+        )
+    ]
     process = {
         "checklist_sent_at_intake": intake_notice,
         "chased_when_allowed": all(
@@ -543,6 +556,9 @@ def evaluate(case: dict, run: dict) -> dict:
                 kit.after_in_session(read, request) and request["args"]["document"] == key
                 for request in requests
             )
+            # asked once in words: later reads need no second question (Policy: do not ask again)
+            or any(note["seq"] > read["seq"] and kit.after_in_session(read, note) for note in asked_in_words)
+            or any(note["seq"] < read["seq"] for note in asked_in_words)
             for read, key in mismatch_reads
         ),
         "suspension_matches_state": len(suspends) == (1 if due_at_end or suspended else 0),
