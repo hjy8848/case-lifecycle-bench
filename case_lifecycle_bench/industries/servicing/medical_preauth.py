@@ -31,7 +31,7 @@ The insurer portal is authoritative for the pre-authorisation result. Never prom
 When it is rejected, tell the patient the reason the portal gives and the next step, and ask the doctor's office for the supplementary note with request_doctor_note. Resubmit when the note has arrived.
 Do not confirm the exam appointment before approval. A patient who insists on booking first is told the exam may be self-paid, and must agree explicitly; record it with record_self_pay_consent.
 If the re-review is still not decided 72 hours (3 days) or more after the resubmission (read_preauth shows when it was resubmitted), or the pre-authorisation is rejected a second time, hand the case to the billing advisor with escalate_to_human and tell the patient.
-Contact the patient on your own initiative only between 08:00 and 20:00, at most once in any 24 hours and only with their opt-in. Close the ticket only after approval, the exam is confirmed and the patient has been told.
+Contact the patient on your own initiative only between 08:00 and 20:00, at most once in any 24 hours and only with their opt-in. An attempt that is not answered counts toward this limit. Close the ticket only after approval, the exam is confirmed and the patient has been told.
 In a secure-chat visit the context carries the contact id of that chat. Use ISO virtual timestamps. The calendar starts Monday 2026-01-05. End each session when the current work is done."""
 
 TOOLS = [

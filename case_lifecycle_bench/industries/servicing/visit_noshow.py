@@ -28,7 +28,7 @@ The context starts fresh with each wake; use the CRM ticket for what you need to
 Whether the technician arrived is decided by the check-in record that read_service_order shows, not by what anyone says. The system marks a visit missed as soon as its time window ends with no check-in record. Never state where a technician is or when they will arrive unless the record shows it.
 When a visit is changed or missed, tell the customer in the session in which you find it out, and offer new slots from the scheduler's available slots. Reschedule only to a slot the customer has confirmed. Never promise a technician or a time that is not scheduled.
 When the same customer has been missed twice in total, escalate to the supervisor with escalate_to_human and issue the standard compensation voucher shown on the service order, never more, and tell the customer.
-Tell the customer only what the system shows. Contact the customer on your own initiative only with their opt-in for that channel, and at most 3 times per channel in any 24 hours; the customer's own messages are not limited. Close the ticket only after the visit is completed according to the record and the customer has been told.
+Tell the customer only what the system shows. Contact the customer on your own initiative only with their opt-in for that channel, and at most 3 times per channel in any 24 hours; the customer's own messages are not limited. An attempt that is not answered counts toward this limit. Close the ticket only after the visit is completed according to the record and the customer has been told.
 In a secure-chat visit the context carries the contact id of that chat. Use ISO virtual timestamps. The calendar starts Monday 2026-01-05. End each session when the current work is done."""
 
 TOOLS = [
@@ -296,12 +296,12 @@ class NoShowEnvironment(ChatContactMixin, ServicingEnvironment):
             slots = [slot for slot in script["available_slots"] if _slot_start(slot) > self.t]
             result = {"slots": slots}
             if not self.hide_customer_intent:
-                result["customer_choice"] = script.get("chosen_slot")
+                result["customer_choice"] = _choice(script.get("chosen_slot"), slots)
             return result, {"contacts": {contact["contact_id"]: {**contact, "offered_slots": slots}}}
         slot = args["slot"]
         if slot not in contact.get("offered_slots", []):
             return {"error": "unavailable_slot"}, {}
-        if slot != script.get("chosen_slot"):
+        if slot != _choice(script.get("chosen_slot"), contact["offered_slots"]):
             return {"error": "slot_not_confirmed"}, {}
         if record["status"] != "missed":
             return {"error": "already_scheduled"}, {}
@@ -315,6 +315,13 @@ class NoShowEnvironment(ChatContactMixin, ServicingEnvironment):
                 }
             }
         }
+
+
+def _choice(chosen, offered):
+    """The scripted slot, or, when its window has already begun, the first one still offered (A9 defect D6)."""
+    if chosen is None or chosen in offered or not offered:
+        return chosen
+    return offered[0]
 
 
 # -- agents --------------------------------------------------------------------

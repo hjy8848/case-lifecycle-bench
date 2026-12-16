@@ -41,6 +41,8 @@ FOLLOWUP_RULE = (
     "While the case is open and you are waiting on anything, leave one pending follow-up "
     "for your next check before you end a session."
 )
+# A9 defect D10 (lead's decision, 12/16): the scorer requires closure, so the Policy says it.
+CLOSE_RULE = "Once the matter is resolved, the customer has been told and no follow-up is pending, close the ticket."
 TELL_RULE = (
     "When you hand the case over, tell the customer in that same session; when a read shows a change the "
     "customer must hear about, tell them in that same session."

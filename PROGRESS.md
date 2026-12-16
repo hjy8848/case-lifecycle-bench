@@ -981,3 +981,21 @@ E3 的遗漏类失败（44）比 E0（34）还多，主要是零售模板的 `co
 - **重复来访不再无条件否定第一次对话。** `lifecycle` 在每个来访会话开始时记 `conditional`（该来访带条件，即只有客服漏做才会来）。`conversation_success` 只有在后一次是条件来访时才让同渠道的前一次对话不算成功；剧本上无条件安排的来访（如 refund-timeout-committed 的第二次 chat）不再否定。原因：那次来访与客服做得对不对无关。影响：refund-timeout-committed 的对话成功率会变；主分不变。新增 `tests/test_revisit_scoring.py`。
 - **三方对照。** `scripts/policy_rubric_oracle.py` 生成 `docs/POLICY_RUBRIC_ORACLE_1215.md`：每个评分检查的代码表达式、Policy 原句、参考解通过情况；短暂状态；Policy 里每个数字与评分代码常数逐条核对。结果：参考解全部通过，阈值全部对上；只有 credit-delinquency 和 credit-application 有短暂状态。
 - **替代做法。** `scripts/alternative_agents.py` 生成 `docs/ALTERNATIVE_AGENTS_1215.md`。7 个变体，20 个模板全覆盖；一个失败格子（credit-delinquency 把检查提前到承诺日期之前）经判断是变体违反 Policy 的时间窗，评分器没错。
+## A9 缺陷修复 D3–D11（12/16，负责人决定，冻结前）
+
+依据 `docs/A9_FAILURE_ANALYSIS_1215.md`。该分析由 AI 助手逐条阅读 85 条失败轨迹得出，不是人工阅读；论文里引用比例前需要人工复核。
+
+| # | 修改 | 位置 |
+|---|---|---|
+| D3 | 停诊后，在患者自己发起的 chat 里告知停诊，也算“已告知”（撤销 12/3 的收紧） | `medical_clinic_cancel.py` |
+| D4 | 用普通文字指出材料不一致并得到客户回应，也算“已询问”；问过一次后不要求再问 | `claim_documents.py` |
+| D5 | 模拟客户无剧本时要求转人工则重新生成一次；零售 Policy 增加“客户明确要求人工时移交”；零售评分接受这种移交 | `model_agent.py`, `eval_checks.py`, `refund_eval.py`, `evaluation.py`, `outcomes.py` |
+| D6 | 剧本选定的时段已开始时，客户改选仍可约的第一个时段，环境接受 | `visit_noshow.py` |
+| D7 | 投诉型人设去掉“不接受新条款”，改为声明不要求撤回 | `loan_quote_change.py` |
+| D8 | 款项入账后逾期金额归零，未结承诺记为 kept | `credit_delinquency.py` |
+| D9 | 有 24 小时联系次数限制的 Policy 写明：未接通的尝试也计入 | 10 个模板 |
+| D10 | 全部 Policy 写明：已解决、客户已告知、无待办跟进时应关单 | `kit.py`, `service_cases.py`, 零售 Policy |
+| D11 | 入院材料 Policy 写明病人提前给出选择时怎么处理 | `medical_intake_docs.py` |
+
+验证：540 个单元测试通过；Oracle 480/480（20 模板 × 种子 300–309、390、391 × poll/push）；合规替代 agent 944/944；反例主分失败 92/118（与改前相同）。
+旧的 297 条 A9 轨迹按新评分重算，4 条由失败变通过（D3 1 条，D5 3 条），其余不变。Policy 和环境改动的效果要重跑验证批才能看到。
