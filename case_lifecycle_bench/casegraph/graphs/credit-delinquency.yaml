@@ -30,6 +30,11 @@ state_map:
   source: Clearing is not settled
   when:
     status: clearing
+- tool: read_installment
+  state: open
+  source: When a promise is broken, send one reminder.
+  when:
+    status: past_due
 - tool: record_repayment_commitment
   state: promised
   source: Record it, and in that same session schedule a check between that date and 24 hours after it

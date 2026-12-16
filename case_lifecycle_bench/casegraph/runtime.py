@@ -9,6 +9,8 @@ from datetime import datetime, timedelta
 
 _CONVERSATIONS = {"user_visit", "outbound_contact"}
 _OPEN = ("pending", "due")
+# Reaching the customer to say the case was handed over is part of handing it over, in that same session.
+_NOTIFY = ("start_outbound_contact",)
 
 
 def _time(value):
@@ -49,6 +51,7 @@ class CaseGraph:
         self.object_id = None
         self.state = None
         self.state_since = None
+        self.state_session = None  # session in which the current state was entered
         self.state_seen = None  # (time, observation) of the result that last showed the state
         self.tracked = {}  # (tool, state) -> last value of the field its state_map row tracks
         self.state_by = None  # "read" or "action": what last set the state
@@ -132,7 +135,7 @@ class CaseGraph:
         if changed or self.state_by is None or tool in self.graph["reads"]:
             self.state_by = "read" if tool in self.graph["reads"] else "action"
         if changed:
-            self.state, self.state_since = state, self.now
+            self.state, self.state_since, self.state_session = state, self.now, self.session
             self.log.append({"t": self.now, "kind": "state", "state": state, "from": number})
             self._invalidate(state)
         self.state_seen = (self.now, number)
@@ -267,6 +270,8 @@ class CaseGraph:
                 lacking = [names[f] for row in fitting for f in row.get("requires", []) if f not in self.facts]
                 out.append({"tool": tool, "why": "needs: " + " and ".join(dict.fromkeys(lacking)),
                             "source": fitting[0]["source"]})
+        if self.state_session == self.session and any(row["state"] == self.state for row in self._rows("ownership")):
+            out = [row for row in out if row["tool"] not in _NOTIFY]
         return out
 
     def violation(self, tool: str):
