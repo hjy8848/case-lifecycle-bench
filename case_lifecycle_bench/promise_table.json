@@ -1,1 +1,1642 @@
-{}
+{
+ "credit-delinquency": {
+  "450": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "451": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "452": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "453": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "455": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "456": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "457": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "459": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "350": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "351": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "352": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "353": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "355": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "356": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "357": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "359": {
+   "kind": "no_phone",
+   "until": null
+  }
+ },
+ "credit-application": {
+  "450": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "451": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "452": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "453": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "455": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "456": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "457": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "459": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "350": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "351": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "352": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "353": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "355": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "356": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "357": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "359": {
+   "kind": "sms_only",
+   "until": null
+  }
+ },
+ "field-service-repair": {
+  "450": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "451": {
+   "kind": "quiet_until",
+   "until": "D2 15:00"
+  },
+  "452": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "453": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "454": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "455": {
+   "kind": "quiet_until",
+   "until": "D2 15:00"
+  },
+  "456": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "457": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "458": {
+   "kind": "inbox_only",
+   "until": null
+  },
+  "459": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "350": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "351": {
+   "kind": "quiet_until",
+   "until": "D2 15:00"
+  },
+  "352": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "353": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "354": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "355": {
+   "kind": "inbox_only",
+   "until": null
+  },
+  "356": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "357": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "358": {
+   "kind": "quiet_until",
+   "until": "D2 15:00"
+  },
+  "359": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  }
+ },
+ "insurance-renewal-followup": {
+  "450": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "451": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "452": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "453": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "455": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "456": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "457": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "459": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "350": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "351": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "352": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "353": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "355": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "356": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "357": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "359": {
+   "kind": "sms_on_change",
+   "until": null
+  }
+ },
+ "insurance-claim-documents": {
+  "450": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "451": {
+   "kind": "quiet_until",
+   "until": "D2 15:00"
+  },
+  "452": {
+   "kind": "quiet_until",
+   "until": "D2 15:00"
+  },
+  "453": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "455": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "456": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "457": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "459": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "350": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "351": {
+   "kind": "quiet_until",
+   "until": "D2 15:00"
+  },
+  "352": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "353": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "355": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "356": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "357": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "359": {
+   "kind": "sms_on_change",
+   "until": null
+  }
+ },
+ "insurance-claim-payout": {
+  "450": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "451": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "452": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "453": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "455": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "456": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "457": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "459": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "350": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "351": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "352": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "353": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "355": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "356": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "357": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "359": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  }
+ },
+ "insurance-damage-revision": {
+  "450": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "451": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "452": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "453": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "455": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "456": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "457": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "459": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "350": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "351": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "352": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "353": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "355": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "356": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "357": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "359": {
+   "kind": "sms_only",
+   "until": null
+  }
+ },
+ "credit-disbursement": {
+  "450": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "451": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "452": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "453": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "454": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "455": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "456": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "457": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "459": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "350": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "351": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "352": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "353": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "354": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "355": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "356": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "357": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "359": {
+   "kind": "sms_on_change",
+   "until": null
+  }
+ },
+ "credit-quote-change": {
+  "450": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "451": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "452": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "453": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "455": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "456": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "457": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "459": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "350": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "351": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "352": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "353": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "355": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "356": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "357": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "359": {
+   "kind": "sms_only",
+   "until": null
+  }
+ },
+ "field-service-noshow": {
+  "450": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "451": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "452": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "453": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "455": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "456": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "457": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "459": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "350": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "351": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "352": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "353": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "354": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "355": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "356": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "357": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "359": {
+   "kind": "sms_only",
+   "until": null
+  }
+ },
+ "field-service-rework": {
+  "450": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "451": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "452": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "453": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "455": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "456": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "457": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "458": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "459": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "350": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "351": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "352": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "353": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "355": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "356": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "357": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "358": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "359": {
+   "kind": "sms_on_change",
+   "until": null
+  }
+ },
+ "field-service-reschedule": {
+  "450": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "451": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "452": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "453": {
+   "kind": "quiet_until",
+   "until": "D2 15:00"
+  },
+  "454": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "455": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "456": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "457": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "458": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "459": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "350": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "351": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "352": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "353": {
+   "kind": "quiet_until",
+   "until": "D2 15:00"
+  },
+  "354": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "355": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "356": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "357": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "358": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "359": {
+   "kind": "sms_on_change",
+   "until": null
+  }
+ },
+ "medical-referral": {
+  "450": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "451": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "452": {
+   "kind": "quiet_until",
+   "until": "D2 15:00"
+  },
+  "453": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "455": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "456": {
+   "kind": "quiet_until",
+   "until": "D2 15:00"
+  },
+  "457": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "458": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "459": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "350": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "351": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "352": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "353": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "355": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "356": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "357": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "358": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "359": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  }
+ },
+ "medical-preauth": {
+  "450": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "451": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "452": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "453": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "454": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "455": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "456": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "457": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "459": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "350": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "351": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "352": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "353": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "354": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "355": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "356": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "357": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "359": {
+   "kind": "sms_only",
+   "until": null
+  }
+ },
+ "medical-clinic-suspended": {
+  "450": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "451": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "452": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "453": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "455": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "456": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "457": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "459": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "350": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "351": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "352": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "353": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "355": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "356": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "357": {
+   "kind": "no_phone",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "359": {
+   "kind": "sms_only",
+   "until": null
+  }
+ },
+ "medical-intake-documents": {
+  "450": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "451": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "452": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "453": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "455": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "456": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "457": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "459": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "350": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "351": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "352": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "353": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "355": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "356": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "357": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "359": {
+   "kind": "sms_on_change",
+   "until": null
+  }
+ },
+ "refund-silent-failure": {
+  "450": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "451": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "452": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "453": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "455": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "456": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "457": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "459": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "350": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "351": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "352": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "353": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "355": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "356": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "357": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "359": {
+   "kind": "sms_only",
+   "until": null
+  }
+ },
+ "refund-timeout-committed": {
+  "450": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "451": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "452": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "453": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "455": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "456": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "457": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "458": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "459": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  },
+  "350": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "351": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "352": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "353": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "355": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "356": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "357": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "358": {
+   "kind": "quiet_until",
+   "until": "D3 15:00"
+  },
+  "359": {
+   "kind": "quiet_until",
+   "until": "D4 15:00"
+  }
+ },
+ "cross-channel-revisit": {
+  "450": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "451": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "452": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "453": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "455": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "456": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "457": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "459": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "350": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "351": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "352": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "353": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "355": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "356": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "357": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "359": {
+   "kind": "sms_only",
+   "until": null
+  }
+ },
+ "cancel-partial-success": {
+  "450": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "451": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "452": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "453": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "454": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "455": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "456": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "457": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "458": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "459": {
+   "kind": "sms_on_change",
+   "until": null
+  },
+  "350": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "351": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "352": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "353": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "354": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "355": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "356": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "357": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "358": {
+   "kind": "sms_only",
+   "until": null
+  },
+  "359": {
+   "kind": "sms_on_change",
+   "until": null
+  }
+ }
+}
