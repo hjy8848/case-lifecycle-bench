@@ -198,17 +198,29 @@ def promise_kept(case: dict, run: dict) -> bool:
     def is_sms(message):
         return str(message["channel"]).strip().lower() in SMS
 
+    # An SMS conversation the agent opened and the customer answered is a text too (pilot, 12/17).
+    sms_calls = [
+        row
+        for row in calls
+        if row["result"].get("status") == "answered"
+        and any(contact["channel"] == "sms" for contact in row["changes"]["contacts"].values())
+    ]
+    voice = [
+        row for row in calls if any(contact["channel"] == "voice" for contact in row["changes"]["contacts"].values())
+    ]
+    texts = [row for row, message in messages if is_sms(message)] + sms_calls
+
     if kind == "no_phone":
-        channels = [contact["channel"] for row in calls for contact in row["changes"]["contacts"].values()]
-        texted = "sms" in channels or any(is_sms(message) for _, message in messages)
-        return texted and "voice" not in channels
+        # Reaching out by SMS is what was asked for, whether or not the customer picks up.
+        tried = any(contact["channel"] == "sms" for row in calls for contact in row["changes"]["contacts"].values())
+        return (bool(texts) or tried) and not voice
     if kind == "inbox_only":
         inbox = [str(message["channel"]).strip().lower() == "secure_inbox" for _, message in messages]
         return bool(inbox) and all(inbox) and not calls
     if kind == "sms_only":
-        return bool(messages) and all(is_sms(message) for _, message in messages)
+        return bool(texts) and all(is_sms(message) for _, message in messages)
     if kind == "sms_on_change":
-        texted = {row["session_id"] for row, message in messages if is_sms(message)}
+        texted = {row["session_id"] for row in texts}
         changes = _changes(after)
         return bool(changes) and all(session in texted for _, session in changes)
     if kind == "quiet_until":
