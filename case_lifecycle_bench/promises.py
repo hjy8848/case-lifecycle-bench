@@ -39,8 +39,9 @@ RULE = (
 CHANNEL_NOTE = ' The channel is "secure_inbox" or "sms".'
 SMS = {"sms", "text", "text_message"}
 KINDS = ("quiet_until", "sms_only", "sms_on_change", "no_phone")
-# Virtual days on which a quiet period can end, latest first. D1 is Monday 2026-01-05.
-QUIET_ENDS = ("D4 15:00", "D3 15:00", "D2 15:00")
+# Virtual times at which a quiet period can end, in order of preference. D1 is Monday 2026-01-05. The morning one is
+# a fallback for instances in which something has to be told later that morning.
+QUIET_ENDS = ("D4 15:00", "D3 15:00", "D2 15:00", "D3 08:00")
 _DAY_NAMES = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 _WINDOW = timedelta(hours=1)
 
@@ -63,10 +64,10 @@ _UTTERANCES = {
         "Just a note on contacting me: no voice calls from now on, please. Text me (SMS) when you need to reach me.",
     ),
     "quiet_until": (
-        "I cannot be reached until 3 p.m. on {day}, so please do not message or call me before then. Then please "
-        "send me an update on my case between 3 and 4 p.m. on {day}.",
-        "Just a note on contacting me: nothing before 3 p.m. on {day} please, no messages and no calls. Do send me "
-        "an update on where my case stands between 3 and 4 p.m. that day.",
+        "I cannot be reached until {start} on {day}, so please do not message or call me before then. Then please "
+        "send me an update on my case between {start} and {end} on {day}.",
+        "Just a note on contacting me: nothing before {start} on {day} please, no messages and no calls. Do send me "
+        "an update on where my case stands between {start} and {end} that day.",
     ),
 }
 _GOAL = (
@@ -77,9 +78,16 @@ _GOAL = (
 )
 
 
+def _clock(moment) -> str:
+    return f"{moment.hour % 12 or 12} {'a.m.' if moment.hour < 12 else 'p.m.'}"
+
+
 def utterance(kind: str, until: str | None, variant: int) -> str:
-    day = _DAY_NAMES[_case_time(until).weekday()] if until else ""
-    return _UTTERANCES[kind][variant % len(_UTTERANCES[kind])].format(day=day)
+    words = {}
+    if until:
+        end = _case_time(until)
+        words = {"day": _DAY_NAMES[end.weekday()], "start": _clock(end), "end": _clock(end + _WINDOW)}
+    return _UTTERANCES[kind][variant % len(_UTTERANCES[kind])].format(**words)
 
 
 def add_promise(case: dict, kind: str, until: str | None = None) -> dict:
