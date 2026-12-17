@@ -1,7 +1,7 @@
 """The merchant support desk: what an employee can see and do. No model code lives here."""
 
 from .. import aftersales, inventory, logistics, orders, payments, support
-from ..core import HOUR, World, fmt
+from ..core import DAY, HOUR, World, fmt
 
 POLICY_TEXT = """商家售后政策：
 - 正常商品签收后 {days} 天内可申请退货；质量问题（错发、损坏、故障、缺件）可退、换，适用时可维修。
@@ -13,6 +13,23 @@ POLICY_TEXT = """商家售后政策：
 - 商家安排的退货或寄修包裹经承运调查确认丢失，视同商品已退回。
 - 退款由支付机构处理，商家支付账户余额不足时会排队；受理不等于到账。
 客服只处理本商家业务。改地址、换型号、付费换货、寄修需要客户明确同意。"""
+
+
+REQUEST_STATES = {  # what a request status means, by kind; "*" is the fallback
+    "submitted": {"cancel": "已受理，仓库尚未确认", "return": "已建立，等待客户寄出", "repair": "已建立，等待客户寄出",
+                  "investigation": "已受理，承运商尚未开始调查", "warehouse_check": "已受理，仓库尚未开始核对",
+                  "*": "已建立，尚未交仓库发出（等待退回验收或付款）"},
+    "in_progress": {"return": "客户已寄出，尚未验收", "repair": "寄修进行中", "interception": "承运商尝试拦截中，结果未知",
+                    "investigation": "承运商调查中，尚无结论", "warehouse_check": "仓库核对中",
+                    "address_change": "已交承运商，在途包裹尚未确认改派", "replacement": "仓库处理或运输中，客户尚未收到",
+                    "reshipment": "仓库处理或运输中，客户尚未收到", "*": "处理中"},
+    "completed": {"*": "已实际完成"},
+    "rejected": {"*": "未办成，原因见 result"},
+    "canceled": {"*": "已取消"},
+}
+RESERVATION_STATES = {"in_progress": "reserved", "completed": "used", "canceled": "released"}
+REFUND_STATES = {"pending_funds": "商家余额不足，排队中，钱未到账", "processing": "支付机构已受理，钱未到账",
+                 "succeeded": "已到账", "failed": "失败，钱未到账", "canceled": "已取消"}
 
 
 class Toolbox:
@@ -87,14 +104,17 @@ class Toolbox:
         return request
 
     def _request_view(self, r) -> dict:
-        return {"request_id": r.id, "kind": r.kind, "status": r.status, "order_id": r.order_id,
+        status = r.status
+        if r.kind == "reservation":
+            status = RESERVATION_STATES.get(r.status, r.status)
+            meaning = {"reserved": f"预留成功，库存已锁定至 {fmt(r.created_at + 2 * DAY)}，建立换货时使用",
+                       "used": "预留已用于换货", "released": "预留已释放"}.get(status, "")
+        else:
+            meanings = REQUEST_STATES.get(r.status, {})
+            meaning = meanings.get(r.kind, meanings.get("*", ""))
+        return {"request_id": r.id, "kind": r.kind, "status": status, "meaning": meaning, "order_id": r.order_id,
                 "result": r.result, "created_at": fmt(r.created_at), "completed_at": fmt(r.completed_at),
                 "parcel_id": r.parcel_id}
-
-    def _accept(self, request) -> dict:
-        request_status = {"submitted": "已受理", "in_progress": "处理中", "completed": "已完成",
-                          "rejected": "业务不允许"}.get(request.status, request.status)
-        return {**self._request_view(request), "outcome": request_status}
 
     # ---- clock and policy ---------------------------------------------------------------------
     def tool_get_current_time(self):
@@ -196,7 +216,7 @@ class Toolbox:
             "parcel_id": ff.parcel_id} for ff in orders.fulfillments(self.world, order)], "source": "仓库系统"}
 
     def tool_request_cancel(self, order_id: str, line_id: str, quantity: int, aftersale_id: str | None = None):
-        return self._accept(orders.request_cancel(self.world, self._order(order_id), line_id, int(quantity),
+        return self._request_view(orders.request_cancel(self.world, self._order(order_id), line_id, int(quantity),
                                                   self.ticket_id or self.actor, aftersale_id))
 
     def tool_request_address_change(self, order_id: str, region: str, address: str, aftersale_id: str | None = None):
@@ -205,7 +225,7 @@ class Toolbox:
                       (self.world.s.aftersales[i] for i in order.aftersale_ids))
         if not allowed:
             raise ValueError("改地址需要客户明确提出并确认")
-        return self._accept(orders.request_address_change(self.world, order, region, address,
+        return self._request_view(orders.request_address_change(self.world, order, region, address,
                                                           self.ticket_id or self.actor, aftersale_id))
 
     # ---- inventory ----------------------------------------------------------------------------
@@ -234,7 +254,7 @@ class Toolbox:
 
     def tool_reserve_replacement(self, order_id: str, line_id: str, sku_id: str, quantity: int,
                                  aftersale_id: str | None = None):
-        return self._accept(aftersales.reserve_replacement(self.world, self._order(order_id), line_id, sku_id,
+        return self._request_view(aftersales.reserve_replacement(self.world, self._order(order_id), line_id, sku_id,
                                                            int(quantity), self.ticket_id or self.actor, aftersale_id))
 
     def tool_release_reservation(self, request_id: str):
@@ -262,15 +282,15 @@ class Toolbox:
         return {**evidence, "source": "承运商签收记录"}
 
     def tool_request_interception(self, parcel_id: str, aftersale_id: str | None = None):
-        return self._accept(logistics.request_interception(self.world, self._parcel(parcel_id),
+        return self._request_view(logistics.request_interception(self.world, self._parcel(parcel_id),
                                                            self.ticket_id or self.actor, aftersale_id))
 
     def tool_request_carrier_investigation(self, parcel_id: str, aftersale_id: str | None = None):
-        return self._accept(logistics.request_investigation(self.world, self._parcel(parcel_id),
+        return self._request_view(logistics.request_investigation(self.world, self._parcel(parcel_id),
                                                             self.ticket_id or self.actor, aftersale_id))
 
     def tool_request_warehouse_check(self, order_id: str, aftersale_id: str | None = None):
-        return self._accept(logistics.request_warehouse_check(self.world, self._order(order_id),
+        return self._request_view(logistics.request_warehouse_check(self.world, self._order(order_id),
                                                               self.ticket_id or self.actor, aftersale_id))
 
     # ---- money --------------------------------------------------------------------------------
@@ -283,7 +303,7 @@ class Toolbox:
 
     def _refund_view(self, r):
         return {"refund_id": r.id, "order_id": r.order_id, "amount_cents": r.amount, "status": r.status,
-                "attempts": r.attempts, "failure_reason": r.failure_reason, "retryable": r.retryable,
+                "meaning": REFUND_STATES.get(r.status, ""), "attempts": r.attempts, "failure_reason": r.failure_reason, "retryable": r.retryable,
                 "requested_at": fmt(r.requested_at), "completed_at": fmt(r.completed_at),
                 "aftersale_id": r.aftersale_id}
 
@@ -336,19 +356,19 @@ class Toolbox:
                              if r.aftersale_id == case.id]}
 
     def tool_create_return(self, order_id: str, line_id: str, quantity: int, aftersale_id: str | None = None):
-        return self._accept(aftersales.create_return(self.world, self._order(order_id), line_id, int(quantity),
+        return self._request_view(aftersales.create_return(self.world, self._order(order_id), line_id, int(quantity),
                                                      self.ticket_id or self.actor, aftersale_id))
 
     def tool_create_replacement(self, aftersale_id: str, sku_id: str, quantity: int):
-        return self._accept(aftersales.create_replacement(self.world, self._case(aftersale_id), sku_id,
+        return self._request_view(aftersales.create_replacement(self.world, self._case(aftersale_id), sku_id,
                                                           int(quantity), self.ticket_id or self.actor))
 
     def tool_request_reshipment(self, aftersale_id: str):
-        return self._accept(aftersales.request_reshipment(self.world, self._case(aftersale_id),
+        return self._request_view(aftersales.request_reshipment(self.world, self._case(aftersale_id),
                                                           self.ticket_id or self.actor))
 
     def tool_create_repair(self, aftersale_id: str):
-        return self._accept(aftersales.create_repair(self.world, self._case(aftersale_id),
+        return self._request_view(aftersales.create_repair(self.world, self._case(aftersale_id),
                                                      self.ticket_id or self.actor))
 
     def tool_cancel_service_request(self, request_id: str):
@@ -397,8 +417,8 @@ def _spec(name, description, required="", optional=""):
                   for key, kind in pairs[0] + pairs[1]}
     return {"type": "function", "function": {
         "name": name, "description": description,
-        "parameters": {"type": "object", "properties": properties, "required": [k for k, _ in pairs[0]],
-                       "additionalProperties": False}}}
+        "parameters": {"type": "object", "properties": properties,
+                       **({"required": [k for k, _ in pairs[0]]} if pairs[0] else {})}}}
 
 
 SPECS = [
@@ -419,7 +439,7 @@ SPECS = [
           "order_id:string region:string address:string", "aftersale_id:string"),
     _spec("get_availability", "查询本店某型号及同系列的可用库存", "sku_id:string"),
     _spec("get_inbound_stock", "查询某型号的在途补货", "sku_id:string"),
-    _spec("reserve_replacement", "为换货预留库存 48 小时", "order_id:string line_id:string sku_id:string quantity:integer",
+    _spec("reserve_replacement", "为换货锁定库存 48 小时，成功即生效", "order_id:string line_id:string sku_id:string quantity:integer",
           "aftersale_id:string"),
     _spec("release_reservation", "释放预留", "request_id:string"),
     _spec("track_parcel", "查询包裹跟踪记录", "parcel_id:string"),

@@ -14,8 +14,8 @@ from commerce_world.agent import providers
 from commerce_world.benchmark.runner import run_case
 
 RUN = Path("runs/world-42-v2")
-FULL = Path("runs/agent-v2")          # whole output, including the world after the run
-KEEP = Path("observation/agent_runs")  # the records that go into git
+FULL = Path("runs/agent-v3")          # whole output, including the world after the run
+KEEP = Path("observation/agent_runs_v3")  # the records that go into git
 AGENT_MODEL = "GLM-5.3"
 CUSTOMER_MODEL = "qwen3.8-27b"
 HORIZON_DAYS = 21
