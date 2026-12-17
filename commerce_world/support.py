@@ -164,10 +164,16 @@ class _Handler:
             return
         line = next(l for l in order["lines"] if l["line_id"] == self.case.line_id)
         goal = self.case.goal
-        if goal in ("information", "address_change") and any(
-                p["status"] == "lost" and self.case.line_id in p["line_ids"] for p in self.parcels(order)):
-            self.say("很抱歉，包裹确认丢失。可以为您补发，或者退款。", {"kind": "reshipment"})
-            return
+        if goal in ("information", "address_change"):
+            mine = [p for p in self.parcels(order) if self.case.line_id in p["line_ids"] and p["direction"] == "forward"]
+            if any(p["status"] == "lost" for p in mine):
+                self.say("很抱歉，包裹确认丢失。可以为您补发，或者退款。", {"kind": "reshipment"})
+                return
+            silent = [p for p in mine if p["status"] == "in_transit"
+                      and self.world.now - p["last_update_minutes"] > 4 * DAY]
+            if silent:
+                self.investigate(silent[0])
+                return
         if goal in ("refund", "cancel"):
             self.refund(order, line)
         elif goal in ("replacement", "reshipment"):
@@ -227,10 +233,13 @@ class _Handler:
             if mine and case.issue == "not_received" and self.investigate(parcel) == "waiting":
                 return
         missing_return = case.quantity + sent - sum(r.quantity for r in self.requests("return"))
-        if (line["held_by_customer"] and missing_return > 0
+        never_arrived = case.issue == "not_received" and not any(
+            r.details.get("outcome") == "recovered" for r in self.world.s.requests.values()
+            if r.kind == "investigation" and r.order_id == case.order_id)
+        if (line["delivered_not_returned"] and missing_return > 0 and not never_arrived
                 and not self.requests("return", ("submitted", "in_progress"))):
             result = self.call("create_return", order_id=case.order_id, line_id=case.line_id,
-                               quantity=min(missing_return, line["held_by_customer"]), aftersale_id=case.id)
+                               quantity=min(missing_return, line["delivered_not_returned"]), aftersale_id=case.id)
             if "error" not in result:
                 self.say("已为您建立退货，请按安排寄回，仓库验收后退款。")
                 return

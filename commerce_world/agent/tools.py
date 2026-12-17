@@ -177,7 +177,7 @@ class Toolbox:
         lines = [{"line_id": l.id, "sku_id": l.sku_id, "name": world.s.skus[l.sku_id].name, "quantity": l.quantity,
                   "unit_price_cents": l.unit_price, "canceled_quantity": l.canceled_quantity,
                   "cancelable_quantity": orders.cancelable_quantity(world, order, l.id),
-                  "held_by_customer": len(aftersales.held_units(world, order, l.id))} for l in order.lines]
+                  "delivered_not_returned": aftersales.delivered_by_record(world, order, l.id)} for l in order.lines]
         return {"order_id": order.id, "customer_id": order.customer_id, "created_at": fmt(order.created_at),
                 "summary": orders.summary(world, order), "region": order.region, "address": order.address,
                 "total_cents": order.total, "lines": lines, "payment_id": order.payment_id,
@@ -410,7 +410,7 @@ SPECS = [
     _spec("add_ticket_note", "记录工单备注", "ticket_id:string text:string"),
     _spec("close_ticket", "关闭工单（不代表业务办完）", "ticket_id:string", "resolution:string"),
     _spec("handoff_ticket", "转交人工部门并说明", "ticket_id:string note:string"),
-    _spec("get_order", "查看订单、订单行、可取消数量、客户手中数量和包裹号", "order_id:string"),
+    _spec("get_order", "查看订单、订单行、可取消数量、记录上已签收数量和包裹号", "order_id:string"),
     _spec("list_fulfillments", "查看订单的仓库履约情况", "order_id:string"),
     _spec("request_cancel", "申请取消某订单行尚未发出的数量（仓库确认后生效）",
           "order_id:string line_id:string quantity:integer", "aftersale_id:string"),

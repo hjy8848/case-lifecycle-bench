@@ -73,6 +73,15 @@ def held_units(world: World, order, line_id: str) -> list[str]:
     return held
 
 
+def delivered_by_record(world: World, order, line_id: str) -> int:
+    """What the merchant's records say the customer received and has not sent back."""
+    signed = sum(len(i.unit_ids) for ff in orders.fulfillments(world, order)
+                 if ff.parcel_id and world.s.parcels[ff.parcel_id].delivered_at is not None
+                 and ff.kind != "repair_return" for i in ff.items if i.line_id == line_id)
+    sent_back = sum(r.quantity for r in requests_for(world, order.id, "return", line_id, ("in_progress", "completed")))
+    return max(0, signed - sent_back)
+
+
 def delivered_at(world: World, order) -> int | None:
     times = [world.s.parcels[ff.parcel_id].delivered_at for ff in orders.fulfillments(world, order) if ff.parcel_id]
     return max((t for t in times if t is not None), default=None)
@@ -444,6 +453,10 @@ def resolve(world: World, case: AfterSale, resolution: str, status: str = "resol
     if case.status != "open":
         return
     case.status, case.resolution, case.resolved_at = status, resolution, world.now
+    if status == "abandoned":
+        for request in [r for r in world.s.requests.values() if r.aftersale_id == case.id
+                        and r.kind in ("replacement", "reshipment", "return", "repair") and r.status == "submitted"]:
+            cancel_request(world, request, "售后已结束")
     world.fact(f"aftersale.{status}", "customer", case.customer_id,
                {"order_id": case.order_id, "aftersale_id": case.id, "merchant_id": case.merchant_id,
                 "customer_id": case.customer_id}, {"resolution": resolution})
@@ -482,7 +495,8 @@ def check_order(world: World, order_id: str) -> None:
                 resolve(world, case, "退款到账")
         elif case.goal in ("replacement", "reshipment"):
             sent = [i for k in ("replacement", "reshipment") for r in requests_for(world, order_id, k, line.id)
-                    if r.aftersale_id == case.id for i in r.details["fulfillment_ids"]]
+                    if r.aftersale_id == case.id for i in r.details["fulfillment_ids"]
+                    if not is_lost(world, world.s.fulfillments[i])]
             if _delivered(world, sent):
                 for k in ("replacement", "reshipment"):
                     for r in requests_for(world, order_id, k, line.id, ("in_progress",)):

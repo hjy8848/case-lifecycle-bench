@@ -1,0 +1,36 @@
+body { margin: 0; font: 14px/1.5 system-ui, "Microsoft YaHei", sans-serif; color: #1d2430; background: #f6f7f9; }
+header { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid #dde1e7; padding: 8px 16px;
+  display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.clock { font-variant-numeric: tabular-nums; font-weight: 600; }
+.controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+nav { flex-basis: 100%; display: flex; gap: 4px; flex-wrap: wrap; }
+nav a { padding: 3px 10px; border-radius: 6px; text-decoration: none; color: #4a5465; }
+nav a.on { background: #1f5fbf; color: #fff; }
+main { padding: 16px; }
+a { color: #1f5fbf; }
+button, input { font: inherit; padding: 2px 8px; border: 1px solid #c6ccd6; border-radius: 6px; background: #fff; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+input[type="number"] { width: 90px; }
+section { background: #fff; border: 1px solid #dde1e7; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+h2 { font-size: 15px; margin: 0 0 8px; }
+.scroll { overflow-x: auto; max-height: 65vh; overflow-y: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 3px 10px 3px 0; border-bottom: 1px solid #eceef2; vertical-align: top; }
+th { position: sticky; top: 0; background: #fff; color: #687386; font-weight: 500; white-space: nowrap; }
+.muted { color: #98a1b0; }
+.pairs { display: inline-flex; flex-wrap: wrap; gap: 0 10px; }
+.pairs em { font-style: normal; color: #7b8598; }
+dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 16px; margin: 0; }
+dl div { display: flex; gap: 8px; min-width: 0; }
+dt { color: #7b8598; white-space: nowrap; }
+dd { margin: 0; overflow-wrap: anywhere; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.stats div { background: #fff; border: 1px solid #dde1e7; border-radius: 8px; padding: 6px 16px; }
+.stats b { display: block; font-size: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 14px; }
+.charts { display: flex; flex-wrap: wrap; gap: 16px; }
+figure { margin: 0; width: 240px; }
+.bars { display: flex; align-items: flex-end; gap: 1px; height: 60px; }
+.bars i { flex: 1; background: #4a82d6; min-height: 1px; }
+.pager { display: flex; gap: 8px; align-items: center; }

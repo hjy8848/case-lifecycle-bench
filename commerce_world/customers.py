@@ -106,7 +106,7 @@ def check_missing(world: World, parcel_id: str) -> None:
         return
     for item in ff.items:
         for case in (world.s.aftersales[i] for i in order.aftersale_ids):
-            if case.line_id == item.line_id and case.status == "open":
+            if case.line_id == item.line_id and case.status == "open" and case.issue not in ("delayed", "address_change"):
                 support.customer_message(world, case, "物流显示包裹已签收，但我没有收到。")
                 return
         problem(world, order, item.line_id, len(item.unit_ids), "not_received", parcel=parcel,

@@ -1,5 +1,9 @@
 # CaseLifecycleBench
 
+## 电商世界（commerce_world）
+
+独立运转、可观察、可存档分叉的电商世界及案例接管接口，见 [commerce_world/README.md](commerce_world/README.md)。下面是原有 Benchmark。
+
 CaseLifecycleBench 评测客服 Agent 能不能跨多次会话把一个问题处理到底。环境用虚拟时间推进支付、物流和跟进任务。Agent 每次唤醒都从新的上下文开始，通过 CRM 备注和跟进任务接着做。
 
 当前可以运行四个场景：退款静默失败、写入超时但已提交、订单取消与仓储履约状态不一致、跨渠道回访。每个场景都有规则 Oracle 和故意出错的轨迹。评测分别记录对话成功、业务结果、阶段正确性和不安全操作。
