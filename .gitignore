@@ -6,3 +6,6 @@ __pycache__/
 .env
 .env.*
 runs/
+world_explorer/node_modules/
+world_explorer/dist/
+*.egg-info/

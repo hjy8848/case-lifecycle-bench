@@ -1,0 +1,61 @@
+# 电商世界演示参数。全部是便于观察的合成数值，可直接修改。
+seed = 42
+currency = "CNY"
+merchant_count = 6
+supplier_count = 3
+warehouse_count = 3
+carrier_count = 2
+customer_count = 600
+sku_count = 36
+
+[market]
+regions = ["north", "central", "south"]
+initial_stock_per_offered_sku = 12
+initial_supplier_stock_per_sku = 80
+merchant_initial_cash_cents = 5000000
+merchant_initial_payment_balance_cents = 150000
+reorder_check_hours = 24
+reorder_point = 5
+target_stock = 20
+payment_operating_reserve_cents = 50000
+withdraw_interval_days = 7
+
+[customers]
+daily_shopping_probability = 0.08
+multi_item_order_probability = 0.25
+profiles = ["normal", "time_sensitive", "cost_sensitive"]
+profile_weights = [0.60, 0.20, 0.20]
+initial_budget_min_cents = 30000
+initial_budget_max_cents = 500000
+life_change_probability = 0.08
+
+[operations]
+warehouse_jobs_per_day = 60
+carrier_jobs_per_day = 90
+supplier_units_per_day = 60
+supplier_lead_days_min = 2
+supplier_lead_days_max = 7
+shipping_days_min = 1
+shipping_days_max = 5
+payment_settlement_days = 3
+refund_processing_days_min = 1
+refund_processing_days_max = 3
+return_window_days = 30
+promotion_interval_days = 14
+promotion_duration_days = 2
+promotion_demand_multiplier = 2.5
+promotion_discount = 0.15
+investigation_days_min = 2
+investigation_days_max = 5
+
+[synthetic_anomalies]
+payment_failure_probability = 0.02
+pick_error_probability = 0.015
+latent_defect_probability = 0.025
+parcel_damage_probability = 0.01
+parcel_loss_probability = 0.01
+misdelivery_probability = 0.01
+refund_failure_probability = 0.03
+unwanted_return_probability = 0.04
+storage_damage_probability = 0.004
+supplier_delay_probability = 0.12
