@@ -210,14 +210,24 @@ def pay_out_manually(world: World, refund: Refund) -> None:
 # ---- disputes -----------------------------------------------------------------------------------
 
 def open_dispute(world: World, payment: Payment, reason: str, aftersale_id=None) -> Dispute | None:
+    """The customer disputes the goods of one after-sale case. Without a case, the whole payment."""
     refs = {**_refs(payment), "payment_id": payment.id}
+    case = world.s.aftersales.get(aftersale_id or "")
+    if any(d.payment_id == payment.id and d.aftersale_id == aftersale_id for d in world.s.disputes.values()):
+        return None
     for refund in world.s.refunds.values():
-        if refund.payment_id == payment.id and refund.status == "pending_funds":
+        if refund.payment_id == payment.id and refund.status == "pending_funds" \
+                and (case is None or refund.aftersale_id == case.id):
             refund.status = "canceled"
             world.fact("refund.canceled", "payment", "PSP", {**refs, "refund_id": refund.id},
                        {"reason": "disputed"}, request_id=refund.id)
     amount = refundable(world, payment)
-    if amount <= 0 or any(d.payment_id == payment.id for d in world.s.disputes.values()):
+    if case:
+        price = world.s.orders[payment.order_id].line(case.line_id).unit_price
+        already = sum(r.amount for r in world.s.refunds.values()
+                      if r.aftersale_id == case.id and r.status in ACTIVE_REFUND)
+        amount = min(price * case.quantity - already, amount)
+    if amount <= 0:
         return None
     merchant = world.s.merchants[payment.merchant_id]
     held = min(max(merchant.available, 0), amount)
@@ -242,7 +252,7 @@ def resolve_dispute(world: World, dispute_id: str) -> None:
     dispute = world.s.disputes[dispute_id]
     merchant = world.s.merchants[dispute.merchant_id]
     aftersale = world.s.aftersales.get(dispute.aftersale_id or "")
-    justified = aftersale is not None and aftersale.status == "open" and aftersale.issue not in ("unwanted", "delayed")
+    justified, ground = aftersales.dispute_finding(world, aftersale) if aftersale else (False, "没有对应的交易问题")
     merchant.held -= dispute.held
     dispute.resolved_at = world.now
     refs = {**_refs(dispute), "dispute_id": dispute.id}
@@ -259,8 +269,9 @@ def resolve_dispute(world: World, dispute_id: str) -> None:
     else:
         dispute.status = "merchant_won"
         merchant.available += dispute.held
-        aftersales.observe(world, dispute.aftersale_id, "支付机构裁定争议不成立")
-    world.fact("dispute.resolved", "payment", "PSP", refs, {"status": dispute.status}, request_id=dispute.id)
+        aftersales.observe(world, dispute.aftersale_id, f"支付机构裁定争议不成立：{ground}")
+    world.fact("dispute.resolved", "payment", "PSP", refs, {"status": dispute.status, "ground": ground},
+               request_id=dispute.id)
     if aftersale:
         support.notify(world, aftersale.ticket_id, f"争议 {dispute.id} 结果：{dispute.status}")
     retry_waiting(world, merchant.id)

@@ -77,6 +77,7 @@ def delivered_by_record(world: World, order, line_id: str) -> int:
     """What the merchant's records say the customer received and has not sent back."""
     signed = sum(len(i.unit_ids) for ff in orders.fulfillments(world, order)
                  if ff.parcel_id and world.s.parcels[ff.parcel_id].delivered_at is not None
+                 and world.s.parcels[ff.parcel_id].status != "lost"
                  and ff.kind != "repair_return" for i in ff.items if i.line_id == line_id)
     sent_back = sum(r.quantity for r in requests_for(world, order.id, "return", line_id, ("in_progress", "completed")))
     return max(0, signed - sent_back)
@@ -120,11 +121,15 @@ def _line_quantities(world: World, order, line) -> dict:
 def refund_eligibility(world: World, order) -> dict:
     """What policy and facts currently allow the merchant to refund for this order."""
     merchant = world.s.merchants[order.merchant_id]
-    goods = goodwill = 0
+    goods = goodwill = compensated = 0
     detail = []
     for line in order.lines:
         q = _line_quantities(world, order, line)
-        units = max(0, min(line.quantity, q["canceled"] + q["returned"] + q["lost"] + q["waived"] - q["replaced"]))
+        paid_by_dispute = sum(d.compensated for d in world.s.disputes.values() if d.order_id == order.id
+                              and d.aftersale_id and world.s.aftersales[d.aftersale_id].line_id == line.id)
+        compensated += paid_by_dispute
+        units = max(0, min(line.quantity, q["canceled"] + q["returned"] + q["lost"] + q["waived"] - q["replaced"])
+                    - paid_by_dispute // line.unit_price)
         goods += units * line.unit_price
         troubled = any(c.line_id == line.id and c.issue in ("delayed", "damaged", "defective", "missing_parts",
                                                              "not_received", "shortage")
@@ -137,7 +142,7 @@ def refund_eligibility(world: World, order) -> dict:
             goods -= r.details["price_difference"]
     payment = world.s.payments[order.payment_id]
     taken = payment.amount - payments.refundable(world, payment) if payment.status == "succeeded" else 0
-    allowed = max(0, goods + goodwill - taken)
+    allowed = max(0, goods + goodwill - (taken - compensated))
     return {"allowed_cents": min(allowed, payments.refundable(world, payment)), "goods_cents": goods,
             "compensation_limit_cents": goodwill, "already_refunded_or_pending_cents": taken, "lines": detail}
 
@@ -217,13 +222,34 @@ def receive_return(world: World, parcel) -> None:
                {"merchant_id": parcel.merchant_id, "order_id": parcel.order_id, "parcel_id": parcel.id,
                 "unit_ids": parcel.unit_ids}, {"result": note}, request_id=parcel.request_id)
     if request and request.kind == "return":
-        request.details["accepted"] = True
-        orders.finish_request(world, request, "completed", f"退货验收通过：{note}")
-        observe(world, request.aftersale_id, "商家仓库已收到退货")
-        for r in requests_for(world, request.order_id, "replacement", request.line_id, ("submitted",)):
-            if r.details.get("waits_return") == request.id:
-                _start_replacement(world, r)
+        _accept_return(world, request, f"退货验收通过：{note}", "商家仓库已收到退货")
     orders.retry_on_hold(world, parcel.merchant_id)
+    check_order(world, parcel.order_id)
+
+
+def _accept_return(world: World, request, result: str, customer_note: str) -> None:
+    request.details["accepted"] = True
+    orders.finish_request(world, request, "completed", result)
+    observe(world, request.aftersale_id, customer_note)
+    for r in requests_for(world, request.order_id, "replacement", request.line_id, ("submitted",)):
+        if r.details.get("waits_return") == request.id:
+            _start_replacement(world, r)
+
+
+def return_parcel_lost(world: World, parcel) -> None:
+    """The merchant arranged the carrier, so a box lost on the way back is not the customer's loss."""
+    request = world.s.requests.get(parcel.request_id or "")
+    if request is None or request.kind not in ("return", "repair") or request.status not in ("submitted", "in_progress"):
+        return
+    for unit_id in parcel.unit_ids:
+        world.change_unit(unit_id, owner_type="merchant", owner_id=parcel.merchant_id)
+    result = "退货包裹在运输中确认丢失，按承运责任视同已退回"
+    if request.kind == "return":
+        _accept_return(world, request, result, "寄回的包裹丢失，商家按已退回处理")
+    else:
+        request.details["accepted"] = True
+        orders.finish_request(world, request, "completed", result)
+        observe(world, request.aftersale_id, "寄修的包裹丢失，商品无法修复")
     check_order(world, parcel.order_id)
 
 
@@ -283,7 +309,7 @@ def create_replacement(world: World, case: AfterSale, sku_id: str, quantity: int
     if sku_id not in merchant.listings or world.s.skus[sku_id].family != world.s.skus[line.sku_id].family:
         raise ValueError("只能换成同系列且本店在售的型号")
     covered = sum(r.quantity for k in ("replacement", "reshipment") for r in requests_for(world, order.id, k, line.id)
-                  if not failed_delivery(world, r))
+                  if r.aftersale_id == case.id and not failed_delivery(world, r))
     refunded = sum(r.amount for r in world.s.refunds.values()
                    if r.aftersale_id == case.id and r.status in payments.ACTIVE_REFUND)
     if quantity < 1 or covered + quantity > case.quantity:
@@ -326,7 +352,7 @@ def create_replacement(world: World, case: AfterSale, sku_id: str, quantity: int
                     and not merchant.policy.advance_replacement
                     and line.unit_price >= merchant.policy.waive_return_below)
     if held_units(world, order, line.id) and kind == "replacement":
-        pending = requests_for(world, order.id, "return", line.id)
+        pending = [r for r in requests_for(world, order.id, "return", line.id) if r.aftersale_id == case.id]
         if not pending:
             pending = [create_return(world, order, line.id, min(quantity, len(held_units(world, order, line.id))),
                                      requester, case.id)]
@@ -447,6 +473,51 @@ def cancel_request(world: World, request, reason: str) -> None:
     orders.retry_on_hold(world, request.merchant_id)
 
 
+# ---- what a payment dispute finds ----------------------------------------------------------------
+
+def dispute_finding(world: World, case: AfterSale) -> tuple[bool, str]:
+    """Whether the customer should get the money back for this case's goods, from the records as they
+    are when the payment institution decides: who has the goods, what was returned, who failed."""
+    if case.status != "open":
+        return False, "问题已经处理完毕"
+    order = world.s.orders[case.order_id]
+    line = order.line(case.line_id)
+    returns = [r for r in world.s.requests.values() if r.aftersale_id == case.id and r.kind in ("return", "repair")]
+    for r in returns:
+        parcel = world.s.parcels.get(r.parcel_id or "")
+        if r.status == "submitted":
+            return False, "客户尚未寄回应退商品"
+        if r.status == "in_progress":
+            lost = parcel is not None and parcel.actual_location == "lost"
+            return (True, "退货在商家安排的承运途中丢失") if lost else (False, "退货仍在运输途中")
+    if any(r.details.get("accepted") for r in returns):
+        return True, "商家已收回商品但未退款"
+    held = held_units(world, order, line.id)
+    if len(held) >= case.quantity:
+        units = [world.s.units[u] for u in held]
+        faulty = any(u.condition != "good" or u.latent_defect
+                     or (u.sku_id != line.sku_id and not has_consent(case, "substitute", u.sku_id)) for u in units)
+        if not faulty:
+            return False, "商品完好且在客户手中"
+        if any(r.status == "canceled" for r in returns):
+            return False, "客户未按要求寄回问题商品"
+        return True, "商品存在问题且商家没有安排退换"
+    for ff in orders.fulfillments(world, order):
+        if not any(i.line_id == line.id for i in ff.items) or ff.status == "canceled":
+            continue
+        parcel = world.s.parcels.get(ff.parcel_id or "")
+        if parcel is None:
+            return True, "商品尚未发出"
+        if parcel.actual_location in ("lost", "wrong_address"):
+            return True, "商品未送达客户"
+        if parcel.actual_location == "old_address":
+            asked_in_time = any(r.kind == "address_change" and r.order_id == order.id and r.status == "completed"
+                                for r in world.s.requests.values()) or case.opened_at < parcel.created_at
+            return (True, "客户在发货前已通知改址") if asked_in_time else (False, "客户改址晚于发货")
+        return False, "商品仍在配送途中"
+    return True, "货款对应的商品不在客户手中"
+
+
 # ---- has the customer got what they wanted? ------------------------------------------------------
 
 def resolve(world: World, case: AfterSale, resolution: str, status: str = "resolved") -> None:
@@ -479,7 +550,7 @@ def check_order(world: World, order_id: str) -> None:
         line = order.line(case.line_id)
         refunded = sum(r.amount for r in world.s.refunds.values()
                        if r.aftersale_id == case.id and r.status == "succeeded")
-        compensated = any(d.order_id == order_id and d.compensated for d in world.s.disputes.values())
+        compensated = any(d.aftersale_id == case.id and d.compensated for d in world.s.disputes.values())
         originals = [ff for ff in orders.fulfillments(world, order)
                      if ff.kind == "original" and any(i.line_id == line.id for i in ff.items)]
         arrived = bool(originals) and all(ff.status != "shipped" for ff in originals) and _delivered(
@@ -509,5 +580,11 @@ def check_order(world: World, order_id: str) -> None:
             if _delivered(world, [ff.id for ff in orders.fulfillments(world, order)
                                   if ff.kind == "repair_return" and ff.aftersale_id == case.id]):
                 resolve(world, case, "收到修好的商品")
-        elif case.goal in ("information", "address_change") and arrived:
+        elif case.goal == "information" and arrived:
             resolve(world, case, "商品已送达")
+        elif case.goal == "address_change":
+            # The customer has moved: every original box of the order has to reach them, not just be signed for.
+            boxes = [ff.id for ff in orders.fulfillments(world, order)
+                     if ff.kind == "original" and ff.status != "canceled"]
+            if _delivered(world, boxes):
+                resolve(world, case, "商品已送到客户手中")

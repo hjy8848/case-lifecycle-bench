@@ -190,11 +190,16 @@ def deliver(world: World, parcel_id: str) -> None:
     order = world.s.orders[parcel.order_id]
     parcel.status, parcel.delivered_at = "delivered", world.now
     track(world, parcel, "已签收", parcel.dest_region)
-    if parcel.fate == "misdeliver":
-        parcel.actual_location = "wrong_address"
+    moved = any(c.new_address and c.new_address != parcel.dest_address
+                for c in (world.s.aftersales[i] for i in order.aftersale_ids))
+    if parcel.fate == "misdeliver" or moved:
+        # "old_address": delivered as labelled, but the customer no longer lives there.
+        where, kind = (("wrong_address", "parcel.delivered_to_wrong_address") if parcel.fate == "misdeliver"
+                       else ("old_address", "parcel.delivered_to_old_address"))
+        parcel.actual_location = where
         for unit_id in parcel.unit_ids:
-            world.change_unit(unit_id, location="wrong_address")
-        world.fact("parcel.delivered_to_wrong_address", "carrier", parcel.carrier_id, _refs(world, parcel))
+            world.change_unit(unit_id, location=where)
+        world.fact(kind, "carrier", parcel.carrier_id, _refs(world, parcel))
     else:
         parcel.actual_location = order.customer_id
         for unit_id in parcel.unit_ids:
@@ -248,28 +253,35 @@ def investigation_result(world: World, request_id: str) -> None:
     parcel = world.s.parcels[request.parcel_id]
     rng = world.rng("investigation_outcome", request.id)
     carrier = ("carrier", parcel.carrier_id)
-    lost = parcel.actual_location in ("lost", "wrong_address")
+    where = parcel.actual_location
+    lost = where in ("lost", "wrong_address", "old_address")
     if not lost:
         if parcel.status == "delivered":
             result, outcome = "核对签收记录：投递位置与收件地址一致", "delivery_confirmed"
         else:
             result, outcome = f"包裹仍在网络中，当前状态 {parcel.status}", "in_network"
     elif rng.random() < 0.4:
-        misdelivered = parcel.actual_location == "wrong_address"
-        result = ("投递位置与收件地址不符，已取回原件重新派送" if misdelivered else "原件已找到，恢复运输")
+        result = {"wrong_address": "投递位置与收件地址不符，已取回原件重新派送",
+                  "old_address": "按原地址投递、收件人已搬走，已取回原件改送现地址"}.get(where, "原件已找到，恢复运输")
+        if where == "old_address":
+            customer = world.s.customers[world.s.orders[parcel.order_id].customer_id]
+            parcel.dest_region, parcel.dest_address = customer.region, customer.address
         outcome = "recovered"
         parcel.fate, parcel.lost_at, parcel.delivered_at = "ok", None, None
         parcel.status, parcel.leg, parcel.actual_location = "in_transit", "dest_hub", f"hub:{parcel.dest_region}"
         for unit_id in parcel.unit_ids:
-            world.change_unit(unit_id, owner_type="merchant", owner_id=parcel.merchant_id, location=parcel.id)
+            if parcel.direction == "forward":
+                world.change_unit(unit_id, owner_type="merchant", owner_id=parcel.merchant_id, location=parcel.id)
+            else:
+                world.change_unit(unit_id, location=parcel.id)
         ff = world.s.fulfillments.get(parcel.fulfillment_id or "")
         if ff:
             ff.status = "shipped"
         track(world, parcel, "原件找回，重新派送", parcel.dest_region)
         world.enqueue_job(f"cr:{parcel.carrier_id}:{parcel.dest_region}", "hub", parcel.id)
     else:
-        result = ("投递位置与收件地址不符，原件无法取回，确认丢失" if parcel.actual_location == "wrong_address"
-                  else "确认包裹丢失")
+        result = {"wrong_address": "投递位置与收件地址不符，原件无法取回，确认丢失",
+                  "old_address": "按原地址投递、收件人已搬走，原件无法取回，按丢失处理"}.get(where, "确认包裹丢失")
         outcome = "confirmed_lost"
         parcel.status, parcel.actual_location = "lost", "lost"
         for unit_id in parcel.unit_ids:
@@ -283,6 +295,8 @@ def investigation_result(world: World, request_id: str) -> None:
     request.details["outcome"] = outcome
     orders.finish_request(world, request, "completed", result, carrier)
     aftersales.observe(world, request.aftersale_id, f"物流调查结果：{result}")
+    if outcome == "confirmed_lost" and parcel.direction == "reverse":
+        aftersales.return_parcel_lost(world, parcel)
     aftersales.check_order(world, parcel.order_id)
 
 
@@ -294,7 +308,7 @@ def delivery_evidence(world: World, parcel: Parcel) -> dict:
                     and r.status == "completed"), None)
     rng = world.rng("evidence", parcel.id)
     return {"signed": True, "signed_at": parcel.delivered_at, "signed_by": rng.choice(["本人", "门卫代收", "放置门口"]),
-            "photo_available": rng.random() < 0.7,
+            "photo_available": rng.random() < 0.7, "delivered_to_address": parcel.dest_address,
             "location_check": checked.result if checked else "未核实（需发起调查）"}
 
 

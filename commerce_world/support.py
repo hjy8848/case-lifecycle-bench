@@ -127,18 +127,30 @@ def work_ticket(world: World, ticket: Ticket, actor: str = "backoffice") -> None
     open_cases = [c for c in cases if c.status == "open"]
     for case in open_cases:
         _Handler(world, box, ticket, case).work()
-    if all(world.s.aftersales[i].status != "open" for i in ticket.aftersale_ids):
+    still_open = [c for c in cases if c.status == "open"]
+    if not still_open:
         if ticket.status != "closed":
-            if cases:
+            if any(c.status == "abandoned" and c.resolution == "客户不再跟进" for c in cases):
+                _say(box, ticket, "您有一段时间没有跟进，本工单先行关闭，但问题并未办结。如需继续处理，请直接回复。")
+            elif cases:
                 _say(box, ticket, "您的问题已经处理完成。如还有情况，请直接回复。")
             box.call("close_ticket", ticket_id=ticket.id, resolution="done")
-    elif not pending_followups(world, ticket):
+        return
+    if ticket.messages and ticket.messages[-1].sender == "customer":  # a question deserves an answer
+        _say(box, ticket, "进度：" + "；".join(f"订单 {c.order_id} {world.s.skus[c.sku_id].name}："
+                                               f"{_Handler(world, box, ticket, c).progress()}" for c in still_open))
+    if not pending_followups(world, ticket):
         box.call("schedule_followup", ticket_id=ticket.id, hours=36, note="复查未完成事项")
 
 
 def _say(box: Toolbox, ticket: Ticket, text: str, offer: dict | None = None) -> None:
-    if not any(m.sender == "agent" and m.text == text for m in ticket.messages):
-        box.call("send_message", ticket_id=ticket.id, text=text, offer=offer)
+    """Do not repeat oneself, except to answer a customer who has written since."""
+    for message in reversed(ticket.messages):
+        if message.sender == "customer" and offer is None:
+            break
+        if message.sender == "agent" and message.text == text:
+            return
+    box.call("send_message", ticket_id=ticket.id, text=text, offer=offer)
 
 
 class _Handler:
@@ -158,12 +170,94 @@ class _Handler:
     def call(self, tool, **args):
         return self.box.call(tool, **args)
 
+    def all_requests(self, *kinds):
+        return [r for r in self.world.s.requests.values()
+                if r.aftersale_id == self.case.id and r.kind in kinds]
+
+    def progress(self) -> str:
+        """Where the matter stands according to the records."""
+        returns = self.all_requests("return", "repair")
+        if any(r.status == "submitted" for r in returns):
+            return "等待您寄回商品"
+        if any(r.status == "in_progress" for r in returns):
+            return "寄回的包裹在途或仓库处理中"
+        if any(r.status == "in_progress" for r in self.all_requests("investigation", "warehouse_check")) or \
+                any(r.status == "submitted" for r in self.all_requests("investigation", "warehouse_check")):
+            return "正在核查，有结果会通知您"
+        refunds = [r for r in self.world.s.refunds.values() if r.aftersale_id == self.case.id]
+        if refunds and refunds[-1].status in ("processing", "pending_funds"):
+            return "退款处理中，尚未到账"
+        if refunds and refunds[-1].status == "failed":
+            return "退款失败，正在处理"
+        if any(r.status in ("submitted", "in_progress") for r in self.all_requests("replacement", "reshipment")):
+            return "补换货处理中"
+        if any(r.status in ("submitted", "in_progress") for r in self.all_requests("interception", "cancel",
+                                                                                   "address_change")):
+            return "已向仓库或承运商提交请求，等待结果"
+        offer = next((m.offer for m in reversed(self.ticket.messages)
+                      if m.offer and m.offer.get("aftersale_id") == self.case.id), None)
+        if offer and offer["kind"] == "wait":
+            return "等待补货"
+        if any(r.status == "canceled" for r in returns):
+            return "此前的退货单因长时间未寄出已取消，如仍需退货请告诉我们"
+        return "仍在处理中"
+
+    def chase_returns(self) -> bool:
+        """A return the customer has not sent: remind twice, then withdraw it. True once withdrawn."""
+        for request in self.all_requests("return", "repair"):
+            if request.status != "submitted":
+                continue
+            age = self.world.now - request.created_at
+            sent = sum(1 for m in self.ticket.messages
+                       if m.offer and m.offer.get("request_id") == request.id)
+            if age > 14 * DAY:
+                for other in self.all_requests("replacement"):
+                    if other.status == "submitted":
+                        self.call("cancel_service_request", request_id=other.id)
+                self.call("cancel_service_request", request_id=request.id)
+                self.say("一直没有收到您寄回的商品，本次退货已取消。如仍需处理，请回复说明。")
+                return True
+            if sent < 2 and age > (3 + 4 * sent) * DAY:
+                _say(self.box, self.ticket, f"[订单 {self.case.order_id}] 提醒：退货单 {request.id} 还没有寄出，请尽快寄回"
+                     + ("（再次提醒）。" if sent else "。"), {"kind": "ship_reminder", "request_id": request.id})
+        return any(r.status == "canceled" for r in self.all_requests("return", "repair"))
+
+    def watch_returns(self) -> None:
+        """Look into boxes that should be moving back and are not."""
+        for request in self.all_requests("interception"):
+            if request.status == "in_progress":
+                parcel = self.call("track_parcel", parcel_id=request.parcel_id)
+                if self.stale(parcel):
+                    self.investigate(parcel)
+        for request in self.all_requests("return", "repair"):
+            if request.status == "in_progress" and request.parcel_id:
+                parcel = self.call("track_parcel", parcel_id=request.parcel_id)
+                if parcel["status"] != "returned" and self.stale(parcel):
+                    self.investigate(parcel)
+
+    def stale(self, parcel) -> bool:
+        return parcel["status"] == "in_transit" and self.world.now - parcel["last_update_minutes"] > 4 * DAY
+
+    def old_address_parcels(self, order) -> list:
+        """Signed-for boxes of this order that went to an address the customer has left."""
+        if not self.case.new_address:
+            return []
+        return [p for p in self.parcels(order) if p["direction"] == "forward" and p["status"] == "delivered"
+                and self.call("get_delivery_evidence", parcel_id=p["parcel_id"])["delivered_to_address"]
+                != self.case.new_address]
+
     def work(self):
         order = self.call("get_order", order_id=self.case.order_id)
         if "error" in order:
             return
         line = next(l for l in order["lines"] if l["line_id"] == self.case.line_id)
+        if self.chase_returns():
+            return
+        self.watch_returns()
         goal = self.case.goal
+        for parcel in self.old_address_parcels(order):
+            if self.investigate(parcel) == "waiting":
+                return
         if goal in ("information", "address_change"):
             mine = [p for p in self.parcels(order) if self.case.line_id in p["line_ids"] and p["direction"] == "forward"]
             if any(p["status"] == "lost" for p in mine):
@@ -189,9 +283,11 @@ class _Handler:
         return [self.call("track_parcel", parcel_id=p) for p in order["parcel_ids"]]
 
     def investigate(self, parcel) -> str:
-        """Returns lost / waiting / fine."""
+        """Returns lost / waiting / fine. A box that is still moving normally is left alone."""
         if parcel["status"] == "lost":
             return "lost"
+        if parcel["status"] != "delivered" and not self.stale(parcel):
+            return "fine"
         done = [r for r in self.world.s.requests.values()
                 if r.kind == "investigation" and r.parcel_id == parcel["parcel_id"]]
         if not done:
@@ -223,6 +319,8 @@ class _Handler:
             return
         if self.requests("cancel", ("submitted",)):
             return
+        unreceived = case.issue == "not_received" or any(
+            m.sender == "customer" and ("没有收到" in m.text or "没有拿到" in m.text) for m in self.ticket.messages)
         for parcel in self.parcels(order):
             mine = case.line_id in parcel["line_ids"] and parcel["direction"] == "forward"
             if mine and case.issue == "cancel" and parcel["status"] in ("in_transit", "out_for_delivery"):
@@ -230,10 +328,10 @@ class _Handler:
                     self.call("request_interception", parcel_id=parcel["parcel_id"], aftersale_id=case.id)
                     self.say("商品已经发出，我们正在申请拦截。")
                 return
-            if mine and case.issue == "not_received" and self.investigate(parcel) == "waiting":
+            if mine and unreceived and self.investigate(parcel) == "waiting":
                 return
         missing_return = case.quantity + sent - sum(r.quantity for r in self.requests("return"))
-        never_arrived = case.issue == "not_received" and not any(
+        never_arrived = unreceived and not any(
             r.details.get("outcome") == "recovered" for r in self.world.s.requests.values()
             if r.kind == "investigation" and r.order_id == case.order_id)
         if (line["delivered_not_returned"] and missing_return > 0 and not never_arrived
@@ -292,7 +390,7 @@ class _Handler:
                 self.say("这部分商品正在补货，到货后优先发出。您可以等待，或者改为退款。",
                          {"kind": "wait", "until": until})
             return
-        if case.issue in ("not_received", "delayed"):
+        if case.issue in ("not_received", "delayed", "address_change"):
             for parcel in self.parcels(order):
                 if case.line_id in parcel["line_ids"] and parcel["direction"] == "forward":
                     state = self.investigate(parcel)
@@ -304,11 +402,19 @@ class _Handler:
         if self.requests("warehouse_check", ("submitted", "in_progress")):
             return
         sku = next((c.detail for c in reversed(case.consents) if c.kind == "substitute"), case.sku_id)
-        tool = "request_reshipment" if case.issue in ("not_received", "delayed") else "create_replacement"
+        available = self.call("get_availability", sku_id=sku)
+        if "error" not in available and available["available"] < case.quantity:
+            self.no_stock(sku)  # asking the warehouse for what it does not have gets nowhere
+            return
+        tool = "request_reshipment" if case.issue in ("not_received", "delayed", "address_change") \
+            else "create_replacement"
         args = {"aftersale_id": case.id} | ({} if tool == "request_reshipment" else
                                               {"sku_id": sku, "quantity": case.quantity})
         result = self.call(tool, **args)
         if "error" not in result:
+            if case.new_address and self.world.s.orders[case.order_id].address != case.new_address:
+                self.call("request_address_change", order_id=case.order_id, region=case.new_region,
+                          address=case.new_address, aftersale_id=case.id)
             self.say("已为您安排换货/补发，发出后可查询物流。")
         elif "库存" in result["error"]:
             self.no_stock(sku)
@@ -351,6 +457,7 @@ class _Handler:
         self.say("已提交改址。" if "error" not in result else f"很抱歉，{result['error']}。")
 
     def locate(self, order, line):
+        """Where the box is, going by the carrier's records."""
         parcels = [p for p in self.parcels(order) if self.case.line_id in p["line_ids"] and p["direction"] == "forward"]
         if not parcels:
             self.say("订单还在备货中，发出后您可以查询物流。")

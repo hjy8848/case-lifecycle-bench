@@ -93,6 +93,8 @@ def parcel_delivered(world: World, parcel) -> None:
     if parcel.actual_location == order.customer_id:
         delay = _hours(world, 2, 40, "inspect", parcel.id)
         world.schedule("customer.inspect", delay=delay, parcel_id=parcel.id)
+    elif parcel.actual_location == "old_address":
+        world.schedule("customer.check_old_address", delay=_hours(world, 4, 30, "old", parcel.id), parcel_id=parcel.id)
     else:
         world.schedule("customer.check_missing", delay=_hours(world, 20, 44, "missing", parcel.id), parcel_id=parcel.id)
 
@@ -113,6 +115,23 @@ def check_missing(world: World, parcel_id: str) -> None:
                 text="物流显示已签收，但我没有收到包裹")
 
 
+@on("customer.check_old_address")
+def check_old_address(world: World, parcel_id: str) -> None:
+    parcel = world.s.parcels[parcel_id]
+    order = world.s.orders[parcel.order_id]
+    if parcel.status != "delivered" or parcel.actual_location != "old_address":
+        return
+    text = f"包裹 {parcel.id} 显示已签收，但送到了旧地址，我已经搬走了，没有拿到。"
+    cases = [world.s.aftersales[i] for i in order.aftersale_ids]
+    case = next((c for c in cases if c.status == "open"), None)
+    if case:
+        aftersales.observe(world, case.id, text)
+        support.customer_message(world, case, text)
+        return
+    for item in world.s.fulfillments[parcel.fulfillment_id].items:
+        problem(world, order, item.line_id, len(item.unit_ids), "not_received", parcel=parcel, text=text)
+
+
 @on("customer.inspect")
 def inspect(world: World, parcel_id: str) -> None:
     parcel = world.s.parcels[parcel_id]
@@ -121,7 +140,7 @@ def inspect(world: World, parcel_id: str) -> None:
     for need in _customer_of(world, order).needs:
         if need.id == order.need_id:
             need.status = "satisfied"
-    if ff.kind != "original":
+    if ff.kind == "repair_return":
         _use_later(world, parcel, ff)
         return
     for item in ff.items:
@@ -138,7 +157,7 @@ def inspect(world: World, parcel_id: str) -> None:
             continue
         sku = world.s.skus[item.sku_id]
         anomalies = world.cfg.synthetic_anomalies
-        if world.chance(anomalies.unwanted_return_probability, "unwanted", parcel.id, line.id):
+        if ff.kind == "original" and world.chance(anomalies.unwanted_return_probability, "unwanted", parcel.id, line.id):
             issue = "size_mismatch" if sku.category == "apparel" else "unwanted"
             world.schedule("customer.change_mind", delay=_hours(world, 6, 96, "mind", parcel.id, line.id),
                            order_id=order.id, line_id=line.id, issue=issue, unit_id=fine[0].id, parcel_id=parcel.id)
@@ -283,10 +302,13 @@ def life_change(world: World, order_id: str) -> None:
                for ff in orders.fulfillments(world, order)):
         return
     rng = world.rng("life_change_kind", order.id)
-    line = rng.choice(order.lines)
-    pending = line.quantity - line.canceled_quantity
-    if pending <= 0:
+    coming = {item.line_id for ff in orders.fulfillments(world, order)
+              if ff.status in (*orders.UNSHIPPED, "shipped") and ff.kind == "original" for item in ff.items}
+    lines = [line for line in order.lines if line.id in coming and line.quantity > line.canceled_quantity]
+    if not lines:
         return
+    line = rng.choice(lines)
+    pending = line.quantity - line.canceled_quantity
     if rng.random() < 0.35:
         region = rng.choice(world.cfg.market.regions)
         address = f"{region} 区 {rng.randint(1, 300)} 号"
@@ -317,10 +339,12 @@ def _follow_open_cases(world: World, customer: Customer, rng) -> None:
         elif world.now - ticket.updated_at > 4 * DAY:
             support.customer_message(world, case, "这个问题还没解决，请问现在进展如何？")
         age = world.now - case.opened_at
-        money_owed = case.goal in ("refund", "cancel") or case.issue in ("not_received",)
         order = world.s.orders[case.order_id]
+        unreached = any(ff.parcel_id and world.s.parcels[ff.parcel_id].actual_location == "old_address"
+                        for ff in orders.fulfillments(world, order))
+        money_owed = case.goal in ("refund", "cancel") or case.issue in ("not_received",) or unreached
         if (age > 14 * DAY and money_owed and case.line_id and
-                not any(d.order_id == order.id for d in world.s.disputes.values())
+                not any(d.aftersale_id == case.id for d in world.s.disputes.values())
                 and rng.random() < (0.12 if customer.profile == "cost_sensitive" else 0.05)):
             payments.open_dispute(world, world.s.payments[order.payment_id], "售后长时间未解决", case.id)
         if age > 45 * DAY:
@@ -337,6 +361,11 @@ def read_message(world: World, ticket_id: str, index: int) -> None:
     message = ticket.messages[index]
     offer = message.offer
     if not offer or (ticket.owner == "agent_under_test" and not world.scripted_customer):
+        return
+    if offer["kind"] == "ship_reminder":
+        if world.rng("reminder", ticket.id, index).random() < 0.5:
+            world.schedule("customer.ship", delay=_hours(world, 4, 48, "reminded", ticket.id, index),
+                           request_id=offer["request_id"])
         return
     case = world.s.aftersales.get(offer.get("aftersale_id", ""))
     if case is None or case.status != "open":
