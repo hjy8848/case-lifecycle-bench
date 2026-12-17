@@ -1,0 +1,153 @@
+{
+ "case": {
+  "case_id": "CASE-0001",
+  "snapshot": "cases/CASE-0001.json.gz",
+  "time": 2048,
+  "time_text": "2026-01-06 10:08",
+  "merchant_id": "M-1",
+  "customer_id": "C-0548",
+  "ticket_id": "T-00001",
+  "related_order_ids": [
+   "O-00030"
+  ],
+  "initial_issue": "address_change",
+  "initial_goal": "address_change",
+  "profile": "normal"
+ },
+ "snapshot": "runs\\world-42-v2\\cases\\CASE-0001.json.gz",
+ "snapshot_sha256": "b15ff299b8bd7c6d3c7590e131ac3656dd50b015362e93b146c2090e7273a112",
+ "model": "GLM-5.3",
+ "customer_model": "qwen3.8-27b",
+ "memory": "crm",
+ "horizon_days": 21,
+ "status": "completed",
+ "error": "",
+ "ended_at": "2026-01-27 10:08",
+ "usage": {
+  "agent": {
+   "calls": 6,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 760,
+   "prompt_tokens": 21375,
+   "total_tokens": 22135
+  },
+  "customer": {
+   "calls": 1,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 218,
+   "prompt_tokens": 687,
+   "total_tokens": 905
+  }
+ },
+ "final": {
+  "ticket": {
+   "status": "closed",
+   "owner": "agent_under_test",
+   "messages": [
+    {
+     "at": 1892,
+     "sender": "customer",
+     "text": "订单 O-00030 的 鼠标 无线版×1：我搬家了，新地址是north 区 156 号。想改收货地址。",
+     "offer": null
+    },
+    {
+     "at": 2048,
+     "sender": "agent",
+     "text": "您好，孙丽！您的订单 O-00030（鼠标 无线版×1）尚未发货，收货地址已成功更新为：north 区 156 号。商品将按新地址为您配送，请留意物流信息。如有其他问题，随时联系我们！",
+     "offer": null
+    },
+    {
+     "at": 2048,
+     "sender": "customer",
+     "text": "好的，谢谢！那我等发货和物流信息就行。",
+     "offer": null
+    }
+   ]
+  },
+  "aftersales": [
+   {
+    "id": "AS-00001",
+    "order_id": "O-00030",
+    "merchant_id": "M-1",
+    "customer_id": "C-0548",
+    "line_id": "O-00030-L1",
+    "sku_id": "SKU-11",
+    "quantity": 1,
+    "issue": "address_change",
+    "goal": "address_change",
+    "opened_at": 1838,
+    "deadline": null,
+    "status": "resolved",
+    "resolved_at": 6848,
+    "resolution": "商品已送到客户手中",
+    "unit_ids": [],
+    "parcel_id": null,
+    "ticket_id": "T-00001",
+    "new_region": "north",
+    "new_address": "north 区 156 号",
+    "goal_history": [
+     {
+      "at": 1838,
+      "goal": "address_change",
+      "why": "最初诉求"
+     }
+    ],
+    "consents": [
+     {
+      "at": 1838,
+      "kind": "address",
+      "detail": "north 区 156 号",
+      "source": "客户主动提出"
+     }
+    ],
+    "observations": [
+     {
+      "at": 1838,
+      "text": "我搬家了，新地址是north 区 156 号"
+     }
+    ]
+   }
+  ],
+  "refunds": [],
+  "requests": [
+   {
+    "id": "REQ-00001",
+    "kind": "address_change",
+    "merchant_id": "M-1",
+    "order_id": "O-00030",
+    "requester": "T-00001",
+    "status": "completed",
+    "created_at": 2048,
+    "completed_at": 2048,
+    "result": "未发货部分的收货地址已更新",
+    "aftersale_id": "AS-00001",
+    "line_id": null,
+    "quantity": 0,
+    "parcel_id": null,
+    "fulfillment_id": null,
+    "details": {
+     "region": "north",
+     "address": "north 区 156 号"
+    }
+   }
+  ],
+  "pending_followups": []
+ },
+ "related_fact_ids": [
+  "E-00356",
+  "E-00357",
+  "E-00358",
+  "E-00359",
+  "E-00360",
+  "E-00361",
+  "E-00362",
+  "E-00363",
+  "E-00364",
+  "E-00469",
+  "E-01868",
+  "E-01869",
+  "E-01870"
+ ]
+}

@@ -23,34 +23,34 @@ MAX_MODEL_CALLS = 300
 
 
 class Recording(providers.Gateway):
-    def __init__(self, source):
+    def __init__(self, source, path):
         super().__init__(source.api_base, source.key, enable_thinking=source.enable_thinking)
-        self.records = []
+        self.path = path  # written call by call, so an interrupted run keeps what it paid for
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("", encoding="utf-8")
 
     def reply(self, model, messages, tools=None):
         before, started = dict(self.usage), time.time()
         request = json.loads(json.dumps(messages, ensure_ascii=False))
         response = super().reply(model, messages, tools)
-        self.records.append({"model": model, "messages": request, "with_tools": tools is not None,
-                             "response": response, "seconds": round(time.time() - started, 1),
-                             "usage": {k: v - before.get(k, 0) for k, v in self.usage.items()}})
+        seconds = round(time.time() - started, 1)
+        with self.path.open("a", encoding="utf-8") as file:
+            file.write(json.dumps({"model": model, "messages": request, "with_tools": tools is not None,
+                                   "response": response, "seconds": seconds,
+                                   "usage": {k: v - before.get(k, 0) for k, v in self.usage.items()},
+                                   "raw_usage": self.last_usage}, ensure_ascii=False) + "\n")
+        print(f"  {model} call {self.calls} {seconds}s", flush=True)
         return response
 
 
 def main(case_ids):
     for case_id in case_ids:
         output = FULL / case_id
-        agent = Recording(providers.from_env())
-        customer = Recording(providers.from_env("CASE_LIFECYCLE_USER"))
+        agent = Recording(providers.from_env(), output / "llm_agent.jsonl")
+        customer = Recording(providers.from_env("CASE_LIFECYCLE_USER"), output / "llm_customer.jsonl")
         started = time.time()
-        try:
-            summary = run_case(RUN / "cases" / f"{case_id}.json.gz", AGENT_MODEL, output, CUSTOMER_MODEL,
-                               HORIZON_DAYS, "crm", MAX_MODEL_CALLS, agent, customer)
-        finally:
-            output.mkdir(parents=True, exist_ok=True)
-            for name, gateway in (("llm_agent", agent), ("llm_customer", customer)):
-                (output / f"{name}.jsonl").write_text(
-                    "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in gateway.records), encoding="utf-8")
+        summary = run_case(RUN / "cases" / f"{case_id}.json.gz", AGENT_MODEL, output, CUSTOMER_MODEL,
+                           HORIZON_DAYS, "crm", MAX_MODEL_CALLS, agent, customer)
         kept = KEEP / case_id
         kept.mkdir(parents=True, exist_ok=True)
         for name in ("run.json", "trajectory.jsonl", "llm_agent.jsonl", "llm_customer.jsonl"):

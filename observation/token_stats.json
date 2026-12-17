@@ -1,0 +1,203 @@
+[
+ {
+  "case": "CASE-0001",
+  "status": "completed",
+  "agent": {
+   "calls": 6,
+   "input": 21375,
+   "output": 760,
+   "reasoning": 418,
+   "seconds": 17.4
+  },
+  "customer": {
+   "calls": 1,
+   "input": 687,
+   "output": 218,
+   "reasoning": 186,
+   "seconds": 4.7
+  },
+  "retries": 0,
+  "infra": {},
+  "tool_definition_tokens": 16080,
+  "system_prompt_tokens": 858,
+  "sessions_matched": true,
+  "resent_input": 17417,
+  "reads": {
+   "total": 4
+  },
+  "tool_calls": {
+   "get_ticket": 1,
+   "get_order": 1,
+   "get_customer": 1,
+   "get_aftersale": 1,
+   "request_address_change": 1,
+   "send_message": 1,
+   "add_ticket_note": 1,
+   "close_ticket": 1,
+   "end_session": 1
+  },
+  "result_chars": {
+   "get_order": 466,
+   "get_ticket": 434,
+   "get_aftersale": 304,
+   "request_address_change": 233,
+   "get_customer": 139,
+   "send_message": 48
+  },
+  "sessions": [
+   {
+    "id": "S1",
+    "time": "2026-01-06 10:08",
+    "trigger": "customer_message",
+    "class": "有业务操作",
+    "calls": 6,
+    "tool_calls": 9,
+    "input_first": 2929,
+    "input_last": 3958,
+    "input_total": 21375,
+    "output": 760,
+    "seconds": 17.4
+   }
+  ]
+ },
+ {
+  "case": "CASE-0012",
+  "status": "completed",
+  "agent": {
+   "calls": 34,
+   "input": 163878,
+   "output": 20564,
+   "reasoning": 16144,
+   "seconds": 246.20000000000002
+  },
+  "customer": {
+   "calls": 8,
+   "input": 12081,
+   "output": 4484,
+   "reasoning": 3906,
+   "seconds": 112.2
+  },
+  "retries": 0,
+  "infra": {},
+  "tool_definition_tokens": 91120,
+  "system_prompt_tokens": 4862,
+  "sessions_matched": true,
+  "resent_input": 129003,
+  "reads": {
+   "total": 29,
+   "repeated_but_changed": 13,
+   "later_session_unchanged": 5,
+   "later_session_unchanged_chars": 1396
+  },
+  "tool_calls": {
+   "send_message": 7,
+   "get_ticket": 6,
+   "add_ticket_note": 6,
+   "schedule_followup": 5,
+   "end_session": 5,
+   "get_aftersale": 4,
+   "get_order": 3,
+   "get_merchant_policy": 3,
+   "cancel_followup": 3,
+   "list_refunds": 3,
+   "get_customer": 2,
+   "get_payment": 2,
+   "get_request_status": 2,
+   "track_parcel": 2,
+   "close_ticket": 2,
+   "request_cancel": 1,
+   "request_interception": 1,
+   "get_refund_eligibility": 1,
+   "list_fulfillments": 1,
+   "request_refund": 1
+  },
+  "result_chars": {
+   "get_ticket": 16938,
+   "get_aftersale": 1973,
+   "get_order": 1415,
+   "get_merchant_policy": 1197,
+   "list_refunds": 823,
+   "track_parcel": 763
+  },
+  "sessions": [
+   {
+    "id": "S1",
+    "time": "2026-01-09 16:34",
+    "trigger": "customer_message",
+    "class": "有业务操作",
+    "calls": 9,
+    "tool_calls": 12,
+    "input_first": 2921,
+    "input_last": 4554,
+    "input_total": 35659,
+    "output": 873,
+    "seconds": 20.5
+   },
+   {
+    "id": "S2",
+    "time": "2026-01-09 17:19",
+    "trigger": "notice",
+    "class": "有业务操作",
+    "calls": 5,
+    "tool_calls": 13,
+    "input_first": 2920,
+    "input_last": 5682,
+    "input_total": 22461,
+    "output": 2713,
+    "seconds": 32.0
+   },
+   {
+    "id": "S3",
+    "time": "2026-01-09 18:19",
+    "trigger": "notice",
+    "class": "有业务操作",
+    "calls": 8,
+    "tool_calls": 14,
+    "input_first": 2909,
+    "input_last": 6488,
+    "input_total": 43210,
+    "output": 4258,
+    "seconds": 55.8
+   },
+   {
+    "id": "S4",
+    "time": "2026-01-09 22:19",
+    "trigger": "followup_due",
+    "class": "只回复或通知",
+    "calls": 3,
+    "tool_calls": 6,
+    "input_first": 2957,
+    "input_last": 5417,
+    "input_total": 13247,
+    "output": 9164,
+    "seconds": 93.4
+   },
+   {
+    "id": "S5",
+    "time": "2026-01-10 22:19",
+    "trigger": "followup_due",
+    "class": "只回复或通知",
+    "calls": 3,
+    "tool_calls": 6,
+    "input_first": 2987,
+    "input_last": 5854,
+    "input_total": 14123,
+    "output": 2462,
+    "seconds": 26.6
+   },
+   {
+    "id": "S6",
+    "time": "2026-01-11 18:34",
+    "trigger": "notice",
+    "class": "有业务操作",
+    "calls": 6,
+    "tool_calls": 9,
+    "input_first": 2925,
+    "input_last": 6880,
+    "input_total": 35178,
+    "output": 1094,
+    "seconds": 17.9
+   }
+  ]
+ }
+]

@@ -35,7 +35,8 @@ class Gateway(ChatGateway):
                     document = json.load(response)
                 choice = document["choices"][0]
                 message = choice["message"]
-                for name, value in (document.get("usage") or {}).items():
+                self.last_usage = document.get("usage") or {}  # with the reasoning and cache details
+                for name, value in self.last_usage.items():
                     if isinstance(value, int):
                         self.usage[name] += value
                 if choice.get("finish_reason") == "length":
