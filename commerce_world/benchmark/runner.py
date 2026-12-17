@@ -33,7 +33,7 @@ def run_case(case_path, model: str, output, user_model: str | None = None, horiz
     trajectory = []
 
     def trace(kind, **fields):
-        trajectory.append({"time": world.now, "time_text": fmt(world.now), "kind": kind, **fields})
+        trajectory.append({**fields, "time": world.now, "time_text": fmt(world.now), "kind": kind})
 
     ticket.owner = "agent_under_test"
     world.fact("ticket.assigned", "system", "benchmark", {"ticket_id": ticket.id, "merchant_id": ticket.merchant_id},

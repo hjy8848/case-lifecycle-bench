@@ -66,10 +66,11 @@ class AgentSession:
             messages.append(assistant)
             spoken, ended = [], False
             if text:
-                if live:
+                to_customer = live and not calls  # words next to tool calls are working notes
+                if to_customer:
                     support.send_message(world, ticket, text, actor="agent_under_test")
                     spoken.append(text)
-                self.trace("agent_message" if live else "agent_text", session=session, text=text)
+                self.trace("agent_message" if to_customer else "agent_text", session=session, text=text)
             for call in calls:
                 name = call["function"]["name"]
                 try:
