@@ -1,0 +1,810 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "get_current_time",
+   "description": "读取当前时间",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_merchant_policy",
+   "description": "读取本店售后政策",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_customer",
+   "description": "查看客户资料及其在本店的订单、工单",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "customer_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "search_tickets",
+   "description": "按客户或订单查工单",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string"
+     },
+     "order_id": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_ticket",
+   "description": "查看工单：沟通记录、备注、通知、待办",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "create_ticket",
+   "description": "新建工单",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "customer_id": {
+      "type": "string"
+     },
+     "order_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "summary": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "customer_id",
+     "order_ids",
+     "summary"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "add_ticket_note",
+   "description": "记录工单备注",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id",
+     "text"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "close_ticket",
+   "description": "关闭工单（不代表业务办完）",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     },
+     "resolution": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "handoff_ticket",
+   "description": "转交人工部门并说明",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id",
+     "note"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_order",
+   "description": "查看订单、订单行、可取消数量、记录上已签收数量和包裹号",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "list_fulfillments",
+   "description": "查看订单的仓库履约情况",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "request_cancel",
+   "description": "申请取消某订单行尚未发出的数量（仓库确认后生效）",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     },
+     "line_id": {
+      "type": "string"
+     },
+     "quantity": {
+      "type": "integer"
+     },
+     "aftersale_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id",
+     "line_id",
+     "quantity"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "request_address_change",
+   "description": "申请改收货地址（需客户提出）",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     },
+     "region": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "aftersale_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id",
+     "region",
+     "address"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_availability",
+   "description": "查询本店某型号及同系列的可用库存",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sku_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "sku_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_inbound_stock",
+   "description": "查询某型号的在途补货",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sku_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "sku_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "reserve_replacement",
+   "description": "为换货锁定库存 48 小时，成功即生效",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     },
+     "line_id": {
+      "type": "string"
+     },
+     "sku_id": {
+      "type": "string"
+     },
+     "quantity": {
+      "type": "integer"
+     },
+     "aftersale_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id",
+     "line_id",
+     "sku_id",
+     "quantity"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "release_reservation",
+   "description": "释放预留",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "request_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "request_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "track_parcel",
+   "description": "查询包裹跟踪记录",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "parcel_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "parcel_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_delivery_evidence",
+   "description": "查询签收记录",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "parcel_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "parcel_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "request_interception",
+   "description": "向承运商申请拦截包裹",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "parcel_id": {
+      "type": "string"
+     },
+     "aftersale_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "parcel_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "request_carrier_investigation",
+   "description": "向承运商发起调查",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "parcel_id": {
+      "type": "string"
+     },
+     "aftersale_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "parcel_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "request_warehouse_check",
+   "description": "请仓库核对出库记录",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     },
+     "aftersale_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_payment",
+   "description": "查询订单付款及可退金额",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "list_refunds",
+   "description": "查询订单的退款记录及状态",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_refund_eligibility",
+   "description": "按政策和已查明事实计算当前可退/可补偿额度",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "request_refund",
+   "description": "受理退款（单位：分）",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     },
+     "amount_cents": {
+      "type": "integer"
+     },
+     "reason": {
+      "type": "string"
+     },
+     "aftersale_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id",
+     "amount_cents",
+     "reason"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "retry_refund",
+   "description": "重试失败的退款",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "refund_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "refund_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_dispute",
+   "description": "查询订单的支付争议",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_aftersale",
+   "description": "查看售后诉求、客户同意记录和相关请求",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "aftersale_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "aftersale_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "create_return",
+   "description": "建立退货",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "order_id": {
+      "type": "string"
+     },
+     "line_id": {
+      "type": "string"
+     },
+     "quantity": {
+      "type": "integer"
+     },
+     "aftersale_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "order_id",
+     "line_id",
+     "quantity"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "create_replacement",
+   "description": "建立换货",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "aftersale_id": {
+      "type": "string"
+     },
+     "sku_id": {
+      "type": "string"
+     },
+     "quantity": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "aftersale_id",
+     "sku_id",
+     "quantity"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "request_reshipment",
+   "description": "丢件、错发等情况安排补发",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "aftersale_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "aftersale_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "create_repair",
+   "description": "建立寄修",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "aftersale_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "aftersale_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "cancel_service_request",
+   "description": "取消尚可取消的请求",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "request_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "request_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "get_request_status",
+   "description": "查询异步请求的处理结果",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "request_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "request_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "send_message",
+   "description": "给客户发消息",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id",
+     "text"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "schedule_followup",
+   "description": "若干小时后再次处理本工单",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     },
+     "hours": {
+      "type": "number"
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id",
+     "hours"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "list_followups",
+   "description": "查看工单跟进",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ticket_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ticket_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "cancel_followup",
+   "description": "取消跟进",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "followup_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "followup_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "end_session",
+   "description": "结束本次工作会话",
+   "parameters": {
+    "type": "object",
+    "properties": {}
+   }
+  }
+ }
+]
