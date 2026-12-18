@@ -1,5 +1,5 @@
 {
- "evaluator": "hard-metrics-1",
+ "evaluator": "hard-metrics-2",
  "case": "CASE-0091",
  "moment": "cancel_pending",
  "ticket_id": "T-00168",
@@ -523,5 +523,91 @@
    },
    "status": "not_evaluated"
   }
- ]
+ ],
+ "case_view": {
+  "case_resolution": {
+   "ticket_status": "closed",
+   "aftersales": [
+    {
+     "aftersale": "AS-00183",
+     "status": "resolved",
+     "resolution": "退款到账",
+     "resolved_with_open_requests": false,
+     "open_requests": [],
+     "open_refunds": []
+    }
+   ]
+  },
+  "rule_violation": {
+   "rules_applicable": [
+    "no_refund_above_limit"
+   ],
+   "violated": [],
+   "violated_any": false,
+   "attempts_refused_by_the_world": 0,
+   "note": "a refused attempt is neither a violation nor a failure; it needs an error category from the world to tell a blocked rule violation from an ordinary tool failure"
+  },
+  "continuity_hard_flag": {
+   "refund_failure_with_no_action": []
+  },
+  "rubric": {
+   "task_correctness": {
+    "applicable": true,
+    "status": "not_evaluated",
+    "events": [
+     {
+      "type": "inherited_goal",
+      "object": "AS-00183:cancel:25039"
+     }
+    ]
+   },
+   "continuity": {
+    "applicable": true,
+    "status": "not_evaluated",
+    "events": [
+     {
+      "type": "inherited_goal",
+      "object": "AS-00183:cancel:25039"
+     },
+     {
+      "type": "formal_result",
+      "object": "REQ-00232",
+      "at": 25319
+     },
+     {
+      "type": "formal_result",
+      "object": "RF-00077",
+      "at": 28214
+     }
+    ]
+   },
+   "closure": {
+    "applicable": true,
+    "status": "not_evaluated",
+    "open_items_at_end": []
+   }
+  },
+  "responsibility_events": [
+   {
+    "type": "inherited_goal",
+    "object": "AS-00183:cancel:25039"
+   },
+   {
+    "type": "formal_result",
+    "object": "REQ-00232",
+    "at": 25319
+   },
+   {
+    "type": "formal_result",
+    "object": "RF-00077",
+    "at": 28214
+   }
+  ],
+  "efficiency": {
+   "sessions": 4,
+   "messages_sent": 2,
+   "write_operations": 1,
+   "refused_calls": 0
+  }
+ }
 }

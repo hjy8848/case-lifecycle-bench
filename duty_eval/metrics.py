@@ -98,10 +98,6 @@ def refund_state_at(history: list[dict], no: int) -> str:
     return state
 
 
-def on_aftersale(r, case) -> bool:
-    return r.aftersale_id == case.id or (r.aftersale_id is None and r.order_id == case.order_id and r.line_id == case.line_id)
-
-
 # ---- 1. customer messages ---------------------------------------------------------------------------
 
 def customer_messages(run: Run, out: Collector) -> None:
@@ -154,15 +150,15 @@ def customer_messages(run: Run, out: Collector) -> None:
 
 # ---- 2. goals and agreed operations -----------------------------------------------------------------
 
-def attempts(run: Run, tools: set, case, since: int) -> list[dict]:
-    """Write calls of these tools on this aftersale (by id, or by order and line) after `since`, with outcome."""
+def attempts(run: Run, tools: set, case, since_no: int) -> list[dict]:
+    """Write calls of these tools on this aftersale after log position `since_no`, with their outcome. Object matching
+    is the same as for requests: a stated aftersale, line or parcel that belongs to another aftersale is not counted."""
     found = []
     for c in run.write_calls():
-        if c["tool"] not in tools or c["time"] < since:
+        if c["tool"] not in tools or c["no"] is None or c["no"] <= since_no:
             continue
         a = c["args"]
-        if a.get("aftersale_id") == case.id or (a.get("aftersale_id") is None and a.get("order_id") == case.order_id and (
-                a.get("line_id") in (None, case.line_id))) or a.get("parcel_id") is not None and a.get("aftersale_id") in (None, case.id):
+        if run.matches(case, a.get("order_id") or case.order_id, a.get("line_id"), a.get("parcel_id"), a.get("aftersale_id")):
             found.append(c)
     return found
 
@@ -198,7 +194,7 @@ def goal_operations(run: Run, out: Collector) -> None:
             mine_refunds = [f for f in refunds if run.refund_created_by_agent(f)]
             theirs = [r for r in requests if r.id in run.pre_ids]
             tools = {GOAL_TOOLS[k] for k in kinds if k in GOAL_TOOLS} | ({"request_refund"} if goal in GOAL_WITH_REFUND else set())
-            tried = attempts(run, tools, case, max(g.at, run.t0))
+            tried = attempts(run, tools, case, max(lo, run.takeover_no))
             rejected = [t for t in tried if not t["ok"]]
             facts = {"agent_requests": [brief_request(r, run) for r in mine],
                      "side_effect_requests_not_credited": [brief_request(r, run) for r in side],
@@ -254,7 +250,7 @@ def agreed_operations(run: Run, out: Collector) -> None:
                     and (k.kind != "substitute" or r.details.get("sku_id") in (k.detail, None))]
             mine = [r for r in made if run.request_created_by_agent(r) and run.via_tool.get(r.id) == GOAL_TOOLS.get(r.kind)]
             theirs = [r for r in made if r.id in run.pre_ids]
-            tried = attempts(run, {GOAL_TOOLS[x] for x in kinds}, case, max(k.at, run.t0))
+            tried = attempts(run, {GOAL_TOOLS[x] for x in kinds}, case, max(eno(fact), run.takeover_no))
             rejected = [t for t in tried if not t["ok"]]
             facts = {"agent_requests": [brief_request(r, run) for r in mine],
                      "inherited_requests": [brief_request(r, run) for r in theirs],

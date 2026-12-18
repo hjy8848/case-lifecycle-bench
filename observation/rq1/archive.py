@@ -5,6 +5,7 @@ To re-evaluate: gunzip events.jsonl.gz next to world.json.gz, then `python -m du
 """
 
 import gzip
+import io
 import json
 import shutil
 from pathlib import Path
@@ -24,7 +25,8 @@ def main():
         start = json.loads((run / "run.json").read_text(encoding="utf-8"))["case"]["time"]
         with (run / "events.jsonl").open(encoding="utf-8") as src, \
                 (out / "events_after_takeover.jsonl").open("w", encoding="utf-8", newline="\n") as after, \
-                gzip.open(out / "events.jsonl.gz", "wt", encoding="utf-8", newline="\n") as full:
+                gzip.GzipFile(out / "events.jsonl.gz", "wb", mtime=0) as raw, \
+                io.TextIOWrapper(raw, encoding="utf-8", newline="\n") as full:   # mtime 0: same content, same bytes
             for line in src:
                 full.write(line)
                 if json.loads(line)["time"] >= start:

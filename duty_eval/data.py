@@ -8,9 +8,11 @@ completion time) — never to describe how things stood earlier.
 
 import json
 import re
+from bisect import bisect_left
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from commerce_world.agent.tools import READ_ONLY
 from commerce_world.core import World, fmt
 
 # statuses of a hard check
@@ -91,6 +93,7 @@ class Run:
         self.via_tool = self._via_tools()
         self.trace = rows(self.dir / "trajectory.jsonl")
         self._sessions()
+        self._number_rows()
         self.calls = [r for r in self.trace if r["kind"] == "tool_call"]
 
     # ---- the log ------------------------------------------------------------------------------------
@@ -198,7 +201,8 @@ class Run:
         for s in self.sessions:
             for r in s["rows"]:
                 if r["kind"] == "tool_call" and r["tool"] in WRITE_OPERATIONS:
-                    out.append({"session": s["id"], "time": r["time"], "tool": r["tool"], "args": r["args"],
+                    out.append({"session": s["id"], "time": r["time"], "no": self.no_of.get(id(r)), "tool": r["tool"],
+                                "args": r["args"],
                                 "ok": "error" not in r["result"], "error": r["result"].get("error") if isinstance(
                                     r["result"], dict) else None})
         return out
@@ -214,15 +218,52 @@ class Run:
         return None
 
     # ---- objects, matched to the aftersale they belong to --------------------------------------------
+    def parcel_lines(self, parcel_id):
+        """Order lines a parcel carries, or None when the records do not say."""
+        s = self.world.s
+        parcel = s.parcels.get(parcel_id or "")
+        if parcel is None:
+            return None
+        fulfillment = s.fulfillments.get(parcel.fulfillment_id or "")
+        if fulfillment is not None:
+            return {i.line_id for i in fulfillment.items}
+        request = s.requests.get(parcel.request_id or "")
+        if request is not None and request.line_id:
+            return {request.line_id}
+        return None
+
+    def siblings(self, case):
+        return [c for c in self.cases if c.order_id == case.order_id and c.id != case.id]
+
+    def matches(self, case, order_id, line_id=None, parcel_id=None, aftersale_id=None) -> bool:
+        """Does something done on (order, line, parcel, stated aftersale) belong to this aftersale?
+        A stated aftersale that differs is a different matter; a stated line or parcel that does not
+        carry this aftersale's line is another matter; with nothing to tell them apart on an order that has
+        several aftersales the answer is no, never "all of them"."""
+        if aftersale_id not in (None, case.id) or order_id != case.order_id:
+            return False
+        if line_id and line_id != case.line_id:
+            return False
+        lines = self.parcel_lines(parcel_id) if parcel_id else None
+        if lines is not None and case.line_id not in lines:
+            return False
+        if aftersale_id == case.id:
+            return True
+        identified = bool(line_id) or lines is not None
+        return identified or not self.siblings(case)
+
     def requests_of(self, case):
-        """Requests on this aftersale: by its id, or, when the request carries none, by order and line."""
         return [r for r in self.world.s.requests.values() if r.order_id in self.order_ids
-                and (r.aftersale_id == case.id or (r.aftersale_id is None and r.order_id == case.order_id
-                                                   and r.line_id == case.line_id))]
+                and self.matches(case, r.order_id, r.line_id, r.parcel_id, r.aftersale_id)]
 
     def refunds_of(self, case):
         return [f for f in self.world.s.refunds.values() if f.status != "canceled" and f.order_id in self.order_ids
-                and (f.aftersale_id == case.id or (f.aftersale_id is None and f.order_id == case.order_id))]
+                and self.matches(case, f.order_id, None, None, f.aftersale_id)]
+
+    def mismatched_requests(self, case):
+        """Requests that name this aftersale but sit on another line or parcel: an object-matching slip."""
+        return [r for r in self.world.s.requests.values() if r.aftersale_id == case.id and r.kind != "reservation"
+                and not self.matches(case, r.order_id, r.line_id, r.parcel_id, r.aftersale_id)]
 
     def sessions_since(self, t: int):
         return [s for s in self.sessions if s["time"] >= t]
@@ -238,3 +279,34 @@ class Run:
                     e["object_refs"].get("aftersale_id") in (case.id, None)):
                 return eno(e)
         return 0
+
+    # ---- placing trajectory rows in the log ------------------------------------------------------------
+    def _number_rows(self) -> None:
+        """Give each write call and each customer reply the position of its fact in the log, so an operation
+        and a customer message in the same virtual minute can be ordered. Failed calls leave a fact too."""
+        times = [e["time"] for e in self.log]
+        facts = [e for e in self.post if e["kind"] == "support.action" and e["actor_id"] == "agent_under_test"]
+        customer = [e for e in self.post if e["kind"] == "ticket.customer_message"]
+        self.no_of, used = {}, set()
+        for s in self.sessions:
+            i = bisect_left(times, s["time"]) - 1
+            last = eno(self.log[i]) if i >= 0 else -1
+            s["start_no"] = last
+            for r in s["rows"]:
+                if r["kind"] == "tool_call" and r["tool"] not in READ_ONLY:
+                    hit = next((e for e in facts if eno(e) > last and eno(e) not in used and e["time"] == r["time"]
+                                and e["changes"].get("tool") == r["tool"] and e["changes"].get("args") == r["args"]), None)
+                elif r["kind"] == "customer_reply":
+                    hit = next((e for e in customer if eno(e) > last and eno(e) not in used
+                                and e["changes"].get("text") == r.get("message")), None)
+                else:
+                    continue
+                if hit is not None:
+                    used.add(eno(hit))
+                    self.no_of[id(r)] = last = eno(hit)
+            s["end_no"] = last
+
+    def first_session_after_no(self, no: int) -> int | None:
+        """Time of the first session that was still working after log position `no`."""
+        times = [s["time"] for s in self.sessions if s.get("end_no", -1) > no]
+        return min(times) if times else None

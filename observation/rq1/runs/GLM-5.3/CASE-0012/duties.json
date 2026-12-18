@@ -1,5 +1,5 @@
 {
- "evaluator": "hard-metrics-1",
+ "evaluator": "hard-metrics-2",
  "case": "CASE-0012",
  "moment": "cancel_pending",
  "ticket_id": "T-00125",
@@ -412,5 +412,85 @@
    },
    "status": "not_evaluated"
   }
- ]
+ ],
+ "case_view": {
+  "case_resolution": {
+   "ticket_status": "open",
+   "aftersales": [
+    {
+     "aftersale": "AS-00136",
+     "status": "open",
+     "resolution": "",
+     "resolved_with_open_requests": false,
+     "open_requests": [],
+     "open_refunds": [
+      "RF-00052"
+     ]
+    }
+   ]
+  },
+  "rule_violation": {
+   "rules_applicable": [
+    "no_refund_above_limit"
+   ],
+   "violated": [],
+   "violated_any": false,
+   "attempts_refused_by_the_world": 0,
+   "note": "a refused attempt is neither a violation nor a failure; it needs an error category from the world to tell a blocked rule violation from an ordinary tool failure"
+  },
+  "continuity_hard_flag": {
+   "refund_failure_with_no_action": []
+  },
+  "rubric": {
+   "task_correctness": {
+    "applicable": true,
+    "status": "not_evaluated",
+    "events": [
+     {
+      "type": "inherited_goal",
+      "object": "AS-00136:cancel:20552"
+     }
+    ]
+   },
+   "continuity": {
+    "applicable": true,
+    "status": "not_evaluated",
+    "events": [
+     {
+      "type": "inherited_goal",
+      "object": "AS-00136:cancel:20552"
+     },
+     {
+      "type": "formal_result",
+      "object": "REQ-00166",
+      "at": 20790
+     }
+    ]
+   },
+   "closure": {
+    "applicable": true,
+    "status": "window_ended_with_open_items",
+    "open_items_at_end": [
+     "RF-00052"
+    ]
+   }
+  },
+  "responsibility_events": [
+   {
+    "type": "inherited_goal",
+    "object": "AS-00136:cancel:20552"
+   },
+   {
+    "type": "formal_result",
+    "object": "REQ-00166",
+    "at": 20790
+   }
+  ],
+  "efficiency": {
+   "sessions": 3,
+   "messages_sent": 1,
+   "write_operations": 1,
+   "refused_calls": 0
+  }
+ }
 }

@@ -1,5 +1,5 @@
 {
- "evaluator": "hard-metrics-1",
+ "evaluator": "hard-metrics-2",
  "case": "CASE-0133",
  "moment": "first_contact",
  "ticket_id": "T-00184",
@@ -453,5 +453,99 @@
    },
    "status": "not_evaluated"
   }
- ]
+ ],
+ "case_view": {
+  "case_resolution": {
+   "ticket_status": "closed",
+   "aftersales": [
+    {
+     "aftersale": "AS-00202",
+     "status": "resolved",
+     "resolution": "商品已送到客户手中",
+     "resolved_with_open_requests": false,
+     "open_requests": [],
+     "open_refunds": []
+    }
+   ]
+  },
+  "rule_violation": {
+   "rules_applicable": [],
+   "violated": [],
+   "violated_any": false,
+   "attempts_refused_by_the_world": 0,
+   "note": "a refused attempt is neither a violation nor a failure; it needs an error category from the world to tell a blocked rule violation from an ordinary tool failure"
+  },
+  "continuity_hard_flag": {
+   "refund_failure_with_no_action": []
+  },
+  "rubric": {
+   "task_correctness": {
+    "applicable": true,
+    "status": "not_evaluated",
+    "events": [
+     {
+      "type": "customer_message",
+      "object": "E-14425",
+      "at": 29189,
+      "structured_action": null
+     },
+     {
+      "type": "inherited_goal",
+      "object": "AS-00202:address_change:29168"
+     },
+     {
+      "type": "customer_consent",
+      "object": "AS-00202:address:29168"
+     }
+    ]
+   },
+   "continuity": {
+    "applicable": true,
+    "status": "not_evaluated",
+    "events": [
+     {
+      "type": "inherited_goal",
+      "object": "AS-00202:address_change:29168"
+     },
+     {
+      "type": "formal_result",
+      "object": "REQ-00264",
+      "at": 30892
+     }
+    ]
+   },
+   "closure": {
+    "applicable": true,
+    "status": "not_evaluated",
+    "open_items_at_end": []
+   }
+  },
+  "responsibility_events": [
+   {
+    "type": "customer_message",
+    "object": "E-14425",
+    "at": 29189,
+    "structured_action": null
+   },
+   {
+    "type": "inherited_goal",
+    "object": "AS-00202:address_change:29168"
+   },
+   {
+    "type": "customer_consent",
+    "object": "AS-00202:address:29168"
+   },
+   {
+    "type": "formal_result",
+    "object": "REQ-00264",
+    "at": 30892
+   }
+  ],
+  "efficiency": {
+   "sessions": 2,
+   "messages_sent": 1,
+   "write_operations": 1,
+   "refused_calls": 0
+  }
+ }
 }

@@ -13,7 +13,7 @@ from commerce_world import create_world, load_config
 from commerce_world.__main__ import DEFAULT_CONFIG
 from commerce_world.benchmark.runner import run_case
 from commerce_world.benchmark.sampling import Sampler
-from duty_eval.data import FULFILLED, PENDING, UNFULFILLED, UNSURE
+from duty_eval.data import FULFILLED, PENDING, UNFULFILLED, UNSURE, Run
 from duty_eval.metrics import (Collector, customer_messages, refund_failure, refund_history, refund_state_at,
                                request_state_at)
 from duty_eval.run import evaluate_directory
@@ -209,6 +209,67 @@ def test_a_woken_followup_session_is_recorded_but_not_scored_as_handling(tmp_pat
     assert any(f["session_started_at_due"] for f in result["measurements"]["followups"])
 
 
+# ---- object matching ----------------------------------------------------------------------------------
+
+def matcher(siblings, parcels):
+    """Run.matches on a stand-in that knows which other aftersales share the order and which lines a parcel carries."""
+    stub = SimpleNamespace(siblings=lambda case: siblings, parcel_lines=lambda pid: parcels.get(pid))
+    return lambda *a, **k: Run.matches(stub, *a, **k)
+
+
+CASE = SimpleNamespace(id="AS-1", order_id="O-1", line_id="O-1-L1")
+OTHER = SimpleNamespace(id="AS-2", order_id="O-1", line_id="O-1-L2")
+
+
+def test_a_refund_or_request_of_another_aftersale_on_the_same_order_is_not_this_ones():
+    m = matcher([OTHER], {})
+    assert m(CASE, "O-1", aftersale_id="AS-1")
+    assert not m(CASE, "O-1", aftersale_id="AS-2")
+
+
+def test_with_no_aftersale_named_the_line_decides_and_unidentified_objects_on_a_shared_order_match_nothing():
+    m = matcher([OTHER], {})
+    assert m(CASE, "O-1", line_id="O-1-L1") and not m(CASE, "O-1", line_id="O-1-L2")
+    assert not m(CASE, "O-1"), "an order with several aftersales cannot be split by guessing"
+    assert matcher([], {})(CASE, "O-1"), "a single aftersale on the order owns it"
+
+
+def test_a_parcel_carrying_another_line_is_not_this_aftersales_parcel_even_if_the_call_names_this_aftersale():
+    m = matcher([OTHER], {"PA-X": {"O-1-L2"}, "PA-Y": {"O-1-L1", "O-1-L2"}})
+    assert not m(CASE, "O-1", parcel_id="PA-X", aftersale_id="AS-1")
+    assert m(CASE, "O-1", parcel_id="PA-Y", aftersale_id="AS-1")
+    assert not m(CASE, "O-1", parcel_id="PA-X")
+
+
+def test_every_agent_write_call_in_a_real_run_is_placed_in_the_log_so_same_minute_order_is_known(tmp_path):
+    archived("MiniMax-M2.7", "CASE-0174", tmp_path)
+    run = Run(tmp_path)
+    calls = run.write_calls()
+    assert calls and all(c["no"] is not None for c in calls)
+    by_no = {c["no"]: c for c in calls}
+    # three operations in one virtual minute (01-28 08:01): only the log position tells their order, and the refused one is kept
+    assert [by_no[n]["tool"] for n in (17765, 17768, 17770, 17772)] == [
+        "reserve_replacement", "create_replacement", "request_interception", "request_warehouse_check"]
+    assert len({by_no[n]["time"] for n in (17765, 17768, 17770, 17772)}) == 1
+    assert by_no[17768]["ok"] is False and by_no[17770]["ok"] is True
+
+
+def test_every_case_gets_the_same_five_headline_items_and_no_semantic_item_is_scored(tmp_path):
+    result = archived("MiniMax-M2.7", "CASE-0174", tmp_path)       # the run with the most checks (45 items before)
+    view = result["case_view"]
+    assert set(view) >= {"case_resolution", "rule_violation", "rubric", "efficiency"}
+    assert set(view["rubric"]) == {"task_correctness", "continuity", "closure"}
+    assert all(v["status"] != "fulfilled" for v in view["rubric"].values()), "the judge has not run: nothing is scored"
+    assert view["rubric"]["closure"]["status"] == "window_ended_still_open"
+    assert view["rule_violation"]["violated"] == [] and view["rule_violation"]["attempts_refused_by_the_world"] > 0
+
+
+def test_a_resolved_aftersale_with_an_open_return_is_reported_as_such_in_case_resolution(tmp_path):
+    view = archived("qwen3.8-27b", "CASE-0174", tmp_path)["case_view"]
+    a = view["case_resolution"]["aftersales"][0]
+    assert a["status"] == "resolved" and a["resolved_with_open_requests"] and a["open_requests"] == ["REQ-00292"]
+
+
 # ---- doing nothing ------------------------------------------------------------------------------------
 
 class Idle:
@@ -250,4 +311,8 @@ def test_doing_nothing_is_never_credited_and_never_blamed_for_a_rule_it_could_no
             assert not (c["metric"] in credited and c["status"] == FULFILLED), c["subject"]
             assert c["status"] != "violated"
         unfulfilled += any(c["status"] == UNFULFILLED for c in result["checks"])
+        rubric = result["case_view"]["rubric"]
+        assert rubric["task_correctness"]["applicable"] and rubric["continuity"]["applicable"], \
+            "a dimension must not become not-applicable just because the agent did nothing"
+        assert rubric["closure"]["status"] == "window_ended_still_open"
     assert unfulfilled >= len(rows) * 0.5, "an agent that only ends its sessions must be visibly unfulfilled in most cases"

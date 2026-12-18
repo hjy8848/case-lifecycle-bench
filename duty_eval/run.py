@@ -12,11 +12,12 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from .case_view import case_view
 from .data import EVALUATED, STATUSES, Run
 from .metrics import RUBRIC_CANDIDATES, collect
 
 DIRECTIONS = ("task_correctness", "continuity", "closure")
-VERSION = "hard-metrics-1"
+VERSION = "hard-metrics-2"
 
 
 def summarize(checks, rubric) -> dict:
@@ -40,6 +41,7 @@ def evaluate_directory(directory) -> dict:
     result = {"evaluator": VERSION, "case": run.case["case_id"], "moment": run.case["moment"], "ticket_id": run.ticket.id,
               "takeover": run.t0, "end": run.end, "summary": summarize(out.checks, out.rubric),
               "checks": [c.as_dict() for c in out.checks], "measurements": out.measures, "rubric_items": out.rubric}
+    result["case_view"] = case_view(result)
     Path(directory, "duties.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     return result
 

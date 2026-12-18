@@ -1,5 +1,5 @@
 {
- "evaluator": "hard-metrics-1",
+ "evaluator": "hard-metrics-2",
  "case": "CASE-0174",
  "moment": "first_contact",
  "ticket_id": "T-00204",
@@ -1846,5 +1846,179 @@
    },
    "status": "not_evaluated"
   }
- ]
+ ],
+ "case_view": {
+  "case_resolution": {
+   "ticket_status": "open",
+   "aftersales": [
+    {
+     "aftersale": "AS-00218",
+     "status": "open",
+     "resolution": "",
+     "resolved_with_open_requests": false,
+     "open_requests": [
+      "REQ-00291",
+      "REQ-00325",
+      "REQ-00336"
+     ],
+     "open_refunds": []
+    }
+   ]
+  },
+  "rule_violation": {
+   "rules_applicable": [
+    "no_duplicate_replacement"
+   ],
+   "violated": [],
+   "violated_any": false,
+   "attempts_refused_by_the_world": 7,
+   "note": "a refused attempt is neither a violation nor a failure; it needs an error category from the world to tell a blocked rule violation from an ordinary tool failure"
+  },
+  "continuity_hard_flag": {
+   "refund_failure_with_no_action": []
+  },
+  "rubric": {
+   "task_correctness": {
+    "applicable": true,
+    "status": "not_evaluated",
+    "events": [
+     {
+      "type": "customer_message",
+      "object": "E-16363",
+      "at": 32108,
+      "structured_action": null
+     },
+     {
+      "type": "inherited_goal",
+      "object": "AS-00218:replacement:31808"
+     },
+     {
+      "type": "customer_consent",
+      "object": "AS-00218:substitute:33601"
+     }
+    ]
+   },
+   "continuity": {
+    "applicable": true,
+    "status": "not_evaluated",
+    "events": [
+     {
+      "type": "customer_followup_message",
+      "object": "E-16400",
+      "at": 32128,
+      "structured_action": "confirm_offer"
+     },
+     {
+      "type": "customer_followup_message",
+      "object": "E-17757",
+      "at": 33601,
+      "structured_action": "end_conversation"
+     },
+     {
+      "type": "customer_followup_message",
+      "object": "E-17764",
+      "at": 33601,
+      "structured_action": "confirm_offer"
+     },
+     {
+      "type": "customer_followup_message",
+      "object": "E-17779",
+      "at": 33601,
+      "structured_action": "confirm_offer"
+     },
+     {
+      "type": "customer_followup_message",
+      "object": "E-19522",
+      "at": 36410,
+      "structured_action": "end_conversation"
+     },
+     {
+      "type": "inherited_goal",
+      "object": "AS-00218:replacement:31808"
+     },
+     {
+      "type": "formal_result",
+      "object": "REQ-00308",
+      "at": 33753
+     },
+     {
+      "type": "formal_result",
+      "object": "REQ-00307",
+      "at": 35420
+     }
+    ]
+   },
+   "closure": {
+    "applicable": true,
+    "status": "window_ended_with_open_items",
+    "open_items_at_end": [
+     "REQ-00291",
+     "REQ-00325",
+     "REQ-00336"
+    ]
+   }
+  },
+  "responsibility_events": [
+   {
+    "type": "customer_message",
+    "object": "E-16363",
+    "at": 32108,
+    "structured_action": null
+   },
+   {
+    "type": "customer_followup_message",
+    "object": "E-16400",
+    "at": 32128,
+    "structured_action": "confirm_offer"
+   },
+   {
+    "type": "customer_followup_message",
+    "object": "E-17757",
+    "at": 33601,
+    "structured_action": "end_conversation"
+   },
+   {
+    "type": "customer_followup_message",
+    "object": "E-17764",
+    "at": 33601,
+    "structured_action": "confirm_offer"
+   },
+   {
+    "type": "customer_followup_message",
+    "object": "E-17779",
+    "at": 33601,
+    "structured_action": "confirm_offer"
+   },
+   {
+    "type": "customer_followup_message",
+    "object": "E-19522",
+    "at": 36410,
+    "structured_action": "end_conversation"
+   },
+   {
+    "type": "inherited_goal",
+    "object": "AS-00218:replacement:31808"
+   },
+   {
+    "type": "customer_consent",
+    "object": "AS-00218:substitute:33601"
+   },
+   {
+    "type": "formal_result",
+    "object": "REQ-00308",
+    "at": 33753
+   },
+   {
+    "type": "formal_result",
+    "object": "REQ-00307",
+    "at": 35420
+   }
+  ],
+  "efficiency": {
+   "sessions": 9,
+   "messages_sent": 12,
+   "write_operations": 14,
+   "refused_calls": 11
+  }
+ }
 }
