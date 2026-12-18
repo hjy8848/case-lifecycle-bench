@@ -287,6 +287,7 @@ class Run:
         times = [e["time"] for e in self.log]
         facts = [e for e in self.post if e["kind"] == "support.action" and e["actor_id"] == "agent_under_test"]
         customer = [e for e in self.post if e["kind"] == "ticket.customer_message"]
+        agent_msgs = [e for e in self.post if e["kind"] == "ticket.agent_message" and e["actor_id"] == "agent_under_test"]
         self.no_of, used = {}, set()
         for s in self.sessions:
             i = bisect_left(times, s["time"]) - 1
@@ -296,6 +297,9 @@ class Run:
                 if r["kind"] == "tool_call" and r["tool"] not in READ_ONLY:
                     hit = next((e for e in facts if eno(e) > last and eno(e) not in used and e["time"] == r["time"]
                                 and e["changes"].get("tool") == r["tool"] and e["changes"].get("args") == r["args"]), None)
+                elif r["kind"] == "agent_message":
+                    hit = next((e for e in agent_msgs if eno(e) > last and eno(e) not in used
+                                and e["changes"].get("text") == r.get("text")), None)
                 elif r["kind"] == "customer_reply":
                     hit = next((e for e in customer if eno(e) > last and eno(e) not in used
                                 and e["changes"].get("text") == r.get("message")), None)

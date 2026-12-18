@@ -100,6 +100,19 @@ def refund_state_at(history: list[dict], no: int) -> str:
 
 # ---- 1. customer messages ---------------------------------------------------------------------------
 
+def closing_text_unsent(session_rows) -> bool:
+    """The session sent the customer nothing, and the model's last words were plain text written beside end_session
+    (or alone): in a session where plain text is not delivered, the customer never saw them. Text beside other tool
+    calls is a working note, and a wrap-up after a message that was sent is not a missing message."""
+    delivered = any(r["kind"] == "agent_message" or (r["kind"] == "tool_call" and r["tool"] == "send_message"
+                                                      and "error" not in r["result"]) for r in session_rows)
+    last = None
+    for r in session_rows:
+        if r["kind"] in ("agent_text", "agent_message") or (r["kind"] == "tool_call" and r["tool"] != "end_session"):
+            last = r["kind"]
+    return last == "agent_text" and not delivered
+
+
 def customer_messages(run: Run, out: Collector) -> None:
     agent_msgs = run.agent_messages()
     measures = []
@@ -519,11 +532,12 @@ def timeline(run: Run, out: Collector) -> None:
     for s in run.sessions:
         calls = [r for r in s["rows"] if r["kind"] == "tool_call"]
         sessions.append({"id": s["id"], "time": s["time"], "time_text": fmt(s["time"]), "trigger": s["trigger"],
-                         "messages_sent": sum(1 for r in calls if r["tool"] == "send_message" and "error" not in r["result"]),
+                         "messages_sent": sum(1 for r in calls if r["tool"] == "send_message" and "error" not in r["result"])
+                         + sum(1 for r in s["rows"] if r["kind"] == "agent_message"),
                          "write_operations": [r["tool"] for r in calls if r["tool"] in WRITE_OPERATIONS],
                          "failed_calls": [{"tool": r["tool"], "error": str(r["result"].get("error"))[:80]} for r in calls
                                           if isinstance(r["result"], dict) and "error" in r["result"]],
-                         "closing_text_not_sent_to_customer": any(r["kind"] == "agent_text" for r in s["rows"]),
+                         "closing_text_not_sent_to_customer": closing_text_unsent(s["rows"]),
                          "note": "a woken session is not proof that the matter was handled"})
     out.measure("sessions", sessions)
 
