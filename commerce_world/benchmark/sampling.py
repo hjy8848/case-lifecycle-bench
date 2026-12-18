@@ -40,6 +40,8 @@ class Sampler:
         self.seen = {(row["ticket_id"], row["moment"]) for row in self.rows}
         self.saved = Counter(row["moment"] for row in self.rows if row["snapshot"])
         self.position = None  # facts already looked at
+        self.last_saved: dict[str, int] = {}  # moment -> time of its latest snapshot
+        self.customers = {row["customer_id"] for row in self.rows if row["snapshot"]}
 
     def __call__(self, world: World, event) -> None:
         if self.position is None:  # facts from before this run were handled by the previous one
@@ -97,7 +99,11 @@ class Sampler:
                "ticket_id": ticket.id, "related_order_ids": ticket.order_ids, "aftersale_id": case.id,
                "initial_issue": case.issue, "initial_goal": case.goal,
                "profile": world.s.customers[ticket.customer_id].profile, "observe_days": MOMENTS[moment]}
-        if sum(self.saved.values()) < self.max_snapshots and self.saved[moment] < self.per_moment:
+        spread = world.now - self.last_saved.get(moment, -10 * DAY) >= 2 * DAY  # not all from the same few days
+        if (sum(self.saved.values()) < self.max_snapshots and self.saved[moment] < self.per_moment and spread
+                and ticket.customer_id not in self.customers):
+            self.last_saved[moment] = world.now
+            self.customers.add(ticket.customer_id)
             row["snapshot"] = f"cases/{row['case_id']}.json.gz"
             self.saved[moment] += 1
             world.save(self.run_dir / row["snapshot"], log_path=self.run_dir / "world.events.jsonl",

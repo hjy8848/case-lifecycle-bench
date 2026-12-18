@@ -154,3 +154,15 @@ def test_explorer_api(sampled):
         assert client.get(url).status_code == 200, url
     assert client.get("/orders/O-99999").status_code == 404
     assert client.post("/world/advance", json={"days": 1}).json()["time"] > summary["time"]
+
+
+def test_cases_are_taken_from_different_points_of_ordinary_business(sampled, tmp_path):
+    run, sampler = sampled
+    saved = [r for r in sampler.rows if r["snapshot"]]
+    assert len({r["moment"] for r in saved}) >= 3
+    row = next(r for r in saved if r["moment"] != "first_contact")
+    world = World.load(run / row["snapshot"])
+    ticket = world.s.tickets[row["ticket_id"]]
+    assert [m for m in ticket.messages if m.sender == "agent"]  # earlier handling stays in the snapshot
+    summary = run_case(run / row["snapshot"], "rule", tmp_path / "out")
+    assert summary["horizon_days"] == row["observe_days"] and "still_open" in summary
