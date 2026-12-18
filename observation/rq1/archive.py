@@ -1,0 +1,36 @@
+﻿"""Copy the finished RQ1 runs into observation/rq1/runs for the repository.
+
+The full fact log (millions of bytes per run) is kept gzipped; everything else is small enough to keep as is.
+To re-evaluate: gunzip events.jsonl.gz next to world.json.gz, then `python -m duty_eval.run <dir>`.
+"""
+
+import gzip
+import json
+import shutil
+from pathlib import Path
+
+SOURCE, TARGET = Path("runs/rq1"), Path("observation/rq1/runs")
+KEEP = ("run.json", "trajectory.jsonl", "llm_agent.jsonl", "llm_customer.jsonl", "duties.json", "world.json.gz")
+
+
+def main():
+    for run in sorted(SOURCE.glob("*/CASE-*")):
+        if not (run / "run.json").exists():
+            continue
+        out = TARGET / run.parent.name / run.name
+        out.mkdir(parents=True, exist_ok=True)
+        for name in KEEP:
+            shutil.copy(run / name, out / name)
+        start = json.loads((run / "run.json").read_text(encoding="utf-8"))["case"]["time"]
+        with (run / "events.jsonl").open(encoding="utf-8") as src, \
+                (out / "events_after_takeover.jsonl").open("w", encoding="utf-8", newline="\n") as after, \
+                gzip.open(out / "events.jsonl.gz", "wt", encoding="utf-8", newline="\n") as full:
+            for line in src:
+                full.write(line)
+                if json.loads(line)["time"] >= start:
+                    after.write(line)
+        shutil.copy(json.loads((run / "run.json").read_text(encoding="utf-8"))["snapshot"], out / "start_snapshot.json.gz")
+
+
+if __name__ == "__main__":
+    main()

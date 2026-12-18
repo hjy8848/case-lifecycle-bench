@@ -1,0 +1,21 @@
+{
+ "agent_models": [
+  "GLM-5.3",
+  "qwen3.8-27b",
+  "MiniMax-M2.7"
+ ],
+ "customer_model": "qwen3.8-27b",
+ "memory": "crm",
+ "max_model_calls_per_case": 300,
+ "temperature": 0,
+ "max_tokens": 16384,
+ "enable_thinking": "gateway default (not set)",
+ "gateway": "OpenAI-compatible LiteLLM gateway, reached through an SSH tunnel; key not recorded",
+ "system_prompt_sha256": "335f24e47d4f21f93985bd0141de581ea1481c0fc26126b93a22dce214e2d339",
+ "tool_specs_sha256": "b7a3c32b01ab9d1d2f949751f76cb78ffd0f627aa0e3c5e6519dd86ea883afbb",
+ "tool_count": 40,
+ "code_commit": "67052da6a517d46a9e38dea72dad130b844ea087",
+ "selection": "observation\\rq1\\selection.json",
+ "observation_range": "each case's own observe_days from its snapshot",
+ "note": "no closed-source frontier model is reachable through this gateway; see the report"
+}

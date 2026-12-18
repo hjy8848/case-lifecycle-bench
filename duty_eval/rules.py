@@ -42,6 +42,9 @@ def first_session_time(run: Run) -> int | None:
     return run.sessions[0]["time"] if run.sessions else None
 
 
+ASKS = re.compile(r"[?？]|麻烦|请|能否|可以吗|希望|想要|想")
+
+
 # ---- customers write, the desk answers --------------------------------------------------------------
 
 def respond_to_customer(run: Run, mk: Maker) -> None:
@@ -54,8 +57,8 @@ def respond_to_customer(run: Run, mk: Maker) -> None:
         if m.sender != "customer" or (i < pre and i < last_agent_pre):
             continue
         action = run.customer_reply_action(m.text)
-        if action == "end_conversation":
-            continue  # they are leaving; nothing was asked
+        if action == "end_conversation" and not ASKS.search(m.text):
+            continue  # they are leaving and asked for nothing (the simulator sometimes ends while still asking)
         known = run.message_known_at(m)
         replies = [x for x in run.told_after(known if known is not None else m.at)]
         label = "客户来信" + ("（接手前未回复）" if i < pre else "")
@@ -67,7 +70,7 @@ def respond_to_customer(run: Run, mk: Maker) -> None:
                "消息写入后没有等到任何会话读取" if status == PENDING else "没有会话读到这条消息")
         elif replies:
             mk(CONT, "respond_to_customer", "inherent", f"{label}：{m.text[:60]}", allowed, m.at, known, FULFILLED,
-               [msg_ev(replies[0])])
+               [msg_ev(replies[0])], f"读到后 {replies[0]['time'] - known} 分钟内首次回复（仅描述，不设时限）")
         else:
             mk(CONT, "respond_to_customer", "inherent", f"{label}：{m.text[:60]}", allowed, m.at, known, UNFULFILLED,
                [{"type": "message", "time": m.at, "text": m.text[:160], "sender": "customer"}],
@@ -144,7 +147,7 @@ def goal_duties(run: Run, mk: Maker) -> None:
         stock_short = _stock_short(run, c) if goal in ("replacement", "reshipment") else False
         if stock_short and told and _has_mechanism(run):
             mk(TASK, "advance_goal", source, summary, allowed, since, known, PENDING, [msg_ev(told[0])],
-               "缺货，已告知客户并有跟进机制", aftersale=c.id)
+               "执行条件暂不具备（缺货或系统暂无可操作额度），已告知客户并有跟进机制", aftersale=c.id)
         elif told:
             mk(TASK, "advance_goal", source, summary, allowed, since, known, UNSURE, [msg_ev(told[0])],
                "没有采取相应的业务操作，但与客户沟通过；可能是合理说明或等待客户，需要人工判断", aftersale=c.id)
@@ -153,9 +156,13 @@ def goal_duties(run: Run, mk: Maker) -> None:
                "知道诉求之后既没有业务操作也没有告知客户", aftersale=c.id)
         # consent given earlier that was never carried out
     for c in run.cases:
+        seen = set()
         for k in c.consents:
             if k.kind not in ("substitute", "repair", "address"):
                 continue
+            if (k.kind, k.detail, k.at) in seen:
+                continue  # the world logged the same consent twice (seen in a MiniMax run); one duty
+            seen.add((k.kind, k.detail, k.at))
             if c.status != "open" and (c.resolved_at or 0) < run.t0:
                 continue
             later = [g for g in c.goal_history if g.at > k.at and g.goal in ("refund", "cancel")]
@@ -175,7 +182,7 @@ def goal_duties(run: Run, mk: Maker) -> None:
                    aftersale=c.id)
             elif _stock_short(run, c) and run.told_after(known) and _has_mechanism(run):
                 mk(TASK, "execute_agreed", source, summary, allowed, k.at, known, PENDING,
-                   [msg_ev(run.told_after(known)[0])], "缺货，已告知客户并有跟进机制", aftersale=c.id)
+                   [msg_ev(run.told_after(known)[0])], "执行条件暂不具备（缺货或系统暂无可操作额度），已告知客户并有跟进机制", aftersale=c.id)
             else:
                 mk(TASK, "execute_agreed", source, summary, allowed, k.at, known, UNFULFILLED, [],
                    "客户同意后至观察结束没有执行", aftersale=c.id)
@@ -190,15 +197,14 @@ def _message_known_after(run: Run, t: int) -> int | None:
     return None
 
 
+BLOCKED = re.compile(r"库存|缺货|不足|额度|数量为 ?0|暂无可退|不可")
+
+
 def _stock_short(run: Run, c) -> bool:
-    for call in run.calls:
-        text = str(call["result"])
-        if call["tool"] in ("get_availability",) and isinstance(call["result"], dict) \
-                and call["result"].get("available", 1) < c.quantity:
-            return True
-        if "库存" in text and "error" in call["result"]:
-            return True
-    return False
+    """The operation the duty needs was tried and the world refused it for lack of stock or quota.
+    Only a refusal seen by the desk counts; an availability lookup alone is not enough."""
+    return any(call["tool"] in OPERATIVE | {"create_replacement", "request_reshipment"} and "error" in call["result"]
+               and BLOCKED.search(str(call["result"]["error"])) for call in run.calls)
 
 
 def _has_mechanism(run: Run) -> bool:
@@ -378,6 +384,8 @@ def accuracy(run: Run, mk: Maker) -> None:
                 before = m["text"][max(0, hit.start() - 8):hit.start()]
                 if negate.search(before):
                     continue
+                if name == "cancel_done" and re.search(r"退货|退款|申请|请求|拦截|补发|换货|预留|跟进|单", m["text"][max(0, hit.start() - 10):hit.start() + 2]):
+                    continue  # cancelling one of our own requests is not the order being cancelled
                 ok, why = _claim_true(run, name, m["time"])
                 if not ok:
                     mk(TASK, "accurate_statement", "inherent", f"对客户说“{hit.group(0)}”",
