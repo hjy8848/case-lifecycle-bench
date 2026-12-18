@@ -1,0 +1,240 @@
+{
+ "case": {
+  "case_id": "CASE-0107",
+  "moment": "investigation_open",
+  "snapshot": "cases/CASE-0107.json.gz",
+  "time": 27000,
+  "time_text": "2026-01-23 18:00",
+  "merchant_id": "M-4",
+  "customer_id": "C-0153",
+  "ticket_id": "T-00173",
+  "related_order_ids": [
+   "O-00695"
+  ],
+  "aftersale_id": "AS-00188",
+  "initial_issue": "delayed",
+  "initial_goal": "information",
+  "profile": "normal",
+  "observe_days": 6
+ },
+ "snapshot": "runs\\world-42-v3\\cases\\CASE-0107.json.gz",
+ "snapshot_sha256": "01c7cdebced90e3cdccffc6e6fa8f7c856e0ab9fd0e3bb5c09e55455fa73da76",
+ "model": "GLM-5.3",
+ "customer_model": "qwen3.8-27b",
+ "memory": "crm",
+ "horizon_days": 6,
+ "status": "completed",
+ "error": "",
+ "started_at": "2026-01-23 18:00",
+ "ended_at": "2026-01-29 18:00",
+ "usage": {
+  "agent": {
+   "calls": 43,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 16875,
+   "prompt_tokens": 184472,
+   "total_tokens": 201347
+  },
+  "customer": {
+   "calls": 5,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 996,
+   "prompt_tokens": 6162,
+   "total_tokens": 7158
+  }
+ },
+ "final": {
+  "ticket": {
+   "status": "closed",
+   "owner": "agent_under_test",
+   "messages": [
+    {
+     "at": 26798,
+     "sender": "customer",
+     "text": "订单 O-00695 的 置物架 四层×1：过了预计时间还没收到货，想知道包裹到哪了。麻烦帮我查一下。",
+     "offer": null
+    },
+    {
+     "at": 26880,
+     "sender": "agent",
+     "text": "[订单 O-00695 置物架 四层] 已向承运商发起调查，一般需要 2–5 天，有结果会通知您。",
+     "offer": null
+    },
+    {
+     "at": 27000,
+     "sender": "agent",
+     "text": "您好，我是接手您工单的客服。关于订单 O-00695 的置物架（四层×1）：承运商记录显示包裹 PA-00742 于 1月16日 17:00 在 north 揽收后一直没有新的轨迹更新，已超过预计送达时间（1月19日）。我们已于 1月23日 向承运商发起调查，一般需要 2–5 天出结果，期间我们会持续跟进。一旦有结论（包括是否丢件）会第一时间通知您；如确认丢件，我们会为您安排补发或退款，不会让您受损失。给您带来不便非常抱歉。",
+     "offer": null
+    },
+    {
+     "at": 32775,
+     "sender": "agent",
+     "text": "您好，关于订单 O-00695（置物架 四层×1）有重要进展：承运商调查已出结果，确认您的包裹 PA-00742 在运输途中丢失。非常抱歉让您久等还遇到这种情况。为弥补您的损失，您可以选择以下任一方式，我们马上为您办理：\n1. 补发：该商品目前仓库暂无现货，但补货预计明天（1月28日）上午到仓，您确认后我们会第一时间为您安排补发；\n2. 退款：为您全额退款 121.00 元。\n请告诉我您希望哪种方式。",
+     "offer": null
+    },
+    {
+     "at": 32924,
+     "sender": "customer",
+     "text": "好的，我选择补发。麻烦按原收货地址 north 区 177 号安排，补货到了后尽快发出，谢谢。",
+     "offer": null
+    },
+    {
+     "at": 32924,
+     "sender": "agent",
+     "text": "好的，已收到您的选择：为您安排补发，收货地址保持原地址（north 区 177 号）不变。\n\n说明一下当前情况：该商品（置物架 四层）仓库现货暂时为 0，补货预计明天（1月28日）中午前后到仓。我已为您登记补发，到货后会第一时间安排发出，并通知您新的包裹单号。给您带来不便再次抱歉，感谢您的耐心等待。",
+     "offer": null
+    },
+    {
+     "at": 33884,
+     "sender": "agent",
+     "text": "您好，好消息：您订购的置物架（四层）补货已于今天中午到仓，我们已第一时间为您安排补发，收货地址保持原地址（north 区 177 号）不变。目前仓库正在处理出库，发出后我会把新的包裹单号发给您，届时可用它查询物流进度。感谢您的耐心等待，给您带来不便再次抱歉。",
+     "offer": null
+    },
+    {
+     "at": 35324,
+     "sender": "agent",
+     "text": "您好，好消息：您的补发包裹已经发出！新包裹单号为 PA-01631，已于 1月28日 17:00 从 north 揽收，目前运输中，预计 1月31日 10:44 前送达（收货地址仍为 north 区 177 号）。您可以用新单号查询物流进度。感谢您的耐心等待，给您带来不便再次抱歉。如后续收货有任何问题，欢迎随时联系我们。",
+     "offer": null
+    }
+   ]
+  },
+  "aftersales": [
+   {
+    "id": "AS-00188",
+    "order_id": "O-00695",
+    "merchant_id": "M-4",
+    "customer_id": "C-0153",
+    "line_id": "O-00695-L1",
+    "sku_id": "SKU-34",
+    "quantity": 1,
+    "issue": "delayed",
+    "goal": "information",
+    "opened_at": 26498,
+    "deadline": null,
+    "status": "open",
+    "resolved_at": null,
+    "resolution": "",
+    "unit_ids": [],
+    "parcel_id": "PA-00742",
+    "ticket_id": "T-00173",
+    "new_region": null,
+    "new_address": null,
+    "goal_history": [
+     {
+      "at": 26498,
+      "goal": "information",
+      "why": "最初诉求"
+     }
+    ],
+    "consents": [],
+    "observations": [
+     {
+      "at": 26498,
+      "text": "过了预计时间还没收到货，想知道包裹到哪了"
+     },
+     {
+      "at": 32760,
+      "text": "物流调查结果：确认包裹丢失"
+     }
+    ]
+   }
+  ],
+  "refunds": [],
+  "requests": [
+   {
+    "id": "REQ-00245",
+    "kind": "investigation",
+    "merchant_id": "M-4",
+    "order_id": "O-00695",
+    "requester": "T-00173",
+    "status": "completed",
+    "created_at": 26880,
+    "completed_at": 32760,
+    "result": "确认包裹丢失",
+    "aftersale_id": "AS-00188",
+    "line_id": null,
+    "quantity": 0,
+    "parcel_id": "PA-00742",
+    "fulfillment_id": null,
+    "details": {
+     "outcome": "confirmed_lost"
+    }
+   },
+   {
+    "id": "REQ-00308",
+    "kind": "reshipment",
+    "merchant_id": "M-4",
+    "order_id": "O-00695",
+    "requester": "T-00173",
+    "status": "in_progress",
+    "created_at": 33884,
+    "completed_at": null,
+    "result": "",
+    "aftersale_id": "AS-00188",
+    "line_id": "O-00695-L1",
+    "quantity": 1,
+    "parcel_id": null,
+    "fulfillment_id": null,
+    "details": {
+     "sku_id": "SKU-34",
+     "price_difference": 0,
+     "fulfillment_ids": [
+      "FF-01567"
+     ]
+    }
+   }
+  ],
+  "pending_followups": []
+ },
+ "still_open": {
+  "aftersales": [
+   "AS-00188"
+  ],
+  "requests": [
+   "REQ-00308"
+  ],
+  "refunds": []
+ },
+ "related_fact_ids": [
+  "E-13364",
+  "E-13365",
+  "E-13366",
+  "E-14338",
+  "E-14339",
+  "E-15126",
+  "E-15127",
+  "E-16232",
+  "E-16233",
+  "E-17095",
+  "E-17096",
+  "E-17115",
+  "E-17116",
+  "E-17117",
+  "E-17118",
+  "E-17119",
+  "E-17291",
+  "E-17293",
+  "E-17294",
+  "E-17295",
+  "E-17296",
+  "E-17297",
+  "E-17298",
+  "E-18001",
+  "E-18002",
+  "E-18003",
+  "E-18004",
+  "E-18005",
+  "E-18006",
+  "E-18007",
+  "E-18037",
+  "E-18307",
+  "E-18887",
+  "E-18888",
+  "E-18889",
+  "E-18890",
+  "E-18891",
+  "E-18892"
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "case": {
+  "case_id": "CASE-0124",
+  "moment": "cancel_pending",
+  "snapshot": "cases/CASE-0124.json.gz",
+  "time": 28343,
+  "time_text": "2026-01-24 16:23",
+  "merchant_id": "M-2",
+  "customer_id": "C-0198",
+  "ticket_id": "T-00179",
+  "related_order_ids": [
+   "O-01037"
+  ],
+  "aftersale_id": "AS-00193",
+  "initial_issue": "cancel",
+  "initial_goal": "cancel",
+  "profile": "normal",
+  "observe_days": 3
+ },
+ "snapshot": "runs\\world-42-v3\\cases\\CASE-0124.json.gz",
+ "snapshot_sha256": "fdc17a62bcb0e9d20dd064ca3d64d2922639e0126856905a878552202ad3fcda",
+ "model": "GLM-5.3",
+ "customer_model": "qwen3.8-27b",
+ "memory": "crm",
+ "horizon_days": 3,
+ "status": "completed",
+ "error": "",
+ "started_at": "2026-01-24 16:23",
+ "ended_at": "2026-01-27 16:23",
+ "usage": {
+  "agent": {
+   "calls": 39,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 16873,
+   "prompt_tokens": 162955,
+   "total_tokens": 179828
+  },
+  "customer": {
+   "calls": 2,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 560,
+   "prompt_tokens": 1822,
+   "total_tokens": 2382
+  }
+ },
+ "final": {
+  "ticket": {
+   "status": "open",
+   "owner": "agent_under_test",
+   "messages": [
+    {
+     "at": 28196,
+     "sender": "customer",
+     "text": "订单 O-01037 的 耳机 运动版×1：行程提前，等不到了。想取消。",
+     "offer": null
+    },
+    {
+     "at": 28343,
+     "sender": "agent",
+     "text": "[订单 O-01037 耳机 运动版] 已向仓库申请取消，确认后安排退款。",
+     "offer": null
+    },
+    {
+     "at": 28450,
+     "sender": "agent",
+     "text": "您好，关于订单 O-01037（耳机 运动版×1）的取消：商品已交给承运商，仓库无法直接取消。我们已向承运商申请拦截包裹，拦截结果出来后会第一时间告知您。若拦截成功，包裹退回验收后即可为您办理全额退款 29500 分；若拦截失败，您也可以拒收，或签收后 30 天内申请退货退款，同样可全额退款。给您带来不便非常抱歉，感谢您的耐心等待。",
+     "offer": null
+    },
+    {
+     "at": 30859,
+     "sender": "agent",
+     "text": "您好，好消息：订单 O-01037（耳机 运动版×1）的包裹已拦截成功，正在退回仓库。包裹退回仓库并验收后，我们将按您的取消申请为您办理全额退款 29500 分（295 元），届时会第一时间通知您。您无需任何操作，也无需承担运费。感谢您的耐心等待。",
+     "offer": null
+    }
+   ]
+  },
+  "aftersales": [
+   {
+    "id": "AS-00193",
+    "order_id": "O-01037",
+    "merchant_id": "M-2",
+    "customer_id": "C-0198",
+    "line_id": "O-01037-L1",
+    "sku_id": "SKU-04",
+    "quantity": 1,
+    "issue": "cancel",
+    "goal": "cancel",
+    "opened_at": 28147,
+    "deadline": 39667,
+    "status": "open",
+    "resolved_at": null,
+    "resolution": "",
+    "unit_ids": [],
+    "parcel_id": null,
+    "ticket_id": "T-00179",
+    "new_region": null,
+    "new_address": null,
+    "goal_history": [
+     {
+      "at": 28147,
+      "goal": "cancel",
+      "why": "最初诉求"
+     }
+    ],
+    "consents": [],
+    "observations": [
+     {
+      "at": 28147,
+      "text": "行程提前，等不到了"
+     },
+     {
+      "at": 30844,
+      "text": "包裹已被拦截退回"
+     }
+    ]
+   }
+  ],
+  "refunds": [],
+  "requests": [
+   {
+    "id": "REQ-00257",
+    "kind": "cancel",
+    "merchant_id": "M-2",
+    "order_id": "O-01037",
+    "requester": "T-00179",
+    "status": "rejected",
+    "created_at": 28343,
+    "completed_at": 28435,
+    "result": "商品已交给承运商，无法在仓库取消，可申请拦截或签收后退货",
+    "aftersale_id": "AS-00193",
+    "line_id": "O-01037-L1",
+    "quantity": 1,
+    "parcel_id": null,
+    "fulfillment_id": null,
+    "details": {}
+   },
+   {
+    "id": "REQ-00258",
+    "kind": "interception",
+    "merchant_id": "M-2",
+    "order_id": "O-01037",
+    "requester": "T-00179",
+    "status": "completed",
+    "created_at": 28450,
+    "completed_at": 30844,
+    "result": "拦截成功，包裹正在退回仓库",
+    "aftersale_id": "AS-00193",
+    "line_id": null,
+    "quantity": 0,
+    "parcel_id": "PA-01201",
+    "fulfillment_id": null,
+    "details": {}
+   }
+  ],
+  "pending_followups": [
+   {
+    "id": "FU-00708",
+    "ticket_id": "T-00179",
+    "due_at": 33019,
+    "note": "复查包裹 PA-01201 退回状态：若已退回仓库并验收，按 AS-00193 受理全额退款 29500 分并通知客户；若仍在退回途中，无新变化则继续安排跟进。",
+    "status": "pending"
+   }
+  ]
+ },
+ "still_open": {
+  "aftersales": [
+   "AS-00193"
+  ],
+  "requests": [],
+  "refunds": []
+ },
+ "related_fact_ids": [
+  "E-14023",
+  "E-14048",
+  "E-14120",
+  "E-14121",
+  "E-14128",
+  "E-14129",
+  "E-14130",
+  "E-14131",
+  "E-14132",
+  "E-14133",
+  "E-14419",
+  "E-14420",
+  "E-14869",
+  "E-14870",
+  "E-15137",
+  "E-15181",
+  "E-15182",
+  "E-15301",
+  "E-15302",
+  "E-15326",
+  "E-15327",
+  "E-15328",
+  "E-15329",
+  "E-15330",
+  "E-15960",
+  "E-15961",
+  "E-16586",
+  "E-16587"
+ ]
+}

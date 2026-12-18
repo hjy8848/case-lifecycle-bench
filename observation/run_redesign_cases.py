@@ -4,6 +4,7 @@
     .\\.venv\\Scripts\\python -u -X utf8 -m observation.run_redesign_cases CASE-0002 CASE-0124
 """
 
+import json
 import shutil
 import sys
 import time
@@ -22,6 +23,14 @@ CUSTOMER_MODEL = "qwen3.8-27b"
 MAX_MODEL_CALLS = 300
 
 
+def keep_events(source: Path, target: Path, start: int) -> None:
+    """The world's fact log is large and the snapshot already holds what came before; keep what came after."""
+    with source.open(encoding="utf-8") as lines, target.open("w", encoding="utf-8", newline="\n") as out:
+        for line in lines:
+            if json.loads(line)["time"] >= start:
+                out.write(line)
+
+
 def main(case_ids):
     for case_id in case_ids:
         output = FULL / case_id
@@ -32,8 +41,9 @@ def main(case_ids):
                            None, "crm", MAX_MODEL_CALLS, agent, customer)
         kept = KEEP / case_id
         kept.mkdir(parents=True, exist_ok=True)
-        for name in ("run.json", "trajectory.jsonl", "llm_agent.jsonl", "llm_customer.jsonl", "events.jsonl"):
+        for name in ("run.json", "trajectory.jsonl", "llm_agent.jsonl", "llm_customer.jsonl"):
             shutil.copy(output / name, kept / name)
+        keep_events(output / "events.jsonl", kept / "events_after_takeover.jsonl", summary["case"]["time"])
         shutil.copy(RUN / "cases" / f"{case_id}.json.gz", kept / "start_snapshot.json.gz")
         print(case_id, summary["status"], summary["error"], "ticket", summary["final"]["ticket"]["status"],
               summary["still_open"], "agent_calls", agent.calls, "customer_calls", customer.calls,

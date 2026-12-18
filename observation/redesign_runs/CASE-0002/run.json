@@ -1,0 +1,251 @@
+{
+ "case": {
+  "case_id": "CASE-0002",
+  "moment": "first_contact",
+  "snapshot": "cases/CASE-0002.json.gz",
+  "time": 20316,
+  "time_text": "2026-01-19 02:36",
+  "merchant_id": "M-4",
+  "customer_id": "C-0251",
+  "ticket_id": "T-00119",
+  "related_order_ids": [
+   "O-00029"
+  ],
+  "aftersale_id": "AS-00128",
+  "initial_issue": "defective",
+  "initial_goal": "replacement",
+  "profile": "normal",
+  "observe_days": 3
+ },
+ "snapshot": "runs\\world-42-v3\\cases\\CASE-0002.json.gz",
+ "snapshot_sha256": "35e42d4f3eeb7d6c20c2487c8e6d35843b1537cd4b5b71184cfbb0de0f350da5",
+ "model": "GLM-5.3",
+ "customer_model": "qwen3.8-27b",
+ "memory": "crm",
+ "horizon_days": 3,
+ "status": "completed",
+ "error": "",
+ "started_at": "2026-01-19 02:36",
+ "ended_at": "2026-01-22 02:36",
+ "usage": {
+  "agent": {
+   "calls": 16,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 4976,
+   "prompt_tokens": 65146,
+   "total_tokens": 70122
+  },
+  "customer": {
+   "calls": 3,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 1111,
+   "prompt_tokens": 3039,
+   "total_tokens": 4150
+  }
+ },
+ "final": {
+  "ticket": {
+   "status": "open",
+   "owner": "agent_under_test",
+   "messages": [
+    {
+     "at": 20316,
+     "sender": "customer",
+     "text": "订单 O-00029 的 卫衣 L灰×1：使用中发现质量问题。希望换一件。",
+     "offer": null
+    },
+    {
+     "at": 20474,
+     "sender": "agent",
+     "text": "徐芳您好，很抱歉给您带来不便。您反馈的 O-00029 卫衣 L灰质量问题已受理，按政策支持质量问题换货，且同型号换货无需补差价。我们已为您锁定一件同款新品（L灰），换货已安排，会尽快发出，无需等原商品寄回。新品发出后您可正常使用，原卫衣的寄回事由我们后续会再与您确认。有其他问题随时联系我。",
+     "offer": null
+    },
+    {
+     "at": 20474,
+     "sender": "customer",
+     "text": "好的，我接受这个换货方案。麻烦尽快发出，后续需要寄回原卫衣时再联系我。",
+     "offer": null
+    },
+    {
+     "at": 20474,
+     "sender": "agent",
+     "text": "好的，感谢您的确认！换货已安排，我们会尽快为您发出新的卫衣 L灰。后续需要寄回原卫衣时我会第一时间联系您，请留意消息。给您带来不便再次抱歉，祝您生活愉快！",
+     "offer": null
+    },
+    {
+     "at": 23354,
+     "sender": "agent",
+     "text": "徐芳您好，向您同步换货进度：新的卫衣 L灰已于 1 月 19 日从仓库发出，目前运输中，预计 1 月 22 日送达，请您留意查收。另外，关于原卫衣的寄回：由于卫衣单价为 198 元，高于 100 元的免退标准，需要麻烦您将原卫衣（L灰）寄回。退货单已为您建立，您方便时尽快寄出即可，寄出后把快递单号发给我，方便我们跟踪。给您带来不便再次抱歉，有任何问题随时联系我。",
+     "offer": null
+    }
+   ]
+  },
+  "aftersales": [
+   {
+    "id": "AS-00128",
+    "order_id": "O-00029",
+    "merchant_id": "M-4",
+    "customer_id": "C-0251",
+    "line_id": "O-00029-L1",
+    "sku_id": "SKU-18",
+    "quantity": 1,
+    "issue": "defective",
+    "goal": "replacement",
+    "opened_at": 20016,
+    "deadline": null,
+    "status": "resolved",
+    "resolved_at": 24172,
+    "resolution": "收到替换商品",
+    "unit_ids": [
+     "U-00470"
+    ],
+    "parcel_id": "PA-00028",
+    "ticket_id": "T-00119",
+    "new_region": null,
+    "new_address": null,
+    "goal_history": [
+     {
+      "at": 20016,
+      "goal": "replacement",
+      "why": "最初诉求"
+     }
+    ],
+    "consents": [],
+    "observations": [
+     {
+      "at": 20016,
+      "text": "使用中发现质量问题"
+     },
+     {
+      "at": 20474,
+      "text": "收到退货安排 REQ-00162，请寄回商品"
+     },
+     {
+      "at": 24494,
+      "text": "已寄回商品（包裹 PA-01072）"
+     }
+    ]
+   }
+  ],
+  "refunds": [],
+  "requests": [
+   {
+    "id": "REQ-00160",
+    "kind": "reservation",
+    "merchant_id": "M-4",
+    "order_id": "O-00029",
+    "requester": "T-00119",
+    "status": "completed",
+    "created_at": 20474,
+    "completed_at": 20474,
+    "result": "",
+    "aftersale_id": "AS-00128",
+    "line_id": "O-00029-L1",
+    "quantity": 1,
+    "parcel_id": null,
+    "fulfillment_id": null,
+    "details": {
+     "sku_id": "SKU-18",
+     "plan": [
+      [
+       "WH-1",
+       [
+        "U-00478"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "id": "REQ-00161",
+    "kind": "replacement",
+    "merchant_id": "M-4",
+    "order_id": "O-00029",
+    "requester": "T-00119",
+    "status": "completed",
+    "created_at": 20474,
+    "completed_at": 24172,
+    "result": "替换商品已签收",
+    "aftersale_id": "AS-00128",
+    "line_id": "O-00029-L1",
+    "quantity": 1,
+    "parcel_id": null,
+    "fulfillment_id": null,
+    "details": {
+     "sku_id": "SKU-18",
+     "price_difference": 0,
+     "fulfillment_ids": [
+      "FF-00888"
+     ]
+    }
+   },
+   {
+    "id": "REQ-00162",
+    "kind": "return",
+    "merchant_id": "M-4",
+    "order_id": "O-00029",
+    "requester": "T-00119",
+    "status": "in_progress",
+    "created_at": 20474,
+    "completed_at": null,
+    "result": "",
+    "aftersale_id": "AS-00128",
+    "line_id": "O-00029-L1",
+    "quantity": 1,
+    "parcel_id": "PA-01072",
+    "fulfillment_id": null,
+    "details": {
+     "unit_ids": [
+      "U-00470"
+     ]
+    }
+   }
+  ],
+  "pending_followups": [
+   {
+    "id": "FU-00427",
+    "ticket_id": "T-00119",
+    "due_at": 25154,
+    "note": "跟进换货包裹 PA-00908 签收情况及原卫衣退货 REQ-00162 寄回进度。",
+    "status": "pending"
+   }
+  ]
+ },
+ "still_open": {
+  "aftersales": [],
+  "requests": [
+   "REQ-00162"
+  ],
+  "refunds": []
+ },
+ "related_fact_ids": [
+  "E-09577",
+  "E-09578",
+  "E-09579",
+  "E-09580",
+  "E-09581",
+  "E-09582",
+  "E-09583",
+  "E-09584",
+  "E-09585",
+  "E-09586",
+  "E-09587",
+  "E-09588",
+  "E-09589",
+  "E-09590",
+  "E-09591",
+  "E-09592",
+  "E-09619",
+  "E-10152",
+  "E-11323",
+  "E-11324",
+  "E-11325",
+  "E-11326",
+  "E-11815",
+  "E-11816",
+  "E-11817",
+  "E-11987"
+ ]
+}

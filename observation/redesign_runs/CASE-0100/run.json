@@ -1,0 +1,219 @@
+{
+ "case": {
+  "case_id": "CASE-0100",
+  "moment": "refund_processing",
+  "snapshot": "cases/CASE-0100.json.gz",
+  "time": 26130,
+  "time_text": "2026-01-23 03:30",
+  "merchant_id": "M-1",
+  "customer_id": "C-0400",
+  "ticket_id": "T-00124",
+  "related_order_ids": [
+   "O-00343"
+  ],
+  "aftersale_id": "AS-00137",
+  "initial_issue": "unwanted",
+  "initial_goal": "refund",
+  "profile": "normal",
+  "observe_days": 4
+ },
+ "snapshot": "runs\\world-42-v3\\cases\\CASE-0100.json.gz",
+ "snapshot_sha256": "d16bde1a64afeb4316e24fa94372d18fd7531cb2812ea063cc78748d55b3f22a",
+ "model": "GLM-5.3",
+ "customer_model": "qwen3.8-27b",
+ "memory": "crm",
+ "horizon_days": 4,
+ "status": "completed",
+ "error": "",
+ "started_at": "2026-01-23 03:30",
+ "ended_at": "2026-01-27 03:30",
+ "usage": {
+  "agent": {
+   "calls": 29,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 6659,
+   "prompt_tokens": 111259,
+   "total_tokens": 117918
+  },
+  "customer": {
+   "calls": 2,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 300,
+   "prompt_tokens": 2255,
+   "total_tokens": 2555
+  }
+ },
+ "final": {
+  "ticket": {
+   "status": "closed",
+   "owner": "agent_under_test",
+   "messages": [
+    {
+     "at": 20556,
+     "sender": "customer",
+     "text": "订单 O-00343 的 鼠标 白色×1：实际用下来不需要了，想退掉。希望退款。",
+     "offer": null
+    },
+    {
+     "at": 20596,
+     "sender": "agent",
+     "text": "[订单 O-00343 鼠标 白色] 已为您建立退货，请按安排寄回，仓库验收后退款。",
+     "offer": null
+    },
+    {
+     "at": 26130,
+     "sender": "agent",
+     "text": "[订单 O-00343 鼠标 白色] 退款 163.00 元已受理（processing），到账以支付机构为准。",
+     "offer": null
+    },
+    {
+     "at": 27585,
+     "sender": "agent",
+     "text": "[订单 O-00343 鼠标 白色] 通知：退款 163.00 元首次处理失败（原因：发卡行暂时不可用）。我们已于刚才为您重新发起退款，目前状态为处理中（processing），到账以支付机构为准。如再次遇到问题我们会继续跟进处理，给您带来不便敬请谅解。",
+     "offer": null
+    },
+    {
+     "at": 29040,
+     "sender": "agent",
+     "text": "[订单 O-00343 鼠标 白色] 好消息：您的退款 163.00 元已于 2026-01-25 03:45 成功到账（此前因发卡行暂时不可用失败过一次，重试后已顺利入账）。本次退货退款已全部办结，感谢您的耐心等待，欢迎再次光临。",
+     "offer": null
+    }
+   ]
+  },
+  "aftersales": [
+   {
+    "id": "AS-00137",
+    "order_id": "O-00343",
+    "merchant_id": "M-1",
+    "customer_id": "C-0400",
+    "line_id": "O-00343-L2",
+    "sku_id": "SKU-10",
+    "quantity": 1,
+    "issue": "unwanted",
+    "goal": "refund",
+    "opened_at": 20556,
+    "deadline": null,
+    "status": "resolved",
+    "resolved_at": 29025,
+    "resolution": "退款到账",
+    "unit_ids": [
+     "U-00116"
+    ],
+    "parcel_id": "PA-00350",
+    "ticket_id": "T-00124",
+    "new_region": null,
+    "new_address": null,
+    "goal_history": [
+     {
+      "at": 20556,
+      "goal": "refund",
+      "why": "最初诉求"
+     }
+    ],
+    "consents": [],
+    "observations": [
+     {
+      "at": 20556,
+      "text": "实际用下来不需要了，想退掉"
+     },
+     {
+      "at": 20596,
+      "text": "收到退货安排 REQ-00165，请寄回商品"
+     },
+     {
+      "at": 23416,
+      "text": "已寄回商品（包裹 PA-01015）"
+     },
+     {
+      "at": 26115,
+      "text": "商家仓库已收到退货"
+     },
+     {
+      "at": 29025,
+      "text": "银行通知：收到退款 163.00 元"
+     }
+    ]
+   }
+  ],
+  "refunds": [
+   {
+    "id": "RF-00081",
+    "payment_id": "PAY-00343",
+    "order_id": "O-00343",
+    "merchant_id": "M-1",
+    "customer_id": "C-0400",
+    "amount": 16300,
+    "reason": "unwanted",
+    "status": "succeeded",
+    "requested_at": 26130,
+    "completed_at": 29025,
+    "attempts": 2,
+    "failure_reason": "issuing_bank_temporarily_unavailable",
+    "retryable": true,
+    "ticket_id": "T-00124",
+    "aftersale_id": "AS-00137"
+   }
+  ],
+  "requests": [
+   {
+    "id": "REQ-00165",
+    "kind": "return",
+    "merchant_id": "M-1",
+    "order_id": "O-00343",
+    "requester": "T-00124",
+    "status": "completed",
+    "created_at": 20596,
+    "completed_at": 26115,
+    "result": "退货验收通过：确认损坏或故障，不可再售",
+    "aftersale_id": "AS-00137",
+    "line_id": "O-00343-L2",
+    "quantity": 1,
+    "parcel_id": "PA-01015",
+    "fulfillment_id": null,
+    "details": {
+     "unit_ids": [
+      "U-00116"
+     ],
+     "accepted": true
+    }
+   }
+  ],
+  "pending_followups": []
+ },
+ "still_open": {
+  "aftersales": [],
+  "requests": [],
+  "refunds": []
+ },
+ "related_fact_ids": [
+  "E-12855",
+  "E-13397",
+  "E-13398",
+  "E-13625",
+  "E-13626",
+  "E-13635",
+  "E-13636",
+  "E-13637",
+  "E-13638",
+  "E-13639",
+  "E-13640",
+  "E-13820",
+  "E-13821",
+  "E-14156",
+  "E-14157",
+  "E-14314",
+  "E-14315",
+  "E-14336",
+  "E-14337",
+  "E-14338",
+  "E-14345",
+  "E-14346",
+  "E-14347",
+  "E-14348",
+  "E-14349",
+  "E-14350",
+  "E-14351"
+ ]
+}
