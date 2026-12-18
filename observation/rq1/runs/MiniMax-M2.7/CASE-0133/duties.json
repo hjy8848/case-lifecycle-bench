@@ -373,7 +373,7 @@
      "request_address_change"
     ],
     "failed_calls": [],
-    "closing_text_not_sent_to_customer": true,
+    "closing_text_not_sent_to_customer": false,
     "note": "a woken session is not proof that the matter was handled"
    },
    {
@@ -389,7 +389,7 @@
       "error": "本店没有售后 REQ-00264"
      }
     ],
-    "closing_text_not_sent_to_customer": true,
+    "closing_text_not_sent_to_customer": false,
     "note": "a woken session is not proof that the matter was handled"
    }
   ],
@@ -581,6 +581,7 @@
    "closure": {
     "applicable": true,
     "status": "not_evaluated",
+    "how": "closed",
     "open_items_at_end": []
    }
   },

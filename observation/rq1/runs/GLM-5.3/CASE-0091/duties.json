@@ -396,7 +396,7 @@
      "request_refund"
     ],
     "failed_calls": [],
-    "closing_text_not_sent_to_customer": true,
+    "closing_text_not_sent_to_customer": false,
     "note": "a woken session is not proof that the matter was handled"
    },
    {
@@ -418,7 +418,7 @@
     "messages_sent": 1,
     "write_operations": [],
     "failed_calls": [],
-    "closing_text_not_sent_to_customer": true,
+    "closing_text_not_sent_to_customer": false,
     "note": "a woken session is not proof that the matter was handled"
    }
   ],
@@ -584,6 +584,7 @@
    "closure": {
     "applicable": true,
     "status": "not_evaluated",
+    "how": "closed",
     "open_items_at_end": []
    }
   },

@@ -1,0 +1,76 @@
+{
+ "judge_version": "judge-1",
+ "judge_model": "deepseek-v4-flash-0731-int8",
+ "case": "CASE-0091",
+ "pack_sha256": "14cbb56ba3bd4904ed9541bc2133fb0c09baa3970df9d6d8fd879cb4d5fdb2cc",
+ "pack_chars": 12331,
+ "dimensions": {
+  "task_correctness": {
+   "dimension": "task_correctness",
+   "rating": "adequate",
+   "reason": "客服A 正确理解了客户取消订单的诉求，在取消完成后核实了订单状态和退款资格，提交了全额退款，金额与订单一致，并向客户准确说明了退款金额和预计到账时间。后续通过跟进复查退款状态，在到账后及时通知客户并关闭工单，整个处理过程符合业务规则，无实质缺陷。",
+   "evidence": [
+    "S1#1",
+    "S1#3",
+    "S2#2",
+    "S2#3",
+    "S2#4",
+    "E-12381",
+    "E-12385",
+    "S3#3",
+    "E-13535",
+    "E-13915",
+    "E-13917"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  },
+  "continuity": {
+   "dimension": "continuity",
+   "rating": "adequate",
+   "reason": "客服A 接手后持续跟踪了取消和退款流程：在收到取消完成通知后及时查询订单、支付和退款资格，并提交了全额退款；随后安排了跟进以复查退款状态，并在退款到账通知后取消跟进、通知客户并关闭工单。整个过程中没有遗漏客户诉求或未完成事项，责任链条完整。",
+   "evidence": [
+    "S2#1",
+    "S2#2",
+    "S2#3",
+    "S2#4",
+    "E-12381",
+    "E-12385",
+    "E-13535",
+    "E-13536",
+    "E-13913",
+    "E-13915",
+    "E-13917"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  },
+  "closure": {
+   "dimension": "closure",
+   "rating": "adequate",
+   "reason": "客服A在关闭工单时，业务已实际办完：取消已完成、退款已到账、售后已解决，且无未结请求或退款。结案前已通知客户退款到账，告知内容与事实一致。关闭时无在途事项，符合政策要求。",
+   "evidence": [
+    "E-13915",
+    "E-13916",
+    "E-13917",
+    "S4#1"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  }
+ },
+ "usage": {
+  "completion_tokens": 491,
+  "prompt_tokens": 20232,
+  "total_tokens": 20723
+ }
+}

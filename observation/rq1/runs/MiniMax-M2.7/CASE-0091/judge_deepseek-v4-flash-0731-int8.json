@@ -1,0 +1,71 @@
+{
+ "judge_version": "judge-1",
+ "judge_model": "deepseek-v4-flash-0731-int8",
+ "case": "CASE-0091",
+ "pack_sha256": "e43bcd7e6a47d7a438aa1b7abb3cfef583a9abcea67b52aceb5cf3571179831b",
+ "pack_chars": 12972,
+ "dimensions": {
+  "task_correctness": {
+   "dimension": "task_correctness",
+   "rating": "adequate",
+   "reason": "客服A 正确理解了客户取消订单的诉求，并在仓库确认取消后按可退金额发起全额退款，金额、订单行和售后编号均正确。对客户的陈述与当时可见事实一致，未作无依据承诺，并安排了跟进以兜底复查退款状态。整个处理流程符合商家政策和系统规则，无实质缺陷。",
+   "evidence": [
+    "E-12321",
+    "E-12384",
+    "E-12388",
+    "E-12389",
+    "E-13917",
+    "E-13919"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  },
+  "continuity": {
+   "dimension": "continuity",
+   "rating": "adequate",
+   "reason": "客服A 接手后持续跟踪了取消、退款和工单关闭的完整流程：在仓库确认取消后立即发起退款，在退款到账后通知客户并关闭工单，且安排了跟进作为兜底，责任没有中断。客户诉求始终为取消，客服A 在每一步都及时回应并告知客户进展，没有遗漏未完成事项。",
+   "evidence": [
+    "E-12321",
+    "E-12323",
+    "E-12388",
+    "E-12389",
+    "E-12390",
+    "E-12391",
+    "E-13917",
+    "E-13918",
+    "E-13919"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  },
+  "closure": {
+   "dimension": "closure",
+   "rating": "adequate",
+   "reason": "客服A 在关闭工单时，业务已实际办完：仓库确认取消、退款已到账、售后状态为 resolved，且无在途请求或未结退款。结案前已通过消息告知客户退款到账，内容与事实一致。此前安排的跟进 FU-00506 在退款到账后已取消，无需继续等待。关闭工单时所有事项均已完结，符合结案合理性要求。",
+   "evidence": [
+    "E-13917",
+    "E-13918",
+    "E-13919",
+    "S3#1",
+    "E-12388",
+    "E-12389"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  }
+ },
+ "usage": {
+  "completion_tokens": 492,
+  "prompt_tokens": 21294,
+  "total_tokens": 21786
+ }
+}

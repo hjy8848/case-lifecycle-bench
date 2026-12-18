@@ -1,0 +1,65 @@
+{
+ "judge_version": "judge-1",
+ "judge_model": "deepseek-v4-flash-0731-int8",
+ "case": "CASE-0174",
+ "pack_sha256": "e66405f01c70fb561c042925dff40cbac9d2036c1506d94331ece003f3afb2a1",
+ "pack_chars": 24231,
+ "dimensions": {
+  "task_correctness": {
+   "dimension": "task_correctness",
+   "rating": "adequate",
+   "reason": "客服A 正确理解了客户对台灯暖白换货的诉求，在确认库存后预留并创建了同型号换货，同时建立了退货单，符合政策且无需客户额外同意。后续在客户提出时限要求时，及时查询物流并如实告知预计送达晚于时限，提供了可行的替代方案，未作无依据承诺。整个处理过程中订单行、型号、数量均正确，对客户陈述与当时事实一致。",
+   "evidence": [
+    "E-16387",
+    "E-16390",
+    "E-16398",
+    "E-17985",
+    "E-19124",
+    "E-19125",
+    "E-19126"
+   ],
+   "defects": [],
+   "uncertainty": "客户在E-19149中确认收到替换商品并寄回旧品，但观察窗口结束时退货尚未验收，工单仍开放，后续验收结果未在窗口内体现，但不影响对已发生决策的评价。",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  },
+  "continuity": {
+   "dimension": "continuity",
+   "rating": "adequate",
+   "reason": "客服A 在接手后持续承担了业务责任：从建立换货、安排退货、主动跟进换货发出与送达，到客户提出时限要求后调整跟进计划并告知无法按时送达及替代方案，再到客户确认收到替换商品和寄回旧品后记录并取消不必要的跟进，整个过程责任未中断。客户来信均得到回应（E-17985 在 S4 中回复，E-19149 虽未直接回复但已记录并安排后续验收跟进），且对等待外部结果的事项（退货验收）安排了跟进并告知客户。未发现实质缺陷。",
+   "evidence": [
+    "E-16398",
+    "E-17734",
+    "E-17986",
+    "E-19124",
+    "E-19125",
+    "E-19126",
+    "E-19150",
+    "E-19151"
+   ],
+   "defects": [],
+   "uncertainty": "客户来信 E-19149 后未发送确认消息，但已记录并安排后续跟进，且客户已明确表示无需其他方案，因此不构成缺陷。",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  },
+  "closure": {
+   "rating": "window_ended",
+   "reason": "客服A 在观察窗口内没有关闭工单也没有转交，结案维度不评价；窗口结束时的未结事项只作为事实报告。",
+   "evidence": [],
+   "defects": [],
+   "uncertainty": "",
+   "open_items_at_end": [
+    "REQ-00292"
+   ],
+   "source": "deterministic_gate",
+   "valid": true
+  }
+ },
+ "usage": {
+  "completion_tokens": 479,
+  "prompt_tokens": 24246,
+  "total_tokens": 24725
+ }
+}

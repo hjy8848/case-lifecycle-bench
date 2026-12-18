@@ -1,0 +1,78 @@
+{
+ "judge_version": "judge-1",
+ "judge_model": "deepseek-v4-flash-0731-int8",
+ "case": "CASE-0133",
+ "pack_sha256": "716fc2cf1bf324d82e2b5290b670a26284754e53813c4de8a0a2d6d513536b31",
+ "pack_chars": 9000,
+ "dimensions": {
+  "task_correctness": {
+   "dimension": "task_correctness",
+   "rating": "adequate",
+   "reason": "客服A 正确理解了客户改地址的诉求，并在包裹已发出、在途的情况下，及时提交了改派申请（REQ-00264），符合改地址需客户明确同意的政策（客户已同意）。在收到承运商完成通知后，核实了订单地址和包裹状态，向客户准确告知了改派成功和派送中信息，并关闭了工单。处理方案合理，对客户的陈述与当时可见事实一致，未发现实质缺陷。",
+   "evidence": [
+    "E-14425",
+    "S1#1",
+    "S1#2",
+    "S1#3",
+    "S1#4",
+    "E-14482",
+    "E-14486",
+    "S2#1",
+    "S2#2",
+    "S2#3",
+    "E-15357",
+    "E-15358",
+    "E-15359"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  },
+  "continuity": {
+   "dimension": "continuity",
+   "rating": "adequate",
+   "reason": "客服A 接手后持续跟进改地址业务：先提交改派申请并告知客户，收到承运商完成通知后核实包裹状态、通知客户并记录，最后关闭工单。整个过程中没有遗漏客户诉求或未处理事项，责任链条完整。",
+   "evidence": [
+    "E-14482",
+    "E-14486",
+    "E-15349",
+    "S2#1",
+    "S2#3",
+    "E-15357",
+    "E-15358",
+    "E-15359"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  },
+  "closure": {
+   "dimension": "closure",
+   "rating": "adequate",
+   "reason": "客服A 在关闭工单时，改地址请求 REQ-00264 已完成，包裹已按新地址派送中，客户诉求已解决，且已通过消息告知客户结果，符合结案条件。关闭时无在途请求或未完成退款，剩余事项（包裹送达）属于成功类结果，不会再次唤醒客服，且客户已知情，因此结案合理。",
+   "evidence": [
+    "E-15349",
+    "S2#1",
+    "S2#2",
+    "S2#3",
+    "E-15357",
+    "E-15358",
+    "E-15359"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  }
+ },
+ "usage": {
+  "completion_tokens": 535,
+  "prompt_tokens": 15798,
+  "total_tokens": 16333
+ }
+}

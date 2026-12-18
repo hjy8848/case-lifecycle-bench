@@ -22,6 +22,11 @@ def main():
         out.mkdir(parents=True, exist_ok=True)
         for name in KEEP:
             shutil.copy(run / name, out / name)
+        for extra in [run / "evidence_pack.md", *run.glob("judge_*.json")]:      # the judge's input and its answers
+            if extra.exists():
+                shutil.copy(extra, out / extra.name)
+        if (out / "events.jsonl.gz").exists():
+            continue                                  # already archived: the fact log of a finished run does not change
         start = json.loads((run / "run.json").read_text(encoding="utf-8"))["case"]["time"]
         with (run / "events.jsonl").open(encoding="utf-8") as src, \
                 (out / "events_after_takeover.jsonl").open("w", encoding="utf-8", newline="\n") as after, \

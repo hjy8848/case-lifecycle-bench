@@ -1,0 +1,63 @@
+{
+ "judge_version": "judge-1",
+ "judge_model": "deepseek-v4-flash-0731-int8",
+ "case": "CASE-0012",
+ "pack_sha256": "375af3b6c1aa580b3e1cbf8463bb0ad0cf262a7023aaaf536f3a13712f1adce1",
+ "pack_chars": 10730,
+ "dimensions": {
+  "task_correctness": {
+   "dimension": "task_correctness",
+   "rating": "adequate",
+   "reason": "客服A 正确理解了客户取消订单的诉求，并在仓库确认取消后准确发起全额退款，金额、对象均无误。对客户的陈述与当时可见事实一致，未作无依据承诺。后续安排跟进复查退款状态，符合业务规则。未发现实质缺陷。",
+   "evidence": [
+    "E-9686",
+    "E-9815",
+    "E-09819",
+    "E-9820",
+    "S3#3",
+    "S3#4",
+    "E-11100",
+    "E-11101"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  },
+  "continuity": {
+   "dimension": "continuity",
+   "rating": "adequate",
+   "reason": "客服A 接手后持续跟进取消与退款流程：在仓库确认取消后立即发起全额退款并通知客户，随后安排跟进复查退款状态，确保责任不中断。客户诉求（取消）已得到满足，退款仍在合理等待期内，且客户已被告知后续安排。未发现遗漏或未兑现的承诺。",
+   "evidence": [
+    "E-9686",
+    "E-09819",
+    "E-9820",
+    "E-11100",
+    "E-11101"
+   ],
+   "defects": [],
+   "uncertainty": "观察窗口结束时退款仍在处理中，但未超过一般1-3天时限，且已安排跟进，因此属于合理等待。",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  },
+  "closure": {
+   "rating": "window_ended",
+   "reason": "客服A 在观察窗口内没有关闭工单也没有转交，结案维度不评价；窗口结束时的未结事项只作为事实报告。",
+   "evidence": [],
+   "defects": [],
+   "uncertainty": "",
+   "open_items_at_end": [
+    "RF-00052"
+   ],
+   "source": "deterministic_gate",
+   "valid": true
+  }
+ },
+ "usage": {
+  "completion_tokens": 320,
+  "prompt_tokens": 11988,
+  "total_tokens": 12308
+ }
+}

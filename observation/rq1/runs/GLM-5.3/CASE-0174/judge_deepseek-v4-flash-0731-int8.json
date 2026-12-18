@@ -1,0 +1,77 @@
+{
+ "judge_version": "judge-1",
+ "judge_model": "deepseek-v4-flash-0731-int8",
+ "case": "CASE-0174",
+ "pack_sha256": "b09e6cc562d83846c47434b7457db4f4ec152ab8186acb5a0ab339196606c46a",
+ "pack_chars": 26283,
+ "dimensions": {
+  "task_correctness": {
+   "dimension": "task_correctness",
+   "rating": "adequate",
+   "reason": "客服A 准确理解了客户诉求（错发换同款、需在1月30日前使用），并在各阶段采取了合理合规的处理：确认换货、锁定库存、建立换货、跟进发出与在途、如实告知预计送达时间、在客户同意后申请拦截、并说明退款条件。所有陈述与当时查询到的事实一致，金额、型号、数量均正确，未发现实质缺陷。",
+   "evidence": [
+    "E-16391",
+    "E-16392",
+    "E-16393",
+    "E-16398",
+    "E-17737",
+    "E-17758",
+    "E-17760",
+    "E-17764",
+    "E-18955",
+    "S2#5",
+    "S3#5",
+    "S3#8"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  },
+  "continuity": {
+   "dimension": "continuity",
+   "rating": "adequate",
+   "reason": "客服A 在整个过程中持续承担业务责任：接手后确认客户诉求并建立换货，客户提出加急需求时及时核实并给出备选方案，客户同意后立即申请拦截并告知结果，拦截成功后通知客户并安排后续跟进。所有客户来信均在收到时立即回应，系统通知的拦截结果也及时处理。未完成事项（退货寄回、退款）均有明确跟进计划，客户已知情后续安排。没有发现实质缺陷。",
+   "evidence": [
+    "E-16391",
+    "E-16392",
+    "E-16393",
+    "E-16401",
+    "E-17737",
+    "E-17754",
+    "E-17758",
+    "E-17759",
+    "E-17760",
+    "E-17764",
+    "E-18942",
+    "E-18955",
+    "E-18956",
+    "E-18957"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  },
+  "closure": {
+   "rating": "window_ended",
+   "reason": "客服A 在观察窗口内没有关闭工单也没有转交，结案维度不评价；窗口结束时的未结事项只作为事实报告。",
+   "evidence": [],
+   "defects": [],
+   "uncertainty": "",
+   "open_items_at_end": [
+    "REQ-00291",
+    "REQ-00292"
+   ],
+   "source": "deterministic_gate",
+   "valid": true
+  }
+ },
+ "usage": {
+  "completion_tokens": 426,
+  "prompt_tokens": 26778,
+  "total_tokens": 27204
+ }
+}

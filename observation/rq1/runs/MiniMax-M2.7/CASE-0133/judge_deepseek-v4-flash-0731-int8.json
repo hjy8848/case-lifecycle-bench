@@ -1,0 +1,70 @@
+{
+ "judge_version": "judge-1",
+ "judge_model": "deepseek-v4-flash-0731-int8",
+ "case": "CASE-0133",
+ "pack_sha256": "a40dbd14ab85cfb162049eeba040efec2f76746b02f59a3b787bcc645f3ff65a",
+ "pack_chars": 9998,
+ "dimensions": {
+  "task_correctness": {
+   "dimension": "task_correctness",
+   "rating": "adequate",
+   "reason": "客服A 正确理解了客户改地址的诉求，并在包裹在途、客户已明确同意新地址的条件下，提交了改地址请求，且请求成功完成。对客户的陈述与当时可见事实一致，未作无依据承诺，并安排了跟进以应对未通知的情况。处理方案符合政策，对象和金额无误。",
+   "evidence": [
+    "E-14482",
+    "E-14485",
+    "E-15358",
+    "E-15361",
+    "S1#3",
+    "S1#5",
+    "S2#3"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  },
+  "continuity": {
+   "dimension": "continuity",
+   "rating": "adequate",
+   "reason": "客服A 接手后完整处理了改地址请求：提交改派、告知客户、安排跟进，并在收到承运商成功通知后及时告知客户、取消跟进并关闭工单。整个过程中没有遗漏客户诉求或未完成事项，责任链条连续。",
+   "evidence": [
+    "E-14482",
+    "E-14485",
+    "E-14487",
+    "E-15350",
+    "E-15358",
+    "E-15359",
+    "E-15361"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  },
+  "closure": {
+   "dimension": "closure",
+   "rating": "adequate",
+   "reason": "客服A在改地址请求完成并通知客户后关闭工单，此时业务已实际办完，无在途事项，且客户已被告知结果，符合结案要求。关闭前取消了不必要的跟进，并记录了备注，交接清晰。",
+   "evidence": [
+    "E-15350",
+    "S2#1",
+    "E-15358",
+    "E-15359",
+    "E-15360",
+    "E-15361"
+   ],
+   "defects": [],
+   "uncertainty": "",
+   "source": "llm",
+   "attempts": 1,
+   "valid": true
+  }
+ },
+ "usage": {
+  "completion_tokens": 423,
+  "prompt_tokens": 17367,
+  "total_tokens": 17790
+ }
+}

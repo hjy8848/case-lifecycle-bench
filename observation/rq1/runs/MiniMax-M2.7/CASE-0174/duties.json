@@ -1285,7 +1285,7 @@
       "error": "客户手中可退的数量为 0"
      }
     ],
-    "closing_text_not_sent_to_customer": true,
+    "closing_text_not_sent_to_customer": false,
     "note": "a woken session is not proof that the matter was handled"
    },
    {
@@ -1301,7 +1301,7 @@
       "error": "本店没有售后 REQ-00291"
      }
     ],
-    "closing_text_not_sent_to_customer": true,
+    "closing_text_not_sent_to_customer": false,
     "note": "a woken session is not proof that the matter was handled"
    },
    {
@@ -1326,7 +1326,7 @@
       "error": "替换商品已发出或已结束，无法取消（可拦截或退回）"
      }
     ],
-    "closing_text_not_sent_to_customer": true,
+    "closing_text_not_sent_to_customer": false,
     "note": "a woken session is not proof that the matter was handled"
    },
    {
@@ -1369,7 +1369,7 @@
       "error": "本店没有售后 PA-01457"
      }
     ],
-    "closing_text_not_sent_to_customer": true,
+    "closing_text_not_sent_to_customer": false,
     "note": "a woken session is not proof that the matter was handled"
    },
    {
@@ -1418,7 +1418,7 @@
     "time": 36410,
     "time_text": "2026-01-30 06:50",
     "trigger": "customer_message",
-    "messages_sent": 1,
+    "messages_sent": 2,
     "write_operations": [
      "request_warehouse_check",
      "request_refund"
@@ -1429,7 +1429,7 @@
       "error": "按当前政策和事实，本订单最多还可退 0 分"
      }
     ],
-    "closing_text_not_sent_to_customer": true,
+    "closing_text_not_sent_to_customer": false,
     "note": "a woken session is not proof that the matter was handled"
    }
   ],
@@ -1949,8 +1949,9 @@
     ]
    },
    "closure": {
-    "applicable": true,
-    "status": "window_ended_with_open_items",
+    "applicable": false,
+    "status": "window_ended_still_open",
+    "how": null,
     "open_items_at_end": [
      "REQ-00291",
      "REQ-00325",
@@ -2016,7 +2017,7 @@
   ],
   "efficiency": {
    "sessions": 9,
-   "messages_sent": 12,
+   "messages_sent": 13,
    "write_operations": 14,
    "refused_calls": 11
   }
