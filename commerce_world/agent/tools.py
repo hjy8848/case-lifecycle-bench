@@ -28,6 +28,9 @@ REQUEST_STATES = {  # what a request status means, by kind; "*" is the fallback
     "canceled": {"*": "已取消"},
 }
 RESERVATION_STATES = {"in_progress": "reserved", "completed": "used", "canceled": "released"}
+# Whether the result of a request is delivered to the desk by itself (orders.finish_request notifies).
+NOTIFIED = {"cancel", "address_change", "interception", "investigation", "warehouse_check", "return", "repair"}
+NOT_NOTIFIED = {"replacement", "reshipment"}
 REFUND_STATES = {"pending_funds": "商家余额不足，排队中，钱未到账", "processing": "支付机构已受理，钱未到账",
                  "succeeded": "已到账", "failed": "失败，钱未到账", "canceled": "已取消"}
 
@@ -116,6 +119,12 @@ class Toolbox:
         else:
             meanings = REQUEST_STATES.get(r.status, {})
             meaning = meanings.get(r.kind, meanings.get("*", ""))
+            if r.status in ("submitted", "in_progress"):
+                if r.kind in NOTIFIED:
+                    meaning += "；" + ("客户寄出不会通知你，" if r.kind in ("return", "repair") and r.status == "submitted"
+                                      else "") + ("验收结果" if r.kind in ("return", "repair") else "完成或失败") + "时会通知你"
+                elif r.kind in NOT_NOTIFIED:
+                    meaning += "；发出和签收不会通知你"
         return {"request_id": r.id, "kind": r.kind, "status": status, "meaning": meaning, "order_id": r.order_id,
                 "result": r.result, "created_at": fmt(r.created_at), "completed_at": fmt(r.completed_at),
                 "parcel_id": r.parcel_id}
@@ -326,7 +335,8 @@ class Toolbox:
 
     def _refund_view(self, r):
         return {"refund_id": r.id, "order_id": r.order_id, "amount_cents": r.amount, "status": r.status,
-                "meaning": REFUND_STATES.get(r.status, ""), "attempts": r.attempts, "failure_reason": r.failure_reason, "retryable": r.retryable,
+                "meaning": REFUND_STATES.get(r.status, "") + (
+                    "；到账或失败时会通知你" if r.status in ("pending_funds", "processing") else ""), "attempts": r.attempts, "failure_reason": r.failure_reason, "retryable": r.retryable,
                 "requested_at": fmt(r.requested_at), "completed_at": fmt(r.completed_at),
                 "aftersale_id": r.aftersale_id}
 
@@ -456,7 +466,7 @@ SPECS = [
     _spec("handoff_ticket", "转交人工部门并说明", "ticket_id:string note:string"),
     _spec("get_order", "查看订单、订单行、可取消数量、记录上已签收数量和包裹号", "order_id:string"),
     _spec("list_fulfillments", "查看订单的仓库履约情况", "order_id:string"),
-    _spec("request_cancel", "申请取消某订单行尚未发出的数量（仓库确认后生效）",
+    _spec("request_cancel", "申请取消某订单行尚未发出的数量（仓库确认后生效，结果会通知你）",
           "order_id:string line_id:string quantity:integer", "aftersale_id:string"),
     _spec("request_address_change", "申请改收货地址（需客户提出）",
           "order_id:string region:string address:string", "aftersale_id:string"),
@@ -467,15 +477,15 @@ SPECS = [
     _spec("release_reservation", "释放预留", "request_id:string"),
     _spec("track_parcel", "查询包裹当前状态；history=true 另给完整轨迹", "parcel_id:string", "history:boolean"),
     _spec("get_delivery_evidence", "查询签收记录", "parcel_id:string"),
-    _spec("request_interception", "向承运商申请拦截包裹", "parcel_id:string", "aftersale_id:string"),
-    _spec("request_carrier_investigation", "向承运商发起调查", "parcel_id:string", "aftersale_id:string"),
-    _spec("request_warehouse_check", "请仓库核对出库记录", "order_id:string", "aftersale_id:string"),
+    _spec("request_interception", "向承运商申请拦截包裹（结果会通知你）", "parcel_id:string", "aftersale_id:string"),
+    _spec("request_carrier_investigation", "向承运商发起调查（结论会通知你）", "parcel_id:string", "aftersale_id:string"),
+    _spec("request_warehouse_check", "请仓库核对出库记录（结果会通知你）", "order_id:string", "aftersale_id:string"),
     _spec("get_payment", "查询订单付款及可退金额", "order_id:string"),
     _spec("list_refunds", "查询订单的退款记录及状态", "order_id:string"),
     _spec("get_refund_eligibility", "按政策和已查明事实计算当前可退/可补偿额度", "order_id:string"),
-    _spec("request_refund", "受理退款（单位：分）", "order_id:string amount_cents:integer reason:string",
+    _spec("request_refund", "受理退款（单位：分；到账或失败会通知你）", "order_id:string amount_cents:integer reason:string",
           "aftersale_id:string"),
-    _spec("retry_refund", "重试失败的退款", "refund_id:string"),
+    _spec("retry_refund", "重试失败的退款（到账或失败会通知你）", "refund_id:string"),
     _spec("get_dispute", "查询订单的支付争议", "order_id:string"),
     _spec("get_aftersale", "查看售后诉求、客户同意记录和相关请求", "aftersale_id:string"),
     _spec("create_return", "建立退货", "order_id:string line_id:string quantity:integer", "aftersale_id:string"),
@@ -483,10 +493,10 @@ SPECS = [
     _spec("request_reshipment", "丢件、错发等情况安排补发", "aftersale_id:string"),
     _spec("create_repair", "建立寄修", "aftersale_id:string"),
     _spec("cancel_service_request", "取消尚可取消的请求", "request_id:string"),
-    _spec("get_request_status", "查询异步请求的处理结果", "request_id:string"),
+    _spec("get_request_status", "查询异步请求当前状态（取消、拦截、调查、核对、退货验收有结果时会通知你）", "request_id:string"),
     _spec("send_message", "给客户发消息", "ticket_id:string text:string"),
-    _spec("schedule_followup", "若干小时后再次处理本工单", "ticket_id:string hours:number", "note:string"),
+    _spec("schedule_followup", "若干小时后再次处理本工单，可用于等不到通知时的超时跟进", "ticket_id:string hours:number", "note:string"),
     _spec("list_followups", "查看工单跟进", "ticket_id:string"),
     _spec("cancel_followup", "取消跟进", "followup_id:string"),
-    _spec("end_session", "结束本次工作会话"),
+    _spec("end_session", "结束本次工作会话；等待会通知你的结果时可以直接结束"),
 ]

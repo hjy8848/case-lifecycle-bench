@@ -5,6 +5,7 @@
 """
 
 import json
+import os
 import shutil
 import sys
 import time
@@ -16,8 +17,8 @@ from commerce_world.benchmark.runner import run_case
 from .run_agent_cases import Recording
 
 RUN = Path("runs/world-42-v3")
-FULL = Path("runs/redesign")                # whole output, including the world after the run
-KEEP = Path("observation/redesign_runs")    # the records that go into git
+FULL = Path(os.environ.get("REDESIGN_FULL", "runs/redesign"))  # whole output, including the world after the run
+KEEP = Path(os.environ.get("REDESIGN_KEEP", "observation/redesign_runs"))  # the records that go into git
 AGENT_MODEL = "GLM-5.3"
 CUSTOMER_MODEL = "qwen3.8-27b"
 MAX_MODEL_CALLS = 300
