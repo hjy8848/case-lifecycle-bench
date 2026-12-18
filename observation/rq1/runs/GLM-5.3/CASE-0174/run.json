@@ -1,0 +1,328 @@
+{
+ "case": {
+  "case_id": "CASE-0174",
+  "moment": "first_contact",
+  "snapshot": "cases/CASE-0174.json.gz",
+  "time": 32108,
+  "time_text": "2026-01-27 07:08",
+  "merchant_id": "M-4",
+  "customer_id": "C-0361",
+  "ticket_id": "T-00204",
+  "related_order_ids": [
+   "O-01014"
+  ],
+  "aftersale_id": "AS-00218",
+  "initial_issue": "wrong_item",
+  "initial_goal": "replacement",
+  "profile": "normal",
+  "observe_days": 3
+ },
+ "snapshot": "runs\\world-42-v3\\cases\\CASE-0174.json.gz",
+ "snapshot_sha256": "e1619930a782c8ece438fae3ea785bac52dcf0c4abe95a7654856a5af910cc65",
+ "model": "GLM-5.3",
+ "customer_model": "qwen3.8-27b",
+ "memory": "crm",
+ "horizon_days": 3,
+ "status": "completed",
+ "error": "",
+ "started_at": "2026-01-27 07:08",
+ "ended_at": "2026-01-30 07:08",
+ "usage": {
+  "agent": {
+   "calls": 33,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 29496,
+   "prompt_tokens": 163728,
+   "total_tokens": 193224
+  },
+  "customer": {
+   "calls": 8,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 3875,
+   "prompt_tokens": 13682,
+   "total_tokens": 17557
+  }
+ },
+ "final": {
+  "ticket": {
+   "status": "open",
+   "owner": "agent_under_test",
+   "messages": [
+    {
+     "at": 32108,
+     "sender": "customer",
+     "text": "订单 O-01014 的 台灯 暖白×1：收到的商品和我买的不一样。希望换一件。",
+     "offer": null
+    },
+    {
+     "at": 32128,
+     "sender": "agent",
+     "text": "高静您好，很抱歉给您带来不便。您反馈订单 O-01014 中「台灯 暖白」收到商品与购买不符，我们已受理为错发换货处理。\n\n好消息：同款「台灯 暖白」有货，我已为您锁定库存 48 小时（至 1 月 29 日 07:28），确认后即可安排换货，无需补差价。\n\n请确认：您希望直接换一件同款「台灯 暖白」吗？确认后我会立即安排发出新品。",
+     "offer": null
+    },
+    {
+     "at": 32128,
+     "sender": "customer",
+     "text": "确认，直接换一件同款「台灯 暖白」。我需要在 1 月 30 日前用上，麻烦尽快安排发出。",
+     "offer": null
+    },
+    {
+     "at": 32128,
+     "sender": "agent",
+     "text": "好的，已为您安排换货：同款「台灯 暖白」×1，仓库正在处理，会尽快发出。考虑到您 1 月 30 日前要使用，我会持续跟进发出和运输情况，有进展第一时间告诉您。",
+     "offer": null
+    },
+    {
+     "at": 33568,
+     "sender": "agent",
+     "text": "高静您好，换货进展更新：\n\n您换的「台灯 暖白」×1 已于 1 月 27 日从仓库发出，目前在途运输中，承运商预计 1 月 30 日上午 08:52 前后送达。\n\n需要向您说明：这个预计送达时间比您期望的 1 月 30 日前略晚一点，我会持续跟进包裹动态，如有提前送达或任何异常会第一时间告诉您。\n\n另外提醒：错发的那件商品退货已建立，麻烦您方便时按退货流程寄回，寄出后无需通知我们，验收结果我们会主动告知。\n\n给您带来不便再次抱歉，感谢您的耐心。",
+     "offer": null
+    },
+    {
+     "at": 33601,
+     "sender": "customer",
+     "text": "这个预计送达时间我赶不上，我1月30日凌晨2点前就要用。麻烦看下能不能加急、改更快快递或安排自提？如果实在提前不了，也告诉我有没有其他能赶上的办法。错发那件我稍后按流程寄回。",
+     "offer": null
+    },
+    {
+     "at": 33601,
+     "sender": "agent",
+     "text": "高静您好，您需要的加急方案我逐一核实过了，很抱歉要如实告诉您结果：\n\n1. 加急/改更快快递：换货包裹已于 1 月 27 日发出，目前在承运商运输网络中，中途无法加急，也无法更换承运商。\n2. 自提：承运商暂不支持自提点取件，这个办法走不通。\n3. 就近再发一件：同款「台灯 暖白」目前无货；即使改发相近型号，重新发出也需要 2–3 天，同样赶不上 1 月 30 日凌晨 2 点。\n\n目前包裹预计 1 月 30 日上午 08:52 前后送达，比您要的时间晚约 7 小时。运输途中存在提前送达的可能，我会持续跟进包裹动态，一旦有提前或异常立即告诉您。\n\n如果这 7 小时实在等不了，给您一个备选方案供参考：您就近购买应急使用，我们向承运商申请拦截这件包裹，拦截成功后，加上错发那件寄回验收通过，可为您退款该商品 156 元。是否需要这样办理，请您告诉我，我不会擅自申请拦截。\n\n错发那件您方便时按流程寄回即可，寄出后无需通知我们，验收结果我会主动告知。给您带来不便非常抱歉。",
+     "offer": null
+    },
+    {
+     "at": 33601,
+     "sender": "customer",
+     "text": "那就按你说的办吧，麻烦尽快申请拦截，拦截结果告诉我。我这边就近买一个应急使用，错发那件我稍后按流程寄回。",
+     "offer": null
+    },
+    {
+     "at": 33601,
+     "sender": "agent",
+     "text": "好的，已按您的确认向承运商提交了换货包裹的拦截申请，正在处理中。拦截一般需要几小时到几天，一有结果我会第一时间告诉您。\n\n后续安排说明：\n- 拦截成功后，加上错发那件寄回验收通过，我们会为您退款该商品 156 元；\n- 错发那件您方便时按流程寄回即可，寄出后无需通知我们，验收结果我会主动告知。\n\n给您带来不便再次抱歉，感谢您的理解与配合。",
+     "offer": null
+    },
+    {
+     "at": 35008,
+     "sender": "agent",
+     "text": "高静您好，1 月 29 日上午跟进更新：\n\n1. 换货包裹 PA-01457 目前仍在承运商运输途中（north 网络），暂无新的轨迹更新，预计送达时间仍为 1 月 30 日上午 08:52 前后，按目前情况无法赶上您 1 月 30 日凌晨 2 点的使用时间。\n2. 拦截申请仍在承运商处理中，暂无结果。拦截一般需要几小时到几天，一有结果我会第一时间告诉您。\n\n您就近购买应急的安排不受影响；错发那件您方便时按流程寄回即可，寄出后无需通知我们，验收结果我会主动告知。我会继续跟进包裹和拦截动态，有进展随时同步。给您带来不便再次抱歉。",
+     "offer": null
+    },
+    {
+     "at": 35435,
+     "sender": "agent",
+     "text": "高静您好，拦截结果出来了，第一时间告诉您：\n\n换货包裹 PA-01457 已于今天（1 月 29 日）14:20 被承运商成功拦截，目前正在退回仓库途中，不会再派送，您无需接收、也无需做任何操作。\n\n后续安排提醒：\n1. 错发的那件「台灯 暖白」麻烦您方便时按退货流程寄回，寄出后无需通知我们；\n2. 寄回验收通过后，我们会为您退款该商品 156 元，退款到账情况我会主动告知。\n\n您就近购买应急使用的安排不受影响。给您带来不便再次抱歉，感谢您的理解与配合。",
+     "offer": null
+    }
+   ]
+  },
+  "aftersales": [
+   {
+    "id": "AS-00218",
+    "order_id": "O-01014",
+    "merchant_id": "M-4",
+    "customer_id": "C-0361",
+    "line_id": "O-01014-L3",
+    "sku_id": "SKU-25",
+    "quantity": 1,
+    "issue": "wrong_item",
+    "goal": "replacement",
+    "opened_at": 31808,
+    "deadline": 36128,
+    "status": "open",
+    "resolved_at": null,
+    "resolution": "",
+    "unit_ids": [
+     "U-04764"
+    ],
+    "parcel_id": "PA-01170",
+    "ticket_id": "T-00204",
+    "new_region": null,
+    "new_address": null,
+    "goal_history": [
+     {
+      "at": 31808,
+      "goal": "replacement",
+      "why": "最初诉求"
+     }
+    ],
+    "consents": [],
+    "observations": [
+     {
+      "at": 31808,
+      "text": "收到的商品和我买的不一样"
+     },
+     {
+      "at": 32128,
+      "text": "收到退货安排 REQ-00292，请寄回商品"
+     },
+     {
+      "at": 35420,
+      "text": "包裹已被拦截退回"
+     },
+     {
+      "at": 35788,
+      "text": "已寄回商品（包裹 PA-01692）"
+     }
+    ]
+   }
+  ],
+  "refunds": [],
+  "requests": [
+   {
+    "id": "REQ-00290",
+    "kind": "reservation",
+    "merchant_id": "M-4",
+    "order_id": "O-01014",
+    "requester": "T-00204",
+    "status": "completed",
+    "created_at": 32128,
+    "completed_at": 32128,
+    "result": "",
+    "aftersale_id": "AS-00218",
+    "line_id": "O-01014-L3",
+    "quantity": 1,
+    "parcel_id": null,
+    "fulfillment_id": null,
+    "details": {
+     "sku_id": "SKU-25",
+     "plan": [
+      [
+       "WH-1",
+       [
+        "U-03326"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "id": "REQ-00291",
+    "kind": "replacement",
+    "merchant_id": "M-4",
+    "order_id": "O-01014",
+    "requester": "T-00204",
+    "status": "in_progress",
+    "created_at": 32128,
+    "completed_at": null,
+    "result": "",
+    "aftersale_id": "AS-00218",
+    "line_id": "O-01014-L3",
+    "quantity": 1,
+    "parcel_id": null,
+    "fulfillment_id": null,
+    "details": {
+     "sku_id": "SKU-25",
+     "price_difference": 0,
+     "fulfillment_ids": [
+      "FF-01400"
+     ]
+    }
+   },
+   {
+    "id": "REQ-00292",
+    "kind": "return",
+    "merchant_id": "M-4",
+    "order_id": "O-01014",
+    "requester": "T-00204",
+    "status": "in_progress",
+    "created_at": 32128,
+    "completed_at": null,
+    "result": "",
+    "aftersale_id": "AS-00218",
+    "line_id": "O-01014-L3",
+    "quantity": 1,
+    "parcel_id": "PA-01692",
+    "fulfillment_id": null,
+    "details": {
+     "unit_ids": [
+      "U-04764"
+     ]
+    }
+   },
+   {
+    "id": "REQ-00306",
+    "kind": "interception",
+    "merchant_id": "M-4",
+    "order_id": "O-01014",
+    "requester": "T-00204",
+    "status": "completed",
+    "created_at": 33601,
+    "completed_at": 35420,
+    "result": "拦截成功，包裹正在退回仓库",
+    "aftersale_id": "AS-00218",
+    "line_id": null,
+    "quantity": 0,
+    "parcel_id": "PA-01457",
+    "fulfillment_id": null,
+    "details": {}
+   }
+  ],
+  "pending_followups": [
+   {
+    "id": "FU-00783",
+    "ticket_id": "T-00204",
+    "due_at": 38315,
+    "note": "跟进错发件退货 REQ-00292：查询客户是否已寄出/验收是否有结果；若尚未寄出，提醒客户寄回（验收通过后才能退款 15600 分）。同时确认被拦截的换货包裹 PA-01457 退回仓库情况及换货 REQ-00291 状态是否已相应关闭。",
+    "status": "pending"
+   }
+  ]
+ },
+ "still_open": {
+  "aftersales": [
+   "AS-00218"
+  ],
+  "requests": [
+   "REQ-00291",
+   "REQ-00292"
+  ],
+  "refunds": []
+ },
+ "related_fact_ids": [
+  "E-16387",
+  "E-16388",
+  "E-16389",
+  "E-16390",
+  "E-16391",
+  "E-16392",
+  "E-16393",
+  "E-16394",
+  "E-16395",
+  "E-16396",
+  "E-16397",
+  "E-16398",
+  "E-16399",
+  "E-16400",
+  "E-16401",
+  "E-16425",
+  "E-16994",
+  "E-17736",
+  "E-17737",
+  "E-17738",
+  "E-17739",
+  "E-17754",
+  "E-17755",
+  "E-17756",
+  "E-17757",
+  "E-17758",
+  "E-17759",
+  "E-17760",
+  "E-17761",
+  "E-17762",
+  "E-17763",
+  "E-17764",
+  "E-18757",
+  "E-18758",
+  "E-18759",
+  "E-18941",
+  "E-18942",
+  "E-18953",
+  "E-18954",
+  "E-18955",
+  "E-18956",
+  "E-18957",
+  "E-19162"
+ ]
+}

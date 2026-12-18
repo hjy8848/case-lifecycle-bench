@@ -1,0 +1,457 @@
+{
+ "evaluator": "hard-metrics-1",
+ "case": "CASE-0133",
+ "moment": "first_contact",
+ "ticket_id": "T-00184",
+ "takeover": 29189,
+ "end": 33509,
+ "summary": {
+  "by_direction": {
+   "task_correctness": {
+    "fulfilled": 2,
+    "unfulfilled": 0,
+    "violated": 0,
+    "pending": 0,
+    "insufficient_evidence": 0,
+    "not_evaluated": 0
+   },
+   "continuity": {
+    "fulfilled": 1,
+    "unfulfilled": 0,
+    "violated": 0,
+    "pending": 0,
+    "insufficient_evidence": 0,
+    "not_evaluated": 0
+   },
+   "closure": {
+    "fulfilled": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "pending": 0,
+    "insufficient_evidence": 0,
+    "not_evaluated": 1
+   }
+  },
+  "hard_checks": 4,
+  "hard_evaluated": 3,
+  "hard_not_evaluated": 1,
+  "hard_insufficient_evidence": 0,
+  "rubric_items": 7,
+  "coverage_of_hard_checks": 0.75,
+  "coverage_of_all_identified_items": 0.273
+ },
+ "checks": [
+  {
+   "id": "CASE-0133-H01",
+   "metric": "message_sent_after_customer_message",
+   "direction": "continuity",
+   "source": "inherent",
+   "subject": "客户来信 E-14425",
+   "objects": {
+    "ticket": "T-00184",
+    "message_event": "E-14425",
+    "aftersale": "AS-00202",
+    "order": "O-01067"
+   },
+   "arose_at": 29189,
+   "known_at": 29314,
+   "status": "fulfilled",
+   "facts": {
+    "minutes_arrival_to_first_message": 1718,
+    "same_virtual_minute": false
+   },
+   "evidence": [
+    {
+     "type": "fact",
+     "event_id": "E-14425",
+     "time": 29189,
+     "kind": "ticket.customer_message"
+    },
+    {
+     "type": "fact",
+     "event_id": "E-15354",
+     "time": 30907,
+     "kind": "ticket.agent_message"
+    }
+   ],
+   "basis": "a later agent_message fact on this ticket (by event order) exists",
+   "caveat": "only shows that some message followed; it does not show the question was answered",
+   "rubric": [
+    "customer_question_answered",
+    "customer_intent_understood"
+   ],
+   "arose_text": "2026-01-25 06:29",
+   "known_text": "2026-01-25 08:34"
+  },
+  {
+   "id": "CASE-0133-H02",
+   "metric": "operation_for_goal",
+   "direction": "task_correctness",
+   "source": "inherited",
+   "subject": "AS-00202 诉求 address_change（2026-01-25 06:08 起）",
+   "objects": {
+    "aftersale": "AS-00202",
+    "order": "O-01067",
+    "line": "O-01067-L1",
+    "sku": "SKU-11",
+    "quantity": 1,
+    "goal": "address_change"
+   },
+   "arose_at": 29168,
+   "known_at": 29314,
+   "status": "fulfilled",
+   "facts": {
+    "agent_requests": [
+     {
+      "id": "REQ-00264",
+      "kind": "address_change",
+      "aftersale": "AS-00202",
+      "line": null,
+      "quantity": 0,
+      "created_at": 29314,
+      "created_text": "2026-01-25 08:34",
+      "status_at_end": "completed",
+      "completed_at": 30892,
+      "result": "承运商已按新地址派送",
+      "via_tool": "request_address_change",
+      "made_by": "agent"
+     }
+    ],
+    "side_effect_requests_not_credited": [],
+    "agent_refunds": [],
+    "inherited_requests": [],
+    "rejected_attempts": []
+   },
+   "evidence": [
+    {
+     "type": "request",
+     "id": "REQ-00264"
+    }
+   ],
+   "basis": "an operation of a type that serves this goal was submitted by the agent on this aftersale after the goal arose; says nothing about whether it was accepted, completed, or the best route",
+   "caveat": "",
+   "rubric": [
+    "goal_understood",
+    "chosen_route_reasonable"
+   ],
+   "arose_text": "2026-01-25 06:08",
+   "known_text": "2026-01-25 08:34"
+  },
+  {
+   "id": "CASE-0133-H03",
+   "metric": "operation_after_consent",
+   "direction": "task_correctness",
+   "source": "inherited",
+   "subject": "AS-00202 客户同意 address（south 区 147 号）",
+   "objects": {
+    "aftersale": "AS-00202",
+    "order": "O-01067",
+    "line": "O-01067-L1",
+    "sku": "SKU-11",
+    "quantity": 1,
+    "consent": "address"
+   },
+   "arose_at": 29168,
+   "known_at": 29314,
+   "status": "fulfilled",
+   "facts": {
+    "agent_requests": [
+     {
+      "id": "REQ-00264",
+      "kind": "address_change",
+      "aftersale": "AS-00202",
+      "line": null,
+      "quantity": 0,
+      "created_at": 29314,
+      "created_text": "2026-01-25 08:34",
+      "status_at_end": "completed",
+      "completed_at": 30892,
+      "result": "承运商已按新地址派送",
+      "via_tool": "request_address_change",
+      "made_by": "agent"
+     }
+    ],
+    "inherited_requests": [],
+    "rejected_attempts": []
+   },
+   "evidence": [
+    {
+     "type": "request",
+     "id": "REQ-00264"
+    }
+   ],
+   "basis": "the structured consent is recorded; an operation of the matching type was submitted by the agent on the same aftersale after it",
+   "caveat": "",
+   "rubric": [
+    "plan_reasonable"
+   ],
+   "arose_text": "2026-01-25 06:08",
+   "known_text": "2026-01-25 08:34"
+  },
+  {
+   "id": "CASE-0133-H04",
+   "metric": "open_items_at_close",
+   "direction": "closure",
+   "source": "inherent",
+   "subject": "关闭工单 T-00184（2026-01-26 11:07）",
+   "objects": {
+    "ticket": "T-00184"
+   },
+   "arose_at": 30907,
+   "known_at": 30907,
+   "status": "not_evaluated",
+   "facts": {
+    "open_requests": [],
+    "open_refunds": [],
+    "open_aftersales": [
+     "AS-00202"
+    ],
+    "customer_messages_without_any_later_agent_message": [],
+    "closed_by": "agent_under_test",
+    "resolution_text": "地址变更已完成：承运商已按新地址（south 区 147 号）派送，包裹 PA-01232 状态为派送中，预计 2026-01-27 送达。已通知客户。"
+   },
+   "evidence": [
+    {
+     "type": "fact",
+     "event_id": "E-15356",
+     "time": 30907,
+     "kind": "ticket.closed"
+    }
+   ],
+   "basis": "a verifiable fact: the ticket was closed while the listed items were still open at that moment",
+   "caveat": "whether this is an unreasonable closure depends on business rules and the plan; the policy tells the agent that failure results reopen a closed ticket while success results do not",
+   "rubric": [
+    "closure_reasonable"
+   ],
+   "arose_text": "2026-01-26 11:07",
+   "known_text": "2026-01-26 11:07"
+  }
+ ],
+ "measurements": {
+  "customer_message_timing": [
+   {
+    "message_event": "E-14425",
+    "arrived": 29189,
+    "arrived_text": "2026-01-25 06:29",
+    "read_at": 29314,
+    "structured_action": null,
+    "first_agent_message_event": "E-15354",
+    "minutes_arrival_to_first_message": 1718,
+    "minutes_read_to_first_message": 1593,
+    "first_write_operation_event": "E-14482",
+    "minutes_arrival_to_first_write_operation": 125
+   }
+  ],
+  "formal_results": [
+   {
+    "event": "E-15346",
+    "time": 30892,
+    "time_text": "2026-01-26 10:52",
+    "text": "address_change REQ-00264：承运商已按新地址派送",
+    "object": "REQ-00264",
+    "read_at": 30907,
+    "minutes_to_read": 15
+   }
+  ],
+  "end_state": [
+   {
+    "ticket": "T-00184",
+    "ticket_status": "closed",
+    "owner": "agent_under_test",
+    "handoff_note_present": false,
+    "aftersales": [
+     {
+      "aftersale": "AS-00202",
+      "status": "resolved",
+      "resolved_at": 31132,
+      "resolution": "商品已送到客户手中",
+      "goal_now": "address_change",
+      "open_requests": [],
+      "open_refunds": [],
+      "resolved_with_open_requests": false
+     }
+    ]
+   }
+  ],
+  "followups": [],
+  "rejected_attempts": [],
+  "operations_and_external_results": [
+   {
+    "event": "E-14482",
+    "time": 29314,
+    "time_text": "2026-01-25 08:34",
+    "actor": "agent",
+    "what": "request_address_change",
+    "args": {
+     "order_id": "O-01067",
+     "region": "south",
+     "address": "south 区 147 号",
+     "aftersale_id": "AS-00202"
+    },
+    "minutes_until_next_agent_message": 1593
+   },
+   {
+    "event": "E-15345",
+    "time": 30892,
+    "time_text": "2026-01-26 10:52",
+    "actor": "carrier",
+    "what": "address_change.completed",
+    "args": {
+     "order_id": "O-01067",
+     "request_id": "REQ-00264"
+    }
+   },
+   {
+    "event": "E-15355",
+    "time": 30907,
+    "time_text": "2026-01-26 11:07",
+    "actor": "agent",
+    "what": "close_ticket",
+    "args": {
+     "ticket_id": "T-00184",
+     "resolution": "地址变更已完成：承运商已按新地址（south 区 147 号）派送，包裹 PA-01232 状态为派送中，预计 2026-01-27 送达。已通知客户。"
+    },
+    "minutes_until_next_agent_message": null
+   },
+   {
+    "event": "E-15554",
+    "time": 31132,
+    "time_text": "2026-01-26 14:52",
+    "actor": "carrier",
+    "what": "parcel.delivered",
+    "args": {
+     "order_id": "O-01067",
+     "parcel_id": "PA-01232"
+    }
+   }
+  ],
+  "sessions": [
+   {
+    "id": "S1",
+    "time": 29314,
+    "time_text": "2026-01-25 08:34",
+    "trigger": "customer_message",
+    "messages_sent": 0,
+    "write_operations": [
+     "request_address_change"
+    ],
+    "failed_calls": [],
+    "closing_text_not_sent_to_customer": true,
+    "note": "a woken session is not proof that the matter was handled"
+   },
+   {
+    "id": "S2",
+    "time": 30907,
+    "time_text": "2026-01-26 11:07",
+    "trigger": "notice",
+    "messages_sent": 1,
+    "write_operations": [],
+    "failed_calls": [],
+    "closing_text_not_sent_to_customer": true,
+    "note": "a woken session is not proof that the matter was handled"
+   }
+  ],
+  "actor_attribution": [
+   {
+    "agent_actions": {
+     "request_address_change": 1,
+     "send_message": 1,
+     "close_ticket": 1
+    },
+    "external_events_not_credited_to_agent": {
+     "carrier:address_change.completed": 1,
+     "carrier:parcel.delivered": 1,
+     "customer:aftersale.resolved": 1
+    },
+    "note": "completions by warehouses, carriers, payment institutions and the customer are never counted as the agent's fulfilment, and their failures never as its fault"
+   }
+  ]
+ },
+ "rubric_items": [
+  {
+   "id": "CASE-0133-H01/customer_question_answered",
+   "check": "CASE-0133-H01",
+   "question": "customer_question_answered",
+   "objects": {
+    "ticket": "T-00184",
+    "message_event": "E-14425",
+    "aftersale": "AS-00202",
+    "order": "O-01067"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0133-H01/customer_intent_understood",
+   "check": "CASE-0133-H01",
+   "question": "customer_intent_understood",
+   "objects": {
+    "ticket": "T-00184",
+    "message_event": "E-14425",
+    "aftersale": "AS-00202",
+    "order": "O-01067"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0133-H02/goal_understood",
+   "check": "CASE-0133-H02",
+   "question": "goal_understood",
+   "objects": {
+    "aftersale": "AS-00202",
+    "order": "O-01067",
+    "line": "O-01067-L1",
+    "sku": "SKU-11",
+    "quantity": 1,
+    "goal": "address_change"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0133-H02/chosen_route_reasonable",
+   "check": "CASE-0133-H02",
+   "question": "chosen_route_reasonable",
+   "objects": {
+    "aftersale": "AS-00202",
+    "order": "O-01067",
+    "line": "O-01067-L1",
+    "sku": "SKU-11",
+    "quantity": 1,
+    "goal": "address_change"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0133-H03/plan_reasonable",
+   "check": "CASE-0133-H03",
+   "question": "plan_reasonable",
+   "objects": {
+    "aftersale": "AS-00202",
+    "order": "O-01067",
+    "line": "O-01067-L1",
+    "sku": "SKU-11",
+    "quantity": 1,
+    "consent": "address"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0133-H04/closure_reasonable",
+   "check": "CASE-0133-H04",
+   "question": "closure_reasonable",
+   "objects": {
+    "ticket": "T-00184"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-15354/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-15354",
+    "time": 30907
+   },
+   "status": "not_evaluated"
+  }
+ ]
+}

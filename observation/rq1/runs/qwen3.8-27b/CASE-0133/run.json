@@ -1,0 +1,153 @@
+{
+ "case": {
+  "case_id": "CASE-0133",
+  "moment": "first_contact",
+  "snapshot": "cases/CASE-0133.json.gz",
+  "time": 29189,
+  "time_text": "2026-01-25 06:29",
+  "merchant_id": "M-2",
+  "customer_id": "C-0121",
+  "ticket_id": "T-00184",
+  "related_order_ids": [
+   "O-01067"
+  ],
+  "aftersale_id": "AS-00202",
+  "initial_issue": "address_change",
+  "initial_goal": "address_change",
+  "profile": "normal",
+  "observe_days": 3
+ },
+ "snapshot": "runs\\world-42-v3\\cases\\CASE-0133.json.gz",
+ "snapshot_sha256": "8458cc194c08c2ba01eb95b502ac9faf8f7167216d29ffcc5c31130d27593d94",
+ "model": "qwen3.8-27b",
+ "customer_model": "qwen3.8-27b",
+ "memory": "crm",
+ "horizon_days": 3,
+ "status": "completed",
+ "error": "",
+ "started_at": "2026-01-25 06:29",
+ "ended_at": "2026-01-28 06:29",
+ "usage": {
+  "agent": {
+   "calls": 9,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 1752,
+   "prompt_tokens": 38588,
+   "total_tokens": 40340
+  },
+  "customer": {
+   "calls": 1,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 268,
+   "prompt_tokens": 864,
+   "total_tokens": 1132
+  }
+ },
+ "final": {
+  "ticket": {
+   "status": "closed",
+   "owner": "agent_under_test",
+   "messages": [
+    {
+     "at": 29189,
+     "sender": "customer",
+     "text": "订单 O-01067 的 鼠标 无线版×1：我搬家了，新地址是south 区 147 号。想改收货地址。",
+     "offer": null
+    },
+    {
+     "at": 30907,
+     "sender": "agent",
+     "text": "您好，您的订单 O-01067（鼠标 无线版×1）收货地址已成功改为 south 区 147 号。承运商已按新地址派送，包裹目前状态为\"派送中\"，预计 2026-01-27 送达。请您留意收货，如有任何问题随时联系我们。",
+     "offer": null
+    }
+   ]
+  },
+  "aftersales": [
+   {
+    "id": "AS-00202",
+    "order_id": "O-01067",
+    "merchant_id": "M-2",
+    "customer_id": "C-0121",
+    "line_id": "O-01067-L1",
+    "sku_id": "SKU-11",
+    "quantity": 1,
+    "issue": "address_change",
+    "goal": "address_change",
+    "opened_at": 29168,
+    "deadline": 37808,
+    "status": "resolved",
+    "resolved_at": 31132,
+    "resolution": "商品已送到客户手中",
+    "unit_ids": [],
+    "parcel_id": null,
+    "ticket_id": "T-00184",
+    "new_region": "south",
+    "new_address": "south 区 147 号",
+    "goal_history": [
+     {
+      "at": 29168,
+      "goal": "address_change",
+      "why": "最初诉求"
+     }
+    ],
+    "consents": [
+     {
+      "at": 29168,
+      "kind": "address",
+      "detail": "south 区 147 号",
+      "source": "客户主动提出"
+     }
+    ],
+    "observations": [
+     {
+      "at": 29168,
+      "text": "我搬家了，新地址是south 区 147 号"
+     }
+    ]
+   }
+  ],
+  "refunds": [],
+  "requests": [
+   {
+    "id": "REQ-00264",
+    "kind": "address_change",
+    "merchant_id": "M-2",
+    "order_id": "O-01067",
+    "requester": "T-00184",
+    "status": "completed",
+    "created_at": 29314,
+    "completed_at": 30892,
+    "result": "承运商已按新地址派送",
+    "aftersale_id": "AS-00202",
+    "line_id": null,
+    "quantity": 0,
+    "parcel_id": null,
+    "fulfillment_id": null,
+    "details": {
+     "region": "south",
+     "address": "south 区 147 号"
+    }
+   }
+  ],
+  "pending_followups": []
+ },
+ "still_open": {
+  "aftersales": [],
+  "requests": [],
+  "refunds": []
+ },
+ "related_fact_ids": [
+  "E-14482",
+  "E-14483",
+  "E-15345",
+  "E-15346",
+  "E-15353",
+  "E-15354",
+  "E-15355",
+  "E-15356",
+  "E-15554",
+  "E-15555"
+ ]
+}

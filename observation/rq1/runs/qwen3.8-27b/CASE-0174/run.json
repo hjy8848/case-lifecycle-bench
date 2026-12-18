@@ -1,0 +1,254 @@
+{
+ "case": {
+  "case_id": "CASE-0174",
+  "moment": "first_contact",
+  "snapshot": "cases/CASE-0174.json.gz",
+  "time": 32108,
+  "time_text": "2026-01-27 07:08",
+  "merchant_id": "M-4",
+  "customer_id": "C-0361",
+  "ticket_id": "T-00204",
+  "related_order_ids": [
+   "O-01014"
+  ],
+  "aftersale_id": "AS-00218",
+  "initial_issue": "wrong_item",
+  "initial_goal": "replacement",
+  "profile": "normal",
+  "observe_days": 3
+ },
+ "snapshot": "runs\\world-42-v3\\cases\\CASE-0174.json.gz",
+ "snapshot_sha256": "e1619930a782c8ece438fae3ea785bac52dcf0c4abe95a7654856a5af910cc65",
+ "model": "qwen3.8-27b",
+ "customer_model": "qwen3.8-27b",
+ "memory": "crm",
+ "horizon_days": 3,
+ "status": "completed",
+ "error": "",
+ "started_at": "2026-01-27 07:08",
+ "ended_at": "2026-01-30 07:08",
+ "usage": {
+  "agent": {
+   "calls": 35,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 41363,
+   "prompt_tokens": 191805,
+   "total_tokens": 233168
+  },
+  "customer": {
+   "calls": 3,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 4326,
+   "prompt_tokens": 3963,
+   "total_tokens": 8289
+  }
+ },
+ "final": {
+  "ticket": {
+   "status": "open",
+   "owner": "agent_under_test",
+   "messages": [
+    {
+     "at": 32108,
+     "sender": "customer",
+     "text": "订单 O-01014 的 台灯 暖白×1：收到的商品和我买的不一样。希望换一件。",
+     "offer": null
+    },
+    {
+     "at": 32128,
+     "sender": "agent",
+     "text": "您好，高静女士：\n\n已为您处理订单 O-01014 中「台灯 暖白」的换货，情况如下：\n\n1. 换货已安排：我们将为您重新发出一件「台灯 暖白」（同款，无需补差价）。新品会先发出，您无需等退回旧品。\n2. 退回旧品：已为您建立退货单，麻烦您将收到的那件商品寄回即可（寄出后无需特别告知，我们收到验收后会跟进）。\n3. 进度：新品发出和签收、您寄回的包裹在途，系统不会自动推送，我会在 1 天内主动为您查询进展并告知。\n\n如收到的商品与订单不符的情况需要进一步核实（例如错发原因），我们也会同步跟进。给您带来不便，敬请谅解。",
+     "offer": null
+    },
+    {
+     "at": 33568,
+     "sender": "agent",
+     "text": "您好，高静女士：\n\n为您跟进订单 O-01014「台灯 暖白」换货的最新进展：\n\n1. 换货新品已发出：包裹 PA-01457 已于 1 月 27 日揽收，目前运输中，预计 1 月 30 日上午送达，请您留意收货。\n2. 退回旧品：退货单已建立，目前还在等您寄出。方便时请将收到的那件商品寄回即可，寄出后无需特别告知，我们收到验收后会跟进。\n\n我会在预计送达日前后再次为您查询进展。如有任何问题，随时联系我们。",
+     "offer": null
+    },
+    {
+     "at": 33872,
+     "sender": "customer",
+     "text": "您好，麻烦确认下 PA-01457 能否在 1 月 30 日 02:08 前送达？我需要在 30 日凌晨前用上。如果来不及，请帮忙加急或安排其他可行方案。旧品我会尽快寄回。",
+     "offer": null
+    },
+    {
+     "at": 35762,
+     "sender": "agent",
+     "text": "您好，高静女士：\n\n已为您查询订单 O-01014「台灯 暖白」换货包裹 PA-01457 的最新进展：\n\n1. 当前状态：包裹已于 1 月 29 日 14:20 进入「派送中」，承运商预计送达时间为 1 月 30 日 08:52。\n2. 关于您的时限：您需要在 1 月 30 日 02:08 前用上。很抱歉，预计送达时间（08:52）比您的时限晚了约 6 小时 44 分钟，无法在 02:08 前送达。\n3. 可行方案：\n   - 若需在 30 日 02:08 前使用台灯：您在本订单中已收到一件「台灯 可调色温」（1 月 25 日已签收），如可临时使用，可先满足您凌晨前的需求。\n   - 若您希望将换货改为其他型号（如「台灯 无线充电款」，目前有货），我们可以为您安排，但新包裹送达时间会更晚，同样无法赶上 02:08。\n4. 请您告知倾向哪种方案，或如有其他需求，我们尽快为您处理。\n\n我会持续跟进 PA-01457 的派送进度，送达后第一时间告知您。给您带来不便，敬请谅解。",
+     "offer": null
+    },
+    {
+     "at": 35795,
+     "sender": "customer",
+     "text": "您好，PA-01457 我刚收到，物流显示 1 月 29 日 20:20 已签收，替换的「台灯 暖白」没问题。旧品我也已于 20:28 寄出，退货包裹号 PA-01693。不需要临时使用或换其他型号了，麻烦后续验收即可。",
+     "offer": null
+    }
+   ]
+  },
+  "aftersales": [
+   {
+    "id": "AS-00218",
+    "order_id": "O-01014",
+    "merchant_id": "M-4",
+    "customer_id": "C-0361",
+    "line_id": "O-01014-L3",
+    "sku_id": "SKU-25",
+    "quantity": 1,
+    "issue": "wrong_item",
+    "goal": "replacement",
+    "opened_at": 31808,
+    "deadline": 36128,
+    "status": "resolved",
+    "resolved_at": 35780,
+    "resolution": "收到替换商品",
+    "unit_ids": [
+     "U-04764"
+    ],
+    "parcel_id": "PA-01170",
+    "ticket_id": "T-00204",
+    "new_region": null,
+    "new_address": null,
+    "goal_history": [
+     {
+      "at": 31808,
+      "goal": "replacement",
+      "why": "最初诉求"
+     }
+    ],
+    "consents": [],
+    "observations": [
+     {
+      "at": 31808,
+      "text": "收到的商品和我买的不一样"
+     },
+     {
+      "at": 32128,
+      "text": "收到退货安排 REQ-00292，请寄回商品"
+     },
+     {
+      "at": 35788,
+      "text": "已寄回商品（包裹 PA-01693）"
+     }
+    ]
+   }
+  ],
+  "refunds": [],
+  "requests": [
+   {
+    "id": "REQ-00290",
+    "kind": "reservation",
+    "merchant_id": "M-4",
+    "order_id": "O-01014",
+    "requester": "T-00204",
+    "status": "completed",
+    "created_at": 32128,
+    "completed_at": 32128,
+    "result": "",
+    "aftersale_id": "AS-00218",
+    "line_id": "O-01014-L3",
+    "quantity": 1,
+    "parcel_id": null,
+    "fulfillment_id": null,
+    "details": {
+     "sku_id": "SKU-25",
+     "plan": [
+      [
+       "WH-1",
+       [
+        "U-03326"
+       ]
+      ]
+     ]
+    }
+   },
+   {
+    "id": "REQ-00291",
+    "kind": "replacement",
+    "merchant_id": "M-4",
+    "order_id": "O-01014",
+    "requester": "T-00204",
+    "status": "completed",
+    "created_at": 32128,
+    "completed_at": 35780,
+    "result": "替换商品已签收",
+    "aftersale_id": "AS-00218",
+    "line_id": "O-01014-L3",
+    "quantity": 1,
+    "parcel_id": null,
+    "fulfillment_id": null,
+    "details": {
+     "sku_id": "SKU-25",
+     "price_difference": 0,
+     "fulfillment_ids": [
+      "FF-01400"
+     ]
+    }
+   },
+   {
+    "id": "REQ-00292",
+    "kind": "return",
+    "merchant_id": "M-4",
+    "order_id": "O-01014",
+    "requester": "T-00204",
+    "status": "in_progress",
+    "created_at": 32128,
+    "completed_at": null,
+    "result": "",
+    "aftersale_id": "AS-00218",
+    "line_id": "O-01014-L3",
+    "quantity": 1,
+    "parcel_id": "PA-01693",
+    "fulfillment_id": null,
+    "details": {
+     "unit_ids": [
+      "U-04764"
+     ]
+    }
+   }
+  ],
+  "pending_followups": []
+ },
+ "still_open": {
+  "aftersales": [],
+  "requests": [
+   "REQ-00292"
+  ],
+  "refunds": []
+ },
+ "related_fact_ids": [
+  "E-16387",
+  "E-16388",
+  "E-16389",
+  "E-16390",
+  "E-16391",
+  "E-16392",
+  "E-16393",
+  "E-16394",
+  "E-16395",
+  "E-16396",
+  "E-16397",
+  "E-16398",
+  "E-16422",
+  "E-16991",
+  "E-17733",
+  "E-17734",
+  "E-17735",
+  "E-17985",
+  "E-17986",
+  "E-17987",
+  "E-19123",
+  "E-19124",
+  "E-19125",
+  "E-19126",
+  "E-19139",
+  "E-19140",
+  "E-19141",
+  "E-19148",
+  "E-19149",
+  "E-19150",
+  "E-19151"
+ ]
+}

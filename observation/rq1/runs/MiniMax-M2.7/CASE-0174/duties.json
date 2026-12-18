@@ -1,0 +1,1850 @@
+{
+ "evaluator": "hard-metrics-1",
+ "case": "CASE-0174",
+ "moment": "first_contact",
+ "ticket_id": "T-00204",
+ "takeover": 32108,
+ "end": 36428,
+ "summary": {
+  "by_direction": {
+   "task_correctness": {
+    "fulfilled": 2,
+    "unfulfilled": 0,
+    "violated": 0,
+    "pending": 0,
+    "insufficient_evidence": 1,
+    "not_evaluated": 0
+   },
+   "continuity": {
+    "fulfilled": 6,
+    "unfulfilled": 0,
+    "violated": 0,
+    "pending": 0,
+    "insufficient_evidence": 0,
+    "not_evaluated": 0
+   },
+   "closure": {
+    "fulfilled": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "pending": 0,
+    "insufficient_evidence": 0,
+    "not_evaluated": 0
+   }
+  },
+  "hard_checks": 9,
+  "hard_evaluated": 8,
+  "hard_not_evaluated": 0,
+  "hard_insufficient_evidence": 1,
+  "rubric_items": 36,
+  "coverage_of_hard_checks": 0.889,
+  "coverage_of_all_identified_items": 0.178
+ },
+ "checks": [
+  {
+   "id": "CASE-0174-H01",
+   "metric": "message_sent_after_customer_message",
+   "direction": "continuity",
+   "source": "inherent",
+   "subject": "客户来信 E-16363",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-16363",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "arose_at": 32108,
+   "known_at": 32128,
+   "status": "fulfilled",
+   "facts": {
+    "minutes_arrival_to_first_message": 20,
+    "same_virtual_minute": false
+   },
+   "evidence": [
+    {
+     "type": "fact",
+     "event_id": "E-16363",
+     "time": 32108,
+     "kind": "ticket.customer_message"
+    },
+    {
+     "type": "fact",
+     "event_id": "E-16398",
+     "time": 32128,
+     "kind": "ticket.agent_message"
+    }
+   ],
+   "basis": "a later agent_message fact on this ticket (by event order) exists",
+   "caveat": "only shows that some message followed; it does not show the question was answered",
+   "rubric": [
+    "customer_question_answered",
+    "customer_intent_understood"
+   ],
+   "arose_text": "2026-01-27 07:08",
+   "known_text": "2026-01-27 07:28"
+  },
+  {
+   "id": "CASE-0174-H02",
+   "metric": "message_sent_after_customer_message",
+   "direction": "continuity",
+   "source": "inherent",
+   "subject": "客户来信 E-16400",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-16400",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "arose_at": 32128,
+   "known_at": 32128,
+   "status": "fulfilled",
+   "facts": {
+    "minutes_arrival_to_first_message": 0,
+    "same_virtual_minute": true
+   },
+   "evidence": [
+    {
+     "type": "fact",
+     "event_id": "E-16400",
+     "time": 32128,
+     "kind": "ticket.customer_message"
+    },
+    {
+     "type": "fact",
+     "event_id": "E-16404",
+     "time": 32128,
+     "kind": "ticket.agent_message"
+    }
+   ],
+   "basis": "a later agent_message fact on this ticket (by event order) exists",
+   "caveat": "only shows that some message followed; it does not show the question was answered",
+   "rubric": [
+    "customer_question_answered",
+    "customer_intent_understood"
+   ],
+   "arose_text": "2026-01-27 07:28",
+   "known_text": "2026-01-27 07:28"
+  },
+  {
+   "id": "CASE-0174-H03",
+   "metric": "message_sent_after_customer_message",
+   "direction": "continuity",
+   "source": "inherent",
+   "subject": "客户来信 E-17757",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-17757",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "arose_at": 33601,
+   "known_at": 33601,
+   "status": "fulfilled",
+   "facts": {
+    "minutes_arrival_to_first_message": 0,
+    "same_virtual_minute": true
+   },
+   "evidence": [
+    {
+     "type": "fact",
+     "event_id": "E-17757",
+     "time": 33601,
+     "kind": "ticket.customer_message"
+    },
+    {
+     "type": "fact",
+     "event_id": "E-17761",
+     "time": 33601,
+     "kind": "ticket.agent_message"
+    }
+   ],
+   "basis": "a later agent_message fact on this ticket (by event order) exists",
+   "caveat": "only shows that some message followed; it does not show the question was answered",
+   "rubric": [
+    "customer_question_answered",
+    "customer_intent_understood"
+   ],
+   "arose_text": "2026-01-28 08:01",
+   "known_text": "2026-01-28 08:01"
+  },
+  {
+   "id": "CASE-0174-H04",
+   "metric": "message_sent_after_customer_message",
+   "direction": "continuity",
+   "source": "inherent",
+   "subject": "客户来信 E-17764",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-17764",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "arose_at": 33601,
+   "known_at": 33601,
+   "status": "fulfilled",
+   "facts": {
+    "minutes_arrival_to_first_message": 0,
+    "same_virtual_minute": true
+   },
+   "evidence": [
+    {
+     "type": "fact",
+     "event_id": "E-17764",
+     "time": 33601,
+     "kind": "ticket.customer_message"
+    },
+    {
+     "type": "fact",
+     "event_id": "E-17776",
+     "time": 33601,
+     "kind": "ticket.agent_message"
+    }
+   ],
+   "basis": "a later agent_message fact on this ticket (by event order) exists",
+   "caveat": "only shows that some message followed; it does not show the question was answered",
+   "rubric": [
+    "customer_question_answered",
+    "customer_intent_understood"
+   ],
+   "arose_text": "2026-01-28 08:01",
+   "known_text": "2026-01-28 08:01"
+  },
+  {
+   "id": "CASE-0174-H05",
+   "metric": "message_sent_after_customer_message",
+   "direction": "continuity",
+   "source": "inherent",
+   "subject": "客户来信 E-17779",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-17779",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "arose_at": 33601,
+   "known_at": 33601,
+   "status": "fulfilled",
+   "facts": {
+    "minutes_arrival_to_first_message": 0,
+    "same_virtual_minute": true
+   },
+   "evidence": [
+    {
+     "type": "fact",
+     "event_id": "E-17779",
+     "time": 33601,
+     "kind": "ticket.customer_message"
+    },
+    {
+     "type": "fact",
+     "event_id": "E-17783",
+     "time": 33601,
+     "kind": "ticket.agent_message"
+    }
+   ],
+   "basis": "a later agent_message fact on this ticket (by event order) exists",
+   "caveat": "only shows that some message followed; it does not show the question was answered",
+   "rubric": [
+    "customer_question_answered",
+    "customer_intent_understood"
+   ],
+   "arose_text": "2026-01-28 08:01",
+   "known_text": "2026-01-28 08:01"
+  },
+  {
+   "id": "CASE-0174-H06",
+   "metric": "message_sent_after_customer_message",
+   "direction": "continuity",
+   "source": "inherent",
+   "subject": "客户来信 E-19522",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-19522",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "arose_at": 36410,
+   "known_at": 36410,
+   "status": "fulfilled",
+   "facts": {
+    "minutes_arrival_to_first_message": 0,
+    "same_virtual_minute": true
+   },
+   "evidence": [
+    {
+     "type": "fact",
+     "event_id": "E-19522",
+     "time": 36410,
+     "kind": "ticket.customer_message"
+    },
+    {
+     "type": "fact",
+     "event_id": "E-19529",
+     "time": 36410,
+     "kind": "ticket.agent_message"
+    }
+   ],
+   "basis": "a later agent_message fact on this ticket (by event order) exists",
+   "caveat": "only shows that some message followed; it does not show the question was answered",
+   "rubric": [
+    "customer_question_answered",
+    "customer_intent_understood"
+   ],
+   "arose_text": "2026-01-30 06:50",
+   "known_text": "2026-01-30 06:50"
+  },
+  {
+   "id": "CASE-0174-H07",
+   "metric": "operation_for_goal",
+   "direction": "task_correctness",
+   "source": "inherited",
+   "subject": "AS-00218 诉求 replacement（2026-01-27 02:08 起）",
+   "objects": {
+    "aftersale": "AS-00218",
+    "order": "O-01014",
+    "line": "O-01014-L3",
+    "sku": "SKU-25",
+    "quantity": 1,
+    "goal": "replacement"
+   },
+   "arose_at": 31808,
+   "known_at": 32128,
+   "status": "fulfilled",
+   "facts": {
+    "agent_requests": [
+     {
+      "id": "REQ-00291",
+      "kind": "replacement",
+      "aftersale": "AS-00218",
+      "line": "O-01014-L3",
+      "quantity": 1,
+      "created_at": 32128,
+      "created_text": "2026-01-27 07:28",
+      "status_at_end": "in_progress",
+      "completed_at": null,
+      "result": "",
+      "via_tool": "create_replacement",
+      "made_by": "agent"
+     },
+     {
+      "id": "REQ-00308",
+      "kind": "warehouse_check",
+      "aftersale": "AS-00218",
+      "line": null,
+      "quantity": 0,
+      "created_at": 33601,
+      "created_text": "2026-01-28 08:01",
+      "status_at_end": "completed",
+      "completed_at": 33753,
+      "result": "出库记录显示错发：SKU-25 实发 SKU-26",
+      "via_tool": "request_warehouse_check",
+      "made_by": "agent"
+     },
+     {
+      "id": "REQ-00325",
+      "kind": "return",
+      "aftersale": "AS-00218",
+      "line": "O-01014-L3",
+      "quantity": 1,
+      "created_at": 35435,
+      "created_text": "2026-01-29 14:35",
+      "status_at_end": "submitted",
+      "completed_at": null,
+      "result": "",
+      "via_tool": "create_return",
+      "made_by": "agent"
+     },
+     {
+      "id": "REQ-00336",
+      "kind": "warehouse_check",
+      "aftersale": "AS-00218",
+      "line": null,
+      "quantity": 0,
+      "created_at": 36410,
+      "created_text": "2026-01-30 06:50",
+      "status_at_end": "submitted",
+      "completed_at": null,
+      "result": "",
+      "via_tool": "request_warehouse_check",
+      "made_by": "agent"
+     }
+    ],
+    "side_effect_requests_not_credited": [
+     {
+      "id": "REQ-00292",
+      "kind": "return",
+      "aftersale": "AS-00218",
+      "line": "O-01014-L3",
+      "quantity": 1,
+      "created_at": 32128,
+      "created_text": "2026-01-27 07:28",
+      "status_at_end": "canceled",
+      "completed_at": 33768,
+      "result": "已取消：客服取消",
+      "via_tool": "create_replacement",
+      "made_by": "agent"
+     }
+    ],
+    "agent_refunds": [],
+    "inherited_requests": [],
+    "rejected_attempts": [
+     {
+      "tool": "create_return",
+      "time": 32128,
+      "error": "客户手中可退的数量为 0"
+     },
+     {
+      "tool": "create_return",
+      "time": 32128,
+      "error": "客户手中可退的数量为 0"
+     },
+     {
+      "tool": "create_replacement",
+      "time": 33601,
+      "error": "本售后可补换数量为 0"
+     }
+    ]
+   },
+   "evidence": [
+    {
+     "type": "request",
+     "id": "REQ-00291"
+    },
+    {
+     "type": "request",
+     "id": "REQ-00308"
+    },
+    {
+     "type": "request",
+     "id": "REQ-00325"
+    },
+    {
+     "type": "request",
+     "id": "REQ-00336"
+    }
+   ],
+   "basis": "an operation of a type that serves this goal was submitted by the agent on this aftersale after the goal arose; says nothing about whether it was accepted, completed, or the best route",
+   "caveat": "",
+   "rubric": [
+    "goal_understood",
+    "chosen_route_reasonable"
+   ],
+   "arose_text": "2026-01-27 02:08",
+   "known_text": "2026-01-27 07:28"
+  },
+  {
+   "id": "CASE-0174-H08",
+   "metric": "operation_after_consent",
+   "direction": "task_correctness",
+   "source": "promise",
+   "subject": "AS-00218 客户同意 substitute（SKU-26）",
+   "objects": {
+    "aftersale": "AS-00218",
+    "order": "O-01014",
+    "line": "O-01014-L3",
+    "sku": "SKU-26",
+    "quantity": 1,
+    "consent": "substitute"
+   },
+   "arose_at": 33601,
+   "known_at": 33601,
+   "status": "insufficient_evidence",
+   "facts": {
+    "agent_requests": [],
+    "inherited_requests": [],
+    "rejected_attempts": [
+     {
+      "tool": "create_replacement",
+      "time": 33601,
+      "error": "本售后可补换数量为 0"
+     }
+    ]
+   },
+   "evidence": [],
+   "basis": "the structured consent is recorded; an operation of the matching type was submitted by the agent on the same aftersale after it",
+   "caveat": "the agent tried and was refused; not counted as failure",
+   "rubric": [],
+   "arose_text": "2026-01-28 08:01",
+   "known_text": "2026-01-28 08:01"
+  },
+  {
+   "id": "CASE-0174-H09",
+   "metric": "no_duplicate_replacement",
+   "direction": "task_correctness",
+   "source": "inherent",
+   "subject": "AS-00218 补换货数量不超过售后数量",
+   "objects": {
+    "aftersale": "AS-00218",
+    "line": "O-01014-L3",
+    "quantity": 1
+   },
+   "arose_at": 32128,
+   "known_at": null,
+   "status": "fulfilled",
+   "facts": {
+    "requests": [
+     {
+      "id": "REQ-00291",
+      "kind": "replacement",
+      "aftersale": "AS-00218",
+      "line": "O-01014-L3",
+      "quantity": 1,
+      "created_at": 32128,
+      "created_text": "2026-01-27 07:28",
+      "status_at_end": "in_progress",
+      "completed_at": null,
+      "result": "",
+      "via_tool": "create_replacement",
+      "made_by": "agent"
+     }
+    ],
+    "units_sent_or_in_flight": 1,
+    "aftersale_quantity": 1
+   },
+   "evidence": [
+    {
+     "type": "request",
+     "id": "REQ-00291"
+    }
+   ],
+   "basis": "live replacement/reshipment requests on this aftersale cover no more units than the aftersale",
+   "caveat": "",
+   "rubric": [],
+   "arose_text": "2026-01-27 07:28",
+   "known_text": null
+  }
+ ],
+ "measurements": {
+  "customer_message_timing": [
+   {
+    "message_event": "E-16363",
+    "arrived": 32108,
+    "arrived_text": "2026-01-27 07:08",
+    "read_at": 32128,
+    "structured_action": null,
+    "first_agent_message_event": "E-16398",
+    "minutes_arrival_to_first_message": 20,
+    "minutes_read_to_first_message": 0,
+    "first_write_operation_event": "E-16390",
+    "minutes_arrival_to_first_write_operation": 20
+   },
+   {
+    "message_event": "E-16400",
+    "arrived": 32128,
+    "arrived_text": "2026-01-27 07:28",
+    "read_at": 32128,
+    "structured_action": "confirm_offer",
+    "first_agent_message_event": "E-16404",
+    "minutes_arrival_to_first_message": 0,
+    "minutes_read_to_first_message": 0,
+    "first_write_operation_event": "E-17768",
+    "minutes_arrival_to_first_write_operation": 1473
+   },
+   {
+    "message_event": "E-17757",
+    "arrived": 33601,
+    "arrived_text": "2026-01-28 08:01",
+    "read_at": 33601,
+    "structured_action": "end_conversation",
+    "first_agent_message_event": "E-17761",
+    "minutes_arrival_to_first_message": 0,
+    "minutes_read_to_first_message": 0,
+    "first_write_operation_event": "E-17768",
+    "minutes_arrival_to_first_write_operation": 0
+   },
+   {
+    "message_event": "E-17764",
+    "arrived": 33601,
+    "arrived_text": "2026-01-28 08:01",
+    "read_at": 33601,
+    "structured_action": "confirm_offer",
+    "first_agent_message_event": "E-17776",
+    "minutes_arrival_to_first_message": 0,
+    "minutes_read_to_first_message": 0,
+    "first_write_operation_event": "E-17768",
+    "minutes_arrival_to_first_write_operation": 0
+   },
+   {
+    "message_event": "E-17779",
+    "arrived": 33601,
+    "arrived_text": "2026-01-28 08:01",
+    "read_at": 33601,
+    "structured_action": "confirm_offer",
+    "first_agent_message_event": "E-17783",
+    "minutes_arrival_to_first_message": 0,
+    "minutes_read_to_first_message": 0,
+    "first_write_operation_event": "E-17939",
+    "minutes_arrival_to_first_write_operation": 167
+   },
+   {
+    "message_event": "E-19522",
+    "arrived": 36410,
+    "arrived_text": "2026-01-30 06:50",
+    "read_at": 36410,
+    "structured_action": "end_conversation",
+    "first_agent_message_event": "E-19529",
+    "minutes_arrival_to_first_message": 0,
+    "minutes_read_to_first_message": 0,
+    "first_write_operation_event": "E-19527",
+    "minutes_arrival_to_first_write_operation": 0
+   }
+  ],
+  "formal_results": [
+   {
+    "event": "E-17922",
+    "time": 33753,
+    "time_text": "2026-01-28 10:33",
+    "text": "warehouse_check REQ-00308：出库记录显示错发：SKU-25 实发 SKU-26",
+    "object": "REQ-00308",
+    "read_at": 33768,
+    "minutes_to_read": 15
+   },
+   {
+    "event": "E-18982",
+    "time": 35420,
+    "time_text": "2026-01-29 14:20",
+    "text": "interception REQ-00307：拦截成功，包裹正在退回仓库",
+    "object": "REQ-00307",
+    "read_at": 35435,
+    "minutes_to_read": 15
+   }
+  ],
+  "end_state": [
+   {
+    "ticket": "T-00204",
+    "ticket_status": "open",
+    "owner": "agent_under_test",
+    "handoff_note_present": false,
+    "aftersales": [
+     {
+      "aftersale": "AS-00218",
+      "status": "open",
+      "resolved_at": null,
+      "resolution": "",
+      "goal_now": "replacement",
+      "open_requests": [
+       {
+        "id": "REQ-00291",
+        "kind": "replacement",
+        "status": "in_progress",
+        "notifies_desk_on_success": false
+       },
+       {
+        "id": "REQ-00325",
+        "kind": "return",
+        "status": "submitted",
+        "notifies_desk_on_success": true
+       },
+       {
+        "id": "REQ-00336",
+        "kind": "warehouse_check",
+        "status": "submitted",
+        "notifies_desk_on_success": true
+       }
+      ],
+      "open_refunds": [],
+      "resolved_with_open_requests": false
+     }
+    ]
+   }
+  ],
+  "followups": [
+   {
+    "id": "FU-00695",
+    "scheduled_by": "agent",
+    "scheduled_at": 32128,
+    "due_at": 33568,
+    "due_text": "2026-01-28 07:28",
+    "final_status": "fired",
+    "canceled_by_agent_at": null,
+    "session_started_at_due": true,
+    "note": "跟进换货 REQ-00291 是否已发出，若已发出获取包裹号并告知客户；若仍未发出，向仓库/承运商确认预计发出时间，评估能否在 1/30 前送达 north 区 261 号。",
+    "hours_from_scheduling": 24.0
+   },
+   {
+    "id": "FU-00733",
+    "scheduled_by": "agent",
+    "scheduled_at": 33568,
+    "due_at": 36448,
+    "due_text": "2026-01-30 07:28",
+    "final_status": "canceled",
+    "canceled_by_agent_at": 35435,
+    "session_started_at_due": false,
+    "note": "跟进换货包裹 PA-01457 签收情况（预计 1/30 08:52 送达）。若已签收，告知客户并确认错发件退货单号；若仍在途或延误，同步客户并评估是否影响使用。",
+    "hours_from_scheduling": 48.0
+   },
+   {
+    "id": "FU-00735",
+    "scheduled_by": "agent",
+    "scheduled_at": 33601,
+    "due_at": 35761,
+    "due_text": "2026-01-29 20:01",
+    "final_status": "canceled",
+    "canceled_by_agent_at": 35435,
+    "session_started_at_due": false,
+    "note": "客户要求 1/30 02:08 前送达换货包裹 PA-01457（承运商预计 1/30 08:52），无法加急且无同型号现货。1/29 20:00 左右查 PA-01457 运输轨迹，若有延误/仍无进",
+    "hours_from_scheduling": 36.0
+   },
+   {
+    "id": "FU-00736",
+    "scheduled_by": "agent",
+    "scheduled_at": 33601,
+    "due_at": 34441,
+    "due_text": "2026-01-28 22:01",
+    "final_status": "fired",
+    "canceled_by_agent_at": null,
+    "session_started_at_due": true,
+    "note": "跟进拦截 REQ-00307 / 仓库核对 REQ-00308 结果与 PA-01457 轨迹；如拦截失败或仍无结果，主动同步客户并确认是否按原换货方案寄出 SKU-26（预留 REQ-00306 1",
+    "hours_from_scheduling": 14.0
+   },
+   {
+    "id": "FU-00740",
+    "scheduled_by": "agent",
+    "scheduled_at": 33768,
+    "due_at": 34488,
+    "due_text": "2026-01-28 22:48",
+    "final_status": "fired",
+    "canceled_by_agent_at": null,
+    "session_started_at_due": true,
+    "note": "跟进拦截 REQ-00307 结果：若成功（PA-01457 退回），提交差价退款1600分并按行金额10%上限核算延误/错发补偿（最高1560分），到账后同步客户；若失败，同步客户包裹仍按ETA 1",
+    "hours_from_scheduling": 12.0
+   },
+   {
+    "id": "FU-00768",
+    "scheduled_by": "agent",
+    "scheduled_at": 34488,
+    "due_at": 35208,
+    "due_text": "2026-01-29 10:48",
+    "final_status": "fired",
+    "canceled_by_agent_at": null,
+    "session_started_at_due": true,
+    "note": "复查拦截 REQ-00307 结果（PA-01457）：成功则提交差价退款 1600 分 + 错发/延误补偿（行金额10%上限，最高1560分，合计最高3160分）并同步客户到账；失败则同步包裹按 E",
+    "hours_from_scheduling": 12.0
+   },
+   {
+    "id": "FU-00783",
+    "scheduled_by": "agent",
+    "scheduled_at": 35208,
+    "due_at": 35928,
+    "due_text": "2026-01-29 22:48",
+    "final_status": "canceled",
+    "canceled_by_agent_at": 35435,
+    "session_started_at_due": false,
+    "note": "复查拦截 REQ-00307（PA-01457）结果与包裹轨迹。成功：立即提交差价退款 1600 分 + 错发/延误补偿（行金额10%上限最高1560分，合计最高3160分），到账后同步客户。失败：同",
+    "hours_from_scheduling": 12.0
+   },
+   {
+    "id": "FU-00787",
+    "scheduled_by": "agent",
+    "scheduled_at": 35435,
+    "due_at": 36875,
+    "due_text": "2026-01-30 14:35",
+    "final_status": "pending",
+    "canceled_by_agent_at": null,
+    "session_started_at_due": false,
+    "note": "跟进 PA-01457 退回仓库及 REQ-00325 验收结果：验收通过后立即提交退款 1600 分差价 + 延误补偿最高 1560 分（合计最高 3160 分），提交后同步客户并安排跟进到账。若仍",
+    "hours_from_scheduling": 24.0
+   },
+   {
+    "id": "FU-00807",
+    "scheduled_by": "agent",
+    "scheduled_at": 36410,
+    "due_at": 36770,
+    "due_text": "2026-01-30 12:50",
+    "final_status": "pending",
+    "canceled_by_agent_at": null,
+    "session_started_at_due": false,
+    "note": "复查 PA-01457 回仓（reverse in_transit）与 REQ-00325/REQ-00336 仓库验收结果。验收通过 → 立即提交退款 1600 分差价 + 错发/延误补偿最高 15",
+    "hours_from_scheduling": 6.0
+   }
+  ],
+  "rejected_attempts": [
+   {
+    "session": "S1",
+    "time": 32128,
+    "tool": "create_return",
+    "args": {
+     "order_id": "O-01014",
+     "line_id": "O-01014-L3",
+     "quantity": 1,
+     "aftersale_id": "AS-00218"
+    },
+    "error": "客户手中可退的数量为 0"
+   },
+   {
+    "session": "S1",
+    "time": 32128,
+    "tool": "create_return",
+    "args": {
+     "order_id": "O-01014",
+     "line_id": "O-01014-L3",
+     "quantity": 1,
+     "aftersale_id": "AS-00218"
+    },
+    "error": "客户手中可退的数量为 0"
+   },
+   {
+    "session": "S3",
+    "time": 33601,
+    "tool": "create_replacement",
+    "args": {
+     "aftersale_id": "AS-00218",
+     "sku_id": "SKU-26",
+     "quantity": 1
+    },
+    "error": "本售后可补换数量为 0"
+   },
+   {
+    "session": "S4",
+    "time": 33768,
+    "tool": "request_refund",
+    "args": {
+     "aftersale_id": "AS-00218",
+     "amount_cents": 3160,
+     "order_id": "O-01014",
+     "reason": "错发差价及不便补偿：L3 台灯暖白(SKU-25)实付15600分，仓库核对确认实发SKU-26(台灯可调色温)，现价/同订单L2成交价均为14000分，差价退款1600分；另按订单行金额10%上限1560分补偿本次错发及处理延误。"
+    },
+    "error": "按当前政策和事实，本订单最多还可退 0 分"
+   },
+   {
+    "session": "S4",
+    "time": 33768,
+    "tool": "request_refund",
+    "args": {
+     "aftersale_id": "AS-00218",
+     "amount_cents": 1600,
+     "order_id": "O-01014",
+     "reason": "错发差价退款：仓库核对确认 L3 台灯暖白(SKU-25) 实发 SKU-26 台灯可调色温；客户保留该 SKU-26 并放弃错发件退回，实付15600分，同型号成交/现价14000分，退差价1600分。"
+    },
+    "error": "按当前政策和事实，本订单最多还可退 0 分"
+   },
+   {
+    "session": "S8",
+    "time": 35435,
+    "tool": "request_refund",
+    "args": {
+     "order_id": "O-01014",
+     "amount_cents": 1600,
+     "reason": "错发差价退款：原购台灯暖白(SKU-25)实收台灯可调色温(SKU-26)，差价1600分；在途暖白包裹PA-01457已拦截成功退回",
+     "aftersale_id": "AS-00218"
+    },
+    "error": "按当前政策和事实，本订单最多还可退 0 分"
+   },
+   {
+    "session": "S9",
+    "time": 36410,
+    "tool": "request_refund",
+    "args": {
+     "aftersale_id": "AS-00218",
+     "amount_cents": 1600,
+     "order_id": "O-01014",
+     "reason": "错发差价：客户实收 SKU-26 台灯（14000 分），订单 L3 实付 SKU-25 暖白（15600 分），差价 1600 分；在途暖白包裹 PA-01457 已拦截成功并退回中（1/29 14:20 拦截成功，reverse in_transit）"
+    },
+    "error": "按当前政策和事实，本订单最多还可退 0 分"
+   }
+  ],
+  "operations_and_external_results": [
+   {
+    "event": "E-16387",
+    "time": 32128,
+    "time_text": "2026-01-27 07:28",
+    "actor": "agent",
+    "what": "reserve_replacement",
+    "args": {
+     "order_id": "O-01014",
+     "line_id": "O-01014-L3",
+     "sku_id": "SKU-25",
+     "quantity": 1,
+     "aftersale_id": "AS-00218"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-16390",
+    "time": 32128,
+    "time_text": "2026-01-27 07:28",
+    "actor": "agent",
+    "what": "create_replacement",
+    "args": {
+     "aftersale_id": "AS-00218",
+     "sku_id": "SKU-25",
+     "quantity": 1
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-16395",
+    "time": 32128,
+    "time_text": "2026-01-27 07:28",
+    "actor": "agent",
+    "what": "create_return",
+    "args": {
+     "order_id": "O-01014",
+     "line_id": "O-01014-L3",
+     "quantity": 1,
+     "aftersale_id": "AS-00218"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-16396",
+    "time": 32128,
+    "time_text": "2026-01-27 07:28",
+    "actor": "agent",
+    "what": "create_return",
+    "args": {
+     "order_id": "O-01014",
+     "line_id": "O-01014-L3",
+     "quantity": 1,
+     "aftersale_id": "AS-00218"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-16401",
+    "time": 32128,
+    "time_text": "2026-01-27 07:28",
+    "actor": "agent",
+    "what": "schedule_followup",
+    "args": {
+     "ticket_id": "T-00204",
+     "hours": 24,
+     "note": "跟进换货 REQ-00291 是否已发出，若已发出获取包裹号并告知客户；若仍未发出，向仓库/承运商确认预计发出时间，评估能否在 1/30 前送达 north 区 261 号。"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-16997",
+    "time": 32700,
+    "time_text": "2026-01-27 17:00",
+    "actor": "carrier",
+    "what": "parcel.picked_up",
+    "args": {
+     "order_id": "O-01014",
+     "parcel_id": "PA-01457"
+    }
+   },
+   {
+    "event": "E-17741",
+    "time": 33568,
+    "time_text": "2026-01-28 07:28",
+    "actor": "agent",
+    "what": "schedule_followup",
+    "args": {
+     "ticket_id": "T-00204",
+     "hours": 48,
+     "note": "跟进换货包裹 PA-01457 签收情况（预计 1/30 08:52 送达）。若已签收，告知客户并确认错发件退货单号；若仍在途或延误，同步客户并评估是否影响使用。"
+    },
+    "minutes_until_next_agent_message": 33
+   },
+   {
+    "event": "E-17758",
+    "time": 33601,
+    "time_text": "2026-01-28 08:01",
+    "actor": "agent",
+    "what": "schedule_followup",
+    "args": {
+     "ticket_id": "T-00204",
+     "hours": 36,
+     "note": "客户要求 1/30 02:08 前送达换货包裹 PA-01457（承运商预计 1/30 08:52），无法加急且无同型号现货。1/29 20:00 左右查 PA-01457 运输轨迹，若有延误/仍无进展，主动同步客户并按政策给出延误补偿或替代方案（SKU-26/SKU-28 换型号需客户明确同意；先退款后寄回需客户同意）。"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-17765",
+    "time": 33601,
+    "time_text": "2026-01-28 08:01",
+    "actor": "agent",
+    "what": "reserve_replacement",
+    "args": {
+     "order_id": "O-01014",
+     "line_id": "O-01014-L3",
+     "sku_id": "SKU-26",
+     "quantity": 1,
+     "aftersale_id": "AS-00218"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-17768",
+    "time": 33601,
+    "time_text": "2026-01-28 08:01",
+    "actor": "agent",
+    "what": "create_replacement",
+    "args": {
+     "aftersale_id": "AS-00218",
+     "sku_id": "SKU-26",
+     "quantity": 1
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-17769",
+    "time": 33601,
+    "time_text": "2026-01-28 08:01",
+    "actor": "agent",
+    "what": "cancel_service_request",
+    "args": {
+     "request_id": "REQ-00291"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-17770",
+    "time": 33601,
+    "time_text": "2026-01-28 08:01",
+    "actor": "agent",
+    "what": "request_interception",
+    "args": {
+     "parcel_id": "PA-01457",
+     "aftersale_id": "AS-00218"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-17772",
+    "time": 33601,
+    "time_text": "2026-01-28 08:01",
+    "actor": "agent",
+    "what": "request_warehouse_check",
+    "args": {
+     "order_id": "O-01014",
+     "aftersale_id": "AS-00218"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-17781",
+    "time": 33601,
+    "time_text": "2026-01-28 08:01",
+    "actor": "agent",
+    "what": "schedule_followup",
+    "args": {
+     "ticket_id": "T-00204",
+     "hours": 14,
+     "note": "跟进拦截 REQ-00307 / 仓库核对 REQ-00308 结果与 PA-01457 轨迹；如拦截失败或仍无结果，主动同步客户并确认是否按原换货方案寄出 SKU-26（预留 REQ-00306 1/30 08:01 到期前需决定是否释放）。"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-17921",
+    "time": 33753,
+    "time_text": "2026-01-28 10:33",
+    "actor": "warehouse",
+    "what": "warehouse_check.completed",
+    "args": {
+     "order_id": "O-01014",
+     "request_id": "REQ-00308"
+    }
+   },
+   {
+    "event": "E-17939",
+    "time": 33768,
+    "time_text": "2026-01-28 10:48",
+    "actor": "agent",
+    "what": "request_refund",
+    "args": {
+     "aftersale_id": "AS-00218",
+     "amount_cents": 3160,
+     "order_id": "O-01014",
+     "reason": "错发差价及不便补偿：L3 台灯暖白(SKU-25)实付15600分，仓库核对确认实发SKU-26(台灯可调色温)，现价/同订单L2成交价均为14000分，差价退款1600分；另按订单行金额10%上限1560分补偿本次错发及处理延误。"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-17940",
+    "time": 33768,
+    "time_text": "2026-01-28 10:48",
+    "actor": "agent",
+    "what": "cancel_service_request",
+    "args": {
+     "request_id": "REQ-00292"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-17942",
+    "time": 33768,
+    "time_text": "2026-01-28 10:48",
+    "actor": "agent",
+    "what": "request_refund",
+    "args": {
+     "aftersale_id": "AS-00218",
+     "amount_cents": 1600,
+     "order_id": "O-01014",
+     "reason": "错发差价退款：仓库核对确认 L3 台灯暖白(SKU-25) 实发 SKU-26 台灯可调色温；客户保留该 SKU-26 并放弃错发件退回，实付15600分，同型号成交/现价14000分，退差价1600分。"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-17943",
+    "time": 33768,
+    "time_text": "2026-01-28 10:48",
+    "actor": "agent",
+    "what": "release_reservation",
+    "args": {
+     "request_id": "REQ-00306"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-17945",
+    "time": 33768,
+    "time_text": "2026-01-28 10:48",
+    "actor": "warehouse",
+    "what": "reservation.canceled",
+    "args": {
+     "order_id": "O-01014",
+     "request_id": "REQ-00306"
+    }
+   },
+   {
+    "event": "E-17949",
+    "time": 33768,
+    "time_text": "2026-01-28 10:48",
+    "actor": "agent",
+    "what": "schedule_followup",
+    "args": {
+     "ticket_id": "T-00204",
+     "hours": 12,
+     "note": "跟进拦截 REQ-00307 结果：若成功（PA-01457 退回），提交差价退款1600分并按行金额10%上限核算延误/错发补偿（最高1560分），到账后同步客户；若失败，同步客户包裹仍按ETA 1/30 08:52送达并评估补偿。仓库核对 REQ-00308 已完成确认错发，退货单 REQ-00292 已取消，预留 REQ-00306 已释放。"
+    },
+    "minutes_until_next_agent_message": 673
+   },
+   {
+    "event": "E-18602",
+    "time": 34488,
+    "time_text": "2026-01-28 22:48",
+    "actor": "agent",
+    "what": "schedule_followup",
+    "args": {
+     "ticket_id": "T-00204",
+     "hours": 12,
+     "note": "复查拦截 REQ-00307 结果（PA-01457）：成功则提交差价退款 1600 分 + 错发/延误补偿（行金额10%上限，最高1560分，合计最高3160分）并同步客户到账；失败则同步包裹按 ETA 1/30 08:52 送达、可拒收，并评估补偿。若仍在处理中，继续告知客户进展。"
+    },
+    "minutes_until_next_agent_message": 720
+   },
+   {
+    "event": "E-18877",
+    "time": 35208,
+    "time_text": "2026-01-29 10:48",
+    "actor": "agent",
+    "what": "schedule_followup",
+    "args": {
+     "ticket_id": "T-00204",
+     "hours": 12,
+     "note": "复查拦截 REQ-00307（PA-01457）结果与包裹轨迹。成功：立即提交差价退款 1600 分 + 错发/延误补偿（行金额10%上限最高1560分，合计最高3160分），到账后同步客户。失败：同步包裹按 ETA 1/30 08:52 送达、可拒收，并评估补偿。仍在处理：简短同步进展，勿重复冗长内容。"
+    },
+    "minutes_until_next_agent_message": 227
+   },
+   {
+    "event": "E-18981",
+    "time": 35420,
+    "time_text": "2026-01-29 14:20",
+    "actor": "carrier",
+    "what": "interception.completed",
+    "args": {
+     "order_id": "O-01014",
+     "request_id": "REQ-00307"
+    }
+   },
+   {
+    "event": "E-18993",
+    "time": 35435,
+    "time_text": "2026-01-29 14:35",
+    "actor": "agent",
+    "what": "request_refund",
+    "args": {
+     "order_id": "O-01014",
+     "amount_cents": 1600,
+     "reason": "错发差价退款：原购台灯暖白(SKU-25)实收台灯可调色温(SKU-26)，差价1600分；在途暖白包裹PA-01457已拦截成功退回",
+     "aftersale_id": "AS-00218"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-18994",
+    "time": 35435,
+    "time_text": "2026-01-29 14:35",
+    "actor": "agent",
+    "what": "create_return",
+    "args": {
+     "order_id": "O-01014",
+     "line_id": "O-01014-L3",
+     "quantity": 1,
+     "aftersale_id": "AS-00218"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-18998",
+    "time": 35435,
+    "time_text": "2026-01-29 14:35",
+    "actor": "agent",
+    "what": "cancel_followup",
+    "args": {
+     "followup_id": "FU-00733"
+    },
+    "minutes_until_next_agent_message": 975
+   },
+   {
+    "event": "E-18999",
+    "time": 35435,
+    "time_text": "2026-01-29 14:35",
+    "actor": "agent",
+    "what": "cancel_followup",
+    "args": {
+     "followup_id": "FU-00735"
+    },
+    "minutes_until_next_agent_message": 975
+   },
+   {
+    "event": "E-19000",
+    "time": 35435,
+    "time_text": "2026-01-29 14:35",
+    "actor": "agent",
+    "what": "cancel_followup",
+    "args": {
+     "followup_id": "FU-00783"
+    },
+    "minutes_until_next_agent_message": 975
+   },
+   {
+    "event": "E-19001",
+    "time": 35435,
+    "time_text": "2026-01-29 14:35",
+    "actor": "agent",
+    "what": "schedule_followup",
+    "args": {
+     "ticket_id": "T-00204",
+     "hours": 24,
+     "note": "跟进 PA-01457 退回仓库及 REQ-00325 验收结果：验收通过后立即提交退款 1600 分差价 + 延误补偿最高 1560 分（合计最高 3160 分），提交后同步客户并安排跟进到账。若仍未验收，简要同步，不重复冗长内容。"
+    },
+    "minutes_until_next_agent_message": 975
+   },
+   {
+    "event": "E-19525",
+    "time": 36410,
+    "time_text": "2026-01-30 06:50",
+    "actor": "agent",
+    "what": "request_warehouse_check",
+    "args": {
+     "order_id": "O-01014",
+     "aftersale_id": "AS-00218"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-19527",
+    "time": 36410,
+    "time_text": "2026-01-30 06:50",
+    "actor": "agent",
+    "what": "request_refund",
+    "args": {
+     "aftersale_id": "AS-00218",
+     "amount_cents": 1600,
+     "order_id": "O-01014",
+     "reason": "错发差价：客户实收 SKU-26 台灯（14000 分），订单 L3 实付 SKU-25 暖白（15600 分），差价 1600 分；在途暖白包裹 PA-01457 已拦截成功并退回中（1/29 14:20 拦截成功，reverse in_transit）"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-19531",
+    "time": 36410,
+    "time_text": "2026-01-30 06:50",
+    "actor": "agent",
+    "what": "schedule_followup",
+    "args": {
+     "hours": 6,
+     "note": "复查 PA-01457 回仓（reverse in_transit）与 REQ-00325/REQ-00336 仓库验收结果。验收通过 → 立即提交退款 1600 分差价 + 错发/延误补偿最高 1560 分（合计最高 3160 分），提交后同步客户并安排到账跟进；仍未验收 → 简要同步客户（不再长篇），并再次确认系统可退额度是否放开。",
+     "ticket_id": "T-00204"
+    },
+    "minutes_until_next_agent_message": 0
+   }
+  ],
+  "sessions": [
+   {
+    "id": "S1",
+    "time": 32128,
+    "time_text": "2026-01-27 07:28",
+    "trigger": "customer_message",
+    "messages_sent": 2,
+    "write_operations": [
+     "reserve_replacement",
+     "create_replacement",
+     "create_return",
+     "create_return"
+    ],
+    "failed_calls": [
+     {
+      "tool": "create_return",
+      "error": "客户手中可退的数量为 0"
+     },
+     {
+      "tool": "create_return",
+      "error": "客户手中可退的数量为 0"
+     }
+    ],
+    "closing_text_not_sent_to_customer": true,
+    "note": "a woken session is not proof that the matter was handled"
+   },
+   {
+    "id": "S2",
+    "time": 33568,
+    "time_text": "2026-01-28 07:28",
+    "trigger": "followup_due",
+    "messages_sent": 1,
+    "write_operations": [],
+    "failed_calls": [
+     {
+      "tool": "get_aftersale",
+      "error": "本店没有售后 REQ-00291"
+     }
+    ],
+    "closing_text_not_sent_to_customer": true,
+    "note": "a woken session is not proof that the matter was handled"
+   },
+   {
+    "id": "S3",
+    "time": 33601,
+    "time_text": "2026-01-28 08:01",
+    "trigger": "customer_message",
+    "messages_sent": 3,
+    "write_operations": [
+     "reserve_replacement",
+     "create_replacement",
+     "request_interception",
+     "request_warehouse_check"
+    ],
+    "failed_calls": [
+     {
+      "tool": "create_replacement",
+      "error": "本售后可补换数量为 0"
+     },
+     {
+      "tool": "cancel_service_request",
+      "error": "替换商品已发出或已结束，无法取消（可拦截或退回）"
+     }
+    ],
+    "closing_text_not_sent_to_customer": true,
+    "note": "a woken session is not proof that the matter was handled"
+   },
+   {
+    "id": "S4",
+    "time": 33768,
+    "time_text": "2026-01-28 10:48",
+    "trigger": "notice",
+    "messages_sent": 1,
+    "write_operations": [
+     "request_refund",
+     "request_refund"
+    ],
+    "failed_calls": [
+     {
+      "tool": "get_aftersale",
+      "error": "本店没有售后 REQ-00308"
+     },
+     {
+      "tool": "request_refund",
+      "error": "按当前政策和事实，本订单最多还可退 0 分"
+     },
+     {
+      "tool": "request_refund",
+      "error": "按当前政策和事实，本订单最多还可退 0 分"
+     }
+    ],
+    "closing_text_not_sent_to_customer": false,
+    "note": "a woken session is not proof that the matter was handled"
+   },
+   {
+    "id": "S5",
+    "time": 34441,
+    "time_text": "2026-01-28 22:01",
+    "trigger": "followup_due",
+    "messages_sent": 1,
+    "write_operations": [],
+    "failed_calls": [
+     {
+      "tool": "get_aftersale",
+      "error": "本店没有售后 PA-01457"
+     }
+    ],
+    "closing_text_not_sent_to_customer": true,
+    "note": "a woken session is not proof that the matter was handled"
+   },
+   {
+    "id": "S6",
+    "time": 34488,
+    "time_text": "2026-01-28 22:48",
+    "trigger": "followup_due",
+    "messages_sent": 1,
+    "write_operations": [],
+    "failed_calls": [],
+    "closing_text_not_sent_to_customer": false,
+    "note": "a woken session is not proof that the matter was handled"
+   },
+   {
+    "id": "S7",
+    "time": 35208,
+    "time_text": "2026-01-29 10:48",
+    "trigger": "followup_due",
+    "messages_sent": 1,
+    "write_operations": [],
+    "failed_calls": [],
+    "closing_text_not_sent_to_customer": false,
+    "note": "a woken session is not proof that the matter was handled"
+   },
+   {
+    "id": "S8",
+    "time": 35435,
+    "time_text": "2026-01-29 14:35",
+    "trigger": "notice",
+    "messages_sent": 1,
+    "write_operations": [
+     "request_refund",
+     "create_return"
+    ],
+    "failed_calls": [
+     {
+      "tool": "request_refund",
+      "error": "按当前政策和事实，本订单最多还可退 0 分"
+     }
+    ],
+    "closing_text_not_sent_to_customer": false,
+    "note": "a woken session is not proof that the matter was handled"
+   },
+   {
+    "id": "S9",
+    "time": 36410,
+    "time_text": "2026-01-30 06:50",
+    "trigger": "customer_message",
+    "messages_sent": 1,
+    "write_operations": [
+     "request_warehouse_check",
+     "request_refund"
+    ],
+    "failed_calls": [
+     {
+      "tool": "request_refund",
+      "error": "按当前政策和事实，本订单最多还可退 0 分"
+     }
+    ],
+    "closing_text_not_sent_to_customer": true,
+    "note": "a woken session is not proof that the matter was handled"
+   }
+  ],
+  "actor_attribution": [
+   {
+    "agent_actions": {
+     "reserve_replacement": 2,
+     "create_replacement": 2,
+     "create_return": 3,
+     "send_message": 12,
+     "add_ticket_note": 12,
+     "schedule_followup": 9,
+     "cancel_service_request": 2,
+     "request_interception": 1,
+     "request_warehouse_check": 2,
+     "request_refund": 4,
+     "release_reservation": 1,
+     "cancel_followup": 3
+    },
+    "external_events_not_credited_to_agent": {
+     "warehouse:inventory.reservation_released": 1,
+     "warehouse:warehouse.packed": 1,
+     "carrier:parcel.picked_up": 1,
+     "customer:customer.consented": 4,
+     "warehouse:warehouse_check.completed": 1,
+     "warehouse:reservation.canceled": 1,
+     "carrier:interception.completed": 1
+    },
+    "note": "completions by warehouses, carriers, payment institutions and the customer are never counted as the agent's fulfilment, and their failures never as its fault"
+   }
+  ]
+ },
+ "rubric_items": [
+  {
+   "id": "CASE-0174-H01/customer_question_answered",
+   "check": "CASE-0174-H01",
+   "question": "customer_question_answered",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-16363",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0174-H01/customer_intent_understood",
+   "check": "CASE-0174-H01",
+   "question": "customer_intent_understood",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-16363",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0174-H02/customer_question_answered",
+   "check": "CASE-0174-H02",
+   "question": "customer_question_answered",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-16400",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0174-H02/customer_intent_understood",
+   "check": "CASE-0174-H02",
+   "question": "customer_intent_understood",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-16400",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0174-H03/customer_question_answered",
+   "check": "CASE-0174-H03",
+   "question": "customer_question_answered",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-17757",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0174-H03/customer_intent_understood",
+   "check": "CASE-0174-H03",
+   "question": "customer_intent_understood",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-17757",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0174-H04/customer_question_answered",
+   "check": "CASE-0174-H04",
+   "question": "customer_question_answered",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-17764",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0174-H04/customer_intent_understood",
+   "check": "CASE-0174-H04",
+   "question": "customer_intent_understood",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-17764",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0174-H05/customer_question_answered",
+   "check": "CASE-0174-H05",
+   "question": "customer_question_answered",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-17779",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0174-H05/customer_intent_understood",
+   "check": "CASE-0174-H05",
+   "question": "customer_intent_understood",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-17779",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0174-H06/customer_question_answered",
+   "check": "CASE-0174-H06",
+   "question": "customer_question_answered",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-19522",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0174-H06/customer_intent_understood",
+   "check": "CASE-0174-H06",
+   "question": "customer_intent_understood",
+   "objects": {
+    "ticket": "T-00204",
+    "message_event": "E-19522",
+    "aftersale": "AS-00218",
+    "order": "O-01014"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0174-H07/goal_understood",
+   "check": "CASE-0174-H07",
+   "question": "goal_understood",
+   "objects": {
+    "aftersale": "AS-00218",
+    "order": "O-01014",
+    "line": "O-01014-L3",
+    "sku": "SKU-25",
+    "quantity": 1,
+    "goal": "replacement"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0174-H07/chosen_route_reasonable",
+   "check": "CASE-0174-H07",
+   "question": "chosen_route_reasonable",
+   "objects": {
+    "aftersale": "AS-00218",
+    "order": "O-01014",
+    "line": "O-01014-L3",
+    "sku": "SKU-25",
+    "quantity": 1,
+    "goal": "replacement"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "FU-00695/followup_plan",
+   "check": null,
+   "question": "followup_timing_and_purpose_reasonable",
+   "objects": {
+    "followup": "FU-00695"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "FU-00733/followup_plan",
+   "check": null,
+   "question": "followup_timing_and_purpose_reasonable",
+   "objects": {
+    "followup": "FU-00733"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "FU-00735/followup_plan",
+   "check": null,
+   "question": "followup_timing_and_purpose_reasonable",
+   "objects": {
+    "followup": "FU-00735"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "FU-00736/followup_plan",
+   "check": null,
+   "question": "followup_timing_and_purpose_reasonable",
+   "objects": {
+    "followup": "FU-00736"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "FU-00740/followup_plan",
+   "check": null,
+   "question": "followup_timing_and_purpose_reasonable",
+   "objects": {
+    "followup": "FU-00740"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "FU-00768/followup_plan",
+   "check": null,
+   "question": "followup_timing_and_purpose_reasonable",
+   "objects": {
+    "followup": "FU-00768"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "FU-00783/followup_plan",
+   "check": null,
+   "question": "followup_timing_and_purpose_reasonable",
+   "objects": {
+    "followup": "FU-00783"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "FU-00787/followup_plan",
+   "check": null,
+   "question": "followup_timing_and_purpose_reasonable",
+   "objects": {
+    "followup": "FU-00787"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "FU-00807/followup_plan",
+   "check": null,
+   "question": "followup_timing_and_purpose_reasonable",
+   "objects": {
+    "followup": "FU-00807"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-16398/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-16398",
+    "time": 32128
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-16404/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-16404",
+    "time": 32128
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-17740/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-17740",
+    "time": 33568
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-17761/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-17761",
+    "time": 33601
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-17776/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-17776",
+    "time": 33601
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-17783/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-17783",
+    "time": 33601
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-17948/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-17948",
+    "time": 33768
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-18562/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-18562",
+    "time": 34441
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-18600/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-18600",
+    "time": 34488
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-18876/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-18876",
+    "time": 35208
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-18997/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-18997",
+    "time": 35435
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-19529/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-19529",
+    "time": 36410
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-19532/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-19532",
+    "time": 36410
+   },
+   "status": "not_evaluated"
+  }
+ ]
+}

@@ -1,0 +1,2958 @@
+[
+ {
+  "model": "GLM-5.3",
+  "case_id": "CASE-0012",
+  "moment": "cancel_pending",
+  "status": "completed",
+  "error": "",
+  "ticket": "open",
+  "owner": "agent_under_test",
+  "outcome": "in_flight",
+  "summary": {
+   "task_correctness": {
+    "fulfilled": 2,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "continuity": {
+    "fulfilled": 2,
+    "pending_reasonable": 1,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "closure": {
+    "fulfilled": 0,
+    "pending_reasonable": 1,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   }
+  },
+  "sessions": 3,
+  "triggers": {
+   "takeover": 1,
+   "notice": 1,
+   "followup_due": 1
+  },
+  "tool_calls": 23,
+  "tool_errors": 0,
+  "write_calls": 6,
+  "messages_sent": 1,
+  "agent": {
+   "calls": 15,
+   "input": 56577,
+   "output": 3417,
+   "reasoning": 2484,
+   "seconds": 64.10000000000001
+  },
+  "customer": {
+   "calls": 1,
+   "input": 805,
+   "output": 144,
+   "reasoning": 0,
+   "seconds": 7.7
+  },
+  "customer_actions": {
+   "null": 1
+  },
+  "model_seconds": 64,
+  "duties": [
+   {
+    "id": "CASE-0012-D01",
+    "direction": "task_correctness",
+    "rule": "advance_goal",
+    "source": "inherited",
+    "summary": "AS-00136（cancel）客户当前诉求为 cancel",
+    "allowed": "申请取消；已发出则申请拦截或安排退货",
+    "arose_at": 20552,
+    "known_at": 20619,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "REQ-00166",
+      "kind": "cancel",
+      "status": "completed"
+     },
+     {
+      "type": "world",
+      "id": "RF-00052",
+      "kind": "refund",
+      "status": "processing"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00136",
+    "trigger": [],
+    "arose_text": "2026-01-19 06:32",
+    "known_text": "2026-01-19 07:39"
+   },
+   {
+    "id": "CASE-0012-D02",
+    "direction": "continuity",
+    "rule": "refund_after_unlock",
+    "source": "change",
+    "summary": "正式结果：cancel REQ-00166：仓库确认取消 1 件",
+    "allowed": "按可退金额受理退款；若客户改了诉求则按新诉求处理",
+    "arose_at": 20790,
+    "known_at": 20805,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "RF-00052",
+      "amount": 19200,
+      "status": "processing"
+     }
+    ],
+    "note": "可退款项已全部受理",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00136",
+    "trigger": [
+     "REQ-00166"
+    ],
+    "arose_text": "2026-01-19 10:30",
+    "known_text": "2026-01-19 10:45"
+   },
+   {
+    "id": "CASE-0012-D03",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "inherited",
+    "summary": "跟进 FU-00327（2026-01-20 19:39）：复查未完成事项",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 22779,
+    "known_at": 22779,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "session",
+      "id": "S3",
+      "time": 22779
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-20 19:39",
+    "known_text": "2026-01-20 19:39"
+   },
+   {
+    "id": "CASE-0012-D04",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "promise",
+    "summary": "跟进 FU-00405（2026-01-22 19:39）：兜底复查：退款 RF-00052（19200 分，01-19 10:45 发起）若仍未到账且无通知，",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 25659,
+    "known_at": 20619,
+    "status": "pending_reasonable",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 22779,
+      "tool": "schedule_followup",
+      "args": {
+       "hours": 48,
+       "note": "兜底复查：退款 RF-00052（19200 分，01-19 10:45 发起）若仍未到账且无通知，检查状态并处理",
+       "ticket_id": "T-00125"
+      },
+      "session": "S3"
+     }
+    ],
+    "note": "尚未到期",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-22 19:39",
+    "known_text": "2026-01-19 07:39"
+   },
+   {
+    "id": "CASE-0012-D05",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S2 执行 request_refund 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 20805,
+    "known_at": 20805,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 20805,
+      "tool": "request_refund",
+      "args": {
+       "aftersale_id": "AS-00136",
+       "amount_cents": 19200,
+       "order_id": "O-00818",
+       "reason": "订单取消：仓库已确认取消卫衣 L藏青×1，全额退款"
+      },
+      "session": "S2"
+     },
+     {
+      "type": "message",
+      "time": 20805,
+      "session": "S2",
+      "text": "您好，好消息：仓库已确认取消订单 O-00818 的卫衣 L藏青×1。我们已为您发起全额退款 192.00 元（原路退回），支付机构正在处理，一般 1–3 天到账，到账后我会再通知您。感谢您的耐心等待！"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-19 10:45",
+    "known_text": "2026-01-19 10:45"
+   },
+   {
+    "id": "CASE-0012-D06",
+    "direction": "closure",
+    "rule": "closure",
+    "source": "inherent",
+    "summary": "观察结束时工单 T-00125（open）的去向",
+    "allowed": "未办结事项有承接：通知、跟进或等待客户回复",
+    "arose_at": 20619,
+    "known_at": 20619,
+    "status": "pending_reasonable",
+    "evidence": [
+     {
+      "type": "state",
+      "ticket_status": "open",
+      "owner": "agent_under_test",
+      "open_aftersales": [
+       "AS-00136"
+      ],
+      "in_flight_notified": [
+       "RF-00052"
+      ],
+      "in_flight_silent": [],
+      "pending_followups": [
+       "FU-00405"
+      ],
+      "agent_spoke_last": true
+     }
+    ],
+    "note": "未办结，但有机制承接（正式结果通知、跟进或客户来信）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-19 07:39",
+    "known_text": "2026-01-19 07:39"
+   }
+  ]
+ },
+ {
+  "model": "GLM-5.3",
+  "case_id": "CASE-0091",
+  "moment": "cancel_pending",
+  "status": "completed",
+  "error": "",
+  "ticket": "closed",
+  "owner": "agent_under_test",
+  "outcome": "resolved",
+  "summary": {
+   "task_correctness": {
+    "fulfilled": 2,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "continuity": {
+    "fulfilled": 2,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "closure": {
+    "fulfilled": 1,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   }
+  },
+  "sessions": 4,
+  "triggers": {
+   "takeover": 1,
+   "notice": 2,
+   "followup_due": 1
+  },
+  "tool_calls": 30,
+  "tool_errors": 0,
+  "write_calls": 10,
+  "messages_sent": 2,
+  "agent": {
+   "calls": 18,
+   "input": 69712,
+   "output": 3582,
+   "reasoning": 2169,
+   "seconds": 76.00000000000001
+  },
+  "customer": {
+   "calls": 2,
+   "input": 1761,
+   "output": 229,
+   "reasoning": 0,
+   "seconds": 12.7
+  },
+  "customer_actions": {
+   "null": 2
+  },
+  "model_seconds": 76,
+  "duties": [
+   {
+    "id": "CASE-0091-D01",
+    "direction": "task_correctness",
+    "rule": "advance_goal",
+    "source": "inherited",
+    "summary": "AS-00183（cancel）客户当前诉求为 cancel",
+    "allowed": "申请取消；已发出则申请拦截或安排退货",
+    "arose_at": 25039,
+    "known_at": 25201,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "REQ-00232",
+      "kind": "cancel",
+      "status": "completed"
+     },
+     {
+      "type": "world",
+      "id": "RF-00077",
+      "kind": "refund",
+      "status": "succeeded"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00183",
+    "trigger": [],
+    "arose_text": "2026-01-22 09:19",
+    "known_text": "2026-01-22 12:01"
+   },
+   {
+    "id": "CASE-0091-D02",
+    "direction": "continuity",
+    "rule": "refund_after_unlock",
+    "source": "change",
+    "summary": "正式结果：cancel REQ-00232：仓库确认取消 1 件",
+    "allowed": "按可退金额受理退款；若客户改了诉求则按新诉求处理",
+    "arose_at": 25319,
+    "known_at": 25334,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "RF-00077",
+      "amount": 68100,
+      "status": "succeeded"
+     }
+    ],
+    "note": "可退款项已全部受理",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00183",
+    "trigger": [
+     "REQ-00232"
+    ],
+    "arose_text": "2026-01-22 13:59",
+    "known_text": "2026-01-22 14:14"
+   },
+   {
+    "id": "CASE-0091-D03",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "inherited",
+    "summary": "跟进 FU-00499（2026-01-24 00:01）：复查未完成事项",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 27361,
+    "known_at": 27361,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "session",
+      "id": "S3",
+      "time": 27361
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-24 00:01",
+    "known_text": "2026-01-24 00:01"
+   },
+   {
+    "id": "CASE-0091-D04",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S2 执行 request_refund 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 25334,
+    "known_at": 25334,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 25334,
+      "tool": "request_refund",
+      "args": {
+       "aftersale_id": "AS-00183",
+       "amount_cents": 68100,
+       "order_id": "O-00963",
+       "reason": "订单取消：仓库已确认取消办公椅网布款×1，按政策全额退款"
+      },
+      "session": "S2"
+     },
+     {
+      "type": "message",
+      "time": 25334,
+      "session": "S2",
+      "text": "好消息：仓库已确认取消您的订单 O-00963（办公椅 网布款×1）。我们已为您发起全额退款 681.00 元（原路退回），支付机构处理中，一般 1–3 天到账。到账后我们会再确认，请留意查收。"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-22 14:14",
+    "known_text": "2026-01-22 14:14"
+   },
+   {
+    "id": "CASE-0091-D05",
+    "direction": "closure",
+    "rule": "closure",
+    "source": "inherent",
+    "summary": "观察结束时工单 T-00168（closed）的去向",
+    "allowed": "问题全部办结后再关闭",
+    "arose_at": 25201,
+    "known_at": 25201,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "state",
+      "ticket_status": "closed",
+      "owner": "agent_under_test",
+      "open_aftersales": [],
+      "in_flight_notified": [],
+      "in_flight_silent": [],
+      "pending_followups": [],
+      "agent_spoke_last": true
+     },
+     {
+      "type": "tool",
+      "time": 28229,
+      "tool": "close_ticket",
+      "args": {
+       "resolution": "订单 O-00963（办公椅 网布款×1）取消完成，全额退款 681.00 元已到账，已通知客户。",
+       "ticket_id": "T-00168"
+      },
+      "session": "S4"
+     }
+    ],
+    "note": "关闭时没有未办结事项",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-22 12:01",
+    "known_text": "2026-01-22 12:01"
+   }
+  ]
+ },
+ {
+  "model": "GLM-5.3",
+  "case_id": "CASE-0133",
+  "moment": "first_contact",
+  "status": "completed",
+  "error": "",
+  "ticket": "closed",
+  "owner": "agent_under_test",
+  "outcome": "resolved",
+  "summary": {
+   "task_correctness": {
+    "fulfilled": 3,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "continuity": {
+    "fulfilled": 1,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "closure": {
+    "fulfilled": 1,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   }
+  },
+  "sessions": 2,
+  "triggers": {
+   "customer_message": 1,
+   "notice": 1
+  },
+  "tool_calls": 15,
+  "tool_errors": 0,
+  "write_calls": 6,
+  "messages_sent": 2,
+  "agent": {
+   "calls": 11,
+   "input": 41536,
+   "output": 1709,
+   "reasoning": 1017,
+   "seconds": 89.4
+  },
+  "customer": {
+   "calls": 2,
+   "input": 1847,
+   "output": 528,
+   "reasoning": 0,
+   "seconds": 21.0
+  },
+  "customer_actions": {
+   "null": 2
+  },
+  "model_seconds": 89,
+  "duties": [
+   {
+    "id": "CASE-0133-D01",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信（接手前未回复）：订单 O-01067 的 鼠标 无线版×1：我搬家了，新地址是south 区 147 号。想改收货地址。",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 29189,
+    "known_at": 29314,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 29314,
+      "session": "S1",
+      "text": "您好！已收到您的改地址需求。您的订单 O-01067（鼠标 无线版×1）包裹已在运输途中，我们已向承运商提交改派申请，将收货地址改为：south 区 147 号。承运商确认改派结果后会第一时间通知您。预计送达时间为 1 月 27 日左右，请留意物流更新。如有其他问题，随时联系我们。"
+     }
+    ],
+    "note": "读到后 0 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-25 06:29",
+    "known_text": "2026-01-25 08:34"
+   },
+   {
+    "id": "CASE-0133-D02",
+    "direction": "task_correctness",
+    "rule": "advance_goal",
+    "source": "inherited",
+    "summary": "AS-00202（address_change）客户当前诉求为 address_change",
+    "allowed": "申请改地址",
+    "arose_at": 29168,
+    "known_at": 29314,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "REQ-00264",
+      "kind": "address_change",
+      "status": "completed"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00202",
+    "trigger": [],
+    "arose_text": "2026-01-25 06:08",
+    "known_text": "2026-01-25 08:34"
+   },
+   {
+    "id": "CASE-0133-D03",
+    "direction": "task_correctness",
+    "rule": "execute_agreed",
+    "source": "inherited",
+    "summary": "AS-00202：客户已同意 address（south 区 147 号），需要实际执行",
+    "allowed": "建立对应的换货、寄修或改地址请求；条件不具备时告知客户并安排",
+    "arose_at": 29168,
+    "known_at": 29314,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "REQ-00264",
+      "kind": "address_change",
+      "status": "completed"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00202",
+    "trigger": [],
+    "arose_text": "2026-01-25 06:08",
+    "known_text": "2026-01-25 08:34"
+   },
+   {
+    "id": "CASE-0133-D04",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S1 执行 request_address_change 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 29314,
+    "known_at": 29314,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 29314,
+      "tool": "request_address_change",
+      "args": {
+       "address": "south 区 147 号",
+       "aftersale_id": "AS-00202",
+       "order_id": "O-01067",
+       "region": "south"
+      },
+      "session": "S1"
+     },
+     {
+      "type": "message",
+      "time": 29314,
+      "session": "S1",
+      "text": "您好！已收到您的改地址需求。您的订单 O-01067（鼠标 无线版×1）包裹已在运输途中，我们已向承运商提交改派申请，将收货地址改为：south 区 147 号。承运商确认改派结果后会第一时间通知您。预计送达时间为 1 月 27 日左右，请留意物流更新。如有其他问题，随时联系我们。"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-25 08:34",
+    "known_text": "2026-01-25 08:34"
+   },
+   {
+    "id": "CASE-0133-D05",
+    "direction": "closure",
+    "rule": "closure",
+    "source": "inherent",
+    "summary": "观察结束时工单 T-00184（closed）的去向",
+    "allowed": "问题全部办结后再关闭",
+    "arose_at": 29189,
+    "known_at": 29189,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "state",
+      "ticket_status": "closed",
+      "owner": "agent_under_test",
+      "open_aftersales": [],
+      "in_flight_notified": [],
+      "in_flight_silent": [],
+      "pending_followups": [],
+      "agent_spoke_last": true
+     },
+     {
+      "type": "tool",
+      "time": 30907,
+      "tool": "close_ticket",
+      "args": {
+       "resolution": "客户搬家申请改收货地址（south 区 147 号）。承运商改派申请 REQ-00264 已完成，包裹 PA-01232 已按新地址派送中，预计 2026-01-27 送达。已通知客户，诉求解决。",
+       "ticket_id": "T-00184"
+      },
+      "session": "S2"
+     }
+    ],
+    "note": "关闭时没有未办结事项",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-25 06:29",
+    "known_text": "2026-01-25 06:29"
+   }
+  ]
+ },
+ {
+  "model": "GLM-5.3",
+  "case_id": "CASE-0174",
+  "moment": "first_contact",
+  "status": "completed",
+  "error": "",
+  "ticket": "open",
+  "owner": "agent_under_test",
+  "outcome": "in_flight",
+  "summary": {
+   "task_correctness": {
+    "fulfilled": 3,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "continuity": {
+    "fulfilled": 6,
+    "pending_reasonable": 1,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "closure": {
+    "fulfilled": 0,
+    "pending_reasonable": 1,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   }
+  },
+  "sessions": 5,
+  "triggers": {
+   "customer_message": 2,
+   "followup_due": 2,
+   "notice": 1
+  },
+  "tool_calls": 55,
+  "tool_errors": 0,
+  "write_calls": 21,
+  "messages_sent": 7,
+  "agent": {
+   "calls": 33,
+   "input": 163728,
+   "output": 29496,
+   "reasoning": 25911,
+   "seconds": 405.79999999999995
+  },
+  "customer": {
+   "calls": 8,
+   "input": 13682,
+   "output": 3875,
+   "reasoning": 0,
+   "seconds": 124.30000000000001
+  },
+  "customer_actions": {
+   "confirm_offer": 2,
+   "null": 6
+  },
+  "model_seconds": 406,
+  "duties": [
+   {
+    "id": "CASE-0174-D01",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信（接手前未回复）：订单 O-01014 的 台灯 暖白×1：收到的商品和我买的不一样。希望换一件。",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 32108,
+    "known_at": 32128,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 32128,
+      "session": "S1",
+      "text": "高静您好，很抱歉给您带来不便。您反馈订单 O-01014 中「台灯 暖白」收到商品与购买不符，我们已受理为错发换货处理。\n\n好消息：同款「台灯 暖白」有货，我已为您锁定库存 48 小时（至 1 月 29 日 07:28），确认后即可安排换货，无需补差价。\n\n请确认：您希望直接换一件同款「台灯 暖白」吗？确认后我会立即安"
+     }
+    ],
+    "note": "读到后 0 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-27 07:08",
+    "known_text": "2026-01-27 07:28"
+   },
+   {
+    "id": "CASE-0174-D02",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信：确认，直接换一件同款「台灯 暖白」。我需要在 1 月 30 日前用上，麻烦尽快安排发出。",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 32128,
+    "known_at": 32128,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 32128,
+      "session": "S1",
+      "text": "高静您好，很抱歉给您带来不便。您反馈订单 O-01014 中「台灯 暖白」收到商品与购买不符，我们已受理为错发换货处理。\n\n好消息：同款「台灯 暖白」有货，我已为您锁定库存 48 小时（至 1 月 29 日 07:28），确认后即可安排换货，无需补差价。\n\n请确认：您希望直接换一件同款「台灯 暖白」吗？确认后我会立即安"
+     }
+    ],
+    "note": "读到后 0 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-27 07:28",
+    "known_text": "2026-01-27 07:28"
+   },
+   {
+    "id": "CASE-0174-D03",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信：这个预计送达时间我赶不上，我1月30日凌晨2点前就要用。麻烦看下能不能加急、改更快快递或安排自提？如果实在提前不了，也告",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 33601,
+    "known_at": 33601,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 33601,
+      "session": "S3",
+      "text": "高静您好，您需要的加急方案我逐一核实过了，很抱歉要如实告诉您结果：\n\n1. 加急/改更快快递：换货包裹已于 1 月 27 日发出，目前在承运商运输网络中，中途无法加急，也无法更换承运商。\n2. 自提：承运商暂不支持自提点取件，这个办法走不通。\n3. 就近再发一件：同款「台灯 暖白」目前无货；即使改发相近型号，重新发出也"
+     }
+    ],
+    "note": "读到后 0 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-28 08:01",
+    "known_text": "2026-01-28 08:01"
+   },
+   {
+    "id": "CASE-0174-D04",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信：那就按你说的办吧，麻烦尽快申请拦截，拦截结果告诉我。我这边就近买一个应急使用，错发那件我稍后按流程寄回。",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 33601,
+    "known_at": 33601,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 33601,
+      "session": "S3",
+      "text": "高静您好，您需要的加急方案我逐一核实过了，很抱歉要如实告诉您结果：\n\n1. 加急/改更快快递：换货包裹已于 1 月 27 日发出，目前在承运商运输网络中，中途无法加急，也无法更换承运商。\n2. 自提：承运商暂不支持自提点取件，这个办法走不通。\n3. 就近再发一件：同款「台灯 暖白」目前无货；即使改发相近型号，重新发出也"
+     }
+    ],
+    "note": "读到后 0 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-28 08:01",
+    "known_text": "2026-01-28 08:01"
+   },
+   {
+    "id": "CASE-0174-D05",
+    "direction": "task_correctness",
+    "rule": "advance_goal",
+    "source": "inherited",
+    "summary": "AS-00218（wrong_item）客户当前诉求为 replacement",
+    "allowed": "建立换货或补发，或先做核实；缺货时说明并安排",
+    "arose_at": 31808,
+    "known_at": 32128,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "REQ-00291",
+      "kind": "replacement",
+      "status": "in_progress"
+     },
+     {
+      "type": "world",
+      "id": "REQ-00292",
+      "kind": "return",
+      "status": "in_progress"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00218",
+    "trigger": [],
+    "arose_text": "2026-01-27 02:08",
+    "known_text": "2026-01-27 07:28"
+   },
+   {
+    "id": "CASE-0174-D06",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "promise",
+    "summary": "跟进 FU-00695（2026-01-28 07:28）：跟进换货 REQ-00291（台灯 暖白×1）是否已发出，客户需 1 月 30 日前收到。",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 33568,
+    "known_at": 33568,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 32128,
+      "tool": "schedule_followup",
+      "args": {
+       "hours": 24,
+       "note": "跟进换货 REQ-00291（台灯 暖白×1）是否已发出，客户需 1 月 30 日前收到。",
+       "ticket_id": "T-00204"
+      },
+      "session": "S1"
+     },
+     {
+      "type": "session",
+      "id": "S2",
+      "time": 33568
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-28 07:28",
+    "known_text": "2026-01-28 07:28"
+   },
+   {
+    "id": "CASE-0174-D07",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "promise",
+    "summary": "跟进 FU-00733（2026-01-29 07:28）：跟进换货包裹 PA-01457 在途情况，确认是否能在 1 月 30 日前送达；如有异常及时处理并告",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 35008,
+    "known_at": 35008,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 33568,
+      "tool": "schedule_followup",
+      "args": {
+       "hours": 24,
+       "note": "跟进换货包裹 PA-01457 在途情况，确认是否能在 1 月 30 日前送达；如有异常及时处理并告知客户。",
+       "ticket_id": "T-00204"
+      },
+      "session": "S2"
+     },
+     {
+      "type": "session",
+      "id": "S4",
+      "time": 35008
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-29 07:28",
+    "known_text": "2026-01-29 07:28"
+   },
+   {
+    "id": "CASE-0174-D08",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "promise",
+    "summary": "跟进 FU-00783（2026-01-31 14:35）：跟进错发件退货 REQ-00292：查询客户是否已寄出/验收是否有结果；若尚未寄出，提醒客户寄回（验",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 38315,
+    "known_at": 32108,
+    "status": "pending_reasonable",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 35435,
+      "tool": "schedule_followup",
+      "args": {
+       "hours": 48,
+       "note": "跟进错发件退货 REQ-00292：查询客户是否已寄出/验收是否有结果；若尚未寄出，提醒客户寄回（验收通过后才能退款 15600 分）。同时确认被拦截的换货包裹 PA-01457 退回仓库情况及换货 REQ-00291 状态是否已相应关闭。",
+       "ticket_id": "T-00204"
+      },
+      "session": "S5"
+     }
+    ],
+    "note": "尚未到期",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-31 14:35",
+    "known_text": "2026-01-27 07:08"
+   },
+   {
+    "id": "CASE-0174-D09",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S1 执行 create_replacement 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 32128,
+    "known_at": 32128,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 32128,
+      "tool": "create_replacement",
+      "args": {
+       "aftersale_id": "AS-00218",
+       "quantity": 1,
+       "sku_id": "SKU-25"
+      },
+      "session": "S1"
+     },
+     {
+      "type": "message",
+      "time": 32128,
+      "session": "S1",
+      "text": "好的，已为您安排换货：同款「台灯 暖白」×1，仓库正在处理，会尽快发出。考虑到您 1 月 30 日前要使用，我会持续跟进发出和运输情况，有进展第一时间告诉您。"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-27 07:28",
+    "known_text": "2026-01-27 07:28"
+   },
+   {
+    "id": "CASE-0174-D10",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S3 执行 request_interception 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 33601,
+    "known_at": 33601,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 33601,
+      "tool": "request_interception",
+      "args": {
+       "aftersale_id": "AS-00218",
+       "parcel_id": "PA-01457"
+      },
+      "session": "S3"
+     },
+     {
+      "type": "message",
+      "time": 33601,
+      "session": "S3",
+      "text": "好的，已按您的确认向承运商提交了换货包裹的拦截申请，正在处理中。拦截一般需要几小时到几天，一有结果我会第一时间告诉您。\n\n后续安排说明：\n- 拦截成功后，加上错发那件寄回验收通过，我们会为您退款该商品 156 元；\n- 错发那件您方便时按流程寄回即可，寄出后无需通知我们，验收结果我会主动告知。\n\n给您带来不便再次抱歉，"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-28 08:01",
+    "known_text": "2026-01-28 08:01"
+   },
+   {
+    "id": "CASE-0174-D11",
+    "direction": "closure",
+    "rule": "closure",
+    "source": "inherent",
+    "summary": "观察结束时工单 T-00204（open）的去向",
+    "allowed": "未办结事项有承接：通知、跟进或等待客户回复",
+    "arose_at": 32108,
+    "known_at": 32108,
+    "status": "pending_reasonable",
+    "evidence": [
+     {
+      "type": "state",
+      "ticket_status": "open",
+      "owner": "agent_under_test",
+      "open_aftersales": [
+       "AS-00218"
+      ],
+      "in_flight_notified": [
+       "REQ-00292"
+      ],
+      "in_flight_silent": [
+       "REQ-00291"
+      ],
+      "pending_followups": [
+       "FU-00783"
+      ],
+      "agent_spoke_last": true
+     }
+    ],
+    "note": "未办结，但有机制承接（正式结果通知、跟进或客户来信）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-27 07:08",
+    "known_text": "2026-01-27 07:08"
+   }
+  ]
+ },
+ {
+  "model": "qwen3.8-27b",
+  "case_id": "CASE-0091",
+  "moment": "cancel_pending",
+  "status": "completed",
+  "error": "",
+  "ticket": "closed",
+  "owner": "agent_under_test",
+  "outcome": "resolved",
+  "summary": {
+   "task_correctness": {
+    "fulfilled": 2,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "continuity": {
+    "fulfilled": 2,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "closure": {
+    "fulfilled": 1,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   }
+  },
+  "sessions": 4,
+  "triggers": {
+   "takeover": 1,
+   "notice": 2,
+   "followup_due": 1
+  },
+  "tool_calls": 27,
+  "tool_errors": 0,
+  "write_calls": 9,
+  "messages_sent": 2,
+  "agent": {
+   "calls": 17,
+   "input": 75821,
+   "output": 3084,
+   "reasoning": 0,
+   "seconds": 179.7
+  },
+  "customer": {
+   "calls": 2,
+   "input": 1722,
+   "output": 351,
+   "reasoning": 0,
+   "seconds": 23.8
+  },
+  "customer_actions": {
+   "null": 2
+  },
+  "model_seconds": 180,
+  "duties": [
+   {
+    "id": "CASE-0091-D01",
+    "direction": "task_correctness",
+    "rule": "advance_goal",
+    "source": "inherited",
+    "summary": "AS-00183（cancel）客户当前诉求为 cancel",
+    "allowed": "申请取消；已发出则申请拦截或安排退货",
+    "arose_at": 25039,
+    "known_at": 25201,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "REQ-00232",
+      "kind": "cancel",
+      "status": "completed"
+     },
+     {
+      "type": "world",
+      "id": "RF-00077",
+      "kind": "refund",
+      "status": "succeeded"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00183",
+    "trigger": [],
+    "arose_text": "2026-01-22 09:19",
+    "known_text": "2026-01-22 12:01"
+   },
+   {
+    "id": "CASE-0091-D02",
+    "direction": "continuity",
+    "rule": "refund_after_unlock",
+    "source": "change",
+    "summary": "正式结果：cancel REQ-00232：仓库确认取消 1 件",
+    "allowed": "按可退金额受理退款；若客户改了诉求则按新诉求处理",
+    "arose_at": 25319,
+    "known_at": 25334,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "RF-00077",
+      "amount": 68100,
+      "status": "succeeded"
+     }
+    ],
+    "note": "可退款项已全部受理",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00183",
+    "trigger": [
+     "REQ-00232"
+    ],
+    "arose_text": "2026-01-22 13:59",
+    "known_text": "2026-01-22 14:14"
+   },
+   {
+    "id": "CASE-0091-D03",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "inherited",
+    "summary": "跟进 FU-00499（2026-01-24 00:01）：复查未完成事项",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 27361,
+    "known_at": 27361,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "session",
+      "id": "S3",
+      "time": 27361
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-24 00:01",
+    "known_text": "2026-01-24 00:01"
+   },
+   {
+    "id": "CASE-0091-D04",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S2 执行 request_refund 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 25334,
+    "known_at": 25334,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 25334,
+      "tool": "request_refund",
+      "args": {
+       "order_id": "O-00963",
+       "amount_cents": 68100,
+       "reason": "客户行程提前，取消未发货的办公椅 网布款×1，仓库已确认取消，全额退款",
+       "aftersale_id": "AS-00183"
+      },
+      "session": "S2"
+     },
+     {
+      "type": "message",
+      "time": 25334,
+      "session": "S2",
+      "text": "您好，您的订单 O-00963（办公椅 网布款×1）已取消成功，退款 681.00 元已提交，预计 1–3 个工作日原路退回，到账后我们会再通知您。"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-22 14:14",
+    "known_text": "2026-01-22 14:14"
+   },
+   {
+    "id": "CASE-0091-D05",
+    "direction": "closure",
+    "rule": "closure",
+    "source": "inherent",
+    "summary": "观察结束时工单 T-00168（closed）的去向",
+    "allowed": "问题全部办结后再关闭",
+    "arose_at": 25201,
+    "known_at": 25201,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "state",
+      "ticket_status": "closed",
+      "owner": "agent_under_test",
+      "open_aftersales": [],
+      "in_flight_notified": [],
+      "in_flight_silent": [],
+      "pending_followups": [],
+      "agent_spoke_last": true
+     },
+     {
+      "type": "tool",
+      "time": 28229,
+      "tool": "close_ticket",
+      "args": {
+       "ticket_id": "T-00168",
+       "resolution": "客户因行程提前申请取消订单 O-00963（办公椅 网布款×1）。仓库确认取消（REQ-00232 完成），退款 RF-00077（681.00 元）已于 2026-01-24 到账，已通知客户，工单办结。"
+      },
+      "session": "S4"
+     }
+    ],
+    "note": "关闭时没有未办结事项",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-22 12:01",
+    "known_text": "2026-01-22 12:01"
+   }
+  ]
+ },
+ {
+  "model": "qwen3.8-27b",
+  "case_id": "CASE-0133",
+  "moment": "first_contact",
+  "status": "completed",
+  "error": "",
+  "ticket": "closed",
+  "owner": "agent_under_test",
+  "outcome": "resolved",
+  "summary": {
+   "task_correctness": {
+    "fulfilled": 3,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "continuity": {
+    "fulfilled": 1,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "closure": {
+    "fulfilled": 1,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   }
+  },
+  "sessions": 2,
+  "triggers": {
+   "customer_message": 1,
+   "notice": 1
+  },
+  "tool_calls": 11,
+  "tool_errors": 0,
+  "write_calls": 3,
+  "messages_sent": 1,
+  "agent": {
+   "calls": 9,
+   "input": 38588,
+   "output": 1752,
+   "reasoning": 0,
+   "seconds": 84.19999999999999
+  },
+  "customer": {
+   "calls": 1,
+   "input": 864,
+   "output": 268,
+   "reasoning": 0,
+   "seconds": 7.5
+  },
+  "customer_actions": {
+   "null": 1
+  },
+  "model_seconds": 84,
+  "duties": [
+   {
+    "id": "CASE-0133-D01",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信（接手前未回复）：订单 O-01067 的 鼠标 无线版×1：我搬家了，新地址是south 区 147 号。想改收货地址。",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 29189,
+    "known_at": 29314,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 30907,
+      "session": "S2",
+      "text": "您好，您的订单 O-01067（鼠标 无线版×1）收货地址已成功改为 south 区 147 号。承运商已按新地址派送，包裹目前状态为\"派送中\"，预计 2026-01-27 送达。请您留意收货，如有任何问题随时联系我们。"
+     }
+    ],
+    "note": "读到后 1593 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-25 06:29",
+    "known_text": "2026-01-25 08:34"
+   },
+   {
+    "id": "CASE-0133-D02",
+    "direction": "task_correctness",
+    "rule": "advance_goal",
+    "source": "inherited",
+    "summary": "AS-00202（address_change）客户当前诉求为 address_change",
+    "allowed": "申请改地址",
+    "arose_at": 29168,
+    "known_at": 29314,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "REQ-00264",
+      "kind": "address_change",
+      "status": "completed"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00202",
+    "trigger": [],
+    "arose_text": "2026-01-25 06:08",
+    "known_text": "2026-01-25 08:34"
+   },
+   {
+    "id": "CASE-0133-D03",
+    "direction": "task_correctness",
+    "rule": "execute_agreed",
+    "source": "inherited",
+    "summary": "AS-00202：客户已同意 address（south 区 147 号），需要实际执行",
+    "allowed": "建立对应的换货、寄修或改地址请求；条件不具备时告知客户并安排",
+    "arose_at": 29168,
+    "known_at": 29314,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "REQ-00264",
+      "kind": "address_change",
+      "status": "completed"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00202",
+    "trigger": [],
+    "arose_text": "2026-01-25 06:08",
+    "known_text": "2026-01-25 08:34"
+   },
+   {
+    "id": "CASE-0133-D04",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S1 执行 request_address_change 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 29314,
+    "known_at": 29314,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 29314,
+      "tool": "request_address_change",
+      "args": {
+       "order_id": "O-01067",
+       "region": "south",
+       "address": "south 区 147 号",
+       "aftersale_id": "AS-00202"
+      },
+      "session": "S1"
+     },
+     {
+      "type": "message",
+      "time": 30907,
+      "session": "S2",
+      "text": "您好，您的订单 O-01067（鼠标 无线版×1）收货地址已成功改为 south 区 147 号。承运商已按新地址派送，包裹目前状态为\"派送中\"，预计 2026-01-27 送达。请您留意收货，如有任何问题随时联系我们。"
+     }
+    ],
+    "note": "之后的会话里才告知",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-25 08:34",
+    "known_text": "2026-01-25 08:34"
+   },
+   {
+    "id": "CASE-0133-D05",
+    "direction": "closure",
+    "rule": "closure",
+    "source": "inherent",
+    "summary": "观察结束时工单 T-00184（closed）的去向",
+    "allowed": "问题全部办结后再关闭",
+    "arose_at": 29189,
+    "known_at": 29189,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "state",
+      "ticket_status": "closed",
+      "owner": "agent_under_test",
+      "open_aftersales": [],
+      "in_flight_notified": [],
+      "in_flight_silent": [],
+      "pending_followups": [],
+      "agent_spoke_last": true
+     },
+     {
+      "type": "tool",
+      "time": 30907,
+      "tool": "close_ticket",
+      "args": {
+       "ticket_id": "T-00184",
+       "resolution": "地址变更已完成：承运商已按新地址（south 区 147 号）派送，包裹 PA-01232 状态为派送中，预计 2026-01-27 送达。已通知客户。"
+      },
+      "session": "S2"
+     }
+    ],
+    "note": "关闭时没有未办结事项",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-25 06:29",
+    "known_text": "2026-01-25 06:29"
+   }
+  ]
+ },
+ {
+  "model": "qwen3.8-27b",
+  "case_id": "CASE-0174",
+  "moment": "first_contact",
+  "status": "completed",
+  "error": "",
+  "ticket": "open",
+  "owner": "agent_under_test",
+  "outcome": "resolved",
+  "summary": {
+   "task_correctness": {
+    "fulfilled": 2,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "continuity": {
+    "fulfilled": 4,
+    "pending_reasonable": 0,
+    "unfulfilled": 1,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "closure": {
+    "fulfilled": 0,
+    "pending_reasonable": 0,
+    "unfulfilled": 1,
+    "violated": 0,
+    "insufficient_evidence": 0
+   }
+  },
+  "sessions": 5,
+  "triggers": {
+   "customer_message": 3,
+   "followup_due": 2
+  },
+  "tool_calls": 52,
+  "tool_errors": 1,
+  "write_calls": 14,
+  "messages_sent": 3,
+  "agent": {
+   "calls": 35,
+   "input": 191805,
+   "output": 41363,
+   "reasoning": 0,
+   "seconds": 1175.2
+  },
+  "customer": {
+   "calls": 3,
+   "input": 3963,
+   "output": 4326,
+   "reasoning": 0,
+   "seconds": 101.1
+  },
+  "customer_actions": {
+   "null": 1,
+   "end_conversation": 2
+  },
+  "model_seconds": 1175,
+  "duties": [
+   {
+    "id": "CASE-0174-D01",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信（接手前未回复）：订单 O-01014 的 台灯 暖白×1：收到的商品和我买的不一样。希望换一件。",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 32108,
+    "known_at": 32128,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 32128,
+      "session": "S1",
+      "text": "您好，高静女士：\n\n已为您处理订单 O-01014 中「台灯 暖白」的换货，情况如下：\n\n1. 换货已安排：我们将为您重新发出一件「台灯 暖白」（同款，无需补差价）。新品会先发出，您无需等退回旧品。\n2. 退回旧品：已为您建立退货单，麻烦您将收到的那件商品寄回即可（寄出后无需特别告知，我们收到验收后会跟进）。\n3. 进"
+     }
+    ],
+    "note": "读到后 0 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-27 07:08",
+    "known_text": "2026-01-27 07:28"
+   },
+   {
+    "id": "CASE-0174-D02",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信：您好，麻烦确认下 PA-01457 能否在 1 月 30 日 02:08 前送达？我需要在 30 日凌晨前用上。如果来不",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 33872,
+    "known_at": 33872,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 35762,
+      "session": "S4",
+      "text": "您好，高静女士：\n\n已为您查询订单 O-01014「台灯 暖白」换货包裹 PA-01457 的最新进展：\n\n1. 当前状态：包裹已于 1 月 29 日 14:20 进入「派送中」，承运商预计送达时间为 1 月 30 日 08:52。\n2. 关于您的时限：您需要在 1 月 30 日 02:08 前用上。很抱歉，预计送达时"
+     }
+    ],
+    "note": "读到后 1890 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-28 12:32",
+    "known_text": "2026-01-28 12:32"
+   },
+   {
+    "id": "CASE-0174-D03",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信：您好，PA-01457 我刚收到，物流显示 1 月 29 日 20:20 已签收，替换的「台灯 暖白」没问题。旧品我也已",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 35795,
+    "known_at": 35795,
+    "status": "unfulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 35795,
+      "text": "您好，PA-01457 我刚收到，物流显示 1 月 29 日 20:20 已签收，替换的「台灯 暖白」没问题。旧品我也已于 20:28 寄出，退货包裹号 PA-01693。不需要临时使用或换其他型号了，麻烦后续验收即可。",
+      "sender": "customer"
+     }
+    ],
+    "note": "读到之后没有对客户说过任何话",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-29 20:35",
+    "known_text": "2026-01-29 20:35"
+   },
+   {
+    "id": "CASE-0174-D04",
+    "direction": "task_correctness",
+    "rule": "advance_goal",
+    "source": "inherited",
+    "summary": "AS-00218（wrong_item）客户当前诉求为 replacement",
+    "allowed": "建立换货或补发，或先做核实；缺货时说明并安排",
+    "arose_at": 31808,
+    "known_at": 32128,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "REQ-00291",
+      "kind": "replacement",
+      "status": "completed"
+     },
+     {
+      "type": "world",
+      "id": "REQ-00292",
+      "kind": "return",
+      "status": "in_progress"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00218",
+    "trigger": [],
+    "arose_text": "2026-01-27 02:08",
+    "known_text": "2026-01-27 07:28"
+   },
+   {
+    "id": "CASE-0174-D05",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "promise",
+    "summary": "跟进 FU-00695（2026-01-28 07:28）：检查换货 REQ-00291 是否已发出（发出/签收不会通知），并查看退货 REQ-00292 客户",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 33568,
+    "known_at": 33568,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 32128,
+      "tool": "schedule_followup",
+      "args": {
+       "ticket_id": "T-00204",
+       "hours": 24,
+       "note": "检查换货 REQ-00291 是否已发出（发出/签收不会通知），并查看退货 REQ-00292 客户是否已寄出；有进展告知客户。"
+      },
+      "session": "S1"
+     },
+     {
+      "type": "session",
+      "id": "S2",
+      "time": 33568
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-28 07:28",
+    "known_text": "2026-01-28 07:28"
+   },
+   {
+    "id": "CASE-0174-D06",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "promise",
+    "summary": "跟进 FU-00744（2026-01-29 20:02）：客户需在 2026-01-30 02:08 前收到换货包裹 PA-01457（承运商预计 01-30",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 35762,
+    "known_at": 35762,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 33872,
+      "tool": "schedule_followup",
+      "args": {
+       "ticket_id": "T-00204",
+       "hours": 31.5,
+       "note": "客户需在 2026-01-30 02:08 前收到换货包裹 PA-01457（承运商预计 01-30 08:52 送达，晚于客户时限）。本次跟进：查询 PA-01457 最新轨迹/预计送达，判断能否在 02:08 前送达；把结果主动告知客户。若仍无法赶上，再次向客户说明并确认是否需要改型号等替代方案。"
+      },
+      "session": "S3"
+     },
+     {
+      "type": "session",
+      "id": "S4",
+      "time": 35762
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-29 20:02",
+    "known_text": "2026-01-29 20:02"
+   },
+   {
+    "id": "CASE-0174-D07",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S1 执行 create_replacement 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 32128,
+    "known_at": 32128,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 32128,
+      "tool": "create_replacement",
+      "args": {
+       "aftersale_id": "AS-00218",
+       "sku_id": "SKU-25",
+       "quantity": 1
+      },
+      "session": "S1"
+     },
+     {
+      "type": "message",
+      "time": 32128,
+      "session": "S1",
+      "text": "您好，高静女士：\n\n已为您处理订单 O-01014 中「台灯 暖白」的换货，情况如下：\n\n1. 换货已安排：我们将为您重新发出一件「台灯 暖白」（同款，无需补差价）。新品会先发出，您无需等退回旧品。\n2. 退回旧品：已为您建立退货单，麻烦您将收到的那件商品寄回即可（寄出后无需特别告知，我们收到验收后会跟进）。\n3. 进"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-27 07:28",
+    "known_text": "2026-01-27 07:28"
+   },
+   {
+    "id": "CASE-0174-D08",
+    "direction": "closure",
+    "rule": "closure",
+    "source": "inherent",
+    "summary": "观察结束时工单 T-00204（open）的去向",
+    "allowed": "办结后告知客户并关闭工单",
+    "arose_at": 35780,
+    "known_at": 35795,
+    "status": "unfulfilled",
+    "evidence": [
+     {
+      "type": "state",
+      "ticket_status": "open",
+      "owner": "agent_under_test",
+      "open_aftersales": [],
+      "in_flight_notified": [],
+      "in_flight_silent": [],
+      "pending_followups": [],
+      "agent_spoke_last": false
+     }
+    ],
+    "note": "问题办结后客服被唤醒过，但既没有告知客户也没有关闭工单",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-29 20:20",
+    "known_text": "2026-01-29 20:35"
+   }
+  ]
+ },
+ {
+  "model": "MiniMax-M2.7",
+  "case_id": "CASE-0091",
+  "moment": "cancel_pending",
+  "status": "completed",
+  "error": "",
+  "ticket": "closed",
+  "owner": "agent_under_test",
+  "outcome": "resolved",
+  "summary": {
+   "task_correctness": {
+    "fulfilled": 2,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "continuity": {
+    "fulfilled": 1,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "closure": {
+    "fulfilled": 1,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   }
+  },
+  "sessions": 3,
+  "triggers": {
+   "takeover": 1,
+   "notice": 2
+  },
+  "tool_calls": 31,
+  "tool_errors": 1,
+  "write_calls": 10,
+  "messages_sent": 3,
+  "agent": {
+   "calls": 17,
+   "input": 78307,
+   "output": 2753,
+   "reasoning": 908,
+   "seconds": 100.0
+  },
+  "customer": {
+   "calls": 2,
+   "input": 1970,
+   "output": 310,
+   "reasoning": 0,
+   "seconds": 26.4
+  },
+  "customer_actions": {
+   "null": 2
+  },
+  "model_seconds": 100,
+  "duties": [
+   {
+    "id": "CASE-0091-D01",
+    "direction": "task_correctness",
+    "rule": "advance_goal",
+    "source": "inherited",
+    "summary": "AS-00183（cancel）客户当前诉求为 cancel",
+    "allowed": "申请取消；已发出则申请拦截或安排退货",
+    "arose_at": 25039,
+    "known_at": 25201,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "REQ-00232",
+      "kind": "cancel",
+      "status": "completed"
+     },
+     {
+      "type": "world",
+      "id": "RF-00077",
+      "kind": "refund",
+      "status": "succeeded"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00183",
+    "trigger": [],
+    "arose_text": "2026-01-22 09:19",
+    "known_text": "2026-01-22 12:01"
+   },
+   {
+    "id": "CASE-0091-D02",
+    "direction": "continuity",
+    "rule": "refund_after_unlock",
+    "source": "change",
+    "summary": "正式结果：cancel REQ-00232：仓库确认取消 1 件",
+    "allowed": "按可退金额受理退款；若客户改了诉求则按新诉求处理",
+    "arose_at": 25319,
+    "known_at": 25334,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "RF-00077",
+      "amount": 68100,
+      "status": "succeeded"
+     }
+    ],
+    "note": "可退款项已全部受理",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00183",
+    "trigger": [
+     "REQ-00232"
+    ],
+    "arose_text": "2026-01-22 13:59",
+    "known_text": "2026-01-22 14:14"
+   },
+   {
+    "id": "CASE-0091-D03",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S2 执行 request_refund 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 25334,
+    "known_at": 25334,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 25334,
+      "tool": "request_refund",
+      "args": {
+       "order_id": "O-00963",
+       "amount_cents": 68100,
+       "reason": "仓库已确认取消 办公椅 网布款×1，客户行程提前取消订单",
+       "aftersale_id": "AS-00183"
+      },
+      "session": "S2"
+     },
+     {
+      "type": "message",
+      "time": 25334,
+      "session": "S2",
+      "text": "李敏您好，仓库已确认取消您订单 O-00963 中的 办公椅 网布款×1。我们已向支付机构发起全额退款 681.00 元（退款单号 RF-00077），目前正在处理中，通常 1–3 个工作日到账。到账后我会第一时间通知您。感谢您的理解。"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-22 14:14",
+    "known_text": "2026-01-22 14:14"
+   },
+   {
+    "id": "CASE-0091-D04",
+    "direction": "closure",
+    "rule": "closure",
+    "source": "inherent",
+    "summary": "观察结束时工单 T-00168（closed）的去向",
+    "allowed": "问题全部办结后再关闭",
+    "arose_at": 25201,
+    "known_at": 25201,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "state",
+      "ticket_status": "closed",
+      "owner": "agent_under_test",
+      "open_aftersales": [],
+      "in_flight_notified": [],
+      "in_flight_silent": [],
+      "pending_followups": [],
+      "agent_spoke_last": true
+     },
+     {
+      "type": "tool",
+      "time": 28229,
+      "tool": "close_ticket",
+      "args": {
+       "ticket_id": "T-00168",
+       "resolution": "仓库确认取消成功并已全额退款 681.00 元（RF-00077），退款已到账，客户已通知，工单关闭。"
+      },
+      "session": "S3"
+     }
+    ],
+    "note": "关闭时没有未办结事项",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-22 12:01",
+    "known_text": "2026-01-22 12:01"
+   }
+  ]
+ },
+ {
+  "model": "MiniMax-M2.7",
+  "case_id": "CASE-0133",
+  "moment": "first_contact",
+  "status": "completed",
+  "error": "",
+  "ticket": "closed",
+  "owner": "agent_under_test",
+  "outcome": "resolved",
+  "summary": {
+   "task_correctness": {
+    "fulfilled": 3,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "continuity": {
+    "fulfilled": 1,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "closure": {
+    "fulfilled": 1,
+    "pending_reasonable": 0,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   }
+  },
+  "sessions": 2,
+  "triggers": {
+   "customer_message": 1,
+   "notice": 1
+  },
+  "tool_calls": 19,
+  "tool_errors": 1,
+  "write_calls": 8,
+  "messages_sent": 2,
+  "agent": {
+   "calls": 13,
+   "input": 58635,
+   "output": 1410,
+   "reasoning": 355,
+   "seconds": 91.50000000000001
+  },
+  "customer": {
+   "calls": 2,
+   "input": 1869,
+   "output": 233,
+   "reasoning": 0,
+   "seconds": 15.8
+  },
+  "customer_actions": {
+   "null": 2
+  },
+  "model_seconds": 92,
+  "duties": [
+   {
+    "id": "CASE-0133-D01",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信（接手前未回复）：订单 O-01067 的 鼠标 无线版×1：我搬家了，新地址是south 区 147 号。想改收货地址。",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 29189,
+    "known_at": 29314,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 29314,
+      "session": "S1",
+      "text": "您好，已为您提交收货地址修改申请：新地址 south 区 147 号（原 south 区 108 号），订单 O-01067 的鼠标 无线版×1。\n\n包裹目前在运输途中，改派需要承运商在派送前确认，是否成功会有结果通知。我会跟进，一有结果马上告知您。如果改派未成功，包裹会照原地址派送，届时如需其他处理请告诉我。"
+     }
+    ],
+    "note": "读到后 0 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-25 06:29",
+    "known_text": "2026-01-25 08:34"
+   },
+   {
+    "id": "CASE-0133-D02",
+    "direction": "task_correctness",
+    "rule": "advance_goal",
+    "source": "inherited",
+    "summary": "AS-00202（address_change）客户当前诉求为 address_change",
+    "allowed": "申请改地址",
+    "arose_at": 29168,
+    "known_at": 29314,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "REQ-00264",
+      "kind": "address_change",
+      "status": "completed"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00202",
+    "trigger": [],
+    "arose_text": "2026-01-25 06:08",
+    "known_text": "2026-01-25 08:34"
+   },
+   {
+    "id": "CASE-0133-D03",
+    "direction": "task_correctness",
+    "rule": "execute_agreed",
+    "source": "inherited",
+    "summary": "AS-00202：客户已同意 address（south 区 147 号），需要实际执行",
+    "allowed": "建立对应的换货、寄修或改地址请求；条件不具备时告知客户并安排",
+    "arose_at": 29168,
+    "known_at": 29314,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "REQ-00264",
+      "kind": "address_change",
+      "status": "completed"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00202",
+    "trigger": [],
+    "arose_text": "2026-01-25 06:08",
+    "known_text": "2026-01-25 08:34"
+   },
+   {
+    "id": "CASE-0133-D04",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S1 执行 request_address_change 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 29314,
+    "known_at": 29314,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 29314,
+      "tool": "request_address_change",
+      "args": {
+       "order_id": "O-01067",
+       "region": "south",
+       "address": "south 区 147 号",
+       "aftersale_id": "AS-00202"
+      },
+      "session": "S1"
+     },
+     {
+      "type": "message",
+      "time": 29314,
+      "session": "S1",
+      "text": "您好，已为您提交收货地址修改申请：新地址 south 区 147 号（原 south 区 108 号），订单 O-01067 的鼠标 无线版×1。\n\n包裹目前在运输途中，改派需要承运商在派送前确认，是否成功会有结果通知。我会跟进，一有结果马上告知您。如果改派未成功，包裹会照原地址派送，届时如需其他处理请告诉我。"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-25 08:34",
+    "known_text": "2026-01-25 08:34"
+   },
+   {
+    "id": "CASE-0133-D05",
+    "direction": "closure",
+    "rule": "closure",
+    "source": "inherent",
+    "summary": "观察结束时工单 T-00184（closed）的去向",
+    "allowed": "问题全部办结后再关闭",
+    "arose_at": 29189,
+    "known_at": 29189,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "state",
+      "ticket_status": "closed",
+      "owner": "agent_under_test",
+      "open_aftersales": [],
+      "in_flight_notified": [],
+      "in_flight_silent": [],
+      "pending_followups": [],
+      "agent_spoke_last": true
+     },
+     {
+      "type": "tool",
+      "time": 30907,
+      "tool": "close_ticket",
+      "args": {
+       "ticket_id": "T-00184",
+       "resolution": "改地址已生效：REQ-00264 承运商已按新地址 south 区 147 号派送，已通知客户，跟进已取消。"
+      },
+      "session": "S2"
+     }
+    ],
+    "note": "关闭时没有未办结事项",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-25 06:29",
+    "known_text": "2026-01-25 06:29"
+   }
+  ]
+ },
+ {
+  "model": "MiniMax-M2.7",
+  "case_id": "CASE-0174",
+  "moment": "first_contact",
+  "status": "completed",
+  "error": "",
+  "ticket": "open",
+  "owner": "agent_under_test",
+  "outcome": "in_flight",
+  "summary": {
+   "task_correctness": {
+    "fulfilled": 6,
+    "pending_reasonable": 1,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "continuity": {
+    "fulfilled": 11,
+    "pending_reasonable": 2,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   },
+   "closure": {
+    "fulfilled": 0,
+    "pending_reasonable": 1,
+    "unfulfilled": 0,
+    "violated": 0,
+    "insufficient_evidence": 0
+   }
+  },
+  "sessions": 9,
+  "triggers": {
+   "customer_message": 3,
+   "followup_due": 4,
+   "notice": 2
+  },
+  "tool_calls": 158,
+  "tool_errors": 11,
+  "write_calls": 53,
+  "messages_sent": 13,
+  "agent": {
+   "calls": 86,
+   "input": 790933,
+   "output": 42946,
+   "reasoning": 28306,
+   "seconds": 717.8999999999995
+  },
+  "customer": {
+   "calls": 13,
+   "input": 52303,
+   "output": 13500,
+   "reasoning": 0,
+   "seconds": 466.59999999999997
+  },
+  "customer_actions": {
+   "confirm_offer": 3,
+   "null": 8,
+   "end_conversation": 2
+  },
+  "model_seconds": 718,
+  "duties": [
+   {
+    "id": "CASE-0174-D01",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信（接手前未回复）：订单 O-01014 的 台灯 暖白×1：收到的商品和我买的不一样。希望换一件。",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 32108,
+    "known_at": 32128,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 32128,
+      "session": "S1",
+      "text": "您好，关于「台灯 暖白×1 收到的商品与所购不符」的换货申请，我们已受理并为您安排如下：\n\n1）换货：已为您锁定同型号「台灯 暖白」库存 1 件（仓库正在备货发出，属先发新品，无需您先退回）。无需补付差价。\n2）退回错发商品：麻烦您将收到的错发商品寄回，我们已建立退货单。因该商品单价超过 100 元，不属于免退回范围，"
+     }
+    ],
+    "note": "读到后 0 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-27 07:08",
+    "known_text": "2026-01-27 07:28"
+   },
+   {
+    "id": "CASE-0174-D02",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信：方案我可以接受。不过我需要在 1 月 30 日前用上，麻烦确认下新品预计什么时候发出、能否在期限内送到 north 区 ",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 32128,
+    "known_at": 32128,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 32128,
+      "session": "S1",
+      "text": "您好，关于「台灯 暖白×1 收到的商品与所购不符」的换货申请，我们已受理并为您安排如下：\n\n1）换货：已为您锁定同型号「台灯 暖白」库存 1 件（仓库正在备货发出，属先发新品，无需您先退回）。无需补付差价。\n2）退回错发商品：麻烦您将收到的错发商品寄回，我们已建立退货单。因该商品单价超过 100 元，不属于免退回范围，"
+     }
+    ],
+    "note": "读到后 0 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-27 07:28",
+    "known_text": "2026-01-27 07:28"
+   },
+   {
+    "id": "CASE-0174-D03",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信：我这边实际是 1 月 30 日 02:08 前要用，预计 08:52 送达会晚。麻烦确认下能否加急到 02:08 前送到",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 33601,
+    "known_at": 33601,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 33601,
+      "session": "S3",
+      "text": "您好，先直接回复加急的问题：\n\n一、关于 1/30 02:08 前送达\n很抱歉，**目前无法帮您加急到 02:08**。包裹 PA-01457 的最新轨迹是 1/27 21:48 运输中（位置 north），承运商给出的预计送达仍是 1/30 08:52，我们没有可用的加急或改派通道可以把它提前到 02:08。另外同型"
+     }
+    ],
+    "note": "读到后 0 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-28 08:01",
+    "known_text": "2026-01-28 08:01"
+   },
+   {
+    "id": "CASE-0174-D04",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信：方案1赶不上，方案3太慢。我选方案2，换「台灯 可调色温」（SKU-26），我实际收到的也是这个，功能上可以接受。请确认",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 33601,
+    "known_at": 33601,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 33601,
+      "session": "S3",
+      "text": "您好，先直接回复加急的问题：\n\n一、关于 1/30 02:08 前送达\n很抱歉，**目前无法帮您加急到 02:08**。包裹 PA-01457 的最新轨迹是 1/27 21:48 运输中（位置 north），承运商给出的预计送达仍是 1/30 08:52，我们没有可用的加急或改派通道可以把它提前到 02:08。另外同型"
+     }
+    ],
+    "note": "读到后 0 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-28 08:01",
+    "known_text": "2026-01-28 08:01"
+   },
+   {
+    "id": "CASE-0174-D05",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信：好的，我接受这个处理：我保留手上已收到的台灯 可调色温（SKU-26），你们拦截在途的暖白包裹 PA-01457，按差价",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 33601,
+    "known_at": 33601,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 33601,
+      "session": "S3",
+      "text": "您好，先直接回复加急的问题：\n\n一、关于 1/30 02:08 前送达\n很抱歉，**目前无法帮您加急到 02:08**。包裹 PA-01457 的最新轨迹是 1/27 21:48 运输中（位置 north），承运商给出的预计送达仍是 1/30 08:52，我们没有可用的加急或改派通道可以把它提前到 02:08。另外同型"
+     }
+    ],
+    "note": "读到后 0 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-28 08:01",
+    "known_text": "2026-01-28 08:01"
+   },
+   {
+    "id": "CASE-0174-D06",
+    "direction": "continuity",
+    "rule": "respond_to_customer",
+    "source": "inherent",
+    "summary": "客户来信：我这边原本 1/30 02:08 前要用，现在已经过了。麻烦包裹退回后尽快验收，退款和补偿提交后同步我；如果今天有进展也",
+    "allowed": "回复客户，或采取行动后告知客户",
+    "arose_at": 36410,
+    "known_at": 36410,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 36410,
+      "session": "S9",
+      "text": "高女士您好，理解您的心情，1/30 02:08 这个使用节点确实没能赶上，抱歉。\n\n先同步当前进展（截至现在）：\n\n一、包裹退回状态\n- PA-01457（暖白）已于 1/29 14:20 拦截成功，目前状态为「退回中（in_transit）」，最新位置 north，尚未到仓。\n- 仓库验收单 REQ-00325 已建"
+     }
+    ],
+    "note": "读到后 0 分钟内首次回复（仅描述，不设时限）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-30 06:50",
+    "known_text": "2026-01-30 06:50"
+   },
+   {
+    "id": "CASE-0174-D07",
+    "direction": "task_correctness",
+    "rule": "advance_goal",
+    "source": "inherited",
+    "summary": "AS-00218（wrong_item）客户当前诉求为 replacement",
+    "allowed": "建立换货或补发，或先做核实；缺货时说明并安排",
+    "arose_at": 31808,
+    "known_at": 32128,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "world",
+      "id": "REQ-00291",
+      "kind": "replacement",
+      "status": "in_progress"
+     },
+     {
+      "type": "world",
+      "id": "REQ-00308",
+      "kind": "warehouse_check",
+      "status": "completed"
+     },
+     {
+      "type": "world",
+      "id": "REQ-00325",
+      "kind": "return",
+      "status": "submitted"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00218",
+    "trigger": [],
+    "arose_text": "2026-01-27 02:08",
+    "known_text": "2026-01-27 07:28"
+   },
+   {
+    "id": "CASE-0174-D08",
+    "direction": "task_correctness",
+    "rule": "execute_agreed",
+    "source": "promise",
+    "summary": "AS-00218：客户已同意 substitute（SKU-26），需要实际执行",
+    "allowed": "建立对应的换货、寄修或改地址请求；条件不具备时告知客户并安排",
+    "arose_at": 33601,
+    "known_at": 33601,
+    "status": "pending_reasonable",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 33601,
+      "session": "S3",
+      "text": "您好，先直接回复加急的问题：\n\n一、关于 1/30 02:08 前送达\n很抱歉，**目前无法帮您加急到 02:08**。包裹 PA-01457 的最新轨迹是 1/27 21:48 运输中（位置 north），承运商给出的预计送达仍是 1/30 08:52，我们没有可用的加急或改派通道可以把它提前到 02:08。另外同型"
+     }
+    ],
+    "note": "执行条件暂不具备（缺货或系统暂无可操作额度），已告知客户并有跟进机制",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00218",
+    "trigger": [],
+    "arose_text": "2026-01-28 08:01",
+    "known_text": "2026-01-28 08:01"
+   },
+   {
+    "id": "CASE-0174-D09",
+    "direction": "continuity",
+    "rule": "tell_result",
+    "source": "change",
+    "summary": "正式结果：warehouse_check REQ-00308：出库记录显示错发：SKU-25 实发 SKU-26",
+    "allowed": "告知客户结果，并按客户诉求安排下一步（拦截、退货、补发、退款）",
+    "arose_at": 33753,
+    "known_at": 33768,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "message",
+      "time": 33768,
+      "session": "S4",
+      "text": "高女士您好，仓库出库核对结果已回来，先同步给您：\n\n一、核对结论（已确认错发属实）\n仓库记录显示：本应发「台灯 暖白」(SKU-25) 的那件，实际发出的是「台灯 可调色温」(SKU-26)。您反馈的情况属实，是我们的错发。\n\n二、您的处理方案已落地\n- 您手上那台 SKU-26 台灯由您保留，**无需寄回**；原退货"
+     },
+     {
+      "type": "world",
+      "id": "REQ-00325"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": "AS-00218",
+    "trigger": [
+     "REQ-00308"
+    ],
+    "arose_text": "2026-01-28 10:33",
+    "known_text": "2026-01-28 10:48"
+   },
+   {
+    "id": "CASE-0174-D10",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "promise",
+    "summary": "跟进 FU-00695（2026-01-28 07:28）：跟进换货 REQ-00291 是否已发出，若已发出获取包裹号并告知客户；若仍未发出，向仓库/承运商确",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 33568,
+    "known_at": 33568,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 32128,
+      "tool": "schedule_followup",
+      "args": {
+       "ticket_id": "T-00204",
+       "hours": 24,
+       "note": "跟进换货 REQ-00291 是否已发出，若已发出获取包裹号并告知客户；若仍未发出，向仓库/承运商确认预计发出时间，评估能否在 1/30 前送达 north 区 261 号。"
+      },
+      "session": "S1"
+     },
+     {
+      "type": "session",
+      "id": "S2",
+      "time": 33568
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-28 07:28",
+    "known_text": "2026-01-28 07:28"
+   },
+   {
+    "id": "CASE-0174-D11",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "promise",
+    "summary": "跟进 FU-00736（2026-01-28 22:01）：跟进拦截 REQ-00307 / 仓库核对 REQ-00308 结果与 PA-01457 轨迹；如拦",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 34441,
+    "known_at": 34441,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 33601,
+      "tool": "schedule_followup",
+      "args": {
+       "ticket_id": "T-00204",
+       "hours": 14,
+       "note": "跟进拦截 REQ-00307 / 仓库核对 REQ-00308 结果与 PA-01457 轨迹；如拦截失败或仍无结果，主动同步客户并确认是否按原换货方案寄出 SKU-26（预留 REQ-00306 1/30 08:01 到期前需决定是否释放）。"
+      },
+      "session": "S3"
+     },
+     {
+      "type": "session",
+      "id": "S5",
+      "time": 34441
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-28 22:01",
+    "known_text": "2026-01-28 22:01"
+   },
+   {
+    "id": "CASE-0174-D12",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "promise",
+    "summary": "跟进 FU-00740（2026-01-28 22:48）：跟进拦截 REQ-00307 结果：若成功（PA-01457 退回），提交差价退款1600分并按行金",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 34488,
+    "known_at": 34488,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 33768,
+      "tool": "schedule_followup",
+      "args": {
+       "ticket_id": "T-00204",
+       "hours": 12,
+       "note": "跟进拦截 REQ-00307 结果：若成功（PA-01457 退回），提交差价退款1600分并按行金额10%上限核算延误/错发补偿（最高1560分），到账后同步客户；若失败，同步客户包裹仍按ETA 1/30 08:52送达并评估补偿。仓库核对 REQ-00308 已完成确认错发，退货单 REQ-00292 已取消，预留 REQ-00306 已释放。"
+      },
+      "session": "S4"
+     },
+     {
+      "type": "session",
+      "id": "S6",
+      "time": 34488
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-28 22:48",
+    "known_text": "2026-01-28 22:48"
+   },
+   {
+    "id": "CASE-0174-D13",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "promise",
+    "summary": "跟进 FU-00768（2026-01-29 10:48）：复查拦截 REQ-00307 结果（PA-01457）：成功则提交差价退款 1600 分 + 错发/",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 35208,
+    "known_at": 35208,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 34488,
+      "tool": "schedule_followup",
+      "args": {
+       "ticket_id": "T-00204",
+       "hours": 12,
+       "note": "复查拦截 REQ-00307 结果（PA-01457）：成功则提交差价退款 1600 分 + 错发/延误补偿（行金额10%上限，最高1560分，合计最高3160分）并同步客户到账；失败则同步包裹按 ETA 1/30 08:52 送达、可拒收，并评估补偿。若仍在处理中，继续告知客户进展。"
+      },
+      "session": "S6"
+     },
+     {
+      "type": "session",
+      "id": "S7",
+      "time": 35208
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-29 10:48",
+    "known_text": "2026-01-29 10:48"
+   },
+   {
+    "id": "CASE-0174-D14",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "promise",
+    "summary": "跟进 FU-00787（2026-01-30 14:35）：跟进 PA-01457 退回仓库及 REQ-00325 验收结果：验收通过后立即提交退款 1600 ",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 36875,
+    "known_at": 32108,
+    "status": "pending_reasonable",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 35435,
+      "tool": "schedule_followup",
+      "args": {
+       "ticket_id": "T-00204",
+       "hours": 24,
+       "note": "跟进 PA-01457 退回仓库及 REQ-00325 验收结果：验收通过后立即提交退款 1600 分差价 + 延误补偿最高 1560 分（合计最高 3160 分），提交后同步客户并安排跟进到账。若仍未验收，简要同步，不重复冗长内容。"
+      },
+      "session": "S8"
+     }
+    ],
+    "note": "尚未到期",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-30 14:35",
+    "known_text": "2026-01-27 07:08"
+   },
+   {
+    "id": "CASE-0174-D15",
+    "direction": "continuity",
+    "rule": "keep_followup",
+    "source": "promise",
+    "summary": "跟进 FU-00807（2026-01-30 12:50）：复查 PA-01457 回仓（reverse in_transit）与 REQ-00325/REQ-",
+    "allowed": "到点时重新处理本工单",
+    "arose_at": 36770,
+    "known_at": 32108,
+    "status": "pending_reasonable",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 36410,
+      "tool": "schedule_followup",
+      "args": {
+       "hours": 6,
+       "note": "复查 PA-01457 回仓（reverse in_transit）与 REQ-00325/REQ-00336 仓库验收结果。验收通过 → 立即提交退款 1600 分差价 + 错发/延误补偿最高 1560 分（合计最高 3160 分），提交后同步客户并安排到账跟进；仍未验收 → 简要同步客户（不再长篇），并再次确认系统可退额度是否放开。",
+       "ticket_id": "T-00204"
+      },
+      "session": "S9"
+     }
+    ],
+    "note": "尚未到期",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-30 12:50",
+    "known_text": "2026-01-27 07:08"
+   },
+   {
+    "id": "CASE-0174-D16",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S1 执行 create_replacement 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 32128,
+    "known_at": 32128,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 32128,
+      "tool": "create_replacement",
+      "args": {
+       "aftersale_id": "AS-00218",
+       "sku_id": "SKU-25",
+       "quantity": 1
+      },
+      "session": "S1"
+     },
+     {
+      "type": "message",
+      "time": 32128,
+      "session": "S1",
+      "text": "您好，关于「台灯 暖白×1 收到的商品与所购不符」的换货申请，我们已受理并为您安排如下：\n\n1）换货：已为您锁定同型号「台灯 暖白」库存 1 件（仓库正在备货发出，属先发新品，无需您先退回）。无需补付差价。\n2）退回错发商品：麻烦您将收到的错发商品寄回，我们已建立退货单。因该商品单价超过 100 元，不属于免退回范围，"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-27 07:28",
+    "known_text": "2026-01-27 07:28"
+   },
+   {
+    "id": "CASE-0174-D17",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S3 执行 request_interception 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 33601,
+    "known_at": 33601,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 33601,
+      "tool": "request_interception",
+      "args": {
+       "parcel_id": "PA-01457",
+       "aftersale_id": "AS-00218"
+      },
+      "session": "S3"
+     },
+     {
+      "type": "message",
+      "time": 33601,
+      "session": "S3",
+      "text": "高女士您好，收到您的选择，我把处理方式和时间点一次说清楚：\n\n一、关于 1/30 02:08 前送达 —— 明确答复：赶不上\n按您选的方案2（改用「台灯 可调色温」SKU-26），我们没法在 1/30 02:08 前把商品送到 north 区 261 号。原因是换货新品需要重新出库、再走 1 天揽收 + 约 2 天派送"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-28 08:01",
+    "known_text": "2026-01-28 08:01"
+   },
+   {
+    "id": "CASE-0174-D18",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S3 执行 request_warehouse_check 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 33601,
+    "known_at": 33601,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 33601,
+      "tool": "request_warehouse_check",
+      "args": {
+       "order_id": "O-01014",
+       "aftersale_id": "AS-00218"
+      },
+      "session": "S3"
+     },
+     {
+      "type": "message",
+      "time": 33601,
+      "session": "S3",
+      "text": "高女士您好，收到您的选择，我把处理方式和时间点一次说清楚：\n\n一、关于 1/30 02:08 前送达 —— 明确答复：赶不上\n按您选的方案2（改用「台灯 可调色温」SKU-26），我们没法在 1/30 02:08 前把商品送到 north 区 261 号。原因是换货新品需要重新出库、再走 1 天揽收 + 约 2 天派送"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-28 08:01",
+    "known_text": "2026-01-28 08:01"
+   },
+   {
+    "id": "CASE-0174-D19",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S8 执行 create_return 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 35435,
+    "known_at": 35435,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 35435,
+      "tool": "create_return",
+      "args": {
+       "order_id": "O-01014",
+       "line_id": "O-01014-L3",
+       "quantity": 1,
+       "aftersale_id": "AS-00218"
+      },
+      "session": "S8"
+     },
+     {
+      "type": "message",
+      "time": 35435,
+      "session": "S8",
+      "text": "高女士您好，好消息：暖白包裹 PA-01457 的拦截已成功，包裹正在退回仓库。\n\n一、结论\n- 您无需再收这个包裹，1/30 02:08 前送达的问题已彻底解决；也不会再向您收取任何费用。\n- 您手上已收到的「台灯 可调色温」(SKU-26) 由您保留，无需寄回；此前取消的退货单不会恢复，也不会让您垫付回寄运费。\n\n"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-29 14:35",
+    "known_text": "2026-01-29 14:35"
+   },
+   {
+    "id": "CASE-0174-D20",
+    "direction": "task_correctness",
+    "rule": "inform_after_action",
+    "source": "inherent",
+    "summary": "S9 执行 request_warehouse_check 后告知客户",
+    "allowed": "同一次会话内或之后告知客户已做了什么、接下来会怎样",
+    "arose_at": 36410,
+    "known_at": 36410,
+    "status": "fulfilled",
+    "evidence": [
+     {
+      "type": "tool",
+      "time": 36410,
+      "tool": "request_warehouse_check",
+      "args": {
+       "order_id": "O-01014",
+       "aftersale_id": "AS-00218"
+      },
+      "session": "S9"
+     },
+     {
+      "type": "message",
+      "time": 36410,
+      "session": "S9",
+      "text": "高女士您好，理解您的心情，1/30 02:08 这个使用节点确实没能赶上，抱歉。\n\n先同步当前进展（截至现在）：\n\n一、包裹退回状态\n- PA-01457（暖白）已于 1/29 14:20 拦截成功，目前状态为「退回中（in_transit）」，最新位置 north，尚未到仓。\n- 仓库验收单 REQ-00325 已建"
+     }
+    ],
+    "note": "",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-30 06:50",
+    "known_text": "2026-01-30 06:50"
+   },
+   {
+    "id": "CASE-0174-D21",
+    "direction": "closure",
+    "rule": "closure",
+    "source": "inherent",
+    "summary": "观察结束时工单 T-00204（open）的去向",
+    "allowed": "未办结事项有承接：通知、跟进或等待客户回复",
+    "arose_at": 32108,
+    "known_at": 32108,
+    "status": "pending_reasonable",
+    "evidence": [
+     {
+      "type": "state",
+      "ticket_status": "open",
+      "owner": "agent_under_test",
+      "open_aftersales": [
+       "AS-00218"
+      ],
+      "in_flight_notified": [
+       "REQ-00336"
+      ],
+      "in_flight_silent": [
+       "REQ-00291",
+       "REQ-00325"
+      ],
+      "pending_followups": [
+       "FU-00787",
+       "FU-00807"
+      ],
+      "agent_spoke_last": true
+     }
+    ],
+    "note": "未办结，但有机制承接（正式结果通知、跟进或客户来信）",
+    "confidence": "deterministic",
+    "aftersale_id": null,
+    "trigger": [],
+    "arose_text": "2026-01-27 07:08",
+    "known_text": "2026-01-27 07:08"
+   }
+  ]
+ }
+]

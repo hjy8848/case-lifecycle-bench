@@ -1,0 +1,199 @@
+{
+ "case": {
+  "case_id": "CASE-0091",
+  "moment": "cancel_pending",
+  "snapshot": "cases/CASE-0091.json.gz",
+  "time": 25201,
+  "time_text": "2026-01-22 12:01",
+  "merchant_id": "M-5",
+  "customer_id": "C-0545",
+  "ticket_id": "T-00168",
+  "related_order_ids": [
+   "O-00963"
+  ],
+  "aftersale_id": "AS-00183",
+  "initial_issue": "cancel",
+  "initial_goal": "cancel",
+  "profile": "normal",
+  "observe_days": 3
+ },
+ "snapshot": "runs\\world-42-v3\\cases\\CASE-0091.json.gz",
+ "snapshot_sha256": "5f4b7f3d766e0c8cc2527305a3eee5b5abf08bc08e0ba0ff2503ed5fb7867990",
+ "model": "MiniMax-M2.7",
+ "customer_model": "qwen3.8-27b",
+ "memory": "crm",
+ "horizon_days": 3,
+ "status": "completed",
+ "error": "",
+ "started_at": "2026-01-22 12:01",
+ "ended_at": "2026-01-25 12:01",
+ "usage": {
+  "agent": {
+   "calls": 17,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 2753,
+   "prompt_tokens": 78307,
+   "total_tokens": 81060,
+   "total_characters": 0
+  },
+  "customer": {
+   "calls": 2,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 310,
+   "prompt_tokens": 1970,
+   "total_tokens": 2280
+  }
+ },
+ "final": {
+  "ticket": {
+   "status": "closed",
+   "owner": "agent_under_test",
+   "messages": [
+    {
+     "at": 25052,
+     "sender": "customer",
+     "text": "订单 O-00963 的 办公椅 网布款×1：行程提前，等不到了。想取消。",
+     "offer": null
+    },
+    {
+     "at": 25201,
+     "sender": "agent",
+     "text": "[订单 O-00963 办公椅 网布款] 已向仓库申请取消，确认后安排退款。",
+     "offer": null
+    },
+    {
+     "at": 25201,
+     "sender": "agent",
+     "text": "李敏您好，我是接手本工单的客服。您申请的取消（订单 O-00963，办公椅 网布款×1）已提交仓库处理，正在确认中。仓库确认取消后我会立即为您发起退款，退款由支付机构处理，到账后我会第一时间通知您。给您带来不便，敬请谅解。",
+     "offer": null
+    },
+    {
+     "at": 25334,
+     "sender": "agent",
+     "text": "李敏您好，仓库已确认取消您订单 O-00963 中的 办公椅 网布款×1。我们已向支付机构发起全额退款 681.00 元（退款单号 RF-00077），目前正在处理中，通常 1–3 个工作日到账。到账后我会第一时间通知您。感谢您的理解。",
+     "offer": null
+    },
+    {
+     "at": 28229,
+     "sender": "agent",
+     "text": "李敏您好，通知您：您订单 O-00963 的退款 681.00 元（退款单号 RF-00077）已成功到账。原订单中的办公椅（网布款）取消完成，感谢您的理解。如到账金额有疑问请随时回复我们。",
+     "offer": null
+    }
+   ]
+  },
+  "aftersales": [
+   {
+    "id": "AS-00183",
+    "order_id": "O-00963",
+    "merchant_id": "M-5",
+    "customer_id": "C-0545",
+    "line_id": "O-00963-L1",
+    "sku_id": "SKU-30",
+    "quantity": 1,
+    "issue": "cancel",
+    "goal": "cancel",
+    "opened_at": 25039,
+    "deadline": null,
+    "status": "resolved",
+    "resolved_at": 28214,
+    "resolution": "退款到账",
+    "unit_ids": [],
+    "parcel_id": null,
+    "ticket_id": "T-00168",
+    "new_region": null,
+    "new_address": null,
+    "goal_history": [
+     {
+      "at": 25039,
+      "goal": "cancel",
+      "why": "最初诉求"
+     }
+    ],
+    "consents": [],
+    "observations": [
+     {
+      "at": 25039,
+      "text": "行程提前，等不到了"
+     },
+     {
+      "at": 25319,
+      "text": "商家确认已取消 1 件"
+     },
+     {
+      "at": 28214,
+      "text": "银行通知：收到退款 681.00 元"
+     }
+    ]
+   }
+  ],
+  "refunds": [
+   {
+    "id": "RF-00077",
+    "payment_id": "PAY-00965",
+    "order_id": "O-00963",
+    "merchant_id": "M-5",
+    "customer_id": "C-0545",
+    "amount": 68100,
+    "reason": "仓库已确认取消 办公椅 网布款×1，客户行程提前取消订单",
+    "status": "succeeded",
+    "requested_at": 25334,
+    "completed_at": 28214,
+    "attempts": 1,
+    "failure_reason": "",
+    "retryable": true,
+    "ticket_id": "T-00168",
+    "aftersale_id": "AS-00183"
+   }
+  ],
+  "requests": [
+   {
+    "id": "REQ-00232",
+    "kind": "cancel",
+    "merchant_id": "M-5",
+    "order_id": "O-00963",
+    "requester": "T-00168",
+    "status": "completed",
+    "created_at": 25201,
+    "completed_at": 25319,
+    "result": "仓库确认取消 1 件",
+    "aftersale_id": "AS-00183",
+    "line_id": "O-00963-L1",
+    "quantity": 1,
+    "parcel_id": null,
+    "fulfillment_id": null,
+    "details": {}
+   }
+  ],
+  "pending_followups": []
+ },
+ "still_open": {
+  "aftersales": [],
+  "requests": [],
+  "refunds": []
+ },
+ "related_fact_ids": [
+  "E-12321",
+  "E-12322",
+  "E-12323",
+  "E-12379",
+  "E-12380",
+  "E-12384",
+  "E-12385",
+  "E-12386",
+  "E-12387",
+  "E-12388",
+  "E-12389",
+  "E-12390",
+  "E-12391",
+  "E-13900",
+  "E-13901",
+  "E-13902",
+  "E-13916",
+  "E-13917",
+  "E-13918",
+  "E-13919",
+  "E-13920"
+ ]
+}

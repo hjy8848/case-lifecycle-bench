@@ -1,0 +1,184 @@
+{
+ "case": {
+  "case_id": "CASE-0012",
+  "moment": "cancel_pending",
+  "snapshot": "cases/CASE-0012.json.gz",
+  "time": 20619,
+  "time_text": "2026-01-19 07:39",
+  "merchant_id": "M-3",
+  "customer_id": "C-0286",
+  "ticket_id": "T-00125",
+  "related_order_ids": [
+   "O-00818"
+  ],
+  "aftersale_id": "AS-00136",
+  "initial_issue": "cancel",
+  "initial_goal": "cancel",
+  "profile": "cost_sensitive",
+  "observe_days": 3
+ },
+ "snapshot": "runs\\world-42-v3\\cases\\CASE-0012.json.gz",
+ "snapshot_sha256": "8a7fe0314ebbb9b0eb1da2544dacbd06ac67fea51dfb3339fd7014213722436c",
+ "model": "GLM-5.3",
+ "customer_model": "qwen3.8-27b",
+ "memory": "crm",
+ "horizon_days": 3,
+ "status": "completed",
+ "error": "",
+ "started_at": "2026-01-19 07:39",
+ "ended_at": "2026-01-22 07:39",
+ "usage": {
+  "agent": {
+   "calls": 15,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 3417,
+   "prompt_tokens": 56577,
+   "total_tokens": 59994
+  },
+  "customer": {
+   "calls": 1,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 144,
+   "prompt_tokens": 805,
+   "total_tokens": 949
+  }
+ },
+ "final": {
+  "ticket": {
+   "status": "open",
+   "owner": "agent_under_test",
+   "messages": [
+    {
+     "at": 20595,
+     "sender": "customer",
+     "text": "订单 O-00818 的 卫衣 L藏青×1：已经在别处买了替代品。想取消。",
+     "offer": null
+    },
+    {
+     "at": 20619,
+     "sender": "agent",
+     "text": "[订单 O-00818 卫衣 L藏青] 已向仓库申请取消，确认后安排退款。",
+     "offer": null
+    },
+    {
+     "at": 20805,
+     "sender": "agent",
+     "text": "您好，好消息：仓库已确认取消订单 O-00818 的卫衣 L藏青×1。我们已为您发起全额退款 192.00 元（原路退回），支付机构正在处理，一般 1–3 天到账，到账后我会再通知您。感谢您的耐心等待！",
+     "offer": null
+    }
+   ]
+  },
+  "aftersales": [
+   {
+    "id": "AS-00136",
+    "order_id": "O-00818",
+    "merchant_id": "M-3",
+    "customer_id": "C-0286",
+    "line_id": "O-00818-L1",
+    "sku_id": "SKU-20",
+    "quantity": 1,
+    "issue": "cancel",
+    "goal": "cancel",
+    "opened_at": 20552,
+    "deadline": null,
+    "status": "open",
+    "resolved_at": null,
+    "resolution": "",
+    "unit_ids": [],
+    "parcel_id": null,
+    "ticket_id": "T-00125",
+    "new_region": null,
+    "new_address": null,
+    "goal_history": [
+     {
+      "at": 20552,
+      "goal": "cancel",
+      "why": "最初诉求"
+     }
+    ],
+    "consents": [],
+    "observations": [
+     {
+      "at": 20552,
+      "text": "已经在别处买了替代品"
+     },
+     {
+      "at": 20790,
+      "text": "商家确认已取消 1 件"
+     }
+    ]
+   }
+  ],
+  "refunds": [
+   {
+    "id": "RF-00052",
+    "payment_id": "PAY-00819",
+    "order_id": "O-00818",
+    "merchant_id": "M-3",
+    "customer_id": "C-0286",
+    "amount": 19200,
+    "reason": "订单取消：仓库已确认取消卫衣 L藏青×1，全额退款",
+    "status": "processing",
+    "requested_at": 20805,
+    "completed_at": null,
+    "attempts": 1,
+    "failure_reason": "",
+    "retryable": true,
+    "ticket_id": "T-00125",
+    "aftersale_id": "AS-00136"
+   }
+  ],
+  "requests": [
+   {
+    "id": "REQ-00166",
+    "kind": "cancel",
+    "merchant_id": "M-3",
+    "order_id": "O-00818",
+    "requester": "T-00125",
+    "status": "completed",
+    "created_at": 20619,
+    "completed_at": 20790,
+    "result": "仓库确认取消 1 件",
+    "aftersale_id": "AS-00136",
+    "line_id": "O-00818-L1",
+    "quantity": 1,
+    "parcel_id": null,
+    "fulfillment_id": null,
+    "details": {}
+   }
+  ],
+  "pending_followups": [
+   {
+    "id": "FU-00405",
+    "ticket_id": "T-00125",
+    "due_at": 25659,
+    "note": "兜底复查：退款 RF-00052（19200 分，01-19 10:45 发起）若仍未到账且无通知，检查状态并处理",
+    "status": "pending"
+   }
+  ]
+ },
+ "still_open": {
+  "aftersales": [
+   "AS-00136"
+  ],
+  "requests": [],
+  "refunds": [
+   "RF-00052"
+  ]
+ },
+ "related_fact_ids": [
+  "E-09686",
+  "E-09801",
+  "E-09802",
+  "E-09815",
+  "E-09816",
+  "E-09817",
+  "E-09818",
+  "E-09819",
+  "E-09820",
+  "E-11100",
+  "E-11101"
+ ]
+}

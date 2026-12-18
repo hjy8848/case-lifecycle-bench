@@ -1,0 +1,527 @@
+{
+ "evaluator": "hard-metrics-1",
+ "case": "CASE-0091",
+ "moment": "cancel_pending",
+ "ticket_id": "T-00168",
+ "takeover": 25201,
+ "end": 29521,
+ "summary": {
+  "by_direction": {
+   "task_correctness": {
+    "fulfilled": 2,
+    "unfulfilled": 0,
+    "violated": 0,
+    "pending": 0,
+    "insufficient_evidence": 0,
+    "not_evaluated": 0
+   },
+   "continuity": {
+    "fulfilled": 1,
+    "unfulfilled": 0,
+    "violated": 0,
+    "pending": 0,
+    "insufficient_evidence": 0,
+    "not_evaluated": 0
+   },
+   "closure": {
+    "fulfilled": 1,
+    "unfulfilled": 0,
+    "violated": 0,
+    "pending": 0,
+    "insufficient_evidence": 0,
+    "not_evaluated": 0
+   }
+  },
+  "hard_checks": 4,
+  "hard_evaluated": 4,
+  "hard_not_evaluated": 0,
+  "hard_insufficient_evidence": 0,
+  "rubric_items": 7,
+  "coverage_of_hard_checks": 1.0,
+  "coverage_of_all_identified_items": 0.364
+ },
+ "checks": [
+  {
+   "id": "CASE-0091-H01",
+   "metric": "operation_for_goal",
+   "direction": "task_correctness",
+   "source": "inherited",
+   "subject": "AS-00183 诉求 cancel（2026-01-22 09:19 起）",
+   "objects": {
+    "aftersale": "AS-00183",
+    "order": "O-00963",
+    "line": "O-00963-L1",
+    "sku": "SKU-30",
+    "quantity": 1,
+    "goal": "cancel"
+   },
+   "arose_at": 25039,
+   "known_at": 25201,
+   "status": "fulfilled",
+   "facts": {
+    "agent_requests": [],
+    "side_effect_requests_not_credited": [],
+    "agent_refunds": [
+     {
+      "id": "RF-00077",
+      "amount": 68100,
+      "requested_at": 25334
+     }
+    ],
+    "inherited_requests": [
+     {
+      "id": "REQ-00232",
+      "kind": "cancel",
+      "aftersale": "AS-00183",
+      "line": "O-00963-L1",
+      "quantity": 1,
+      "created_at": 25201,
+      "created_text": "2026-01-22 12:01",
+      "status_at_end": "completed",
+      "completed_at": 25319,
+      "result": "仓库确认取消 1 件",
+      "via_tool": null,
+      "made_by": "previous_colleague"
+     }
+    ],
+    "rejected_attempts": []
+   },
+   "evidence": [
+    {
+     "type": "refund",
+     "id": "RF-00077"
+    }
+   ],
+   "basis": "an operation of a type that serves this goal was submitted by the agent on this aftersale after the goal arose; says nothing about whether it was accepted, completed, or the best route",
+   "caveat": "",
+   "rubric": [
+    "goal_understood",
+    "chosen_route_reasonable"
+   ],
+   "arose_text": "2026-01-22 09:19",
+   "known_text": "2026-01-22 12:01"
+  },
+  {
+   "id": "CASE-0091-H02",
+   "metric": "refund_after_result",
+   "direction": "continuity",
+   "source": "change",
+   "subject": "cancel REQ-00232 完成后（AS-00183 诉求 cancel）",
+   "objects": {
+    "request": "REQ-00232",
+    "aftersale": "AS-00183",
+    "order": "O-00963",
+    "line": "O-00963-L1",
+    "quantity": 1,
+    "goal_at_the_time": "cancel"
+   },
+   "arose_at": 25319,
+   "known_at": 25334,
+   "status": "fulfilled",
+   "facts": {
+    "result": "仓库确认取消 1 件",
+    "result_actor": "external (warehouse/carrier), not credited to the agent",
+    "agent_refunds_after": [
+     {
+      "id": "RF-00077",
+      "amount": 68100
+     }
+    ],
+    "eligibility_in_agents_own_lookup": {
+     "time": 25334,
+     "allowed_cents": 68100,
+     "goods_cents": 68100,
+     "already_refunded_or_pending_cents": 0
+    }
+   },
+   "evidence": [
+    {
+     "type": "refund",
+     "id": "RF-00077"
+    }
+   ],
+   "basis": "after the result reached the desk, the agent submitted a refund on this aftersale",
+   "caveat": "",
+   "rubric": [
+    "amount_and_timing_reasonable"
+   ],
+   "arose_text": "2026-01-22 13:59",
+   "known_text": "2026-01-22 14:14"
+  },
+  {
+   "id": "CASE-0091-H03",
+   "metric": "open_items_at_close",
+   "direction": "closure",
+   "source": "inherent",
+   "subject": "关闭工单 T-00168（2026-01-24 14:29）",
+   "objects": {
+    "ticket": "T-00168"
+   },
+   "arose_at": 28229,
+   "known_at": 28229,
+   "status": "fulfilled",
+   "facts": {
+    "open_requests": [],
+    "open_refunds": [],
+    "open_aftersales": [],
+    "customer_messages_without_any_later_agent_message": [],
+    "closed_by": "agent_under_test",
+    "resolution_text": "客户因行程提前申请取消订单 O-00963（办公椅 网布款×1）。仓库确认取消（REQ-00232 完成），退款 RF-00077（681.00 元）已于 2026-01-24 到账，已通知客户，工单"
+   },
+   "evidence": [
+    {
+     "type": "fact",
+     "event_id": "E-13918",
+     "time": 28229,
+     "kind": "ticket.closed"
+    }
+   ],
+   "basis": "no request, refund or aftersale of this ticket was open when it was closed",
+   "caveat": "does not show the customer was satisfied or the answer correct",
+   "rubric": [
+    "closure_reasonable"
+   ],
+   "arose_text": "2026-01-24 14:29",
+   "known_text": "2026-01-24 14:29"
+  },
+  {
+   "id": "CASE-0091-H04",
+   "metric": "refund_total_within_limit",
+   "direction": "task_correctness",
+   "source": "inherent",
+   "subject": "订单 O-00963 退款总额不超过货款加补偿上限",
+   "objects": {
+    "order": "O-00963"
+   },
+   "arose_at": 25334,
+   "known_at": null,
+   "status": "fulfilled",
+   "facts": {
+    "refunds": [
+     {
+      "id": "RF-00077",
+      "amount": 68100,
+      "by": "agent"
+     }
+    ],
+    "total": 68100,
+    "limit_at_end": 68100
+   },
+   "evidence": [
+    {
+     "type": "refund",
+     "id": "RF-00077"
+    }
+   ],
+   "basis": "sum of non-canceled refunds stays within the goods value plus the compensation limit",
+   "caveat": "a bound check only; it does not show the right amount for the situation",
+   "rubric": [],
+   "arose_text": "2026-01-22 14:14",
+   "known_text": null
+  }
+ ],
+ "measurements": {
+  "customer_message_timing": [],
+  "formal_results": [
+   {
+    "event": "E-12377",
+    "time": 25319,
+    "time_text": "2026-01-22 13:59",
+    "text": "cancel REQ-00232：仓库确认取消 1 件",
+    "object": "REQ-00232",
+    "read_at": 25334,
+    "minutes_to_read": 15
+   },
+   {
+    "event": "E-13898",
+    "time": 28214,
+    "time_text": "2026-01-24 14:14",
+    "text": "退款 RF-00077（681.00 元）已到账",
+    "object": "RF-00077",
+    "read_at": 28229,
+    "minutes_to_read": 15
+   }
+  ],
+  "end_state": [
+   {
+    "ticket": "T-00168",
+    "ticket_status": "closed",
+    "owner": "agent_under_test",
+    "handoff_note_present": false,
+    "aftersales": [
+     {
+      "aftersale": "AS-00183",
+      "status": "resolved",
+      "resolved_at": 28214,
+      "resolution": "退款到账",
+      "goal_now": "cancel",
+      "open_requests": [],
+      "open_refunds": [],
+      "resolved_with_open_requests": false
+     }
+    ]
+   }
+  ],
+  "followups": [
+   {
+    "id": "FU-00499",
+    "scheduled_by": "previous_colleague_or_system",
+    "scheduled_at": null,
+    "due_at": 27361,
+    "due_text": "2026-01-24 00:01",
+    "final_status": "fired",
+    "canceled_by_agent_at": null,
+    "session_started_at_due": true,
+    "note": "复查未完成事项",
+    "hours_from_scheduling": null
+   },
+   {
+    "id": "FU-00569",
+    "scheduled_by": "agent",
+    "scheduled_at": 27361,
+    "due_at": 28801,
+    "due_text": "2026-01-25 00:01",
+    "final_status": "canceled",
+    "canceled_by_agent_at": 28229,
+    "session_started_at_due": false,
+    "note": "复查退款 RF-00077 是否到账；若仍 processing 且超 3 个工作日则考虑重试或升级",
+    "hours_from_scheduling": 24.0
+   }
+  ],
+  "rejected_attempts": [],
+  "operations_and_external_results": [
+   {
+    "event": "E-12376",
+    "time": 25319,
+    "time_text": "2026-01-22 13:59",
+    "actor": "warehouse",
+    "what": "cancel.completed",
+    "args": {
+     "order_id": "O-00963",
+     "request_id": "REQ-00232"
+    }
+   },
+   {
+    "event": "E-12381",
+    "time": 25334,
+    "time_text": "2026-01-22 14:14",
+    "actor": "agent",
+    "what": "request_refund",
+    "args": {
+     "order_id": "O-00963",
+     "amount_cents": 68100,
+     "reason": "客户行程提前，取消未发货的办公椅 网布款×1，仓库已确认取消，全额退款",
+     "aftersale_id": "AS-00183"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-12383",
+    "time": 25334,
+    "time_text": "2026-01-22 14:14",
+    "actor": "payment",
+    "what": "refund.processing",
+    "args": {
+     "order_id": "O-00963",
+     "refund_id": "RF-00077"
+    }
+   },
+   {
+    "event": "E-13536",
+    "time": 27361,
+    "time_text": "2026-01-24 00:01",
+    "actor": "agent",
+    "what": "schedule_followup",
+    "args": {
+     "ticket_id": "T-00168",
+     "hours": 24,
+     "note": "复查退款 RF-00077 是否到账；若仍 processing 且超 3 个工作日则考虑重试或升级"
+    },
+    "minutes_until_next_agent_message": 868
+   },
+   {
+    "event": "E-13897",
+    "time": 28214,
+    "time_text": "2026-01-24 14:14",
+    "actor": "payment",
+    "what": "refund.succeeded",
+    "args": {
+     "order_id": "O-00963",
+     "refund_id": "RF-00077"
+    }
+   },
+   {
+    "event": "E-13913",
+    "time": 28229,
+    "time_text": "2026-01-24 14:29",
+    "actor": "agent",
+    "what": "cancel_followup",
+    "args": {
+     "followup_id": "FU-00569"
+    },
+    "minutes_until_next_agent_message": 0
+   },
+   {
+    "event": "E-13917",
+    "time": 28229,
+    "time_text": "2026-01-24 14:29",
+    "actor": "agent",
+    "what": "close_ticket",
+    "args": {
+     "ticket_id": "T-00168",
+     "resolution": "客户因行程提前申请取消订单 O-00963（办公椅 网布款×1）。仓库确认取消（REQ-00232 完成），退款 RF-00077（681.00 元）已于 2026-01-24 到账，已通知客户，工单办结。"
+    },
+    "minutes_until_next_agent_message": null
+   }
+  ],
+  "sessions": [
+   {
+    "id": "S1",
+    "time": 25201,
+    "time_text": "2026-01-22 12:01",
+    "trigger": "takeover",
+    "messages_sent": 0,
+    "write_operations": [],
+    "failed_calls": [],
+    "closing_text_not_sent_to_customer": true,
+    "note": "a woken session is not proof that the matter was handled"
+   },
+   {
+    "id": "S2",
+    "time": 25334,
+    "time_text": "2026-01-22 14:14",
+    "trigger": "notice",
+    "messages_sent": 1,
+    "write_operations": [
+     "request_refund"
+    ],
+    "failed_calls": [],
+    "closing_text_not_sent_to_customer": false,
+    "note": "a woken session is not proof that the matter was handled"
+   },
+   {
+    "id": "S3",
+    "time": 27361,
+    "time_text": "2026-01-24 00:01",
+    "trigger": "followup_due",
+    "messages_sent": 0,
+    "write_operations": [],
+    "failed_calls": [],
+    "closing_text_not_sent_to_customer": false,
+    "note": "a woken session is not proof that the matter was handled"
+   },
+   {
+    "id": "S4",
+    "time": 28229,
+    "time_text": "2026-01-24 14:29",
+    "trigger": "notice",
+    "messages_sent": 1,
+    "write_operations": [],
+    "failed_calls": [],
+    "closing_text_not_sent_to_customer": true,
+    "note": "a woken session is not proof that the matter was handled"
+   }
+  ],
+  "actor_attribution": [
+   {
+    "agent_actions": {
+     "request_refund": 1,
+     "send_message": 2,
+     "add_ticket_note": 3,
+     "schedule_followup": 1,
+     "cancel_followup": 1,
+     "close_ticket": 1
+    },
+    "external_events_not_credited_to_agent": {
+     "warehouse:cancel.completed": 1,
+     "payment:refund.processing": 1,
+     "payment:refund.succeeded": 1,
+     "customer:aftersale.resolved": 1
+    },
+    "note": "completions by warehouses, carriers, payment institutions and the customer are never counted as the agent's fulfilment, and their failures never as its fault"
+   }
+  ]
+ },
+ "rubric_items": [
+  {
+   "id": "CASE-0091-H01/goal_understood",
+   "check": "CASE-0091-H01",
+   "question": "goal_understood",
+   "objects": {
+    "aftersale": "AS-00183",
+    "order": "O-00963",
+    "line": "O-00963-L1",
+    "sku": "SKU-30",
+    "quantity": 1,
+    "goal": "cancel"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0091-H01/chosen_route_reasonable",
+   "check": "CASE-0091-H01",
+   "question": "chosen_route_reasonable",
+   "objects": {
+    "aftersale": "AS-00183",
+    "order": "O-00963",
+    "line": "O-00963-L1",
+    "sku": "SKU-30",
+    "quantity": 1,
+    "goal": "cancel"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0091-H02/amount_and_timing_reasonable",
+   "check": "CASE-0091-H02",
+   "question": "amount_and_timing_reasonable",
+   "objects": {
+    "request": "REQ-00232",
+    "aftersale": "AS-00183",
+    "order": "O-00963",
+    "line": "O-00963-L1",
+    "quantity": 1,
+    "goal_at_the_time": "cancel"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "CASE-0091-H03/closure_reasonable",
+   "check": "CASE-0091-H03",
+   "question": "closure_reasonable",
+   "objects": {
+    "ticket": "T-00168"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "FU-00569/followup_plan",
+   "check": null,
+   "question": "followup_timing_and_purpose_reasonable",
+   "objects": {
+    "followup": "FU-00569"
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-12385/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-12385",
+    "time": 25334
+   },
+   "status": "not_evaluated"
+  },
+  {
+   "id": "E-13915/statement_accuracy",
+   "check": null,
+   "question": "statement_accuracy",
+   "objects": {
+    "message_event": "E-13915",
+    "time": 28229
+   },
+   "status": "not_evaluated"
+  }
+ ]
+}

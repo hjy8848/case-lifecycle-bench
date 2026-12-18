@@ -5,7 +5,7 @@ __pycache__/
 .venv/
 .env
 .env.*
-runs/
+/runs/
 world_explorer/node_modules/
 world_explorer/dist/
 *.egg-info/
