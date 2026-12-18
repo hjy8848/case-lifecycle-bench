@@ -78,8 +78,8 @@ def test_fork_is_independent(month):
 def sampled(tmp_path_factory):
     run = tmp_path_factory.mktemp("run")
     world = create_world(config(150), seed=5)
-    sampler = Sampler(run, max_snapshots=8)
-    world.before_event.append(sampler)
+    sampler = Sampler(run, max_snapshots=20, per_moment=4)
+    world.after_event.append(sampler)
     world.advance(12 * DAY)
     world.save(run / "world.json")
     sampler.write_index()
@@ -88,7 +88,7 @@ def sampled(tmp_path_factory):
 
 def test_cases_are_captured_before_anyone_answered(sampled):
     run, sampler = sampled
-    row = next(r for r in sampler.rows if r["snapshot"])
+    row = next(r for r in sampler.rows if r["snapshot"] and r["moment"] == "first_contact")
     world = World.load(run / row["snapshot"])
     ticket = world.s.tickets[row["ticket_id"]]
     assert not [m for m in ticket.messages if m.sender == "agent"]

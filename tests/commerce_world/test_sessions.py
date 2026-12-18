@@ -33,11 +33,13 @@ def test_a_reply_to_a_notification_wakes_the_desk_and_is_read(market):
     goodbye = json.dumps({"message": "please refund me", "action": {"type": "end_conversation"}})
     session = AgentSession(agent, "m", Scripted({"content": goodbye}), "u", ticket.id, lambda *a, **k: None)
     market.world.agent_hook = session
+    market.world.customer_hook = session.customer_reads
 
     ticket.notices.append(support.Observation(at=market.world.now, text="warehouse answered"))
     session(market.world, ticket, "notice")
     assert session.read == 1
-    market.run(hours=3)
+    assert [m.sender for m in ticket.messages] == ["customer", "agent"]  # nothing is written before it is read
+    market.run(hours=10)
 
     assert len(agent.seen) == 3
     assert json.loads(agent.seen[-1][-1]["content"])["customer_message"] == "please refund me"

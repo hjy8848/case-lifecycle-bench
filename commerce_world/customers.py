@@ -331,10 +331,17 @@ def _follow_open_cases(world: World, customer: Customer, rng) -> None:
         if ticket is None:
             continue
         waiting_for_goods = case.goal in ("replacement", "reshipment", "repair")
-        if case.deadline and world.now > case.deadline and waiting_for_goods and ticket.owner != "agent_under_test":
+        just_late = waiting_for_goods and case.deadline and case.deadline < world.now <= case.deadline + DAY
+        if ticket.owner == "agent_under_test" and world.customer_hook:
+            # The occasion arises here; whether to write, and what, is up to the simulated customer.
+            if just_late:
+                world.customer_hook(world, ticket, "你原本需要用上商品的日期刚刚过去，东西还没拿到")
+            elif ticket.messages and world.now - ticket.messages[-1].at > 4 * DAY:
+                world.customer_hook(world, ticket, "这件事还没办完，而你已经四天多没有收到任何消息")
+        elif case.deadline and world.now > case.deadline and waiting_for_goods and ticket.owner != "agent_under_test":
             aftersales.change_goal(world, case, "refund", "超过了需要使用的时间")
             support.customer_message(world, case, "时间上来不及了，不想再等，改成退款吧。")
-        elif case.deadline and case.deadline < world.now <= case.deadline + DAY and waiting_for_goods:
+        elif just_late:
             support.customer_message(world, case, "原本需要使用的日期已经过了，现在还没拿到，怎么处理？")
         elif world.now - ticket.updated_at > 4 * DAY:
             support.customer_message(world, case, "这个问题还没解决，请问现在进展如何？")
@@ -355,12 +362,15 @@ def _follow_open_cases(world: World, customer: Customer, rng) -> None:
 
 @on("customer.read_message")
 def read_message(world: World, ticket_id: str, index: int) -> None:
-    """How a background customer answers an offer. The customer of an agent-owned ticket is played
-    by the customer model instead."""
+    """The customer gets round to reading what support wrote. A background customer only answers
+    offers; the customer of an agent-owned ticket is played by the customer model."""
     ticket = world.s.tickets[ticket_id]
-    message = ticket.messages[index]
-    offer = message.offer
-    if not offer or (ticket.owner == "agent_under_test" and not world.scripted_customer):
+    if ticket.owner == "agent_under_test" and not world.scripted_customer:
+        if world.customer_hook:
+            world.customer_hook(world, ticket, "")
+        return
+    offer = ticket.messages[index].offer
+    if not offer:
         return
     if offer["kind"] == "ship_reminder":
         if world.rng("reminder", ticket.id, index).random() < 0.5:

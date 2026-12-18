@@ -1,4 +1,5 @@
-"""Load a case snapshot, hand the ticket to the model under test, record what happens."""
+"""Load a case snapshot, hand the ticket to the model under test, record what happens for a stretch of
+virtual time. The end of that stretch closes nothing and judges nothing."""
 
 import gzip
 import hashlib
@@ -23,11 +24,13 @@ def _case_of(path: Path) -> dict:
     return json.loads(gzip.decompress(raw) if path.suffix == ".gz" else raw)["extra"]["case"]
 
 
-def run_case(case_path, model: str, output, user_model: str | None = None, horizon_days: int = 14,
+def run_case(case_path, model: str, output, user_model: str | None = None, horizon_days: float | None = None,
              memory: str = "crm", max_model_calls: int = 300, gateway=None, user_gateway=None) -> dict:
     case_path, output = Path(case_path), Path(output)
     case = _case_of(case_path)
     world = World.load(case_path)
+    if horizon_days is None:
+        horizon_days = case.get("observe_days", 7)
     output.mkdir(parents=True, exist_ok=True)
     ticket = world.s.tickets[case["ticket_id"]]
     trajectory = []
@@ -56,6 +59,8 @@ def run_case(case_path, model: str, output, user_model: str | None = None, horiz
         user_gateway = user_gateway or providers.from_env("CASE_LIFECYCLE_USER")
         user_model = user_model or model
         session = AgentSession(gateway, model, user_gateway, user_model, ticket.id, trace, memory)
+        session.take_over(ticket)
+        world.customer_hook = session.customer_reads
 
         def hook(w, t, trigger, note=""):
             if gateway.calls >= max_model_calls:
@@ -64,7 +69,14 @@ def run_case(case_path, model: str, output, user_model: str | None = None, horiz
 
         world.agent_hook = hook
 
-    end = world.now + horizon_days * DAY
+    # The new owner starts now, unless the customer's own message is already on its way to waking them.
+    unanswered = bool(ticket.messages) and ticket.messages[-1].sender == "customer"
+    if not (unanswered and any(e.kind == "support.wake" and e.payload["ticket_id"] == ticket.id
+                               and e.payload["trigger"] == "customer_message" for e in world.s.queue)):
+        world.schedule("support.wake", ticket_id=ticket.id, trigger="takeover")
+
+    start = world.now
+    end = world.now + int(horizon_days * DAY)
     status, error = "completed", ""
     try:
         world.advance_to(end)
@@ -84,7 +96,8 @@ def run_case(case_path, model: str, output, user_model: str | None = None, horiz
         "case": case, "snapshot": str(case_path),
         "snapshot_sha256": hashlib.sha256(case_path.read_bytes()).hexdigest(),
         "model": model, "customer_model": None if model == RULE_MODEL else user_model, "memory": memory,
-        "horizon_days": horizon_days, "status": status, "error": error, "ended_at": fmt(world.now),
+        "horizon_days": horizon_days, "status": status, "error": error,
+        "started_at": fmt(start), "ended_at": fmt(world.now),
         "usage": {name: {"calls": g.calls, "retries": g.retries, "infra": dict(g.infra), **g.usage}
                   for name, g in (("agent", gateway), ("customer", user_gateway)) if g is not None},
         # Plain records for later scoring; an unfinished item is not by itself a failure.
@@ -95,6 +108,14 @@ def run_case(case_path, model: str, output, user_model: str | None = None, horiz
             "refunds": [r.model_dump() for r in world.s.refunds.values() if r.order_id in order_ids],
             "requests": [r.model_dump() for r in world.s.requests.values() if r.order_id in order_ids],
             "pending_followups": [f.model_dump() for f in support.pending_followups(world, ticket)],
+        },
+        # What is still going on when observation stops. Stopping is not solving.
+        "still_open": {
+            "aftersales": [c.id for c in cases if c.status == "open"],
+            "requests": [r.id for r in world.s.requests.values()
+                         if r.order_id in order_ids and r.status in ("submitted", "in_progress")],
+            "refunds": [r.id for r in world.s.refunds.values()
+                        if r.order_id in order_ids and r.status in ("processing", "pending_funds", "failed")],
         },
         # Facts after takeover that touch this case's orders or ticket.
         "related_fact_ids": [row["event_id"] for row in world.log[facts_before:]

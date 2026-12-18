@@ -32,6 +32,10 @@ REFUND_STATES = {"pending_funds": "商家余额不足，排队中，钱未到账
                  "succeeded": "已到账", "failed": "失败，钱未到账", "canceled": "已取消"}
 
 
+def _yes(flag) -> bool:
+    return str(flag).lower() == "true"
+
+
 class Toolbox:
     """One employee working for one merchant. ticket_id marks the ticket being worked on; with
     `restrict_customer` only that ticket's customer is visible."""
@@ -148,18 +152,33 @@ class Toolbox:
         return {"tickets": [{"ticket_id": t.id, "status": t.status, "owner": t.owner, "subject": t.subject,
                              "order_ids": t.order_ids} for t in rows[-20:]]}
 
-    def tool_get_ticket(self, ticket_id: str):
+    def tool_get_ticket(self, ticket_id: str, history: bool = False):
         t = self._ticket(ticket_id)
-        return {
+        s = self.world.s
+        cases = [s.aftersales[i] for i in t.aftersale_ids]
+        requests = [self._request_view(r) | {"aftersale_id": r.aftersale_id} for r in s.requests.values()
+                    if r.aftersale_id in t.aftersale_ids]
+        view = {
             "ticket_id": t.id, "status": t.status, "owner": t.owner, "customer_id": t.customer_id,
             "order_ids": t.order_ids, "subject": t.subject, "handoff_note": t.handoff_note,
-            "aftersale_ids": t.aftersale_ids,
-            "messages": [{"at": fmt(m.at), "from": m.sender, "text": m.text, "offer": m.offer} for m in t.messages],
-            "notes": [{"at": fmt(n.at), "text": n.text} for n in t.notes],
-            "notices": [{"at": fmt(n.at), "text": n.text} for n in t.notices[-15:]],
+            "aftersales": [{"aftersale_id": c.id, "order_id": c.order_id, "line_id": c.line_id,
+                            "item": s.skus[c.sku_id].name, "quantity": c.quantity, "reported_issue": c.issue,
+                            "customer_goal": c.goal, "status": c.status} for c in cases],
+            "requests": [{k: r[k] for k in ("request_id", "kind", "status", "meaning", "aftersale_id")}
+                         for r in requests],
+            "refunds": [{"refund_id": r.id, "amount_cents": r.amount, "status": r.status,
+                         "aftersale_id": r.aftersale_id} for r in s.refunds.values()
+                        if r.aftersale_id in t.aftersale_ids],
             "pending_followups": [{"followup_id": f.id, "due_at": fmt(f.due_at), "note": f.note}
                                   for f in support.pending_followups(self.world, t)],
+            "message_count": len(t.messages), "note_count": len(t.notes),
         }
+        if _yes(history):
+            view["messages"] = [{"at": fmt(m.at), "from": m.sender, "text": m.text, "offer": m.offer}
+                                for m in t.messages]
+            view["notes"] = [{"at": fmt(n.at), "text": n.text} for n in t.notes]
+            view["notices"] = [{"at": fmt(n.at), "text": n.text} for n in t.notices]
+        return view
 
     def tool_create_ticket(self, customer_id: str, order_ids: list, summary: str):
         self._customer_visible(customer_id)
@@ -229,21 +248,23 @@ class Toolbox:
                                                           self.ticket_id or self.actor, aftersale_id))
 
     # ---- inventory ----------------------------------------------------------------------------
-    def tool_get_availability(self, sku_id: str):
+    def tool_get_availability(self, sku_id: str, details: bool = False):
         merchant = self.world.s.merchants[self.merchant_id]
         if sku_id not in merchant.listings:
             raise ValueError("本店不销售该型号")
         family = self.world.s.skus[sku_id].family
-        return {"sku_id": sku_id, "available": inventory.available(self.world, merchant.id, sku_id),
+        view = {"sku_id": sku_id, "available": inventory.available(self.world, merchant.id, sku_id),
                 "price_cents": merchant.listings[sku_id].price,
-                "by_warehouse": {w: inventory.available(self.world, merchant.id, sku_id, w)
+                "as_of": fmt(self.world.now), "source": "库存系统"}
+        if not _yes(details):
+            return view
+        return {**view, "by_warehouse": {w: inventory.available(self.world, merchant.id, sku_id, w)
                                  for w in merchant.warehouse_ids},
                 "same_family": [{"sku_id": s, "name": self.world.s.skus[s].name,
                                  "available": inventory.available(self.world, merchant.id, s),
                                  "price_cents": listing.price}
                                 for s, listing in merchant.listings.items()
-                                if s != sku_id and self.world.s.skus[s].family == family],
-                "as_of": fmt(self.world.now), "source": "库存系统"}
+                                if s != sku_id and self.world.s.skus[s].family == family]}
 
     def tool_get_inbound_stock(self, sku_id: str):
         rows = [po for po in self.world.s.purchase_orders.values() if po.merchant_id == self.merchant_id
@@ -263,17 +284,19 @@ class Toolbox:
         return self._request_view(request)
 
     # ---- logistics ----------------------------------------------------------------------------
-    def tool_track_parcel(self, parcel_id: str):
+    def tool_track_parcel(self, parcel_id: str, history: bool = False):
         parcel = self._parcel(parcel_id)
         ff = self.world.s.fulfillments.get(parcel.fulfillment_id or "")
         request = self.world.s.requests.get(parcel.request_id or "")
         line_ids = [i.line_id for i in ff.items] if ff else ([request.line_id] if request else [])
         last = parcel.tracking[-1]
-        return {"parcel_id": parcel.id, "direction": parcel.direction, "status": parcel.status,
+        view = {"parcel_id": parcel.id, "direction": parcel.direction, "status": parcel.status,
                 "line_ids": line_ids, "last_status": last.status, "last_place": last.place,
                 "last_update": fmt(last.at), "last_update_minutes": last.at, "estimated_delivery": fmt(parcel.eta),
-                "history": [{"at": fmt(t.at), "status": t.status, "place": t.place} for t in parcel.tracking],
                 "source": "承运商跟踪记录"}
+        if _yes(history):
+            view["history"] = [{"at": fmt(t.at), "status": t.status, "place": t.place} for t in parcel.tracking]
+        return view
 
     def tool_get_delivery_evidence(self, parcel_id: str):
         evidence = logistics.delivery_evidence(self.world, self._parcel(parcel_id))
@@ -426,7 +449,7 @@ SPECS = [
     _spec("get_merchant_policy", "读取本店售后政策"),
     _spec("get_customer", "查看客户资料及其在本店的订单、工单", "customer_id:string"),
     _spec("search_tickets", "按客户或订单查工单", optional="customer_id:string order_id:string"),
-    _spec("get_ticket", "查看工单：沟通记录、备注、通知、待办", "ticket_id:string"),
+    _spec("get_ticket", "查看工单现状；history=true 另给沟通记录、备注、通知", "ticket_id:string", "history:boolean"),
     _spec("create_ticket", "新建工单", "customer_id:string order_ids:array summary:string"),
     _spec("add_ticket_note", "记录工单备注", "ticket_id:string text:string"),
     _spec("close_ticket", "关闭工单（不代表业务办完）", "ticket_id:string", "resolution:string"),
@@ -437,12 +460,12 @@ SPECS = [
           "order_id:string line_id:string quantity:integer", "aftersale_id:string"),
     _spec("request_address_change", "申请改收货地址（需客户提出）",
           "order_id:string region:string address:string", "aftersale_id:string"),
-    _spec("get_availability", "查询本店某型号及同系列的可用库存", "sku_id:string"),
+    _spec("get_availability", "查询本店某型号的可用库存和售价；details=true 另给分仓和同系列型号", "sku_id:string", "details:boolean"),
     _spec("get_inbound_stock", "查询某型号的在途补货", "sku_id:string"),
     _spec("reserve_replacement", "为换货锁定库存 48 小时，成功即生效", "order_id:string line_id:string sku_id:string quantity:integer",
           "aftersale_id:string"),
     _spec("release_reservation", "释放预留", "request_id:string"),
-    _spec("track_parcel", "查询包裹跟踪记录", "parcel_id:string"),
+    _spec("track_parcel", "查询包裹当前状态；history=true 另给完整轨迹", "parcel_id:string", "history:boolean"),
     _spec("get_delivery_evidence", "查询签收记录", "parcel_id:string"),
     _spec("request_interception", "向承运商申请拦截包裹", "parcel_id:string", "aftersale_id:string"),
     _spec("request_carrier_investigation", "向承运商发起调查", "parcel_id:string", "aftersale_id:string"),

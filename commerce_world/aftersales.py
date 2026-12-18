@@ -192,7 +192,6 @@ def customer_ships(world: World, request_id: str) -> None:
                             warehouse_id=warehouse_id, request_id=request.id)
     request.parcel_id = parcel.id
     observe(world, request.aftersale_id, f"已寄回商品（包裹 {parcel.id}）")
-    support.notify(world, _ticket_of(world, request), f"客户已寄出 {request.kind} {request.id} 的包裹 {parcel.id}")
 
 
 def _ticket_of(world: World, request) -> str | None:
@@ -531,7 +530,6 @@ def resolve(world: World, case: AfterSale, resolution: str, status: str = "resol
     world.fact(f"aftersale.{status}", "customer", case.customer_id,
                {"order_id": case.order_id, "aftersale_id": case.id, "merchant_id": case.merchant_id,
                 "customer_id": case.customer_id}, {"resolution": resolution})
-    support.notify(world, case.ticket_id, f"售后 {case.id} 客户侧结果：{resolution}")
 
 
 def _delivered(world: World, ff_ids) -> bool:

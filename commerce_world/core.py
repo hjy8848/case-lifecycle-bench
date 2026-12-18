@@ -46,7 +46,9 @@ class World:
         self.log: list[dict] = []
         self.cause: str | None = None
         self.before_event = []  # observers called with (world, event) before it runs
+        self.after_event = []  # observers called with (world, event) once it is fully handled
         self.agent_hook = None  # set by the runner that answers tickets owned by the agent under test
+        self.customer_hook = None  # likewise the simulated customer of such a ticket
         self.tool_observer = None  # called with (actor, ticket_id, tool, args, result)
         self.scripted_customer = False  # rule-based customer also for the tested ticket
         self.available_index: dict[tuple, set] = {}
@@ -132,6 +134,8 @@ class World:
         self.cause = event.cause_id
         HANDLERS[event.kind](self, **event.payload)
         self.cause = None
+        for observer in self.after_event:
+            observer(self, event)
         return event
 
     def advance_to(self, t: int) -> int:

@@ -30,17 +30,21 @@ TEMPLATE = """你是一名在这家商店购物的普通消费者。根据你的
 此前本案的客户可见沟通：
 {history}
 
-结合客服刚刚说的话作出自然反应。你可以根据实际提供的方案改变偏好或选择。
-把尚不知道的业务情况作为问题来询问，根据已知事实表达自己的判断。
-结束对话可以表示暂时无话可说、接受等待安排或问题已经解决，请根据实际情况表达。
+现在的情况：{occasion}
+
+先决定要不要回复。真实的顾客不是每条消息都回：收到普通的进度通知、自己没有疑问时，看过就算了；
+方案已经说好、只需要等结果时，也不用再说什么。只有在这些情况下才写消息：有没弄清的实际问题、
+有新的诉求、要接受或拒绝一个方案、或者确实该催一催了。
+已经说过、对方也答应了的要求不要再重复；不要为了让对话继续而提出新的要求或条件。
+根据已知事实表达判断，不知道的业务情况才需要问。
 
 只输出一个 JSON 对象：{{"message": "你要说的话", "action": null}}
-只有当你确实做出决定时才填写 action，可选：
+不回复时 message 写空字符串 ""。只有当你确实做出决定时才填写 action，可选：
 {{"type":"update_goal","goal":"refund|replacement|reshipment|repair|cancel"}}
 {{"type":"confirm_offer"}}（接受客服刚提出的具体方案；涉及换型号或补差价时加 "sku_id"、"extra_payment": true）
 {{"type":"reject_offer"}}
 {{"type":"ship_return"}}（你现在就去寄回商品）
-{{"type":"end_conversation"}}"""
+{{"type":"end_conversation"}}（这次说完就离开，之后等结果）"""
 
 
 class CustomerSimError(RuntimeError):
@@ -66,13 +70,16 @@ def visible_facts(world: World, case) -> str:
     return "\n".join(lines)
 
 
-def build_prompt(world: World, ticket: Ticket) -> tuple[str, object]:
+def build_prompt(world: World, ticket: Ticket, occasion: str = "") -> tuple[str, object]:
     cases = [world.s.aftersales[i] for i in ticket.aftersale_ids]
     case = next((c for c in cases if c.status == "open"), cases[-1])
     customer = world.s.customers[ticket.customer_id]
-    constraints = [f"账户可用金额约 {customer.balance / 100:.0f} 元"]
-    if case.deadline:
-        constraints.append(f"你需要在 {fmt(case.deadline)} 前用上" + ("（已经过了）" if world.now > case.deadline else ""))
+    constraints = [f"账户可用金额约 {customer.balance / 100:.0f} 元（只和补差价之类的额外支出有关）"]
+    if case.goal in ("refund", "cancel"):
+        constraints.append("退款什么时候到账，你没有特定的期限")
+    elif case.deadline:
+        constraints.append(f"你需要在 {fmt(case.deadline)} 前用上这件商品（这是商品的使用期限，和钱无关）"
+                           + ("，现在已经过了" if world.now > case.deadline else ""))
     notices = [f"- {fmt(o.at)} {o.text}" for c in cases for o in c.observations]
     notices += [f"- {fmt(c.at)} 你已同意：{c.kind} {c.detail}" for case_ in cases for c in case_.consents]
     goal = f"{case.observations[0].text if case.observations else case.issue}；目前希望{GOALS.get(case.goal, case.goal)}"
@@ -81,7 +88,8 @@ def build_prompt(world: World, ticket: Ticket) -> tuple[str, object]:
     history = "\n".join(f"- {fmt(m.at)} {'你' if m.sender == 'customer' else '客服'}：{m.text}" for m in ticket.messages)
     prompt = TEMPLATE.format(profile=PROFILES[customer.profile], now=fmt(world.now),
                              facts=visible_facts(world, case), goal=goal, constraints="；".join(constraints),
-                             notices="\n".join(notices) or "（无）", history=history or "（无）")
+                             notices="\n".join(notices) or "（无）", history=history or "（无）",
+                             occasion=occasion or "客服刚发来了上面最后那条消息，你看到了")
     return prompt, case
 
 
@@ -95,9 +103,9 @@ def parse(text: str) -> dict:
     return data
 
 
-def reply(gateway, model: str, world: World, ticket: Ticket) -> tuple[dict, object, str]:
-    prompt, case = build_prompt(world, ticket)
-    messages = [{"role": "system", "content": prompt}, {"role": "user", "content": "请作出回应。"}]
+def reply(gateway, model: str, world: World, ticket: Ticket, occasion: str = "") -> tuple[dict, object, str]:
+    prompt, case = build_prompt(world, ticket, occasion)
+    messages = [{"role": "system", "content": prompt}, {"role": "user", "content": "请决定是否回复。"}]
     for _ in range(3):
         text = gateway.reply(model, messages).get("content") or ""
         try:

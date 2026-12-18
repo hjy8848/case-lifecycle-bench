@@ -21,12 +21,12 @@ def overview(world: World) -> str:
             f"（未结 {open_cases}）  退款 {len(s.refunds)}  工单 {len(s.tickets)}  事实 {len(world.log)}")
 
 
-def _run(world: World, days: float, run_dir: Path, max_snapshots: int) -> None:
-    sampler = Sampler(run_dir, max_snapshots)
-    world.before_event.append(sampler)
+def _run(world: World, days: float, run_dir: Path, max_snapshots: int, sample_from: int) -> None:
+    sampler = Sampler(run_dir, max_snapshots, start_day=sample_from)
+    world.after_event.append(sampler)
     started = time.time()
     world.advance_to(world.now + int(days * DAY))
-    world.before_event.remove(sampler)
+    world.after_event.remove(sampler)
     world.save(run_dir / "world.json")
     sampler.write_index()
     saved = sum(1 for row in sampler.rows if row["snapshot"])
@@ -46,13 +46,15 @@ def main(argv=None) -> None:
     p.add_argument("--seed", type=int)
     p.add_argument("--days", type=float, default=30)
     p.add_argument("--output", default="runs/world")
-    p.add_argument("--max-snapshots", type=int, default=40)
+    p.add_argument("--max-snapshots", type=int, default=56)
+    p.add_argument("--sample-from", type=int, default=14, help="从第几天开始保存题目存档")
 
     p = commands.add_parser("resume", help="从存档继续运行")
     p.add_argument("--snapshot", required=True)
     p.add_argument("--days", type=float, default=7)
     p.add_argument("--output", help="默认写回存档所在目录")
-    p.add_argument("--max-snapshots", type=int, default=40)
+    p.add_argument("--max-snapshots", type=int, default=56)
+    p.add_argument("--sample-from", type=int, default=14)
 
     p = commands.add_parser("cases", help="查看自然产生的案例")
     p.add_argument("--run", required=True)
@@ -67,7 +69,7 @@ def main(argv=None) -> None:
     p.add_argument("--model", required=True, help="模型 ID；rule 表示离线规则客服")
     p.add_argument("--user-model", help="客户模拟模型，默认与 --model 相同")
     p.add_argument("--output", required=True)
-    p.add_argument("--days", type=int, default=14, help="观察的虚拟天数")
+    p.add_argument("--days", type=float, help="观察的虚拟天数；默认用题目自带的值")
     p.add_argument("--memory", choices=["crm", "full-history"], default="crm")
     p.add_argument("--max-model-calls", type=int, default=300)
 
@@ -76,14 +78,15 @@ def main(argv=None) -> None:
         world = create_world(load_config(args.config), args.seed)
         run_dir = Path(args.output)
         (run_dir / "cases" / "index.jsonl").unlink(missing_ok=True)
-        _run(world, args.days, run_dir, args.max_snapshots)
+        _run(world, args.days, run_dir, args.max_snapshots, args.sample_from)
     elif args.command == "resume":
         source = Path(args.snapshot)
-        _run(World.load(source), args.days, Path(args.output or source.parent), args.max_snapshots)
+        _run(World.load(source), args.days, Path(args.output or source.parent), args.max_snapshots,
+             args.sample_from)
     elif args.command == "cases":
         rows = [r for r in read_index(args.run) if args.all or r["snapshot"]]
         for row in rows:
-            print(f"{row['case_id']}  {row['time_text']}  {row['merchant_id']} {row['customer_id']} "
+            print(f"{row['case_id']}  {row['moment']:<18} {row['time_text']}  {row['merchant_id']} {row['customer_id']} "
                   f"{row['initial_issue']:<14} {row['initial_goal']:<14} {row['profile']:<15} {row['snapshot'] or '-'}")
         print(f"共 {len(rows)} 个")
     elif args.command == "explorer":
