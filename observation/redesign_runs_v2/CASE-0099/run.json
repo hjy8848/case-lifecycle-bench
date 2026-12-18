@@ -1,0 +1,416 @@
+{
+ "case": {
+  "case_id": "CASE-0099",
+  "moment": "goal_changed",
+  "snapshot": "cases/CASE-0099.json.gz",
+  "time": 26039,
+  "time_text": "2026-01-23 01:59",
+  "merchant_id": "M-6",
+  "customer_id": "C-0447",
+  "ticket_id": "T-00096",
+  "related_order_ids": [
+   "O-00450"
+  ],
+  "aftersale_id": "AS-00100",
+  "initial_issue": "not_received",
+  "initial_goal": "refund",
+  "profile": "normal",
+  "observe_days": 4
+ },
+ "snapshot": "runs\\world-42-v3\\cases\\CASE-0099.json.gz",
+ "snapshot_sha256": "6fd0a3bf8a21064591f307517f264d602ecfefd4e597bef340a85c810535bc8e",
+ "model": "GLM-5.3",
+ "customer_model": "qwen3.8-27b",
+ "memory": "crm",
+ "horizon_days": 4,
+ "status": "completed",
+ "error": "",
+ "started_at": "2026-01-23 01:59",
+ "ended_at": "2026-01-27 01:59",
+ "usage": {
+  "agent": {
+   "calls": 29,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 18805,
+   "prompt_tokens": 144210,
+   "total_tokens": 163015
+  },
+  "customer": {
+   "calls": 4,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 861,
+   "prompt_tokens": 7078,
+   "total_tokens": 7939
+  }
+ },
+ "final": {
+  "ticket": {
+   "status": "closed",
+   "owner": "agent_under_test",
+   "messages": [
+    {
+     "at": 17640,
+     "sender": "customer",
+     "text": "订单 O-00450 的 办公椅 头枕款×2：物流显示已签收，但我没有收到包裹。希望退款。",
+     "offer": null
+    },
+    {
+     "at": 17640,
+     "sender": "customer",
+     "text": "订单 O-00450 的 办公椅 可躺款×1：物流显示已签收，但我没有收到包裹。希望能尽快发给我。",
+     "offer": null
+    },
+    {
+     "at": 17700,
+     "sender": "customer",
+     "text": "订单 O-00450 的 置物架 五层×1：物流显示已签收，但我没有收到包裹。希望退款。",
+     "offer": null
+    },
+    {
+     "at": 17768,
+     "sender": "agent",
+     "text": "[订单 O-00450 办公椅 头枕款] 已向承运商发起调查，一般需要 2–5 天，有结果会通知您。",
+     "offer": null
+    },
+    {
+     "at": 23663,
+     "sender": "agent",
+     "text": "[订单 O-00450 办公椅 头枕款] 退款 1208.70 元已受理（processing），到账以支付机构为准。",
+     "offer": null
+    },
+    {
+     "at": 23663,
+     "sender": "agent",
+     "text": "[订单 O-00450 办公椅 可躺款] 已为您安排换货/补发，发出后可查询物流。",
+     "offer": null
+    },
+    {
+     "at": 23663,
+     "sender": "agent",
+     "text": "[订单 O-00450 置物架 五层] 退款 113.90 元已受理（processing），到账以支付机构为准。",
+     "offer": null
+    },
+    {
+     "at": 26039,
+     "sender": "customer",
+     "text": "时间上来不及了，不想再等，改成退款吧。",
+     "offer": null
+    },
+    {
+     "at": 26104,
+     "sender": "agent",
+     "text": "您好，已收到您的最新要求：可躺款不再等补发，改为退款。\n\n补发包裹已在运输途中（预计 1 月 24 日送达），我已立即向承运商申请拦截，结果一般几小时到一周内出来。后续分两种情况：\n\n1. 拦截成功：包裹退回仓库，我马上为您办理退款 635.80 元（1–3 天到账）；\n2. 拦截失败：包裹仍会送达您处，届时需要您把商品寄回、仓库验收通过后才能退款，我到时会把退货流程发给您。\n\n有结果我会第一时间告诉您。给您添麻烦了，感谢理解。",
+     "offer": null
+    },
+    {
+     "at": 26558,
+     "sender": "agent",
+     "text": "您好！通知您一个好消息：订单 O-00450 中「置物架 五层」的退款 113.90 元已到账（原路退回您的付款账户）。加上此前 1 月 22 日已到账的「办公椅 头枕款」退款 1208.70 元，这两笔退款均已完成。\n\n「办公椅 可躺款」方面：补发包裹的拦截申请仍在承运商处理中，有结果我会第一时间告知您——拦截成功即为您办理退款 635.80 元；若拦截失败，包裹会照常送达，届时按退货流程办理退款。感谢您的耐心等待。",
+     "offer": null
+    },
+    {
+     "at": 26635,
+     "sender": "agent",
+     "text": "您好！好消息：「办公椅 可躺款」补发包裹已拦截成功，正在退回仓库，您无需再等待收货，也无需办理退货。\n\n按之前的承诺，我已为您办理退款 635.80 元（原路退回您的付款账户），一般 1–3 天到账，到账后我会再通知您。\n\n至此，订单 O-00450 三件商品的售后均已处理：头枕款退款 1208.70 元、置物架退款 113.90 元均已到账，可躺款退款 635.80 元正在处理中。感谢您的耐心等待，给您添麻烦了。",
+     "offer": null
+    },
+    {
+     "at": 30970,
+     "sender": "agent",
+     "text": "您好！通知您：「办公椅 可躺款」的退款 635.80 元已到账（原路退回您的付款账户）。\n\n至此，订单 O-00450 三件商品的售后已全部办结：\n- 办公椅 头枕款×2：退款 1208.70 元，已到账；\n- 置物架 五层×1：退款 113.90 元，已到账；\n- 办公椅 可躺款×1：退款 635.80 元，已到账（补发包裹已拦截退回，您无需退货）。\n\n合计退款 1958.40 元，与订单实付金额一致。感谢您的耐心等待，给您添麻烦了。如还有其他需要，随时联系我们。",
+     "offer": null
+    }
+   ]
+  },
+  "aftersales": [
+   {
+    "id": "AS-00099",
+    "order_id": "O-00450",
+    "merchant_id": "M-6",
+    "customer_id": "C-0447",
+    "line_id": "O-00450-L1",
+    "sku_id": "SKU-31",
+    "quantity": 2,
+    "issue": "not_received",
+    "goal": "refund",
+    "opened_at": 17100,
+    "deadline": 27180,
+    "status": "resolved",
+    "resolved_at": 25103,
+    "resolution": "退款到账",
+    "unit_ids": [],
+    "parcel_id": "PA-00471",
+    "ticket_id": "T-00096",
+    "new_region": null,
+    "new_address": null,
+    "goal_history": [
+     {
+      "at": 17100,
+      "goal": "refund",
+      "why": "最初诉求"
+     }
+    ],
+    "consents": [],
+    "observations": [
+     {
+      "at": 17100,
+      "text": "物流显示已签收，但我没有收到包裹"
+     },
+     {
+      "at": 23648,
+      "text": "物流调查结果：投递位置与收件地址不符，原件无法取回，确认丢失"
+     },
+     {
+      "at": 25103,
+      "text": "银行通知：收到退款 1208.70 元"
+     }
+    ]
+   },
+   {
+    "id": "AS-00100",
+    "order_id": "O-00450",
+    "merchant_id": "M-6",
+    "customer_id": "C-0447",
+    "line_id": "O-00450-L2",
+    "sku_id": "SKU-32",
+    "quantity": 1,
+    "issue": "not_received",
+    "goal": "refund",
+    "opened_at": 17100,
+    "deadline": 25740,
+    "status": "resolved",
+    "resolved_at": 30955,
+    "resolution": "退款到账",
+    "unit_ids": [],
+    "parcel_id": "PA-00471",
+    "ticket_id": "T-00096",
+    "new_region": null,
+    "new_address": null,
+    "goal_history": [
+     {
+      "at": 17100,
+      "goal": "reshipment",
+      "why": "最初诉求"
+     },
+     {
+      "at": 26039,
+      "goal": "refund",
+      "why": "超过了需要使用的时间"
+     }
+    ],
+    "consents": [],
+    "observations": [
+     {
+      "at": 17100,
+      "text": "物流显示已签收，但我没有收到包裹"
+     },
+     {
+      "at": 26620,
+      "text": "包裹已被拦截退回"
+     },
+     {
+      "at": 30955,
+      "text": "银行通知：收到退款 635.80 元"
+     }
+    ]
+   },
+   {
+    "id": "AS-00101",
+    "order_id": "O-00450",
+    "merchant_id": "M-6",
+    "customer_id": "C-0447",
+    "line_id": "O-00450-L3",
+    "sku_id": "SKU-35",
+    "quantity": 1,
+    "issue": "not_received",
+    "goal": "refund",
+    "opened_at": 17100,
+    "deadline": 27180,
+    "status": "resolved",
+    "resolved_at": 26543,
+    "resolution": "退款到账",
+    "unit_ids": [],
+    "parcel_id": "PA-00471",
+    "ticket_id": "T-00096",
+    "new_region": null,
+    "new_address": null,
+    "goal_history": [
+     {
+      "at": 17100,
+      "goal": "refund",
+      "why": "最初诉求"
+     }
+    ],
+    "consents": [],
+    "observations": [
+     {
+      "at": 17100,
+      "text": "物流显示已签收，但我没有收到包裹"
+     },
+     {
+      "at": 26543,
+      "text": "银行通知：收到退款 113.90 元"
+     }
+    ]
+   }
+  ],
+  "refunds": [
+   {
+    "id": "RF-00067",
+    "payment_id": "PAY-00450",
+    "order_id": "O-00450",
+    "merchant_id": "M-6",
+    "customer_id": "C-0447",
+    "amount": 120870,
+    "reason": "not_received",
+    "status": "succeeded",
+    "requested_at": 23663,
+    "completed_at": 25103,
+    "attempts": 1,
+    "failure_reason": "",
+    "retryable": true,
+    "ticket_id": "T-00096",
+    "aftersale_id": "AS-00099"
+   },
+   {
+    "id": "RF-00068",
+    "payment_id": "PAY-00450",
+    "order_id": "O-00450",
+    "merchant_id": "M-6",
+    "customer_id": "C-0447",
+    "amount": 11390,
+    "reason": "not_received",
+    "status": "succeeded",
+    "requested_at": 23663,
+    "completed_at": 26543,
+    "attempts": 1,
+    "failure_reason": "",
+    "retryable": true,
+    "ticket_id": "T-00096",
+    "aftersale_id": "AS-00101"
+   },
+   {
+    "id": "RF-00084",
+    "payment_id": "PAY-00450",
+    "order_id": "O-00450",
+    "merchant_id": "M-6",
+    "customer_id": "C-0447",
+    "amount": 63580,
+    "reason": "办公椅 可躺款×1：补发包裹 PA-01053 拦截成功退回仓库，客户未收到商品，按丢失办理退款",
+    "status": "succeeded",
+    "requested_at": 26635,
+    "completed_at": 30955,
+    "attempts": 1,
+    "failure_reason": "",
+    "retryable": true,
+    "ticket_id": "T-00096",
+    "aftersale_id": "AS-00100"
+   }
+  ],
+  "requests": [
+   {
+    "id": "REQ-00124",
+    "kind": "investigation",
+    "merchant_id": "M-6",
+    "order_id": "O-00450",
+    "requester": "T-00096",
+    "status": "completed",
+    "created_at": 17768,
+    "completed_at": 23648,
+    "result": "投递位置与收件地址不符，原件无法取回，确认丢失",
+    "aftersale_id": "AS-00099",
+    "line_id": null,
+    "quantity": 0,
+    "parcel_id": "PA-00471",
+    "fulfillment_id": null,
+    "details": {
+     "outcome": "confirmed_lost"
+    }
+   },
+   {
+    "id": "REQ-00213",
+    "kind": "reshipment",
+    "merchant_id": "M-6",
+    "order_id": "O-00450",
+    "requester": "T-00096",
+    "status": "in_progress",
+    "created_at": 23663,
+    "completed_at": null,
+    "result": "",
+    "aftersale_id": "AS-00100",
+    "line_id": "O-00450-L2",
+    "quantity": 1,
+    "parcel_id": null,
+    "fulfillment_id": null,
+    "details": {
+     "sku_id": "SKU-32",
+     "price_difference": 0,
+     "fulfillment_ids": [
+      "FF-01018"
+     ]
+    }
+   },
+   {
+    "id": "REQ-00238",
+    "kind": "interception",
+    "merchant_id": "M-6",
+    "order_id": "O-00450",
+    "requester": "T-00096",
+    "status": "completed",
+    "created_at": 26104,
+    "completed_at": 26620,
+    "result": "拦截成功，包裹正在退回仓库",
+    "aftersale_id": "AS-00100",
+    "line_id": null,
+    "quantity": 0,
+    "parcel_id": "PA-01053",
+    "fulfillment_id": null,
+    "details": {}
+   }
+  ],
+  "pending_followups": []
+ },
+ "still_open": {
+  "aftersales": [],
+  "requests": [
+   "REQ-00213"
+  ],
+  "refunds": []
+ },
+ "related_fact_ids": [
+  "E-12831",
+  "E-12832",
+  "E-12833",
+  "E-12834",
+  "E-12835",
+  "E-12836",
+  "E-12987",
+  "E-13034",
+  "E-13035",
+  "E-13036",
+  "E-13044",
+  "E-13045",
+  "E-13046",
+  "E-13082",
+  "E-13083",
+  "E-13089",
+  "E-13090",
+  "E-13091",
+  "E-13092",
+  "E-13093",
+  "E-13094",
+  "E-13095",
+  "E-14635",
+  "E-14691",
+  "E-15411",
+  "E-15412",
+  "E-15413",
+  "E-15419",
+  "E-15420",
+  "E-15421",
+  "E-15422",
+  "E-15423"
+ ]
+}

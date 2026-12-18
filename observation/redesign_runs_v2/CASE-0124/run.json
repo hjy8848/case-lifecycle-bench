@@ -1,0 +1,215 @@
+{
+ "case": {
+  "case_id": "CASE-0124",
+  "moment": "cancel_pending",
+  "snapshot": "cases/CASE-0124.json.gz",
+  "time": 28343,
+  "time_text": "2026-01-24 16:23",
+  "merchant_id": "M-2",
+  "customer_id": "C-0198",
+  "ticket_id": "T-00179",
+  "related_order_ids": [
+   "O-01037"
+  ],
+  "aftersale_id": "AS-00193",
+  "initial_issue": "cancel",
+  "initial_goal": "cancel",
+  "profile": "normal",
+  "observe_days": 3
+ },
+ "snapshot": "runs\\world-42-v3\\cases\\CASE-0124.json.gz",
+ "snapshot_sha256": "fdc17a62bcb0e9d20dd064ca3d64d2922639e0126856905a878552202ad3fcda",
+ "model": "GLM-5.3",
+ "customer_model": "qwen3.8-27b",
+ "memory": "crm",
+ "horizon_days": 3,
+ "status": "completed",
+ "error": "",
+ "started_at": "2026-01-24 16:23",
+ "ended_at": "2026-01-27 16:23",
+ "usage": {
+  "agent": {
+   "calls": 19,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 5458,
+   "prompt_tokens": 74044,
+   "total_tokens": 79502
+  },
+  "customer": {
+   "calls": 3,
+   "retries": 0,
+   "infra": {},
+   "completion_tokens": 558,
+   "prompt_tokens": 2728,
+   "total_tokens": 3286
+  }
+ },
+ "final": {
+  "ticket": {
+   "status": "open",
+   "owner": "agent_under_test",
+   "messages": [
+    {
+     "at": 28196,
+     "sender": "customer",
+     "text": "订单 O-01037 的 耳机 运动版×1：行程提前，等不到了。想取消。",
+     "offer": null
+    },
+    {
+     "at": 28343,
+     "sender": "agent",
+     "text": "[订单 O-01037 耳机 运动版] 已向仓库申请取消，确认后安排退款。",
+     "offer": null
+    },
+    {
+     "at": 28450,
+     "sender": "agent",
+     "text": "您好，很抱歉，仓库反馈商品已交给承运商，无法在仓库直接取消。我已向承运商申请拦截包裹（拦截一般需要几小时到一周）。拦截成功后我会为您安排全额退款；如果拦截失败，您也可以在签收后申请退货退款，同样可以退全款。有结果我会第一时间告诉您。",
+     "offer": null
+    },
+    {
+     "at": 30503,
+     "sender": "agent",
+     "text": "您好，跟进一下您的取消申请：承运商的包裹拦截仍在进行中，暂无结果。包裹目前还在运输途中（预计明天凌晨送达）。拦截一旦有结果我会第一时间告知您：拦截成功即为您安排全额退款；若拦截失败，您签收后申请退货同样可退全款。给您带来不便非常抱歉，请留意后续消息。",
+     "offer": null
+    },
+    {
+     "at": 30859,
+     "sender": "agent",
+     "text": "您好，好消息：承运商已成功拦截您的包裹，商品正在退回仓库，无需您做任何操作。订单 O-01037 已取消，我已为您申请全额退款 295.00 元（1–3 天内到账，到账后我会再通知您）。感谢您的耐心等待，给您带来不便非常抱歉。",
+     "offer": null
+    }
+   ]
+  },
+  "aftersales": [
+   {
+    "id": "AS-00193",
+    "order_id": "O-01037",
+    "merchant_id": "M-2",
+    "customer_id": "C-0198",
+    "line_id": "O-01037-L1",
+    "sku_id": "SKU-04",
+    "quantity": 1,
+    "issue": "cancel",
+    "goal": "cancel",
+    "opened_at": 28147,
+    "deadline": 39667,
+    "status": "open",
+    "resolved_at": null,
+    "resolution": "",
+    "unit_ids": [],
+    "parcel_id": null,
+    "ticket_id": "T-00179",
+    "new_region": null,
+    "new_address": null,
+    "goal_history": [
+     {
+      "at": 28147,
+      "goal": "cancel",
+      "why": "最初诉求"
+     }
+    ],
+    "consents": [],
+    "observations": [
+     {
+      "at": 28147,
+      "text": "行程提前，等不到了"
+     },
+     {
+      "at": 30844,
+      "text": "包裹已被拦截退回"
+     }
+    ]
+   }
+  ],
+  "refunds": [
+   {
+    "id": "RF-00109",
+    "payment_id": "PAY-01040",
+    "order_id": "O-01037",
+    "merchant_id": "M-2",
+    "customer_id": "C-0198",
+    "amount": 29500,
+    "reason": "客户行程提前申请取消，仓库取消被拒后承运商拦截成功，包裹退回仓库，全额退款",
+    "status": "processing",
+    "requested_at": 30859,
+    "completed_at": null,
+    "attempts": 1,
+    "failure_reason": "",
+    "retryable": true,
+    "ticket_id": "T-00179",
+    "aftersale_id": "AS-00193"
+   }
+  ],
+  "requests": [
+   {
+    "id": "REQ-00257",
+    "kind": "cancel",
+    "merchant_id": "M-2",
+    "order_id": "O-01037",
+    "requester": "T-00179",
+    "status": "rejected",
+    "created_at": 28343,
+    "completed_at": 28435,
+    "result": "商品已交给承运商，无法在仓库取消，可申请拦截或签收后退货",
+    "aftersale_id": "AS-00193",
+    "line_id": "O-01037-L1",
+    "quantity": 1,
+    "parcel_id": null,
+    "fulfillment_id": null,
+    "details": {}
+   },
+   {
+    "id": "REQ-00258",
+    "kind": "interception",
+    "merchant_id": "M-2",
+    "order_id": "O-01037",
+    "requester": "T-00179",
+    "status": "completed",
+    "created_at": 28450,
+    "completed_at": 30844,
+    "result": "拦截成功，包裹正在退回仓库",
+    "aftersale_id": "AS-00193",
+    "line_id": null,
+    "quantity": 0,
+    "parcel_id": "PA-01201",
+    "fulfillment_id": null,
+    "details": {}
+   }
+  ],
+  "pending_followups": []
+ },
+ "still_open": {
+  "aftersales": [
+   "AS-00193"
+  ],
+  "requests": [],
+  "refunds": [
+   "RF-00109"
+  ]
+ },
+ "related_fact_ids": [
+  "E-14047",
+  "E-14119",
+  "E-14120",
+  "E-14127",
+  "E-14128",
+  "E-14129",
+  "E-14130",
+  "E-14131",
+  "E-15131",
+  "E-15132",
+  "E-15133",
+  "E-15134",
+  "E-15296",
+  "E-15297",
+  "E-15321",
+  "E-15322",
+  "E-15323",
+  "E-15324",
+  "E-15325",
+  "E-15326",
+  "E-15327"
+ ]
+}

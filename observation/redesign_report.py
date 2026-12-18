@@ -4,6 +4,7 @@
 """
 
 import json
+import os
 import sys
 from collections import Counter
 from pathlib import Path
@@ -13,8 +14,9 @@ from commerce_world.agent.tools import SPECS
 from commerce_world.core import DAY, World, fmt
 
 SOURCE = Path("runs/world-42-v3")
-FULL = Path("runs/redesign")
-KEEP = Path("observation/redesign_runs")
+FULL = Path(os.environ.get("REDESIGN_FULL", "runs/redesign"))
+KEEP = Path(os.environ.get("REDESIGN_KEEP", "observation/redesign_runs"))
+OUT = Path(os.environ.get("REDESIGN_OUT", "observation/redesign_observation.md"))
 TITLES = {"cancel_pending": "取消申请与发货竞争", "refund_processing": "退款处理中（含失败后续）",
           "investigation_open": "物流调查期间", "goal_changed": "客户改变诉求",
           "first_contact": "普通业务处理（客户首次联系）", "new_need": "已有售后之外的新诉求",
@@ -177,7 +179,7 @@ def main(case_ids):
 - 观察期结束时工单关闭与业务办结并不一致：CASE-0107、CASE-0099 里工单已被模型关闭，但补发请求或退货请求仍在进行；CASE-0124 的工单与售后都还开着。观察范围到期没有改变其中任何一项。
 - 物流调查题（CASE-0107）里，调查期间该商品在仓库为 2 件，随后一笔补货入库到 15 件，补发所需库存由此出现；这是世界自然运行的结果，不是人为设置。
 """)
-    Path("observation/redesign_observation.md").write_text("\n".join(parts) + "\n", encoding="utf-8")
+    OUT.write_text("\n".join(parts) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
